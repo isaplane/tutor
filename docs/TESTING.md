@@ -131,4 +131,3 @@ quota exhaustion behavior, Linux desktop behavior, shared connect/disconnect
 semantics or approval under current non-coding product-use terms. No further live
 rerun is needed for this smoke-test gate. Architecture remains proposed; Phase 1
 has not been authorized.
-
