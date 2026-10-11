@@ -63,7 +63,7 @@ documents needed for the next task. Verify actual repository/runtime state.
   `{"failure":"report_write_failed"}`. Node/terminal meet prerequisites. That
   old message conflated report errors with scratch creation/cleanup errors; it
   cannot establish the failing stage or whether inference occurred. OneDrive
-  involvement is unproven. Await the updated filesystem diagnostic below; no
+  involvement is unproven. The updated filesystem diagnostic has now passed (see below); no
   reinstall, login, provider switch or repeat live turn is needed yet.
 - Follow-up Windows status-only run, with no `--live` or `--output`, returned the
   same old `{"failure":"report_write_failed"}`. The failure therefore reproduces
@@ -113,7 +113,7 @@ Strict TypeScript/Obsidian compilation and all 10 HTTP plus 42 Codex/filesystem
 fixtures passed, with zero failures/skips. The filesystem-only diagnostic passed
 on Linux with zero model requests. The ZIP has six intended entries: its README
 identifies 0.0.2 and its five source/document entries match the recovered files.
-Actual Windows behavior is still unverified.
+Windows client shutdown/file-lock behavior is still unverified.
 
 This environment's Git read and push access work. These results do not establish
 that the old environment's credentials or editor failure were repaired. Historical
@@ -131,22 +131,28 @@ Open the bundle page and use **Download raw file**; alternatively clone `main`.
 
 ## Next concrete task
 
-Recovery and delivery are verified in this environment. Resume the Windows
-filesystem diagnostic for the original ambiguous `report_write_failed` result.
-No further connector reset, reinstall, login or live turn is needed for that check.
+Recovery and delivery are verified in this environment. The overseer returned
+probe 0.0.2 filesystem-diagnostic JSON observed at `2026-10-11T18:25:28.056Z`
+on Windows x64, Node v24.20.0. All five checks passed: absent report target,
+scratch write/cleanup and report-parent write/cleanup. Codex was not started,
+authentication was not attempted, credentials were not read and model requests
+were zero. This establishes standalone filesystem access in the tested paths;
+it does not rule out client-related locks or explain the old ambiguous failure.
 
-The overseer downloads the updated probe 0.0.2 bundle,
-retains the sibling pinned CLI installation, and runs this from its updated root:
+Next, from the updated extracted bundle root in PowerShell, run the status-only
+probe with the retained pinned CLI installation:
 
 ```powershell
-node tools/phase0/gpt-subscription-probe.mjs --diagnose --output ../tutor-gpt-feasibility-check.json
+node tools/phase0/gpt-subscription-probe.mjs --cli ../tutor-gpt-probe-tools/node_modules/@openai/codex/bin/codex.js
 ```
 
-Return **only the terminal JSON**. Expected `filesystem_diagnostic`, probe version
-0.0.2, `win32`, all filesystem checks passed, zero model requests. It does not
-create the named report or start/authenticate Codex. If passed, narrow the client
-and scratch-cleanup stage with the documented status-only command before another
-live run. [Detailed Windows instructions](GPT_SUBSCRIPTION_FEASIBILITY.md#windows-failure-diagnose-before-another-live-run).
+Return only its terminal JSON. No `--live` or `--output` is needed. It starts the
+official client for account metadata and scratch cleanup, but starts no tutoring
+turns. Expected success is `metadata_only` with cleanup passed; blocked results
+are useful for narrowing the original error. No reinstall or login is needed
+unless the new result specifically establishes an authentication prerequisite.
+Do not repeat a live turn while the original failure remains unexplained.
+[Detailed Windows instructions](GPT_SUBSCRIPTION_FEASIBILITY.md#windows-failure-diagnose-before-another-live-run).
 
 Portable bundle: `docs/artifacts/gpt-subscription-probe.zip`; only the two probe
 modules, instructions, closing prompt and sanitized earlier cloud result.

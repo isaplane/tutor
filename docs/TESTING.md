@@ -50,7 +50,11 @@ fixtures passed, with 0 failures/skips. Desktop/live checks remain separate gate
 
 The overseer's Windows run used Node v24.20.0 and PowerShell and returned the
 old ambiguous `report_write_failed` message. Probe 0.0.2 adds a filesystem-only
-`--diagnose` mode. Its real Linux check passed; Windows results remain pending.
+`--diagnose` mode. Its real Linux check passed. The user returned a Windows x64
+Node v24.20.0 result observed at `2026-10-11T18:25:28.056Z`: all five filesystem
+checks passed, with no Codex startup/authentication, credential reads or model
+requests. This does not reproduce client-related locks; updated status-only
+client startup and cleanup are the next check.
 Use the [Windows diagnostic instructions](GPT_SUBSCRIPTION_FEASIBILITY.md#windows-failure-diagnose-before-another-live-run)
 before repeating a live run. The named diagnostic report is not created;
 sanitized JSON is printed to the terminal.
