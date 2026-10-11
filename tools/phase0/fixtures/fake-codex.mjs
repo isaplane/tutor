@@ -42,6 +42,10 @@ if (args.includes("--version")) {
       const text = turns === 1 ? "The arithmetic mean is the sum divided by the count. What is the mean of 2 and 4?" : JSON.stringify({ competencyId: "stats.arithmetic_mean", outcome: scenario === "wrong_assessment" ? "incorrect" : "correct", assistance: "independent", confidence: "high" });
       if (scenario === "rpc_error") { send({ id, error: { code: -32000, message: `rate limit ${canary}` } }); return; }
       if (scenario === "reroute") notice("model/rerouted", { fromModel: canary, toModel: "other" });
+      if (scenario === "user_message") {
+        for (const method of ["item/started", "item/completed"]) notice(method, { threadId: "private_thread", turnId: active, item: { type: "userMessage", content: [{ type: "text", text: canary }] } });
+      }
+      if (scenario === "unknown_item") notice("item/started", { threadId: "private_thread", turnId: active, item: { type: canary, text: canary } });
       if (scenario === "tool") notice("item/started", { threadId: "private_thread", turnId: active, item: { type: "commandExecution", command: canary } });
       if (scenario === "auth_notice") notice("account/updated", { authMode: "apiKey", email: canary });
       if (scenario === "error_notice") notice("error", { error: { message: `unauthorized ${canary}` } });

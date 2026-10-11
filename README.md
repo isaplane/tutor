@@ -40,7 +40,7 @@ The copyable [end-of-chat prompt](docs/END_CHAT_PROMPT.md) prepares that handoff
 Run `bash tools/phase0/install-tools.sh`, then
 `bash tools/phase0/validate.sh`. These install isolated research tooling, check
 the proposed interfaces and Obsidian API usage, and exercise 10 Ollama-compatible
-HTTP fixtures and 42 Codex safety/transport/filesystem fixtures. They do not start Obsidian
+HTTP fixtures and 44 Codex safety/transport/filesystem fixtures. They do not start Obsidian
 or prove real model inference. The isolated GPT probe is available; its cloud
 startup is blocked by the managed read-only Codex home. Follow the linked local
 test using the official client and return only its sanitized JSON.

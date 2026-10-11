@@ -25,6 +25,33 @@ and all inference checks are **unrun**. This does not establish account eligibil
 or a functioning subscription tutor. A local test using the user's normal,
 writable official-client home remains the next required step.
 
+## Windows live result and probe 0.0.3 correction
+
+The user returned a Windows x64 live result at `2026-10-11T18:31:08.410Z`
+with Node v24.20.0, CLI 0.162.1 and probe 0.0.2. Authentication, protocol,
+ChatGPT account, included usage permission and catalog model selection passed.
+It stopped at `unexpected_tool_attempt` with two item notifications counted;
+tutoring/streaming/assessment/cancellation checks remained unrun, and cleanup
+passed. See [sanitized result](gpt-subscription-windows-live-result.json).
+A live turn may have begun; unrun acceptance checks do not imply zero usage.
+
+Inspection of the pinned official CLI's generated ItemStartedNotification schema
+confirmed that `userMessage` is a normal message item, distinct from command or
+tool execution. Probe 0.0.2 incorrectly rejected it. This is a confirmed probe
+bug and a plausible explanation of the two notifications, not proof of the
+actual rejected type: that report omitted item types.
+
+Probe **0.0.3** accepts only `userMessage`, `agentMessage` and `reasoning` as
+normal items. Tool and other unexpected items still stop the probe. Safe
+`rejectedItemTypes` diagnostics expose only fixed schema type names or `unknown`,
+never raw item content, commands, paths or arbitrary type strings. Tests cover
+user-message start/completion, command rejection and unknown-type redaction.
+
+Download the updated portable ZIP and use probe 0.0.3 before another explicitly
+requested live test. Keep the existing sibling CLI installation and login. A
+new run must use an unused output filename; no automatic retry is performed.
+Live subscription feasibility remains unverified until all acceptance checks pass.
+
 ## Official options compared
 
 | Option | Official evidence | Fit and limitation |
@@ -241,7 +268,7 @@ This probe does not deliberately exhaust a subscription to test those errors.
 
 ## Evidence and remaining decisions
 
-Cloud fixture validation: **42 passed, 0 failed/skipped**, covering out-of-order
+Cloud fixture validation: **44 passed, 0 failed/skipped**, covering out-of-order
 stream notifications, schema acceptance/rejection, cancellation/race, API auth
 refusal, quota/account changes, provider/model/service-tier refusal, tool/server
 requests, diagnostic redaction, relative CLI paths, scratch cleanup and streaming

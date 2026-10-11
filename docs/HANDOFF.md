@@ -159,23 +159,31 @@ The previous version-preflight blocker is resolved. The original legacy
 `report_write_failed` stage remains unproven; current filesystem and metadata
 checks pass without reproducing it.
 
-Next, from the same updated bundle root in PowerShell, run the documented live
-smoke test with a fresh report filename:
+The Windows live report observed at `2026-10-11T18:31:08.410Z` stopped with
+`unexpected_tool_attempt` (two rejected item notifications), with preflight
+checks and cleanup passed. No live acceptance check passed. A request may have
+begun; this report does not establish zero usage or tool execution. The sanitized
+report is saved in `gpt-subscription-windows-live-result.json`.
 
-```powershell
-node tools/phase0/gpt-subscription-probe.mjs --live --cli ../tutor-gpt-probe-tools/node_modules/@openai/codex/bin/codex.js --output ../tutor-gpt-feasibility-live-002.json
-```
+A confirmed probe bug was found: 0.0.2 classified the official protocol's normal
+`userMessage` item as a tool. CLI 0.162.1's generated schema distinguishes that
+message from command/tool items. This plausibly explains the report but cannot
+be confirmed retrospectively without item types. Probe 0.0.3 accepts userMessage
+lifecycle events and records only fixed rejected type names (or unknown), keeping
+all real tool/unknown-item rejection intact. Strict TypeScript/Obsidian compilation and all 10 HTTP plus 44 Codex fixtures
+passed with zero failures/skips. Regression fixtures cover normal
+user messages and known/unknown rejection with private-data redaction.
 
-This uses up to three small subscription model turns, including an interruption
-check. It does not log in, purchase capacity or fall back to a paid API/provider.
-Return only the sanitized terminal JSON. If the report path exists, choose an
-unused filename; preserve existing reports. No pull, reinstall or login is
-needed for this step. Metadata success does not establish live behavior, grading
-quality, all Windows lock behavior, or approval of the tutoring use case under
-current plan terms.
+Next, the overseer downloads the updated probe 0.0.3 ZIP, preserves the sibling
+CLI installation and login, and explicitly reruns the bounded live probe with an
+unused report filename. Return only the sanitized JSON. No reinstall, login,
+provider switch or automatic retry is needed. The cloud agent makes no live
+model requests. All live acceptance and production isolation/terms gates remain
+open until verified.
 
 Portable bundle: `docs/artifacts/gpt-subscription-probe.zip`; only the two probe
-modules, instructions, closing prompt and sanitized earlier cloud result.
+modules, instructions, closing prompt, sanitized earlier cloud result and
+the sanitized Windows live result.
 After the Windows failure is resolved, resume the [local smoke test](GPT_SUBSCRIPTION_FEASIBILITY.md#smallest-local-test).
 A live pass must include subscription allowance, real tutoring, structured
 assessment, streaming and terminal interruption. No provider/billing fallback.

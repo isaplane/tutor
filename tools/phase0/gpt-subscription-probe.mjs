@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { CodexRpc, ProbeFailure, childEnvironment, cliCommand, classifyDiagnostic } from "./codex-rpc.mjs";
 
 export const SUPPORTED_CLI_VERSION = "0.162.1";
-export const PROBE_VERSION = "0.0.2";
+export const PROBE_VERSION = "0.0.3";
 const filesystem = { mkdtemp, rm, open, lstat };
 const cleanupOptions = { recursive: true, force: true, maxRetries: 5, retryDelay: 200 };
 const systemCodes = new Set(["EACCES", "EPERM", "EBUSY", "EEXIST", "ENOENT", "ENOTDIR", "EISDIR", "ENOSPC", "EROFS", "EMFILE", "ENFILE", "EINVAL", "ENOTEMPTY", "EIO"]);
@@ -73,7 +73,8 @@ export async function diagnoseFilesystem({ outputPath, fs = filesystem } = {}) {
   return report;
 }
 const planTypes = new Set(["free", "go", "plus", "pro", "team", "business", "enterprise", "edu"]);
-const allowedItemTypes = new Set(["agentMessage", "reasoning"]);
+const reportedItemTypes = new Set(["commandExecution", "fileChange", "mcpToolCall", "dynamicToolCall", "collabAgentToolCall", "subAgentActivity", "webSearch", "imageView", "sleep", "imageGeneration", "hookPrompt", "functionCallOutput", "plan", "enteredReviewMode", "exitedReviewMode", "contextCompaction"]);
+const allowedItemTypes = new Set(["userMessage", "agentMessage", "reasoning"]);
 const schema = {
   type: "object", additionalProperties: false,
   properties: {
@@ -179,7 +180,7 @@ export async function runProbe({ cli = "codex", live = false, model, env = proce
     reportVersion: 1, probeVersion: PROBE_VERSION, observedAtUtc: new Date().toISOString(), mode: live ? "live" : "status_only", runtime: runtimeMetadata(),
     cliVersion: null, status: "blocked", failure: null,
     checks: Object.fromEntries(["authentication_metadata", "protocol", "subscription_account", "included_allowance", "model_selection", "tutoring", "streaming", "structured_assessment", "cancellation"].map(key => [key, { status: "unrun" }])),
-    safeguards: { paidApiFallback: false, providerFallback: false, purchasesOrResets: false, credentialsCopied: false, vaultAccessRequested: false, toolsObserved: 0 },
+    safeguards: { paidApiFallback: false, providerFallback: false, purchasesOrResets: false, credentialsCopied: false, vaultAccessRequested: false, toolsObserved: 0, rejectedItemTypes: [] },
     cleanup: { status: "unrun" },
   };
   const safeEnv = childEnvironment(env);
@@ -197,7 +198,11 @@ export async function runProbe({ cli = "codex", live = false, model, env = proce
     rpc = new CodexRpc(cli, startupArgs(scratch), { cwd: scratch, env: safeEnv, timeoutMs });
     rpc.on("notification", message => {
       if (["item/started", "item/completed"].includes(message.method) && !allowedItemTypes.has(message.params?.item?.type)) {
-        report.safeguards.toolsObserved += 1; rpc.fail(new ProbeFailure("unexpected_tool_attempt"));
+        report.safeguards.toolsObserved += 1;
+        const type = message.params?.item?.type;
+        const safeType = reportedItemTypes.has(type) ? type : "unknown";
+        if (!report.safeguards.rejectedItemTypes.includes(safeType)) report.safeguards.rejectedItemTypes.push(safeType);
+        rpc.fail(new ProbeFailure("unexpected_tool_attempt"));
       } else if (message.method === "model/rerouted") rpc.fail(new ProbeFailure("model_reroute_refused"));
       else if (message.method === "account/updated" && message.params?.authMode && message.params.authMode !== "chatgpt") rpc.fail(new ProbeFailure("authentication_changed"));
       else if (message.method === "error") rpc.fail(new ProbeFailure(classifyDiagnostic(message.params?.error?.message ?? "")));

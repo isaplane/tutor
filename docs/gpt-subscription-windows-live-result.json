@@ -1,0 +1,64 @@
+{
+  "reportVersion": 1,
+  "probeVersion": "0.0.2",
+  "observedAtUtc": "2026-10-11T18:31:08.410Z",
+  "mode": "live",
+  "runtime": {
+    "nodeVersion": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "cliVersion": "0.162.1",
+  "status": "blocked",
+  "failure": {
+    "category": "unexpected_tool_attempt"
+  },
+  "checks": {
+    "authentication_metadata": {
+      "status": "passed",
+      "type": "chatgpt",
+      "authority": "cached_cli_metadata"
+    },
+    "protocol": {
+      "status": "passed",
+      "experimentalFields": true
+    },
+    "subscription_account": {
+      "status": "passed",
+      "type": "chatgpt",
+      "planType": "unknown"
+    },
+    "included_allowance": {
+      "status": "passed",
+      "ordinaryUsageAllowed": true
+    },
+    "model_selection": {
+      "status": "passed",
+      "model": "gpt-6.1-sol",
+      "selectedFromAuthenticatedCatalog": true
+    },
+    "tutoring": {
+      "status": "unrun"
+    },
+    "streaming": {
+      "status": "unrun"
+    },
+    "structured_assessment": {
+      "status": "unrun"
+    },
+    "cancellation": {
+      "status": "unrun"
+    }
+  },
+  "safeguards": {
+    "paidApiFallback": false,
+    "providerFallback": false,
+    "purchasesOrResets": false,
+    "credentialsCopied": false,
+    "vaultAccessRequested": false,
+    "toolsObserved": 2
+  },
+  "cleanup": {
+    "status": "passed"
+  }
+}

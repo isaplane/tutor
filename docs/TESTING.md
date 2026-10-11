@@ -14,7 +14,7 @@ The first command installs exact research-tool versions outside the checkout in
 `/workspace/.tutor-phase0-tools`. No application dependencies or lockfile are
 created. The validator compiles the design interfaces and a usage probe against
 Obsidian 1.11.4's public types, then runs Node HTTP contract tests.
-It also runs 42 Codex protocol/safety/filesystem fixtures; these exercise refusal
+It also runs 44 Codex protocol/safety/filesystem fixtures; these exercise refusal
 of API authentication, unknown/exhausted included allowance, changed models/routes,
 unexpected tools, invalid output, cancellation races, timeouts, redaction and
 scratch cleanup. Filesystem failures are injected to verify safe stage/code
@@ -45,7 +45,7 @@ For cloud tooling reproduction, `bash tools/phase0/install-codex.sh` installs th
 pinned official CLI outside the checkout. Installation does not sign in or make
 inference requests. The validator does not run the live probe automatically.
 
-Latest full validation: strict compile passed; 10 HTTP fixtures and 42 Codex
+Latest full validation: strict compile passed; 10 HTTP fixtures and 44 Codex
 fixtures passed, with 0 failures/skips. Desktop/live checks remain separate gates.
 
 The overseer's Windows run used Node v24.20.0 and PowerShell and returned the
@@ -104,3 +104,9 @@ Phase 7 must test generated `.base` files with Bases enabled and disabled.
 
 Use the selected runner's actual counts/exit status. Disabled/skipped/live-unrun
 checks remain distinct from passing deterministic tests.
+
+Probe 0.0.3 regression checks additionally accept normal user-message lifecycle
+notifications and preserve rejection/redaction of command and unknown item types.
+The user-reported Windows live run of 0.0.2 stopped with `unexpected_tool_attempt`;
+its missing item-type diagnostics prevent confirming which event triggered it.
+See the handoff and saved sanitized report. No live acceptance pass is claimed.

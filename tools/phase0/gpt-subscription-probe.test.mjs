@@ -235,3 +235,18 @@ test("existing output file stops before authentication/inference and preserves c
     await assert.rejects(access(tracePath));
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+test("normal user-message lifecycle is accepted without counting tools", async () => {
+  const { report } = await probe("user_message");
+  assert.equal(report.status, "passed");
+  assert.equal(report.safeguards.toolsObserved, 0);
+  assert.deepEqual(report.safeguards.rejectedItemTypes, []);
+});
+test("rejected item diagnostics expose only fixed type names", async () => {
+  const known = (await probe("tool")).report;
+  assert.equal(known.failure.category, "unexpected_tool_attempt");
+  assert.deepEqual(known.safeguards.rejectedItemTypes, ["commandExecution"]);
+  const unknown = (await probe("unknown_item")).report;
+  assert.equal(unknown.failure.category, "unexpected_tool_attempt");
+  assert.deepEqual(unknown.safeguards.rejectedItemTypes, ["unknown"]);
+});
