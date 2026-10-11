@@ -208,3 +208,13 @@ No new live test or credential action is required from the user for this gate.
 Do not begin Phase 1 until explicitly instructed. Optional Claude Code investigation
 does not replace or expand the validated primary route. Use the development
 context and end-of-chat prompt when changing tasks.
+
+## Review pull request preparation
+
+The user requested a GitHub pull request for line-by-line architecture review.
+Branch `review/phase0-architecture` contains six full review snapshots under
+`docs/review/phase0`, with relative links adjusted and proposal text preserved.
+The source docs and implementation are unchanged. GitHub API requests currently
+fail at the proxy CONNECT stage with HTTP 403; Git read/push access works.
+PR creation must be confirmed independently. The review branch must not be merged;
+apply approved revisions to the owning docs later. Phase 1 remains unauthorized.
