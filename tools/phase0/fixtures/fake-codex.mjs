@@ -55,5 +55,5 @@ if (args.includes("--version")) {
       reply(id, {});
       if (scenario !== "cancel_race") complete(active, "interrupted");
     }
-  });
+  }).on("close", () => trace({ command: "stdin_eof" }));
 }

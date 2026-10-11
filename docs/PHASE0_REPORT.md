@@ -12,6 +12,10 @@ links were verified. On October 11 UTC the pinned primary GPT probe was added,
 strict compilation and all 10 HTTP/34 Codex fixtures passed, and the public CLI
 live check reproduced the read-only-home blocker. See the
 [detailed primary-provider record](GPT_SUBSCRIPTION_FEASIBILITY.md).
+Later on October 11, probe 0.0.2 separated filesystem failures and added a
+filesystem-only diagnostic after an ambiguous Windows error. Strict compilation,
+10 HTTP fixtures and 42 Codex/filesystem fixtures passed; the real Linux
+filesystem diagnostic passed. The Windows failure's exact cause remains unknown.
 
 ## Recommendation
 
@@ -53,7 +57,8 @@ implementation code was copied and no project license was selected.
 | Public Obsidian APIs | Official source/docs inspected; strict probe compiles against 1.11.4 | Relevant symbols and signatures available; not desktop runtime behavior |
 | Proposed entity/provider/storage interfaces | Strict TypeScript 6.0.3 compile passed | Type consistency; runtime schemas not yet implemented |
 | Local provider contract tests | **10 passed, 0 failed, 0 skipped** | HTTP streaming/chunk handling, schema/result checks, errors, cancellation and remote-route refusal |
-| Codex subprocess protocol/safety fixtures (October 11 UTC) | **34 passed, 0 failed, 0 skipped** | Subscription/API route refusal, included allowance, streaming, schema, interruption, isolation requests, timeouts/redaction; synthetic, not real GPT |
+| Codex protocol/safety/filesystem fixtures (October 11 UTC, probe 0.0.2) | **42 passed, 0 failed, 0 skipped** | Subscription/API route refusal, included allowance, streaming, schema, interruption, isolation requests, timeouts/redaction, safe filesystem failures and result preservation; synthetic, not real GPT |
+| Filesystem-only diagnostic (October 11 UTC, probe 0.0.2) | Passed on Linux with no client/auth/model requests | Scratch/report-parent write and cleanup work here; Windows error still needs local diagnostic |
 | Exact cloud install sequence | Passed on repeat; pinned tool install remained up to date | Reproducible Phase 0 tooling and checks |
 | Disposable vault preparation | Passed; repeat preserves existing Welcome content; unmarked directory refused | Safe isolated filesystem fixture at `/workspace/tutor-dev-vault-phase0` |
 | ChatGPT subscription login metadata | Managed CLI and public 0.162.1 report cached ChatGPT login | Official client metadata available; not proof of current eligibility; no credentials inspected |
@@ -90,7 +95,7 @@ Environment publication has not been performed by this task.
 
 The reusable draft contains the Phase 0 installation sequence and startup guidance:
 existing isolated checkout, pinned research tools/public Codex CLI, strict
-compilation, 10 HTTP and 34 Codex fixture tests, and marked test-vault preparation.
+compilation, HTTP and Codex fixture tests, and marked test-vault preparation.
 The live subscription probe is manual, never an automatic setup request. No
 services need startup yet.
 

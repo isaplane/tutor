@@ -132,7 +132,9 @@ export class CodexRpc extends EventEmitter {
     await new Promise(resolve => {
       const timer = setTimeout(() => { this.child.kill("SIGKILL"); resolve(); }, 2000);
       this.child.once("close", () => { clearTimeout(timer); resolve(); });
-      this.child.kill();
+      // Let the official JS launcher/native app-server close files after stdio EOF.
+      // A signal remains the bounded fallback if the child does not exit.
+      this.child.stdin.end();
     });
   }
 }

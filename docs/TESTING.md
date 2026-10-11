@@ -14,10 +14,13 @@ The first command installs exact research-tool versions outside the checkout in
 `/workspace/.tutor-phase0-tools`. No application dependencies or lockfile are
 created. The validator compiles the design interfaces and a usage probe against
 Obsidian 1.11.4's public types, then runs Node HTTP contract tests.
-It also runs 34 subprocess Codex protocol/safety fixtures; these exercise refusal
+It also runs 42 Codex protocol/safety/filesystem fixtures; these exercise refusal
 of API authentication, unknown/exhausted included allowance, changed models/routes,
 unexpected tools, invalid output, cancellation races, timeouts, redaction and
-scratch cleanup. They do not authenticate or call a real model.
+scratch cleanup. Filesystem failures are injected to verify safe stage/code
+reporting and preservation of completed results. Diagnostic fixtures verify that
+existing files are preserved and no client/model requests occur. They do not
+authenticate or call a real model; injected failures do not reproduce Windows locks.
 
 The HTTP tests use an in-process local fixture shaped like Ollama's documented
 API. They exercise streaming, UTF-8/chunk boundaries, structured answer checking,
@@ -42,8 +45,15 @@ For cloud tooling reproduction, `bash tools/phase0/install-codex.sh` installs th
 pinned official CLI outside the checkout. Installation does not sign in or make
 inference requests. The validator does not run the live probe automatically.
 
-Latest full validation: strict compile passed; 10 HTTP fixtures and 34 Codex
+Latest full validation: strict compile passed; 10 HTTP fixtures and 42 Codex
 fixtures passed, with 0 failures/skips. Desktop/live checks remain separate gates.
+
+The overseer's Windows run used Node v24.20.0 and PowerShell and returned the
+old ambiguous `report_write_failed` message. Probe 0.0.2 adds a filesystem-only
+`--diagnose` mode. Its real Linux check passed; Windows results remain pending.
+Use the [Windows diagnostic instructions](GPT_SUBSCRIPTION_FEASIBILITY.md#windows-failure-diagnose-before-another-live-run)
+before repeating a live run. The named diagnostic report is not created;
+sanitized JSON is printed to the terminal.
 
 ## Optional real Ollama probe
 

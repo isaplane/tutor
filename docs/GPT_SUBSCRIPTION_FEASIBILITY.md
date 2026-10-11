@@ -43,6 +43,54 @@ Current web-only plan/usage terms could not be verified: direct requests to
 `developers.openai.com` and `help.openai.com` received proxy tunnel 403 responses.
 The source repository supplied the protocol evidence, not current web-only terms.
 
+## Windows failure: diagnose before another live run
+
+The overseer reported `{"failure":"report_write_failed"}` with Node **v24.20.0**
+and PowerShell. These meet the documented prerequisites. Probe 0.0.1 incorrectly
+used that category for several unrelated exceptions, including scratch creation
+and cleanup. The old message cannot establish where the run stopped or whether
+model requests occurred. OneDrive involvement has not been established.
+
+Probe **0.0.2** separates report preparation/write/close, scratch preparation and
+cleanup failures. It preserves completed check results, reports only fixed stages
+and whitelisted filesystem codes, and attempts graceful stdio shutdown before
+bounded cleanup retries. Actual Windows behavior still needs local verification.
+
+Download the updated [portable ZIP](https://github.com/isaplane/tutor/blob/main/docs/artifacts/gpt-subscription-probe.zip)
+using **Download raw file**. Replace the two probe modules in the existing bundle
+folder, or extract the updated bundle into another folder with the same parent.
+Keep the sibling `tutor-gpt-probe-tools` installation; no reinstall or login is
+needed for this diagnostic. Run from the updated bundle root in PowerShell:
+
+```powershell
+node tools/phase0/gpt-subscription-probe.mjs --diagnose --output ../tutor-gpt-feasibility-check.json
+```
+
+This checks creating, writing and removing disposable files in system scratch and
+the report's parent directory. It checks whether the requested report path already
+exists without reading its contents. It **does not create the named report**, start
+Codex, authenticate, read credentials or make model requests. It prints safe JSON
+to the terminal. Choose another unused filename if the target already exists;
+existing files are preserved.
+
+Expected: `probeVersion: "0.0.2"`, `mode: "filesystem_diagnostic"`,
+`runtime.platform: "win32"`, `status: "passed"`, all filesystem checks passed,
+and `safeguards.modelRequests: 0`. A blocked result reports a safe `stage` and
+`systemCode` where available. **Return the full JSON printed by this command.**
+Paths, usernames, credential values and raw error messages are omitted.
+
+If this passes, filesystem access without a running client works; it does not
+exclude a later client-related lock. The next narrowing step is status-only:
+
+```powershell
+node tools/phase0/gpt-subscription-probe.mjs --cli ../tutor-gpt-probe-tools/node_modules/@openai/codex/bin/codex.js
+```
+
+This starts the official client for authentication/account metadata and cleans up
+scratch, but starts no tutoring turns and uses no report file. Expected success
+is `metadata_only` with cleanup passed. Return its safe JSON before repeating a
+live test if the original failure remains unexplained.
+
 ## Smallest local test
 
 The [portable probe ZIP on GitHub](https://github.com/isaplane/tutor/blob/main/docs/artifacts/gpt-subscription-probe.zip)
@@ -80,8 +128,10 @@ PowerShell; the official JavaScript entry avoids Windows `.cmd` shell handling.
    node tools/phase0/gpt-subscription-probe.mjs --live --cli ../tutor-gpt-probe-tools/node_modules/@openai/codex/bin/codex.js --output ../tutor-gpt-feasibility.json
    ```
 
-   The output path must not already exist; an existing/unwritable output file
-   stops the run before authentication or usage. For another run, choose a new filename.
+   The output path must not already exist; failure to reserve it stops the run
+   before authentication or usage. A later write/close error preserves completed
+   checks in terminal JSON. For another run, choose a new filename. If the old
+   probe reported `report_write_failed`, use the diagnostic above first.
    An optional `--model MODEL_ID` selects an exact model from the authenticated
    catalog. Otherwise the catalog's default is chosen once and held fixed.
 
@@ -96,6 +146,9 @@ Return **only the JSON printed by the probe or the contents of
 `../tutor-gpt-feasibility.json`**. It contains version, time, check states, a safe
 model identifier, counts and fixed error categories. It excludes email/account
 IDs, tokens, login URLs, user paths, raw provider errors and model response text.
+Probe 0.0.2 also includes its version, Node/OS/architecture metadata, cleanup
+status and safe filesystem stage/code where available. If writing or closing the
+report fails, return the terminal JSON; a partial file is not authoritative.
 Do not send Codex auth/config files, raw CLI stderr, environment dumps or logs.
 If installation fails before a report exists, return the Node version, OS family,
 and npm error code only; do not paste a full npm diagnostic log.
@@ -106,7 +159,9 @@ Phase 1 work is required at this point.
 
 ## What the probe does
 
-Without `--live`, it only checks version, cached login, app-server protocol,
+With `--diagnose`, it performs only the filesystem checks described above;
+`--diagnose` and `--live` cannot be combined. Without either flag, it only checks
+version, cached login, app-server protocol,
 account type, included allowance and model catalog. A successful metadata read
 reports `metadata_only`, not inference success; allowance may still be blocked.
 With `--live`, it also:
@@ -120,7 +175,12 @@ With `--live`, it also:
   returned-model mismatches or `model/rerouted` notifications.
 - Creates one ephemeral thread in disposable system scratch, with no vault
   paths or learner data. Overrides history persistence and stores logs/SQLite in
-  scratch. Scratch is removed and the child process stopped on exit.
+  scratch. On exit it attempts to stop the child process and remove scratch.
+  Normal shutdown closes stdin first so the launcher/native client can release
+  files; a two-second signal fallback remains. Cleanup retries transient filesystem
+  errors up to five times at increasing 200 ms intervals. A failure is reported
+  without discarding completed checks or an earlier provider failure. This does
+  not establish reliable Windows process-tree termination or file-lock release.
 - Disables environment access with documented `environments: []`, supplies no
   dynamic tools/capability roots, disables discovered MCP servers and relevant
   shell/image/apps/plugins/agent features, suppresses project instructions and
@@ -168,7 +228,10 @@ This probe does not deliberately exhaust a subscription to test those errors.
 | `included_allowance_unknown` | Included capacity was not authoritatively established; return the sanitized report for protocol/account investigation |
 | `included_allowance_unavailable`, `subscription_limit`, `rate_limit` | Stop; wait for plan recovery or resolve account policy. No purchases, reset or provider/API fallback |
 | `unsupported_cli_version`, `cli_not_found` | Use the pinned official CLI path above |
-| `report_path_exists`, `report_write_failed` | Choose a new writable report path; no existing report is overwritten |
+| `report_path_exists` | Choose an unused report filename; existing files are preserved |
+| `report_write_failed`, `report_path_check_failed` | Inspect safe `stage`/`systemCode`; run `--diagnose`. `report_prepare` fails before authentication; later write/close failures preserve check results in terminal JSON |
+| `scratch_prepare_failed`, `filesystem_diagnostic_failed` | Return the safe diagnostic; scratch/report-parent access needs investigation; no credentials are needed |
+| `scratch_cleanup_failed`, `process_stop_failed` | Return the report including cleanup/process status; earlier results remain available. Investigate client shutdown or local file locks before another live run |
 | `model_not_in_catalog`, `thread_controls_mismatch`, `model_reroute_refused`, `custom_provider_route_refused` | Stop and return the report; investigate catalog/config/version rather than silently switching |
 | `unexpected_tool_attempt`, `unexpected_server_request` | Stop and return the report; tool isolation is unresolved |
 | `network_or_access`, `stream_disconnected`, `timeout` | Report the category; verify local connectivity, then explicitly rerun if desired |
@@ -178,11 +241,15 @@ This probe does not deliberately exhaust a subscription to test those errors.
 
 ## Evidence and remaining decisions
 
-Cloud fixture validation: **34 passed, 0 failed/skipped**, covering out-of-order
+Cloud fixture validation: **42 passed, 0 failed/skipped**, covering out-of-order
 stream notifications, schema acceptance/rejection, cancellation/race, API auth
 refusal, quota/account changes, provider/model/service-tier refusal, tool/server
 requests, diagnostic redaction, relative CLI paths, scratch cleanup and streaming
-deadlines. These are synthetic protocol checks, not GPT inference results.
+deadlines. Eight additional fixtures cover scratch preparation/cleanup failures,
+preservation of provider failures and completed results, safe report write/close
+errors, and a filesystem diagnostic that preserves existing files and makes no
+client/model requests. The real filesystem diagnostic passed on Linux. These
+checks do not establish actual Windows file-lock behavior or GPT inference.
 
 Remaining Phase 0 work: local real-model pass; current eligibility/usage suitability
 for a tutoring product; production-strength tool isolation and shared login/

@@ -1,17 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, access, writeFile } from "node:fs/promises";
+import * as realFs from "node:fs/promises";
+import { mkdtemp, readFile, rm, access, writeFile, readdir } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
+import { join, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { runProbe } from "./gpt-subscription-probe.mjs";
+import { runProbe, diagnoseFilesystem, main } from "./gpt-subscription-probe.mjs";
 import { childEnvironment } from "./codex-rpc.mjs";
 
 const fixture = fileURLToPath(new URL("./fixtures/fake-codex.mjs", import.meta.url));
 async function probe(scenario, options = {}) {
   const dir = await mkdtemp(join(tmpdir(), "tutor-probe-test-"));
   const tracePath = join(dir, "trace.jsonl");
+  let scratchPaths = [];
   try {
     const report = await runProbe({ cli: fixture, live: true, timeoutMs: 1500,
       env: { ...process.env, TUTOR_PROBE_SCENARIO: scenario, TUTOR_PROBE_TRACE: tracePath,
@@ -19,10 +21,18 @@ async function probe(scenario, options = {}) {
     let trace = [];
     try { trace = (await readFile(tracePath, "utf8")).trim().split("\n").map(JSON.parse); } catch {}
     assert.doesNotMatch(JSON.stringify(report), /PRIVATE_CANARY|private_thread|private_turn|private_request/);
-    for (const row of trace.filter(row => row.cwd)) await assert.rejects(access(row.cwd));
+    scratchPaths = trace.filter(row => row.cwd).map(row => row.cwd);
+    for (const path of scratchPaths) {
+      assert.ok(basename(path).startsWith("tutor-gpt-phase0-"));
+      if (report.cleanup.status === "failed") await access(path);
+      else await assert.rejects(access(path));
+    }
     assert.ok(trace.filter(row => row.command === "app_server").every(row => !row.apiKeysPresent));
     return { report, trace };
-  } finally { await rm(dir, { recursive: true, force: true }); }
+  } finally {
+    for (const path of scratchPaths) await rm(path, { recursive: true, force: true });
+    await rm(dir, { recursive: true, force: true });
+  }
 }
 
 test("metadata mode never starts a thread or inference", async () => {
@@ -35,6 +45,8 @@ test("metadata mode never starts a thread or inference", async () => {
 test("three live fixture turns validate streaming, schema and terminal cancellation", async () => {
   const { report, trace } = await probe("happy");
   assert.equal(report.status, "passed");
+  assert.equal(report.cleanup.status, "passed");
+  assert.ok(trace.some(row => row.command === "stdin_eof"));
   assert.ok(Object.values(report.checks).every(check => check.status === "passed"));
   assert.equal(trace.filter(row => row.method === "turn/start").length, 3);
   assert.equal(trace.filter(row => row.method === "account/rateLimits/read").length, 4);
@@ -52,6 +64,106 @@ test("three live fixture turns validate streaming, schema and terminal cancellat
   assert.equal(controls.sandbox, "read-only");
   assert.equal(controls.approvalPolicy, "never");
 });
+
+function privateFsError(code) { return Object.assign(new Error("PRIVATE_CANARY_path_and_secret"), { code, path: "PRIVATE_CANARY_user_path" }); }
+
+test("scratch creation failure is classified before any CLI or inference", async () => {
+  const { report, trace } = await probe("happy", { fs: { ...realFs, mkdtemp: async () => { throw privateFsError("EACCES"); } } });
+  assert.deepEqual(report.failure, { category: "scratch_prepare_failed", stage: "scratch_prepare", systemCode: "EACCES" });
+  assert.ok(Object.values(report.checks).every(check => check.status === "unrun"));
+  assert.equal(trace.length, 0);
+});
+test("locked scratch cleanup preserves successful checks and retries transient failures", async () => {
+  let options;
+  const { report } = await probe("happy", { fs: { ...realFs, rm: async (_path, supplied) => { options = supplied; throw privateFsError("EPERM"); } } });
+  assert.equal(report.status, "blocked");
+  assert.equal(report.failure.category, "scratch_cleanup_failed");
+  assert.equal(report.failure.systemCode, "EPERM");
+  assert.ok(Object.values(report.checks).every(check => check.status === "passed"));
+  assert.equal(report.cleanup.status, "failed");
+  assert.equal(options.maxRetries, 5);
+  assert.equal(options.retryDelay, 200);
+});
+test("cleanup failure retains the original subscription blocker", async () => {
+  const { report } = await probe("quota_exhausted", { fs: { ...realFs, rm: async () => { throw privateFsError("EBUSY"); } } });
+  assert.equal(report.failure.category, "included_allowance_unavailable");
+  assert.equal(report.cleanup.failure.category, "scratch_cleanup_failed");
+  assert.equal(report.cleanup.failure.systemCode, "EBUSY");
+  assert.equal(report.checks.tutoring.status, "unrun");
+});
+test("filesystem diagnostic preserves an existing target and redacts local paths", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "tutor-diagnostic-test-"));
+  try {
+    const target = join(dir, "PRIVATE_CANARY_existing.json");
+    await writeFile(target, "preserve me");
+    const report = await diagnoseFilesystem({ outputPath: target });
+    assert.equal(report.mode, "filesystem_diagnostic");
+    assert.equal(report.failure.category, "report_path_exists");
+    assert.equal(report.checks.report_target.exists, true);
+    assert.equal(report.checks.scratch_write.status, "passed");
+    assert.equal(report.checks.report_parent_write.status, "passed");
+    assert.equal(report.safeguards.modelRequests, 0);
+    assert.equal(await readFile(target, "utf8"), "preserve me");
+    assert.deepEqual(await readdir(dir), ["PRIVATE_CANARY_existing.json"]);
+    assert.doesNotMatch(JSON.stringify(report), /PRIVATE_CANARY/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+test("diagnostic for a new target does not create a report or start Codex", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "tutor-diagnostic-cli-"));
+  try {
+    const target = join(dir, "new-report.json");
+    const tracePath = join(dir, "trace.jsonl");
+    const child = spawnSync(process.execPath, [fileURLToPath(new URL("./gpt-subscription-probe.mjs", import.meta.url)), "--diagnose", "--cli", fixture, "--output", target], {
+      encoding: "utf8", timeout: 5000, env: { ...process.env, TUTOR_PROBE_TRACE: tracePath },
+    });
+    assert.equal(child.status, 0);
+    const report = JSON.parse(child.stdout);
+    assert.equal(report.status, "passed");
+    assert.equal(report.runtime.platform, process.platform);
+    assert.equal(report.safeguards.codexStarted, false);
+    assert.equal(report.safeguards.authenticationAttempted, false);
+    assert.equal(report.safeguards.modelRequests, 0);
+    await assert.rejects(access(target));
+    await assert.rejects(access(tracePath));
+    assert.deepEqual(await readdir(dir), []);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+test("missing output parent gives a safe code before authentication", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "tutor-report-parent-"));
+  try {
+    const tracePath = join(dir, "trace.jsonl");
+    const child = spawnSync(process.execPath, [fileURLToPath(new URL("./gpt-subscription-probe.mjs", import.meta.url)), "--live", "--cli", fixture, "--output", join(dir, "PRIVATE_CANARY_missing", "out.json")], {
+      encoding: "utf8", timeout: 5000, env: { ...process.env, TUTOR_PROBE_TRACE: tracePath },
+    });
+    assert.equal(child.status, 2);
+    const error = JSON.parse(child.stderr);
+    assert.equal(error.failure, "report_write_failed");
+    assert.equal(error.stage, "report_prepare");
+    assert.equal(error.systemCode, "ENOENT");
+    assert.doesNotMatch(child.stderr, /PRIVATE_CANARY/);
+    await assert.rejects(access(tracePath));
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+for (const stage of ["report_write", "report_close"]) {
+  test(`${stage} failure preserves completed probe results in stdout`, async () => {
+    let text;
+    const report = await main(["--output", "PRIVATE_CANARY_report.json"], {
+      fs: { open: async () => ({
+        writeFile: async () => { if (stage === "report_write") throw privateFsError("ENOSPC"); },
+        close: async () => { if (stage === "report_close") throw privateFsError("EIO"); },
+      }) },
+      probe: async () => ({ status: "passed", failure: null, checks: { tutoring: { status: "passed" }, cancellation: { status: "passed" } } }),
+      emit: value => { text = value; },
+    });
+    assert.equal(report.status, "blocked");
+    assert.equal(report.failure.category, "report_write_failed");
+    assert.equal(report.failure.stage, stage);
+    assert.equal(report.checks.tutoring.status, "passed");
+    assert.equal(report.checks.cancellation.status, "passed");
+    assert.deepEqual(JSON.parse(text), report);
+    assert.doesNotMatch(text, /PRIVATE_CANARY/);
+  });
+}
 test("relative CLI path resolves before entering disposable scratch", async () => {
   assert.equal((await probe("happy", { cli: relative(process.cwd(), fixture) })).report.status, "passed");
 });

@@ -2,7 +2,7 @@
 
 Initial research: October 9, 2026; provider priority corrected October 10.
 Primary GPT investigation updated October 11, 2026 UTC with a pinned public
-client, isolated probe and 34 safety/transport fixtures. Account access in this
+client, isolated probe and 42 safety/transport/filesystem fixtures. Account access in this
 cloud task does not establish desktop access.
 
 ## Recommendation
@@ -21,7 +21,7 @@ do not redefine the product around Ollama.
 
 | Route | Evidence gathered | Current status |
 | --- | --- | --- |
-| GPT / ChatGPT subscription | Official app-server/SDK embedding documented at public CLI 0.162.1; 34 synthetic protocol checks passed; both managed/public CLIs report cached ChatGPT login | Required primary route. Real cloud probe stops before initialization on a read-only managed home; no model request completed. [Smallest local test](GPT_SUBSCRIPTION_FEASIBILITY.md) prepared |
+| GPT / ChatGPT subscription | Official app-server/SDK embedding documented at public CLI 0.162.1; 42 synthetic protocol/filesystem checks passed; both managed/public CLIs report cached ChatGPT login | Required primary route. Real cloud probe stops before initialization on a read-only managed home; no model request completed. Local Windows failure needs the [safe filesystem diagnostic](GPT_SUBSCRIPTION_FEASIBILITY.md#windows-failure-diagnose-before-another-live-run) before another live test |
 | Claude Code subscription | Adaptive Practice documents a subscription CLI route | Optional route. Independent official-interface, eligibility, lifecycle and usage review still required; not demonstrated here |
 | Ollama local | Official source/docs describe unauthenticated local `/api/chat`, NDJSON streaming and JSON-schema `format` | Optional local provider. No server/model installed here; registry access denied, so real inference unverified |
 | Mock | Local HTTP fixture exercises the Ollama message/streaming contract, errors, cancellation and structured response validation | Development-only contract feasibility; no subscription route demonstrated |

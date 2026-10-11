@@ -28,6 +28,6 @@ The October 11 investigation proposes the official pinned Codex app-server over
 stdio, with included-usage checks and explicit refusal of model/provider/API
 fallback. See [the feasibility record](GPT_SUBSCRIPTION_FEASIBILITY.md).
 The local real-model test and current usage suitability remain unresolved;
-34 passing synthetic protocol fixtures do not accept the transport.
+42 passing synthetic protocol/filesystem fixtures do not accept the transport.
 ADR-004 may be simplified if a documented single-writer prototype is explicitly
 chosen, but sync conflicts must remain detectable rather than silently resolved.

@@ -1,11 +1,77 @@
 import { spawn } from "node:child_process";
-import { mkdtemp, rm, open } from "node:fs/promises";
+import { mkdtemp, rm, open, lstat } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 import { CodexRpc, ProbeFailure, childEnvironment, cliCommand, classifyDiagnostic } from "./codex-rpc.mjs";
 
 export const SUPPORTED_CLI_VERSION = "0.162.1";
+export const PROBE_VERSION = "0.0.2";
+const filesystem = { mkdtemp, rm, open, lstat };
+const cleanupOptions = { recursive: true, force: true, maxRetries: 5, retryDelay: 200 };
+const systemCodes = new Set(["EACCES", "EPERM", "EBUSY", "EEXIST", "ENOENT", "ENOTDIR", "EISDIR", "ENOSPC", "EROFS", "EMFILE", "ENFILE", "EINVAL", "ENOTEMPTY", "EIO"]);
+
+function runtimeMetadata() { return { nodeVersion: process.version, platform: process.platform, arch: process.arch }; }
+function filesystemFailure(error, category, stage) {
+  const failure = new ProbeFailure(category);
+  failure.stage = stage;
+  if (systemCodes.has(error?.code)) failure.systemCode = error.code;
+  return failure;
+}
+function failureSummary(error) {
+  return { category: error instanceof ProbeFailure ? error.category : "probe_internal_error",
+    ...(Number.isInteger(error?.rpcCode) ? { rpcCode: error.rpcCode } : {}),
+    ...(error instanceof ProbeFailure && error.stage ? { stage: error.stage } : {}),
+    ...(error instanceof ProbeFailure && error.systemCode ? { systemCode: error.systemCode } : {}) };
+}
+function recordFailure(report, error, secondary) {
+  const failure = failureSummary(error);
+  if (secondary) report[secondary] = { status: "failed", failure };
+  if (!report.failure) report.failure = failure;
+  report.status = "blocked";
+}
+
+/** Filesystem checks only: never starts Codex, authenticates, or makes model requests. */
+export async function diagnoseFilesystem({ outputPath, fs = filesystem } = {}) {
+  const report = { reportVersion: 1, probeVersion: PROBE_VERSION, observedAtUtc: new Date().toISOString(),
+    mode: "filesystem_diagnostic", runtime: runtimeMetadata(), status: "passed", failure: null,
+    checks: {}, safeguards: { codexStarted: false, authenticationAttempted: false, modelRequests: 0, credentialsRead: false } };
+  if (outputPath) {
+    try {
+      const info = await fs.lstat(resolve(outputPath));
+      report.checks.report_target = { status: "blocked", exists: true, type: info.isFile() ? "file" : info.isDirectory() ? "directory" : "other" };
+      recordFailure(report, filesystemFailure({ code: "EEXIST" }, "report_path_exists", "report_prepare"));
+    } catch (error) {
+      if (error.code === "ENOENT") report.checks.report_target = { status: "passed", exists: false };
+      else recordFailure(report, filesystemFailure(error, "report_path_check_failed", "report_prepare"));
+    }
+  }
+  for (const [name, parent] of [["scratch", tmpdir()], ...(outputPath ? [["report_parent", dirname(resolve(outputPath))]] : [])]) {
+    let dir; let handle;
+    try {
+      dir = await fs.mkdtemp(join(parent, "tutor-gpt-fs-check-"));
+      handle = await fs.open(join(dir, "write-check.txt"), "wx", 0o600);
+      await handle.writeFile("Filesystem check only. No credentials or model requests.\n");
+      await handle.close(); handle = undefined;
+      report.checks[`${name}_write`] = { status: "passed" };
+    } catch (error) {
+      const failure = filesystemFailure(error, "filesystem_diagnostic_failed", `${name}_write`);
+      report.checks[`${name}_write`] = { status: "failed", failure: failureSummary(failure) };
+      recordFailure(report, failure);
+    } finally {
+      if (handle) { try { await handle.close(); } catch (error) { recordFailure(report, filesystemFailure(error, "filesystem_diagnostic_failed", `${name}_close`)); } }
+      if (dir) {
+        try { await fs.rm(dir, cleanupOptions); report.checks[`${name}_cleanup`] = { status: "passed" }; }
+        catch (error) {
+          const failure = filesystemFailure(error, "scratch_cleanup_failed", `${name}_cleanup`);
+          report.checks[`${name}_cleanup`] = { status: "failed", failure: failureSummary(failure) };
+          recordFailure(report, failure);
+        }
+      }
+    }
+  }
+  return report;
+}
 const planTypes = new Set(["free", "go", "plus", "pro", "team", "business", "enterprise", "edu"]);
 const allowedItemTypes = new Set(["agentMessage", "reasoning"]);
 const schema = {
@@ -108,17 +174,19 @@ async function performTurn(rpc, threadId, text, { outputSchema, interrupt = fals
   } finally { clearTimeout(deadline); }
 }
 
-export async function runProbe({ cli = "codex", live = false, model, env = process.env, timeoutMs = 45_000 } = {}) {
+export async function runProbe({ cli = "codex", live = false, model, env = process.env, timeoutMs = 45_000, fs = filesystem } = {}) {
   const report = {
-    reportVersion: 1, observedAtUtc: new Date().toISOString(), mode: live ? "live" : "status_only",
+    reportVersion: 1, probeVersion: PROBE_VERSION, observedAtUtc: new Date().toISOString(), mode: live ? "live" : "status_only", runtime: runtimeMetadata(),
     cliVersion: null, status: "blocked", failure: null,
     checks: Object.fromEntries(["authentication_metadata", "protocol", "subscription_account", "included_allowance", "model_selection", "tutoring", "streaming", "structured_assessment", "cancellation"].map(key => [key, { status: "unrun" }])),
     safeguards: { paidApiFallback: false, providerFallback: false, purchasesOrResets: false, credentialsCopied: false, vaultAccessRequested: false, toolsObserved: 0 },
+    cleanup: { status: "unrun" },
   };
-  const scratch = await mkdtemp(join(tmpdir(), "tutor-gpt-phase0-"));
   const safeEnv = childEnvironment(env);
-  let rpc;
+  let scratch; let rpc;
   try {
+    try { scratch = await fs.mkdtemp(join(tmpdir(), "tutor-gpt-phase0-")); }
+    catch (error) { throw filesystemFailure(error, "scratch_prepare_failed", "scratch_prepare"); }
     const versionResult = await inspectCli(cli, ["--version"], safeEnv, scratch, timeoutMs);
     const version = versionResult.output.match(/codex-cli (\d+\.\d+\.\d+(?:-[\w.]+)?)/)?.[1];
     report.cliVersion = version ?? null;
@@ -134,7 +202,7 @@ export async function runProbe({ cli = "codex", live = false, model, env = proce
       else if (message.method === "account/updated" && message.params?.authMode && message.params.authMode !== "chatgpt") rpc.fail(new ProbeFailure("authentication_changed"));
       else if (message.method === "error") rpc.fail(new ProbeFailure(classifyDiagnostic(message.params?.error?.message ?? "")));
     });
-    await rpc.request("initialize", { clientInfo: { name: "tutor_phase0_probe", version: "0.0.1" }, capabilities: { experimentalApi: true, requestAttestation: false } });
+    await rpc.request("initialize", { clientInfo: { name: "tutor_phase0_probe", version: PROBE_VERSION }, capabilities: { experimentalApi: true, requestAttestation: false } });
     rpc.notify("initialized"); report.checks.protocol = { status: "passed", experimentalFields: true };
     async function checkAccountAndAllowance() {
       const current = await rpc.request("account/read", { refreshToken: false });
@@ -183,37 +251,57 @@ export async function runProbe({ cli = "codex", live = false, model, env = proce
     report.checks.cancellation = { status: "passed", acknowledged: true, terminalStatus: "interrupted", textDeltaEvents: cancellation.deltaCount };
     report.status = "passed";
   } catch (error) {
-    report.failure = { category: error instanceof ProbeFailure ? error.category : "probe_internal_error", ...(Number.isInteger(error.rpcCode) ? { rpcCode: error.rpcCode } : {}) };
+    report.failure = failureSummary(error);
   } finally {
-    if (rpc) await rpc.stop();
-    await rm(scratch, { recursive: true, force: true });
+    if (rpc) { try { await rpc.stop(); } catch (error) { recordFailure(report, filesystemFailure(error, "process_stop_failed", "process_stop"), "processStop"); } }
+    if (scratch) {
+      try { await fs.rm(scratch, cleanupOptions); report.cleanup = { status: "passed" }; }
+      catch (error) { recordFailure(report, filesystemFailure(error, "scratch_cleanup_failed", "scratch_cleanup"), "cleanup"); }
+    }
   }
   return report;
 }
 
-export async function main(argv = process.argv.slice(2)) {
+export async function main(argv = process.argv.slice(2), { fs = filesystem, probe = runProbe, emit = text => process.stdout.write(text) } = {}) {
   const flags = new Map();
   for (let i = 0; i < argv.length; i++) {
     const key = argv[i];
-    if (key === "--live") flags.set(key, true);
+    if (["--live", "--diagnose"].includes(key)) flags.set(key, true);
     else if (["--cli", "--model", "--output"].includes(key) && argv[i + 1] && !argv[i + 1].startsWith("--")) flags.set(key, argv[++i]);
     else throw new ProbeFailure("invalid_arguments");
   }
-  let output;
+  if (flags.has("--diagnose") && flags.has("--live")) throw new ProbeFailure("invalid_arguments");
+  if (flags.has("--diagnose")) {
+    const report = await diagnoseFilesystem({ outputPath: flags.get("--output"), fs });
+    emit(JSON.stringify(report, null, 2) + "\n"); return report;
+  }
+  let output; let report;
   try {
     // Reserve the report BEFORE any requests so an existing/unwritable path wastes no usage.
     if (flags.has("--output")) {
-      try { output = await open(resolve(flags.get("--output")), "wx", 0o600); }
-      catch (error) { throw new ProbeFailure(error.code === "EEXIST" ? "report_path_exists" : "report_write_failed"); }
+      try { output = await fs.open(resolve(flags.get("--output")), "wx", 0o600); }
+      catch (error) { throw filesystemFailure(error, error.code === "EEXIST" ? "report_path_exists" : "report_write_failed", "report_prepare"); }
     }
-    const report = await runProbe({ cli: flags.get("--cli") ?? "codex", model: flags.get("--model"), live: flags.get("--live") === true });
-    const text = JSON.stringify(report, null, 2) + "\n";
-    process.stdout.write(text);
-    if (output) await output.writeFile(text);
-    process.exitCode = ["passed", "metadata_only"].includes(report.status) ? 0 : 2;
-  } finally { if (output) await output.close(); }
+    report = await probe({ cli: flags.get("--cli") ?? "codex", model: flags.get("--model"), live: flags.get("--live") === true, fs });
+    if (output) {
+      try { await output.writeFile(JSON.stringify(report, null, 2) + "\n"); }
+      catch (error) { recordFailure(report, filesystemFailure(error, "report_write_failed", "report_write"), "reportFile"); }
+    }
+  } finally {
+    if (output) {
+      try { await output.close(); }
+      catch (error) {
+        if (!report) throw filesystemFailure(error, "report_write_failed", "report_close");
+        recordFailure(report, filesystemFailure(error, "report_write_failed", "report_close"), "reportFile");
+      }
+    }
+  }
+  emit(JSON.stringify(report, null, 2) + "\n"); return report;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  main().catch(error => { process.stderr.write(JSON.stringify({ failure: error instanceof ProbeFailure ? error.category : "report_write_failed" }) + "\n"); process.exitCode = 2; });
+  main().then(report => { process.exitCode = ["passed", "metadata_only"].includes(report.status) ? 0 : 2; }).catch(error => {
+    const { category, ...detail } = failureSummary(error);
+    process.stderr.write(JSON.stringify({ failure: category, ...detail, probeVersion: PROBE_VERSION, runtime: runtimeMetadata() }) + "\n"); process.exitCode = 2;
+  });
 }
