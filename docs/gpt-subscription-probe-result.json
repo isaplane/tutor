@@ -1,0 +1,49 @@
+{
+  "reportVersion": 1,
+  "observedAtUtc": "2026-10-11T02:39:54.925Z",
+  "mode": "live",
+  "cliVersion": "0.162.1",
+  "status": "blocked",
+  "failure": {
+    "category": "runtime_read_only"
+  },
+  "checks": {
+    "authentication_metadata": {
+      "status": "passed",
+      "type": "chatgpt",
+      "authority": "cached_cli_metadata"
+    },
+    "protocol": {
+      "status": "unrun"
+    },
+    "subscription_account": {
+      "status": "unrun"
+    },
+    "included_allowance": {
+      "status": "unrun"
+    },
+    "model_selection": {
+      "status": "unrun"
+    },
+    "tutoring": {
+      "status": "unrun"
+    },
+    "streaming": {
+      "status": "unrun"
+    },
+    "structured_assessment": {
+      "status": "unrun"
+    },
+    "cancellation": {
+      "status": "unrun"
+    }
+  },
+  "safeguards": {
+    "paidApiFallback": false,
+    "providerFallback": false,
+    "purchasesOrResets": false,
+    "credentialsCopied": false,
+    "vaultAccessRequested": false,
+    "toolsObserved": 0
+  }
+}

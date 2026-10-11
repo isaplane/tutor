@@ -1,0 +1,134 @@
+# Model-provider strategy and feasibility
+
+Initial research: October 9, 2026; provider priority corrected October 10.
+Primary GPT investigation updated October 11, 2026 UTC with a pinned public
+client, isolated probe and 34 safety/transport fixtures. Account access in this
+cloud task does not establish desktop access.
+
+## Recommendation
+
+**GPT through supported ChatGPT subscription integration is the required primary
+path.** Optional Claude Code subscription integration is a second subscription
+route. Ollama is an optional local provider. A deterministic mock supports tests
+and early development. No automatic provider or paid API fallback is allowed.
+
+Define provider interfaces in Phase 1 and a deterministic mock in Phase 2.
+Resolve the primary subscription route's feasibility in Phase 0 before treating
+the architecture as validated, then implement it in Phase 3. A working local
+provider cannot substitute for that requirement. If supported GPT integration
+remains unavailable, report the blocker and revisit the transport with the user;
+do not redefine the product around Ollama.
+
+| Route | Evidence gathered | Current status |
+| --- | --- | --- |
+| GPT / ChatGPT subscription | Official app-server/SDK embedding documented at public CLI 0.162.1; 34 synthetic protocol checks passed; both managed/public CLIs report cached ChatGPT login | Required primary route. Real cloud probe stops before initialization on a read-only managed home; no model request completed. [Smallest local test](GPT_SUBSCRIPTION_FEASIBILITY.md) prepared |
+| Claude Code subscription | Adaptive Practice documents a subscription CLI route | Optional route. Independent official-interface, eligibility, lifecycle and usage review still required; not demonstrated here |
+| Ollama local | Official source/docs describe unauthenticated local `/api/chat`, NDJSON streaming and JSON-schema `format` | Optional local provider. No server/model installed here; registry access denied, so real inference unverified |
+| Mock | Local HTTP fixture exercises the Ollama message/streaming contract, errors, cancellation and structured response validation | Development-only contract feasibility; no subscription route demonstrated |
+| Paid API | Separate provider could use official API credentials explicitly | Optional future route; no key requested, configured or used |
+
+## ChatGPT subscription access
+
+The specification's “Sign in with ChatGPT” should not be treated as a general
+Responses API entitlement for arbitrary third-party applications. The supported
+route found is the **Codex CLI / SDK / app-server** integration, authenticated by
+Codex. Official README names Plus, Pro, Business, Edu and Enterprise plans, but
+eligibility, limits and workspace policy still apply.
+
+Candidate design for the primary path: a desktop-only adapter communicates with an installed
+official Codex app-server over stdio. Codex owns login and refresh, using its
+supported managed login rather than extracting browser credentials or directly
+calling undocumented ChatGPT endpoints. The TypeScript SDK is another official
+embedding interface, but the app-server offers explicit account lifecycle and
+streaming turn events. The isolated probe pins and checks CLI 0.162.1; the
+app-server and needed environment-control fields remain experimental.
+
+[The primary feasibility record](GPT_SUBSCRIPTION_FEASIBILITY.md) contains the
+official-option comparison, exact local commands, expected outcomes, redacted
+diagnostic format and subscription/error behavior. It requires authoritative
+included-usage permission before every turn, requests a standard tier, disables
+provider-model fallback and rejects API-key/custom provider routes. It never
+opts into reserve credits, purchases, resets or alternative providers.
+
+Codex is an agent runtime, so using it as a bounded tutor needs additional
+validation: text-only behavior, tool suppression, sandbox behavior, local history,
+streaming granularity, cancellation, schema output, account eligibility and
+acceptable usage for this non-coding application. Read-only sandboxing alone
+does not stop file reads; do not run it in a real vault or inherit arbitrary local
+tools, plugins or instructions. No production integration is approved by this
+Phase 0 research.
+
+### Integration controls
+
+The primary integration needs explicit provider selection, supported connect/sign-in
+and disconnect controls, authentication status, available model selection, and
+clear local/cloud processing. Show usage/quota information where the official
+interface supplies it; distinguish unavailable metadata from unlimited usage.
+Support cancellation and bounded retries; show an actionable failure when the
+subscription is unavailable. Never silently switch accounts, models/providers,
+or billing routes. Credentials remain owned by the official client or supported
+secret storage outside learning notes.
+
+### Optional Claude Code route
+
+Research the official Claude Code embedding/interface options before choosing a
+transport. Verify subscription account eligibility, supported authentication and
+usage terms, streaming/cancellation, structured output, tool isolation and desktop
+behavior. Keep these controls behind the same provider boundary without copying
+tokens or assuming API-key access and subscription access are interchangeable.
+No Claude integration is implemented or validated in the current package.
+
+The managed `codex-cli 0.159.0-alpha.3` and public `0.162.1` both reported
+“Logged in using ChatGPT”. SQLite/log relocation into scratch did not resolve
+other read-only managed-home writes. The [latest cloud report](gpt-subscription-probe-result.json)
+records startup failure and all unrun stages. Credentials were not opened, copied
+or logged; HOME/CODEX_HOME were preserved. No paid fallback was tried. This is
+an environment restriction, not proof of account ineligibility.
+
+Desktop acceptance: supported account login, one guided tutoring turn plus one
+structured assessment, cancellation, quota exhaustion behavior, no tools or
+vault reads, and verified absence of API billing fallback. An account-specific
+test still needs the user to sign in through the official client on their desktop;
+do not ask for secret values in chat.
+
+## Ollama local
+
+Use local `http://127.0.0.1:11434/api/chat` with explicit model selection and
+complete bounded messages. Local requests need no key. Send `stream: true` for
+tutoring and `stream: false` plus a JSON schema for assessments. Validate output
+locally even when the provider enforces a schema. Use `AbortSignal` cancellation
+and distinguish timeout, network failure, missing model, context exhaustion,
+invalid output and incomplete streaming.
+
+Choose model names from the locally installed inventory and inspect `/api/show`
+for remote routing. Run a locally managed service with `OLLAMA_NO_CLOUD=1` where
+supported. Do not silently use an
+Ollama cloud model or endpoint. Model downloads require network access, disk and
+license review; teaching and assessment quality require representative statistics
+and language tasks. A small transport fixture cannot establish grading quality.
+
+Observed environment: x86_64, about 34 GiB memory, 30 GiB available workspace disk,
+no `ollama` command, and no service on port 11434. A request to
+`https://registry.ollama.ai/v2/` was denied by the egress proxy (403 tunnel error).
+The official v0.40.2 Linux amd64 archive and published SHA-256 were located on
+GitHub; the archive is about 1.34 GB. It was not installed because no model could
+be downloaded under the current policy. TLS/checksum validation was not bypassed.
+
+For a future real cloud test, allow `registry.ollama.ai` first. Model blob
+redirects may require additional specific hosts; inspect the actual redirect and
+add those hosts rather than broad wildcard access. GitHub-hosted installation is
+already reachable. No unknown allowlist entries were removed.
+
+## Research sources
+
+- [Official Codex README](https://github.com/openai/codex/blob/4aa94dce270de668eff6e2fa8585c82385e84455/README.md)
+- [Official TypeScript SDK](https://github.com/openai/codex/blob/4aa94dce270de668eff6e2fa8585c82385e84455/sdk/typescript/README.md)
+- [Official app-server protocol](https://github.com/openai/codex/tree/4aa94dce270de668eff6e2fa8585c82385e84455/codex-rs/app-server-protocol/schema/typescript)
+- [Updated pinned official interface sources](GPT_SUBSCRIPTION_FEASIBILITY.md#evidence-and-remaining-decisions)
+- [Official Ollama local/API documentation](https://github.com/ollama/ollama/tree/eab97e9f92b9a25c2d52d2cc6c1b1c99bd9fae21/docs)
+
+Direct documentation domains `developers.openai.com`, `help.openai.com`, `docs.ollama.com`,
+`docs.obsidian.md`, and `help.obsidian.md` were denied by the proxy. Official GitHub
+source mirrors supplied the evidence above; current web-only eligibility terms
+were not verified. Existing documentation allowlist entries still encountered
+proxy denial; adding an entry does not prove current runtime access.

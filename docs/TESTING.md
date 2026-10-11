@@ -1,0 +1,88 @@
+# Phase 0 validation and future test boundaries
+
+## Reproduce the checks
+
+From `/workspace/tutor`:
+
+```sh
+bash tools/phase0/install-tools.sh
+bash tools/phase0/validate.sh
+node tools/phase0/prepare-test-vault.mjs
+```
+
+The first command installs exact research-tool versions outside the checkout in
+`/workspace/.tutor-phase0-tools`. No application dependencies or lockfile are
+created. The validator compiles the design interfaces and a usage probe against
+Obsidian 1.11.4's public types, then runs Node HTTP contract tests.
+It also runs 34 subprocess Codex protocol/safety fixtures; these exercise refusal
+of API authentication, unknown/exhausted included allowance, changed models/routes,
+unexpected tools, invalid output, cancellation races, timeouts, redaction and
+scratch cleanup. They do not authenticate or call a real model.
+
+The HTTP tests use an in-process local fixture shaped like Ollama's documented
+API. They exercise streaming, UTF-8/chunk boundaries, structured answer checking,
+provider errors, incomplete responses, cancellation and refusal of remote model
+metadata. They are not real model
+inference or a functional Obsidian lesson. Servers close after tests.
+
+The vault preparer only accepts a fresh path or a directory carrying its exact
+marker. It preserves existing marked files and refuses an arbitrary existing
+directory. The default is `/workspace/tutor-dev-vault-phase0`, separate from the
+checkout and any primary vault. No plugin is installed in it during Phase 0.
+
+## Required GPT subscription probe
+
+See [official-interface findings and the smallest local test](GPT_SUBSCRIPTION_FEASIBILITY.md).
+On October 11, 2026 UTC, the public CLI 0.162.1 reported cached ChatGPT login,
+but real app-server startup failed with `runtime_read_only` before initialization.
+Tutoring, structured output, streaming and cancellation remain unrun against GPT.
+The [sanitized result](gpt-subscription-probe-result.json) records each stage.
+
+For cloud tooling reproduction, `bash tools/phase0/install-codex.sh` installs the
+pinned official CLI outside the checkout. Installation does not sign in or make
+inference requests. The validator does not run the live probe automatically.
+
+Latest full validation: strict compile passed; 10 HTTP fixtures and 34 Codex
+fixtures passed, with 0 failures/skips. Desktop/live checks remain separate gates.
+
+## Optional real Ollama probe
+
+This optional probe does not validate the required GPT subscription path. That
+path needs official-client authentication, a real tutoring turn, structured
+assessment, integration controls, cancellation and quota/billing behavior checks.
+
+Once a local Ollama service and a suitable model are installed:
+
+```sh
+node tools/phase0/ollama-live-probe.mjs --model YOUR_INSTALLED_MODEL
+```
+
+The script only accepts a loopback service and an explicitly selected model;
+it checks model metadata for local weights and rejects remote-model metadata. It
+does not pull models, sign in, start a service or call a cloud endpoint. It tests
+a real streaming instructional turn and schema-constrained arithmetic output.
+Pass status requires provider completion and a validated answer. A missing service
+or missing model exits nonzero. This script was not run successfully in Phase 0.
+
+## Desktop acceptance still required
+
+Open the disposable vault in Obsidian on Windows and Linux. Phase 1 must test
+actual plugin load/unload and restart. Phase 2 must test live editor edits, explicit
+submission, interrupted streaming, closed-note updates and resuming sessions.
+Phase 7 must test generated `.base` files with Bases enabled and disabled.
+
+## Application test plan
+
+- Core: runtime schema rejection, reference integrity, graph cycles, deterministic
+  replay, assistance/confidence eligibility and rubric versioning.
+- Storage: repeated imports, same-ID conflicts, torn writes, recovery, renames,
+  copied IDs, malformed YAML, unknown schema versions and sync conflicts.
+- Sessions: submit races, edited assessed responses, unsaved buffers, provider
+  failures, interrupted turns and resume after restart.
+- Providers: contract tests plus explicit optional real integrations; never equate
+  a mock result with account authorization or teaching quality.
+- Learning quality: fixed statistics/language response sets reviewed against
+  rubrics; assess false mastery and assisted versus independent performance.
+
+Use the selected runner's actual counts/exit status. Disabled/skipped/live-unrun
+checks remain distinct from passing deterministic tests.

@@ -1,0 +1,91 @@
+{
+  "reviewed_on": "2026-10-09",
+  "sources": [
+    {
+      "repo": "ctrlaltwill/learnkit",
+      "commit": "f5c99d2ec95e19c9b33ba0dd7d6ca1d7e4c343e0",
+      "archive_sha256": "5121f5fabe240b904f907e5908cf5fb558c93d3fd1713d751ff9b27f98a38c5b",
+      "source_url": "https://github.com/ctrlaltwill/learnkit/tree/f5c99d2ec95e19c9b33ba0dd7d6ca1d7e4c343e0"
+    },
+    {
+      "repo": "anupchavan/adaptive-practice",
+      "commit": "872b7eeee91aef635b6370b6ba46e5507c658296",
+      "archive_sha256": "6ce1e93fab74711669545228acea1f7ae95ec39536661aeb9047ca00640c0044",
+      "source_url": "https://github.com/anupchavan/adaptive-practice/tree/872b7eeee91aef635b6370b6ba46e5507c658296"
+    },
+    {
+      "repo": "jialingxiao/obsidian-feynman-learning",
+      "commit": "78cc04a3a7cc540ab63fd8a2921eb41afe516f34",
+      "archive_sha256": "bfa24e2a009671be29059e797b91db75779133a021f020d44fee4164e7e2da1b",
+      "source_url": "https://github.com/jialingxiao/obsidian-feynman-learning/tree/78cc04a3a7cc540ab63fd8a2921eb41afe516f34"
+    },
+    {
+      "repo": "bramses/chatgpt-md",
+      "commit": "c4de557cf2f1cec9607e8b2a44660e8d2de5d0a7",
+      "archive_sha256": "a37d826bd974ed704a893adf2053f0cddc5beb51c483140faa03a7d753bde7ae",
+      "source_url": "https://github.com/bramses/chatgpt-md/tree/c4de557cf2f1cec9607e8b2a44660e8d2de5d0a7"
+    },
+    {
+      "repo": "obsidianmd/obsidian-api",
+      "commit": "9abd9605ce081383674aae1ed111c456edde0688",
+      "archive_sha256": "520f3ad4a9c38c879c3b01eb77ef8e8c13259806e60977649736c9becf40a9e8",
+      "source_url": "https://github.com/obsidianmd/obsidian-api/tree/9abd9605ce081383674aae1ed111c456edde0688"
+    },
+    {
+      "repo": "obsidianmd/obsidian-sample-plugin",
+      "commit": "07ceb81d1fb3384af611ebf665a1ec42a7e5926d",
+      "archive_sha256": "b83875ba491bcc7de05eac6ba5f94f75c624902bfa638186f38f8e8b826dad5a",
+      "source_url": "https://github.com/obsidianmd/obsidian-sample-plugin/tree/07ceb81d1fb3384af611ebf665a1ec42a7e5926d"
+    },
+    {
+      "repo": "openai/codex",
+      "commit": "4aa94dce270de668eff6e2fa8585c82385e84455",
+      "archive_sha256": "9496b6742a55114f832baf107e2faf7d5be36fe644d2bbd7567f928c0d8452c7",
+      "source_url": "https://github.com/openai/codex/tree/4aa94dce270de668eff6e2fa8585c82385e84455"
+    },
+    {
+      "repo": "ollama/ollama",
+      "commit": "eab97e9f92b9a25c2d52d2cc6c1b1c99bd9fae21",
+      "archive_sha256": "cc3401d12fd984c2cf0f405f6231150debf7ac16c2b18bb93abe296f667b0b07",
+      "source_url": "https://github.com/ollama/ollama/tree/eab97e9f92b9a25c2d52d2cc6c1b1c99bd9fae21"
+    },
+    {
+      "repo": "anupchavan/whetstone-engine",
+      "commit": "d3fe98a6e4453c32f0f757dec21e91f3afa029a3",
+      "file": "LICENSE",
+      "source_url": "https://raw.githubusercontent.com/anupchavan/whetstone-engine/d3fe98a6e4453c32f0f757dec21e91f3afa029a3/LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "repo": "anupchavan/whetstone-engine",
+      "commit": "d3fe98a6e4453c32f0f757dec21e91f3afa029a3",
+      "file": "README.md",
+      "source_url": "https://raw.githubusercontent.com/anupchavan/whetstone-engine/d3fe98a6e4453c32f0f757dec21e91f3afa029a3/README.md",
+      "sha256": "caaefe49c784bb1d813fcdc057563acfc37150c264470ea3967213f6f0175351"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/obsidianmd/obsidian-help/master/en/Bases/Bases%20syntax.md",
+      "sha256": "669f7ad38178da072f04684c8ed7076635c83489a27647fa89a8a2067af564e1",
+      "note": "Branch URL fetched October 9, 2026; hash records inspected content."
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/obsidianmd/obsidian-developer-docs/main/en/Plugins/Vault.md",
+      "sha256": "b1461b73892f9b628e3871df3935426363c510ea95a027170220580ef6c311ad",
+      "note": "Branch URL fetched October 9, 2026; hash records inspected content."
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/obsidianmd/obsidian-developer-docs/main/en/Plugins/Editor/Editor.md",
+      "sha256": "a987fe8777f5eaeea64658184705cbb7112a51873fd3a9cffa8fc0c95a8adbd7",
+      "note": "Branch URL fetched October 9, 2026; hash records inspected content."
+    },
+    {
+      "repo": "openai/codex",
+      "tag": "rust-v0.162.1",
+      "commit": "7a078f6bb4ce0dc2a81408b334ce52979d92c603",
+      "archive_sha256": "96aab4aca05aa2378145e6c8f7bb785ef41151325cf293f89d61bec770e204eb",
+      "source_url": "https://github.com/openai/codex/tree/7a078f6bb4ce0dc2a81408b334ce52979d92c603",
+      "note": "Primary subscription probe protocol pinned to public CLI 0.162.1; installed separately from the managed CLI."
+    }
+  ],
+  "updated_on_utc": "2026-10-11"
+}

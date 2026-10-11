@@ -1,0 +1,11 @@
+{
+  "probe": "Codex app-server with existing authentication",
+  "results": [
+    {
+      "probe_failure": "RuntimeError",
+      "message": "app-server exited"
+    }
+  ],
+  "diagnosis": "Managed Codex home is read-only. Initial SQLite initialization failed there; sqlite_home override moved SQLite state into workspace but other runtime initialization still failed with read-only filesystem.",
+  "real_inference": "not_executed"
+}

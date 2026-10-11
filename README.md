@@ -1,0 +1,53 @@
+# Adaptive Learning for Obsidian
+
+A proposed TypeScript desktop plugin for interactive Markdown tutoring and
+portable, auditable evidence of learning across subjects.
+
+**Status: Phase 0 research and design, awaiting architecture review.** There is
+no loadable application yet. Windows and Linux desktop are the initial targets.
+
+The model teaches and proposes assessments. Application code validates evidence,
+stores it in the vault, derives learning state, and selects candidate activities.
+
+**Provider requirement:** GPT through supported ChatGPT subscription integration
+is the primary path. Claude Code subscription integration is optional. Ollama is
+an optional local provider. Subscription feasibility remains unresolved; an
+Ollama or mock success does not satisfy the primary-provider requirement.
+
+## Picking up development
+
+Start with [AGENTS.md](AGENTS.md) and [the current handoff](docs/HANDOFF.md), then
+read the documents relevant to the next task. [Development context guidance](docs/DEVELOPMENT_CONTEXT.md)
+explains when to start a new chat and how to update the handoff. Chat history is
+not required to recover the documented decisions and project state.
+The copyable [end-of-chat prompt](docs/END_CHAT_PROMPT.md) prepares that handoff.
+
+## Phase 0 deliverables
+
+- [Findings and validation](docs/PHASE0_REPORT.md)
+- [Current product requirements](docs/PRD.md)
+- [Existing plugins and reuse recommendation](docs/COMPETITIVE_ANALYSIS.md)
+- [Proposed architecture and repository structure](docs/ARCHITECTURE.md)
+- [Data ownership and persistence rules](docs/DATA_MODEL.md)
+- [Proposed TypeScript interfaces](docs/proposed-data-model.ts)
+- [Provider strategy and feasibility](docs/PROVIDERS.md)
+- [GPT subscription probe and smallest local test](docs/GPT_SUBSCRIPTION_FEASIBILITY.md)
+- [Portable GPT subscription probe bundle](docs/artifacts/gpt-subscription-probe.zip)
+- [Architecture decision proposals](docs/DECISIONS.md)
+- [Bounded Phase 1 plan and roadmap](docs/ROADMAP.md)
+- [Reproducible feasibility checks](docs/TESTING.md)
+
+Run `bash tools/phase0/install-tools.sh`, then
+`bash tools/phase0/validate.sh`. These install isolated research tooling, check
+the proposed interfaces and Obsidian API usage, and exercise 10 Ollama-compatible
+HTTP fixtures and 34 Codex safety/transport fixtures. They do not start Obsidian
+or prove real model inference. The isolated GPT probe is available; its cloud
+startup is blocked by the managed read-only Codex home. Follow the linked local
+test using the official client and return only its sanitized JSON.
+
+An isolated disposable vault can be prepared with
+`node tools/phase0/prepare-test-vault.mjs`. No primary vault is used.
+
+Phase 1 should begin after review of the architecture, data ownership, event
+semantics, and provider strategy. Phase 0 does not choose a project license or
+copy third-party implementation code.
