@@ -94,59 +94,36 @@ standing Git instruction and portable probe. Follow-up commit
 milestone updates diagnostics, fixtures, instructions and the bundle on `main`;
 inspect current Git/upstream state on pickup rather than assuming a revision.
 
-**Current delivery blocker:** native Git now requests authentication; the supplied
-GitHub credential helper is rejected. The platform HTTPS Git proxy also rejects
-the supplied binding; GitHub API access returned Forbidden. Configuration still
-selects this repository and allows GitHub/platform Git destinations. Earlier
-successful pushes do not establish current access. No credentials were printed,
-copied or requested, and no remotes/global credential settings were changed.
-The fix is committed locally as `beb8f9e`; subsequent documentation updates may
-follow it. Native Git and the supplied GitHub helper were rechecked after the
-overseer asked how to restore access, with the same authentication failures.
-Push must be retried after the environment's GitHub repository access is
-restored. The last verified remote ZIP contains probe 0.0.1; current remote state
-cannot be read. Do not describe the updated ZIP as delivered. Preserve these local
-commits when changing sessions.
-The overseer checked the OpenAI/Codex GitHub integration permissions and reported
-that they look correct. A later native Git read still requested authentication.
-The user confirmed Codex in a web browser. Inspect its connection settings and
-actual available controls before prescribing a reconnect action. No reconnect/
-reauthorize button has been verified in the user's interface.
-The user's screenshot confirms the installed app is **ChatGPT Codex Connector**,
-with read/write code permissions and `isaplane/tutor` selected. The suggested
-`https://chatgpt.com/codex/settings/connectors` link instead opened an ordinary
-new ChatGPT chat for this user; do not repeat that route as a verified settings
-location. The user confirmed this chat is at `chatgpt.com/local/…`; record only
-the route pattern, not the chat identifier. Its actual connection controls remain
-unverified. Inspect the current account/settings menu rather than inventing a
-different Codex settings URL. Available environment tools cannot renew credentials.
-The user's Settings screenshot shows **Coding → Codex Cloud**. That page lists
-the private `tutor` environment with `isaplane/tutor`; its ellipsis offers Edit
-and Delete. Edit returns **"Couldn't start editing environment"**. The agent's
-configuration read still succeeds and returns a published base with no draft,
-the selected repository, existing setup/startup instructions and no pending
-runtime requirements. The relationship between the editor and Git failures is
-unproven; do not discard the environment to investigate.
+## Recovery verification in this environment
 
-The user explicitly authorized trying a GitHub access reset. The official public
-app page `https://github.com/apps/chatgpt-codex-connector` returned HTTP 200 with
-the correct **ChatGPT Codex Connector** title; its `/installations/new` route
-returned HTTP 200 at GitHub's sign-in page for an unauthenticated request. Browser
-uninstall/reinstall steps for this app can be given while retaining the current
-environment and selecting only `isaplane/tutor`.
-The user subsequently reported **reset complete**. Native Git still requests
-authentication and the supplied GitHub credential helper is still rejected.
-Neither GitHub nor the platform Git host bypasses the configured HTTPS proxy;
-proxy case bindings agree. No push succeeded. See the
-[access status, no-download filesystem check and support report](GITHUB_ACCESS_STATUS.md).
-The Git bundle remains a backup within this same workspace, not an externally
-downloaded copy or proof of restoration in another environment.
-The user proposed a new environment. A separate `tutor-recovery` environment can
-test fresh authentication while retaining this one. The
-[recovery instructions and new-chat prompt](ENVIRONMENT_RECOVERY.md) describe
-transfer via a complete Git bundle or a text/binary patch, checking the remote
-baseline and preserving newer work. No new environment has been created or
-verified by the agent.
+October 11, 2026: the user transferred a text patch containing the unpublished
+Phase 0 changes. Its CRLF transport line endings were normalized to LF outside
+the checkout. Native Git read access succeeded; both local HEAD and remote main
+matched baseline `5a1688d60e01b602ad48a849df04ff72ebd2d76d`. The clean baseline
+was preserved in a verified full-history bundle at
+`/workspace/tutor-before-recovery.bundle` before applying the patch. This is a
+local preservation file, not an external backup.
+
+The recovered changes were committed as
+`bd5e84440a2ab3fab671f9ccc65118b008a7c8c4`, pushed without force to `origin/main`,
+and independently verified by `git ls-remote`. This recovers the transferred
+file changes, not the original unpublished commit identities. The portable
+probe 0.0.2 ZIP is now delivered. No live model requests ran during recovery.
+Strict TypeScript/Obsidian compilation and all 10 HTTP plus 42 Codex/filesystem
+fixtures passed, with zero failures/skips. The filesystem-only diagnostic passed
+on Linux with zero model requests. The ZIP has six intended entries: its README
+identifies 0.0.2 and its five source/document entries match the recovered files.
+Actual Windows behavior is still unverified.
+
+This environment's Git read and push access work. These results do not establish
+that the old environment's credentials or editor failure were repaired. Historical
+observations and preservation instructions remain in
+[GITHUB_ACCESS_STATUS.md](GITHUB_ACCESS_STATUS.md) and
+[ENVIRONMENT_RECOVERY.md](ENVIRONMENT_RECOVERY.md).
+
+The onboarding install_script and start_skill were saved as a draft in this chat.
+Review/save and publication remain user actions; fresh-task restoration has not
+been independently verified. No persistent services are required.
 
 GitHub: [repository](https://github.com/isaplane/tutor/tree/main),
 [probe bundle](https://github.com/isaplane/tutor/blob/main/docs/artifacts/gpt-subscription-probe.zip).
@@ -154,23 +131,11 @@ Open the bundle page and use **Download raw file**; alternatively clone `main`.
 
 ## Next concrete task
 
-First restore the environment's GitHub repository access so the agent can push
-the prepared milestone under existing standing authorization. The overseer has
-already checked [GitHub installed application permissions](https://github.com/settings/installations).
-The connector reset completed but this cloud instance still fails authentication.
-Test a separate `tutor-recovery` environment using the
-[recovery instructions](ENVIRONMENT_RECOVERY.md), keeping this environment
-available until its unpublished work is transferred and verified. Recover and
-push after checking the actual remote state; do not force-push or claim recovery
-without inspecting the backup. If fresh authentication also fails, the prepared
-support report records the observed failures.
+Recovery and delivery are verified in this environment. Resume the Windows
+filesystem diagnostic for the original ambiguous `report_write_failed` result.
+No further connector reset, reinstall, login or live turn is needed for that check.
 
-The [no-download filesystem check](GITHUB_ACCESS_STATUS.md#filesystem-check-without-a-download)
-can independently continue the Windows investigation. Return its two safe JSON
-lines. Do not repeat permission resets unchanged, request/paste a token, or
-discard this checkout to refresh access.
-
-After the push succeeds, the overseer downloads the updated probe 0.0.2 bundle,
+The overseer downloads the updated probe 0.0.2 bundle,
 retains the sibling pinned CLI installation, and runs this from its updated root:
 
 ```powershell

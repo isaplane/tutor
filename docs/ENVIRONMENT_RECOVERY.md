@@ -1,5 +1,13 @@
 # Recover Phase 0 work into a separate cloud environment
 
+Current recovery status (October 11, 2026): the transferred text patch was
+recovered in a separate cloud instance, validated, and pushed to `origin/main`
+as `bd5e84440a2ab3fab671f9ccc65118b008a7c8c4`; an independent remote-ref read matched.
+The updated probe 0.0.2 bundle is delivered. See [HANDOFF.md](HANDOFF.md) for
+current next steps. The following records the old environment's observations and
+recovery procedure; it does not establish that its authentication or editor was fixed.
+
+
 The GitHub connector reset completed, but native Git and the supplied GitHub
 credential helper still fail authentication in the existing `tutor` environment.
 A separate environment can test freshly provisioned access. It is not a
