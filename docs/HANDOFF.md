@@ -174,22 +174,37 @@ all real tool/unknown-item rejection intact. Strict TypeScript/Obsidian compilat
 passed with zero failures/skips. Regression fixtures cover normal
 user messages and known/unknown rejection with private-data redaction.
 
-Next, the overseer downloads the updated probe 0.0.3 ZIP, preserves the sibling
-CLI installation and login, and explicitly reruns the bounded live probe with an
-unused report filename. Return only the sanitized JSON. No reinstall, login,
-provider switch or automatic retry is needed. The cloud agent makes no live
-model requests. All live acceptance and production isolation/terms gates remain
-open until verified.
+## Verified Windows live smoke test
 
-Portable bundle: `docs/artifacts/gpt-subscription-probe.zip`; only the two probe
-modules, instructions, closing prompt, sanitized earlier cloud result and
-the sanitized Windows live result.
-After the Windows failure is resolved, resume the [local smoke test](GPT_SUBSCRIPTION_FEASIBILITY.md#smallest-local-test).
-A live pass must include subscription allowance, real tutoring, structured
-assessment, streaming and terminal interruption. No provider/billing fallback.
+The user-supplied sanitized report observed at `2026-10-11T18:35:05.679Z`
+passed with probe 0.0.3, official CLI 0.162.1, Node v24.20.0 and Windows x64.
+All nine checks passed: ChatGPT authentication, app-server protocol, subscription
+account, included usage permission, authenticated catalog model selection,
+tutoring, streaming, structured assessment and cancellation. The selected model
+was `gpt-6.1-sol`; plan type remained unknown. The tutoring response had 135
+characters and one practice question, with 36 text-delta events. Assessment JSON
+passed schema and known arithmetic-answer validation. Interruption was acknowledged
+and ended with terminal status `interrupted`. Cleanup passed; zero tools/rejected
+items, credential copies, purchases/resets or provider/paid API fallback were
+reported. See [the passing sanitized report](gpt-subscription-windows-live-passed.json).
 
-Then finish Phase 0: review current subscription eligibility/non-coding use,
-isolation, shared connect/disconnect behavior and architecture/data-model choices.
-Do not begin Phase 1 until instructed. Optional Claude Code investigation does not
-replace primary GPT acceptance. Use [development context](DEVELOPMENT_CONTEXT.md)
-and the saved end-of-chat prompt before switching chats.
+This demonstrates the bounded primary subscription transport on this Windows
+account/runtime, not general teaching or grading quality, production isolation,
+quota exhaustion behavior, Linux desktop behavior, shared connect/disconnect
+semantics or approval under current non-coding product-use terms. No further live
+rerun is needed for this smoke-test gate. Architecture remains proposed; Phase 1
+has not been authorized.
+
+## Remaining Phase 0 review
+
+The bounded Windows primary subscription live smoke-test gate is satisfied.
+The managed cloud home remains read-only; this Windows success does not fix that
+cloud restriction. The original legacy report_write_failed cause is not proven,
+but the current Windows probe completes report output and cleanup successfully.
+
+Next review current subscription eligibility/non-coding use, production isolation,
+shared connect/disconnect behavior, and the proposed architecture/data model.
+No new live test or credential action is required from the user for this gate.
+Do not begin Phase 1 until explicitly instructed. Optional Claude Code investigation
+does not replace or expand the validated primary route. Use the development
+context and end-of-chat prompt when changing tasks.

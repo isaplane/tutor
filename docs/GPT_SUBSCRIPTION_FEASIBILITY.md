@@ -50,7 +50,28 @@ user-message start/completion, command rejection and unknown-type redaction.
 Download the updated portable ZIP and use probe 0.0.3 before another explicitly
 requested live test. Keep the existing sibling CLI installation and login. A
 new run must use an unused output filename; no automatic retry is performed.
-Live subscription feasibility remains unverified until all acceptance checks pass.
+That blocked result is superseded for the smoke-test gate by the passing 0.0.3 run below.
+
+## Verified Windows live smoke test
+
+The user-supplied sanitized report observed at `2026-10-11T18:35:05.679Z`
+passed with probe 0.0.3, official CLI 0.162.1, Node v24.20.0 and Windows x64.
+All nine checks passed: ChatGPT authentication, app-server protocol, subscription
+account, included usage permission, authenticated catalog model selection,
+tutoring, streaming, structured assessment and cancellation. The selected model
+was `gpt-6.1-sol`; plan type remained unknown. The tutoring response had 135
+characters and one practice question, with 36 text-delta events. Assessment JSON
+passed schema and known arithmetic-answer validation. Interruption was acknowledged
+and ended with terminal status `interrupted`. Cleanup passed; zero tools/rejected
+items, credential copies, purchases/resets or provider/paid API fallback were
+reported. See [the passing sanitized report](gpt-subscription-windows-live-passed.json).
+
+This demonstrates the bounded primary subscription transport on this Windows
+account/runtime, not general teaching or grading quality, production isolation,
+quota exhaustion behavior, Linux desktop behavior, shared connect/disconnect
+semantics or approval under current non-coding product-use terms. No further live
+rerun is needed for this smoke-test gate. Architecture remains proposed; Phase 1
+has not been authorized.
 
 ## Official options compared
 

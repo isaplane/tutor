@@ -17,6 +17,13 @@ filesystem-only diagnostic after an ambiguous Windows error. Strict compilation,
 10 HTTP fixtures and 42 Codex/filesystem fixtures passed; the real Linux
 filesystem diagnostic passed. The Windows failure's exact cause remains unknown.
 
+Probe 0.0.3 subsequently fixed normal user-message classification. Strict
+compilation and all 10 HTTP plus 44 Codex fixtures passed. The user returned a
+Windows live report at `2026-10-11T18:35:05.679Z` with all nine checks and cleanup
+passed, zero observed tools and no provider/API fallback. The primary transport
+smoke-test gate is satisfied for that account/runtime; architecture, production
+controls and current product-use suitability remain review gates.
+
 ## Recommendation
 
 Build a standalone Obsidian desktop plugin. Keep the learning core independent
@@ -24,8 +31,8 @@ of Obsidian, providers and domains. Use Markdown catalog/session notes, immutabl
 submitted-response snapshots, validated append-only evidence, and deterministic
 derived state. GPT through supported ChatGPT subscription integration is the
 required primary path. Claude Code subscription integration and local Ollama are
-optional; a deterministic mock supports early development. The primary transport
-still needs demonstration and cannot be replaced by a local fallback.
+optional; a deterministic mock supports early development. The bounded Windows primary transport smoke test passed; production controls and
+usage suitability still require review. No local fallback substitutes for this route.
 
 LearnKit and Adaptive Practice offer useful study/practice functionality but do
 not remove the project's central evidence/session engineering. Adaptive Practice's

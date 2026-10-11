@@ -1,0 +1,71 @@
+{
+  "reportVersion": 1,
+  "probeVersion": "0.0.3",
+  "observedAtUtc": "2026-10-11T18:35:05.679Z",
+  "mode": "live",
+  "runtime": {
+    "nodeVersion": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "cliVersion": "0.162.1",
+  "status": "passed",
+  "failure": null,
+  "checks": {
+    "authentication_metadata": {
+      "status": "passed",
+      "type": "chatgpt",
+      "authority": "cached_cli_metadata"
+    },
+    "protocol": {
+      "status": "passed",
+      "experimentalFields": true
+    },
+    "subscription_account": {
+      "status": "passed",
+      "type": "chatgpt",
+      "planType": "unknown"
+    },
+    "included_allowance": {
+      "status": "passed",
+      "ordinaryUsageAllowed": true
+    },
+    "model_selection": {
+      "status": "passed",
+      "model": "gpt-6.1-sol",
+      "selectedFromAuthenticatedCatalog": true
+    },
+    "tutoring": {
+      "status": "passed",
+      "responseCharacters": 135,
+      "practiceQuestions": 1
+    },
+    "streaming": {
+      "status": "passed",
+      "textDeltaEvents": 36
+    },
+    "structured_assessment": {
+      "status": "passed",
+      "schemaValid": true,
+      "deterministicCorrectnessVerified": true
+    },
+    "cancellation": {
+      "status": "passed",
+      "acknowledged": true,
+      "terminalStatus": "interrupted",
+      "textDeltaEvents": 1
+    }
+  },
+  "safeguards": {
+    "paidApiFallback": false,
+    "providerFallback": false,
+    "purchasesOrResets": false,
+    "credentialsCopied": false,
+    "vaultAccessRequested": false,
+    "toolsObserved": 0,
+    "rejectedItemTypes": []
+  },
+  "cleanup": {
+    "status": "passed"
+  }
+}
