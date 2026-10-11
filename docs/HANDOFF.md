@@ -40,6 +40,8 @@ documents needed for the next task. Verify actual repository/runtime state.
 - October 11 UTC: strict TypeScript/Obsidian API compilation passed; **10 HTTP
   fixtures + 34 Codex fixtures passed, 0 failures/skips**. Pinned tools/CLI install
   and marked disposable vault preparation passed. Fixtures do not call GPT.
+  Before the initial push, the full validator passed again; 52 local documentation
+  links resolved, and all six bundle entries matched the intended source files.
 - Both managed CLI 0.159.0-alpha.3 and public CLI 0.162.1 report cached ChatGPT
   login. The [actual live cloud probe](gpt-subscription-probe-result.json) exits 2
   with `runtime_read_only` before app-server initialization. Moving SQLite/logs
@@ -62,10 +64,16 @@ Checkout `/workspace/tutor`; tools `/workspace/.tutor-phase0-tools` and
 if missing. No services are needed. The marked disposable vault is
 `/workspace/tutor-dev-vault-phase0`; the GPT probe instead uses system scratch.
 
-The remote was verified empty before preparing the initial Phase 0 commit on
-`main`, matching the configured repository ref. This milestone includes the
-standing Git instruction and portable probe. Commit/push verification is pending;
-inspect current Git/upstream state before relying on GitHub availability.
+The remote was verified empty before the initial Phase 0 commit on `main`, matching
+the configured repository ref. Baseline commit
+`b5e739052c0bfb89dc0815e659e7d7192234037d` was pushed to `origin/main`; an independent
+remote-ref read matched the local commit. It includes all Phase 0 files, the
+standing Git instruction and portable probe. This handoff refresh follows that
+baseline; inspect current Git/upstream state on pickup.
+
+GitHub: [repository](https://github.com/isaplane/tutor/tree/main),
+[probe bundle](https://github.com/isaplane/tutor/blob/main/docs/artifacts/gpt-subscription-probe.zip).
+Open the bundle page and use **Download raw file**; alternatively clone `main`.
 
 ## Next concrete task
 
