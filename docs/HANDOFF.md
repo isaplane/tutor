@@ -148,19 +148,31 @@ currently also maps missing/unrecognized output to this category. Relative CLI
 paths resolve before entering scratch, so scratch working-directory changes do
 not explain a correctly supplied JS entry path.
 
-Next, run only the pinned sibling CLI's version command from the extracted
-bundle root in PowerShell:
+The user subsequently reported that the local Codex CLI likely had not been
+installed. After the pinned installation, the returned Windows result observed
+at `2026-10-11T18:29:33.243Z` passed status-only checks: probe 0.0.2, CLI 0.162.1,
+ChatGPT cached authentication and verified subscription account, app-server
+protocol, `ordinaryUsageAllowed: true`, authenticated catalog model
+`gpt-6.1-sol`, and cleanup passed. Plan type was `unknown`; no specific plan is
+inferred. No tutoring, streaming, assessment or cancellation checks ran.
+The previous version-preflight blocker is resolved. The original legacy
+`report_write_failed` stage remains unproven; current filesystem and metadata
+checks pass without reproducing it.
+
+Next, from the same updated bundle root in PowerShell, run the documented live
+smoke test with a fresh report filename:
 
 ```powershell
-node ../tutor-gpt-probe-tools/node_modules/@openai/codex/bin/codex.js --version
-$LASTEXITCODE
+node tools/phase0/gpt-subscription-probe.mjs --live --cli ../tutor-gpt-probe-tools/node_modules/@openai/codex/bin/codex.js --output ../tutor-gpt-feasibility-live-002.json
 ```
 
-Return the `codex-cli ...` line and exit code. If it errors, return only its error
-code (for example `MODULE_NOT_FOUND`), omitting paths and the full stack trace.
-This makes no authentication or model requests. Do not reinstall, log in or
-repeat a live turn until the version/path/launcher prerequisite is diagnosed.
-[Detailed Windows instructions](GPT_SUBSCRIPTION_FEASIBILITY.md#windows-failure-diagnose-before-another-live-run).
+This uses up to three small subscription model turns, including an interruption
+check. It does not log in, purchase capacity or fall back to a paid API/provider.
+Return only the sanitized terminal JSON. If the report path exists, choose an
+unused filename; preserve existing reports. No pull, reinstall or login is
+needed for this step. Metadata success does not establish live behavior, grading
+quality, all Windows lock behavior, or approval of the tutoring use case under
+current plan terms.
 
 Portable bundle: `docs/artifacts/gpt-subscription-probe.zip`; only the two probe
 modules, instructions, closing prompt and sanitized earlier cloud result.

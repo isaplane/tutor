@@ -53,8 +53,12 @@ old ambiguous `report_write_failed` message. Probe 0.0.2 adds a filesystem-only
 `--diagnose` mode. Its real Linux check passed. The user returned a Windows x64
 Node v24.20.0 result observed at `2026-10-11T18:25:28.056Z`: all five filesystem
 checks passed, with no Codex startup/authentication, credential reads or model
-requests. This does not reproduce client-related locks; updated status-only
-client startup and cleanup are the next check.
+requests. The subsequent user-reported Windows status-only result at
+`2026-10-11T18:29:33.243Z` passed with CLI 0.162.1: ChatGPT authentication,
+app-server protocol, subscription account (plan type unknown), included usage
+permission, authenticated model catalog selection and cleanup. It returned
+`metadata_only`; tutoring, streaming, assessment and cancellation remain unrun.
+The next check is the documented local live probe.
 Use the [Windows diagnostic instructions](GPT_SUBSCRIPTION_FEASIBILITY.md#windows-failure-diagnose-before-another-live-run)
 before repeating a live run. The named diagnostic report is not created;
 sanitized JSON is printed to the terminal.
