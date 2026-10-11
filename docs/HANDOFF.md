@@ -139,19 +139,27 @@ authentication was not attempted, credentials were not read and model requests
 were zero. This establishes standalone filesystem access in the tested paths;
 it does not rule out client-related locks or explain the old ambiguous failure.
 
-Next, from the updated extracted bundle root in PowerShell, run the status-only
-probe with the retained pinned CLI installation:
+The overseer's updated Windows status-only result at
+`2026-10-11T18:27:45.770Z` stopped with `unsupported_cli_version` and
+`cliVersion: null`; all authentication/protocol/account/inference checks were
+unrun and cleanup passed. The probe did not recognize a version string. This
+is not evidence of a specific installed-version mismatch: the version preflight
+currently also maps missing/unrecognized output to this category. Relative CLI
+paths resolve before entering scratch, so scratch working-directory changes do
+not explain a correctly supplied JS entry path.
+
+Next, run only the pinned sibling CLI's version command from the extracted
+bundle root in PowerShell:
 
 ```powershell
-node tools/phase0/gpt-subscription-probe.mjs --cli ../tutor-gpt-probe-tools/node_modules/@openai/codex/bin/codex.js
+node ../tutor-gpt-probe-tools/node_modules/@openai/codex/bin/codex.js --version
+$LASTEXITCODE
 ```
 
-Return only its terminal JSON. No `--live` or `--output` is needed. It starts the
-official client for account metadata and scratch cleanup, but starts no tutoring
-turns. Expected success is `metadata_only` with cleanup passed; blocked results
-are useful for narrowing the original error. No reinstall or login is needed
-unless the new result specifically establishes an authentication prerequisite.
-Do not repeat a live turn while the original failure remains unexplained.
+Return the `codex-cli ...` line and exit code. If it errors, return only its error
+code (for example `MODULE_NOT_FOUND`), omitting paths and the full stack trace.
+This makes no authentication or model requests. Do not reinstall, log in or
+repeat a live turn until the version/path/launcher prerequisite is diagnosed.
 [Detailed Windows instructions](GPT_SUBSCRIPTION_FEASIBILITY.md#windows-failure-diagnose-before-another-live-run).
 
 Portable bundle: `docs/artifacts/gpt-subscription-probe.zip`; only the two probe
