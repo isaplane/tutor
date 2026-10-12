@@ -1,5 +1,10 @@
 # Local development with Codex in PowerShell
 
+Current task: bounded Phase 1 is implemented on `phase1/foundation` and its
+Windows acceptance is pending. Follow [PHASE1_WINDOWS_ACCEPTANCE.md](PHASE1_WINDOWS_ACCEPTANCE.md)
+for locked application tooling, safe deployment, fixtures and measurements.
+The research-tool steps below remain optional historical reproduction.
+
 Use an ordinary Windows checkout outside any Obsidian vault. Your successful
 probe already established Node v24.20.0, Codex CLI 0.162.1 and ChatGPT login.
 You can launch that same CLI interactively; no new login or global installation
@@ -38,15 +43,14 @@ New-Item -ItemType Directory -Force "$env:USERPROFILE\source" | Out-Null
 Set-Location "$env:USERPROFILE\source"
 git clone https://github.com/isaplane/tutor.git
 Set-Location tutor
-git switch --track origin/review/phase0-architecture
+git switch --track origin/phase1/foundation
 git status
 node $codexCli
 ```
 
 If you already have a checkout, preserve local changes, fetch and switch to the
-existing `review/phase0-architecture` branch; do not clone over it or reset it.
-This review branch contains the latest owner comments and local guide. Do not
-merge its review snapshots into main. On CLI startup, follow the official
+existing `phase1/foundation` branch; do not clone over it or reset it.
+Do not merge the preserved review branch or its snapshots. On CLI startup, follow the official
 Windows sandbox setup prompts and trust only this intended checkout. Keep
 approvals enabled; do not use unrestricted or bypass-approval flags.
 
@@ -60,13 +64,13 @@ files. Optional global CLI installation is unnecessary for this workflow.
 Paste this into the interactive Codex session:
 
 ```text
-Continue Phase 0 of isaplane/tutor in this existing Windows checkout.
+Continue the bounded Phase 1 foundation of isaplane/tutor on phase1/foundation.
 Read AGENTS.md, docs/HANDOFF.md and docs/PRD.md, then inspect Git/files.
 The Windows subscription probe 0.0.3 passed all nine checks; no rerun is needed.
 Windows is the initial product target; Linux is deferred.
-Owner review requires linked concepts/competencies/goals, progress tracking,
-bounded files and scalable context retrieval. Review the updated design and
-remaining decisions. Do not begin Phase 1 or merge the review PR.
+Checklist A-H and bounded Phase 1 implementation are approved. Run the documented
+Windows foundation acceptance in the marked disposable vault and record actual
+results and limit review. Do not begin Phase 2, integrate a provider or merge.
 Use local paths; cloud /workspace scripts are not Windows setup commands.
 Preserve unrelated work, credentials and the primary vault. Update the handoff
 and follow the standing milestone commit/push authorization.
@@ -105,7 +109,7 @@ npm.cmd install --prefix $toolingDir --no-save --package-lock=false --ignore-scr
 if ($LASTEXITCODE -ne 0) { throw 'Tool installation failed' }
 
 Copy-Item tools/phase0/obsidian-api-probe.ts (Join-Path $toolingDir 'obsidian-api-probe.ts')
-node (Join-Path $toolingDir 'node_modules/typescript/bin/tsc') --noEmit --strict --skipLibCheck --target ES2022 --module Node16 --moduleResolution Node16 --types node --typeRoots (Join-Path $toolingDir 'node_modules/@types') (Join-Path $toolingDir 'obsidian-api-probe.ts') docs/proposed-data-model.ts
+node (Join-Path $toolingDir 'node_modules/typescript/bin/tsc') --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module Node16 --moduleResolution Node16 --types node --typeRoots (Join-Path $toolingDir 'node_modules/@types') (Join-Path $toolingDir 'obsidian-api-probe.ts') docs/proposed-data-model.ts
 if ($LASTEXITCODE -ne 0) { throw 'Type check failed' }
 
 node --test tools/phase0/provider-contract.test.mjs
@@ -119,7 +123,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Disposable vault preparation failed' }
 
 Expected: strict compilation, 10 HTTP fixtures and 44 Codex fixtures, zero
 failures/skips. The explicit vault path avoids the preparer's cloud default and
-only creates/reuses its marked disposable folder. No plugin exists yet.
+only creates/reuses its marked disposable folder. Deploy the implemented plugin
+only through the Phase 1 helper after building it.
 The equivalent cloud commands were validated; these PowerShell development
 commands still require their first actual local run. This is distinct from the
 already passed Windows live-provider smoke test.

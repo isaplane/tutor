@@ -3,7 +3,9 @@
 Status: the owner explicitly approved A–H and requested a handoff for Phase 1
 implementation. All eight directions below are accepted. The next task is the
 bounded foundation in H; later phases and unresolved evidence are not approved
-by implication. Implementation has not started. Source documents: [PRD](PRD.md),
+by implication. The owner subsequently authorized bounded Phase 1 implementation;
+see [the current handoff](HANDOFF.md) for actual checks and remaining desktop gates.
+Source documents: [PRD](PRD.md),
 [architecture](ARCHITECTURE.md), [data model](DATA_MODEL.md),
 [decisions](DECISIONS.md), [provider strategy](PROVIDERS.md) and [roadmap](ROADMAP.md).
 
@@ -33,7 +35,7 @@ by implication. Implementation has not started. Source documents: [PRD](PRD.md),
 
 Approving G selects the candidate transport; it does not establish permission
 under current plan terms or prove production isolation. Approving H accepts a
-scope proposal; it does not itself instruct the agent to start it.
+scope proposal; the later explicit implementation request authorizes that bounded work.
 
 ## Open evidence and implementation gates
 

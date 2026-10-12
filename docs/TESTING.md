@@ -1,4 +1,36 @@
-# Phase 0 validation and future test boundaries
+# Foundation validation and test boundaries
+
+## Phase 1 checks
+
+Use Node 24 from the checkout root:
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run check
+npm run fixtures:test-vault
+npm run deploy:test-vault
+npm run benchmark
+```
+
+On October 11, 2026 (America/New_York), lint, strict typecheck, build and 31
+application cases passed with zero failures/skips. Recovery tests inject six
+distinct interrupted-write stages. Core tests cover author-preserving YAML,
+unsaved buffers through a mock adapter, renames/copied IDs, unknown versions,
+references/rubrics, lineage, conflict retention, writer/sync copies, cache failure/
+deletion, bounds and deterministic targeted/full replay. Node's runner uses
+`--test-isolation=none` so actual cases are reported in this managed runtime.
+
+The marker-guarded fixture/deployment helpers passed and repeated initialization
+preserved existing fixture data. Cloud 10k/100k fixture results are in
+[phase1-cloud-scale.json](phase1-cloud-scale.json), with measurement limitations
+and provisional limits in [PHASE1_FOUNDATION.md](PHASE1_FOUNDATION.md). A
+concentrated 10k target additionally verifies bounded recent-window retrieval.
+No Linux desktop acceptance is implied by Node core measurements.
+
+Actual Windows load/unload/restart, editor behavior, sync/locks and Obsidian
+memory/startup/retrieval remain **pending**. Use
+[PHASE1_WINDOWS_ACCEPTANCE.md](PHASE1_WINDOWS_ACCEPTANCE.md). No Windows GPT
+smoke-test rerun is required; no live provider ran during implementation.
 
 ## Reproduce the checks
 
@@ -12,7 +44,8 @@ node tools/phase0/prepare-test-vault.mjs
 
 The first command installs exact research-tool versions outside the checkout in
 `/workspace/.tutor-phase0-tools`. No application dependencies or lockfile are
-created. The validator compiles the design interfaces and a usage probe against
+created by these Phase 0 installers; Phase 1 now has its own locked dependencies.
+The validator compiles the historical design interfaces and a usage probe against
 Obsidian 1.11.4's public types, then runs Node HTTP contract tests.
 It also runs 44 Codex protocol/safety/filesystem fixtures; these exercise refusal
 of API authentication, unknown/exhausted included allowance, changed models/routes,
@@ -129,8 +162,9 @@ This demonstrates the bounded primary subscription transport on this Windows
 account/runtime, not general teaching or grading quality, production isolation,
 quota exhaustion behavior, Linux desktop behavior, shared connect/disconnect
 semantics or approval under current non-coding product-use terms. No further live
-rerun is needed for this smoke-test gate. Architecture remains proposed; Phase 1
-has not been authorized.
+rerun is needed for this smoke-test gate. A–H and the bounded storage-only Phase 1
+implementation were subsequently authorized. Current terms, authentication
+lifecycle and production isolation remain unverified.
 
 ## Growth and context-selection acceptance
 

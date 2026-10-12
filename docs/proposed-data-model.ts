@@ -1,4 +1,4 @@
-/** Phase 0 design proposal. Runtime schemas and implementations are Phase 1 work. */
+/** Phase 0 design reference, including later-phase fields. Runtime contract: src/core/schemas.ts. */
 export type EntityKind =
   | "domain" | "concept" | "competency" | "goal" | "session"
   | "turn" | "exercise" | "snapshot" | "event" | "review" | "edge";

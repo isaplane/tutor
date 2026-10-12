@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-10-12T01:09:01.925Z",
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v24.19.0",
+  "limitsStatus": "provisional; Windows Obsidian measurements required",
+  "fixtures": [
+    {
+      "events": 10000,
+      "targets": 100,
+      "root": "FoundationBenchmarks/da738eed-383e-4634-83e8-91cb2d03e040/Events10000",
+      "coldStartupMs": 711.628457,
+      "warmStartupMs": 588.5200279999999,
+      "targetedMs": 17.672685,
+      "warmTargetedMs": 0.17972099999997226,
+      "fullReplayMs": 1031.0808580000003,
+      "targetedSegmentReads": 1,
+      "fullIncrementalAgreement": true,
+      "heapBeforeBytes": 18449944,
+      "heapAfterBytes": 91300760,
+      "rssAfterBytes": 280944640,
+      "peakRssBytes": 298119168
+    },
+    {
+      "events": 100000,
+      "targets": 1000,
+      "root": "FoundationBenchmarks/da738eed-383e-4634-83e8-91cb2d03e040/Events100000",
+      "coldStartupMs": 7063.955296999999,
+      "warmStartupMs": 6402.573135000002,
+      "targetedMs": 9.162629000002198,
+      "warmTargetedMs": 0.04094199999963166,
+      "fullReplayMs": 11108.608204,
+      "targetedSegmentReads": 1,
+      "fullIncrementalAgreement": true,
+      "heapBeforeBytes": 152234328,
+      "heapAfterBytes": 771171720,
+      "rssAfterBytes": 1000837120,
+      "peakRssBytes": 1297235968
+    }
+  ]
+}

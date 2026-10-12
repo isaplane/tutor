@@ -7,9 +7,9 @@ if [[ ! -x "$tooling_dir/node_modules/.bin/tsc" ]]; then
   exit 1
 fi
 cp "$repo_dir/tools/phase0/obsidian-api-probe.ts" "$tooling_dir/obsidian-api-probe.ts"
-"$tooling_dir/node_modules/.bin/tsc" --noEmit --strict --skipLibCheck \
+"$tooling_dir/node_modules/.bin/tsc" --ignoreConfig --noEmit --strict --skipLibCheck \
   --target ES2022 --module Node16 --moduleResolution Node16 --types node \
   --typeRoots "$tooling_dir/node_modules/@types" \
   "$tooling_dir/obsidian-api-probe.ts" "$repo_dir/docs/proposed-data-model.ts"
-node --test "$repo_dir/tools/phase0/provider-contract.test.mjs"
-node --test "$repo_dir/tools/phase0/gpt-subscription-probe.test.mjs"
+node --test --test-isolation=none "$repo_dir/tools/phase0/provider-contract.test.mjs"
+node --test --test-isolation=none "$repo_dir/tools/phase0/gpt-subscription-probe.test.mjs"

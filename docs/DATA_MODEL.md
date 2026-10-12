@@ -1,7 +1,9 @@
 # Approved data ownership and model direction
 
-Status: approved direction through checklist A–H. [proposed-data-model.ts](proposed-data-model.ts) expresses
-the proposed interfaces; runtime schema validation remains Phase 1 work.
+Status: approved direction through checklist A–H. The Phase 1 runtime contract is
+`src/core/schemas.ts`; [PHASE1_FOUNDATION.md](PHASE1_FOUNDATION.md) documents fields,
+ownership, limits and replay. [proposed-data-model.ts](proposed-data-model.ts) is a
+historical design reference, including later-phase fields.
 
 ## Entities
 
@@ -26,19 +28,25 @@ kind; links cannot silently substitute a concept for a competency.
 
 ```text
 Learning/
-  Domains/ Concepts/ Competencies/ Goals/ Sessions/ Reviews/
+  Domains/ Concepts/ Competencies/ Goals/ Sessions/ Graph/
   Records/
     Events/<writer-id>/<segment-id>.jsonl
     Responses/<snapshot-id>.json
     Imports/<import-id>.json
     Pending/<transaction-id>.json
+    Commits/<transaction-id>.json
+    Conflicts/<content-hash>.json
+    Writers/<writer-id>.json
+    Cache/<source-path-hash>.json
+    Exports/<export-id>-<part>.json
   Views/                  # later: .base files
 ```
 
 This visible layout keeps records portable and discoverable. Configuration holds
 the chosen root. No credentials or runtime executables belong in these folders.
-Local caches and non-secret settings may be in the plugin configuration directory;
-deleting a cache must not remove learning history.
+Phase 1 keeps bounded, rebuildable revision caches in `Records/Cache/`; non-secret
+settings and writer ID are in plugin configuration. Deleting caches must not remove
+learning history. Review-item storage is deferred with its later phase.
 
 ## Linked notes, bounded records and retrieval indexes
 

@@ -22,6 +22,32 @@ not establish current product-use suitability or production isolation.
 No project license was selected. No competing-plugin implementation was copied.
 AGPL native engine reuse requires a separate distribution/integration review.
 
+## Phase 1 implementation choices
+
+These routine choices implement the approved scope; they do not change provider
+requirements or authorize a later phase.
+
+- **ADR-011:** Version-1 strict runtime schemas, one owned `tutor` YAML property,
+  typed graph references and minimal session records. Historical design fields
+  for conversations, mastery, reviews and Voice remain deferred. Zod/YAML and the
+  strict TypeScript/esbuild/ESLint/Node toolchain are pinned in package/lockfile.
+- **ADR-012:** A hashed-member commit follows each validated pending transaction.
+  Only complete commits make events/snapshots eligible. Per-process fresh segment
+  IDs, writer binding checks and raw conflict archives avoid automatic winners;
+  real Windows sync/lock behavior remains unverified.
+- **ADR-013:** Provisional enforced bounds: 32 KiB events, 128 KiB snapshots,
+  1 MiB/256-event segments, 2 MiB/128-event/16-snapshot fixtures, 256 KiB catalog
+  notes, 2 MiB derived shards, 50-observation recent windows (max 256 plus semantic
+  dependencies) and 16 memory projection entries. Cloud correctness and 10k/100k
+  scale are checked; Windows measurements must review the limits before acceptance.
+- **ADR-014:** Technical effective-evidence replay only, with explicit conflicts,
+  corrections, invalidation and revision checkpoints. Ordinary queries select a
+  recent target window/dependencies; full replay/startup validate authoritative
+  history. Caches never replace evidence. All development commands/helpers require
+  the marked disposable vault. Actual desktop acceptance remains separate.
+
+See [PHASE1_FOUNDATION.md](PHASE1_FOUNDATION.md) for the detailed runtime contract.
+
 The official pinned Codex app-server transport is accepted as the integration
 direction, with included-usage checks and explicit refusal of model/provider/API
 fallback. The Windows live smoke test passed all nine checks. Current usage

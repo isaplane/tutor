@@ -70,8 +70,9 @@ This demonstrates the bounded primary subscription transport on this Windows
 account/runtime, not general teaching or grading quality, production isolation,
 quota exhaustion behavior, Linux desktop behavior, shared connect/disconnect
 semantics or approval under current non-coding product-use terms. No further live
-rerun is needed for this smoke-test gate. Architecture remains proposed; Phase 1
-has not been authorized.
+rerun is needed for this smoke-test gate. Architecture/checklist A–H and the
+bounded storage-only Phase 1 foundation were subsequently authorized. Provider
+terms, shared authentication and production isolation remain unverified.
 
 ## Official options compared
 

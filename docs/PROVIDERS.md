@@ -13,6 +13,9 @@ route. Ollama is an optional local provider. A deterministic mock supports tests
 and early development. No automatic provider or paid API fallback is allowed.
 
 Define provider interfaces in Phase 1 and a deterministic mock in Phase 2.
+Phase 1 now contains the interface only; no provider is instantiated, authenticated
+or called. The development foundation and its core checks leave current terms,
+authentication lifecycle and production isolation explicitly unverified.
 Resolve the primary subscription route's feasibility in Phase 0 before treating
 the architecture as validated, then implement it in Phase 3. A working local
 provider cannot substitute for that requirement. If supported GPT integration

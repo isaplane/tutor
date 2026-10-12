@@ -12,9 +12,9 @@ managed cloud startup remains blocked by read-only home. Remaining Phase 0 revie
 covers current subscription suitability, production isolation, shared login and
 architecture/data ownership. Windows is the initial desktop target; Linux is
 deferred. The owner approved checklist A–H and requested the Phase 1 implementation handoff.
-The next authorized task is the bounded foundation below; no implementation has
-started. Provider review gates remain tracked separately, with no live adapter
-in Phase 1.
+The bounded foundation below is implemented and cloud-checked on
+`phase1/foundation`. Windows runtime/scale acceptance remains pending. Provider
+review gates remain tracked separately, with no live adapter in Phase 1.
 
 ## Phase 1 scope
 
@@ -68,6 +68,30 @@ dashboard or Voice import UI in this phase.
 Cloud automation verifies storage/core/build behavior. A real Obsidian desktop
 session verifies loading, editor integration and restart behavior; do not mark
 desktop criteria passed solely on mock adapters.
+
+## Phase 1 milestone status
+
+Cloud implementation milestone: complete. See [the implementation contract](PHASE1_FOUNDATION.md)
+and [handoff](HANDOFF.md) for exact checks and limits.
+
+| Acceptance | Evidence/status |
+| --- | --- |
+| Typecheck, lint, tests, build | Passed; 31 application cases, no failures/skips |
+| Plugin load/unload and listeners | Mock teardown passed; actual Windows pending |
+| Stable catalog/session IDs, renames and copied IDs | Core/mock passed; Windows pending |
+| Restart and cache deletion/rebuild | Core passed; actual Obsidian restart pending |
+| Same-ID imports and retained conflicts | Core passed, including event/snapshot/submission conflicts |
+| Deterministic corrections/invalidation | Core passed across import order and segments; no mastery policy |
+| Interrupted writes | Six injected failure stages recover; Windows lock/crash behavior unverified |
+| Unknown versions and unresolved references | Rejected/retained or ineligible with diagnostics; core passed |
+| Authored body/unrelated YAML/unsaved text | Byte-preservation and mock editor checks passed; desktop pending |
+| Statistics/language shared machinery | Passed with the same version-1 schemas/repository |
+| Segment rollover, oversize and changed/missing records | Core passed without truncation or automatic conflict winners |
+| Targeted/full replay, 10k/100k scale | Cloud passed; Windows measurements and numeric limit review pending |
+| Primary vault use | None; helpers/runtime require the marked disposable vault |
+
+The phase is not declared fully accepted while its Windows checks are pending.
+The next task is Windows foundation acceptance, not Phase 2 or another live probe.
 
 ## Subsequent phases
 

@@ -55,8 +55,8 @@ must not depend on the model remembering earlier sessions.
 ## Development boundaries
 
 Work in small, buildable, tested phases. Architecture/checklist A–H is approved and the Windows GPT subscription smoke
-test passed. The next task is the bounded Phase 1 foundation; production provider
-gates remain outstanding. Phase 1
+test passed. The bounded Phase 1 foundation is implemented and cloud-checked;
+Windows desktop/scale acceptance and production provider gates remain outstanding. Phase 1
 builds the reliable storage/data core; Phase 2 proves editable lessons with a mock;
 Phase 3 implements the required real subscription integration. See [ROADMAP.md](ROADMAP.md).
 

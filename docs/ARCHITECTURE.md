@@ -1,6 +1,8 @@
 # Accepted architecture direction
 
-Status: approved through checklist A–H; no production components implemented.
+Status: approved through checklist A–H; bounded Phase 1 development implementation
+exists. Windows runtime/scale acceptance is pending; no provider adapter exists.
+See [the implementation contract](PHASE1_FOUNDATION.md).
 
 GPT through supported ChatGPT subscription integration is the primary path.
 Claude Code subscription integration and Ollama are optional. The Windows GPT
@@ -44,10 +46,12 @@ flowchart TD
 - Node 24 for development, strict TypeScript, esbuild with `obsidian` external,
   and a committed npm lockfile once Phase 1 initializes the project. The Obsidian
   Electron runtime is distinct from the development Node runtime.
-- Runtime schemas from a maintained library such as Zod; choose/pin the version
-  during Phase 1. TypeScript interfaces alone do not validate persisted JSON.
-- Vitest or Node's test runner for core tests. The Phase 0 harness uses Node's
-  built-in runner; choose one consistent application runner in Phase 1.
+- Runtime schemas use pinned Zod; YAML operations use a parsed document plus
+  a replacement of only the owned subtree. TypeScript interfaces alone do not
+  validate persisted JSON. Exact dependencies are in package.json/package-lock.json.
+- Node's test runner is used for application and Phase 0 fixtures. Application
+  tests are bundled with esbuild and run without subprocess isolation so the
+  runner reports actual test cases in this managed Node runtime.
 - Native Obsidian components initially; no React dependency needed for foundation.
 
 ## Verified API surfaces
@@ -174,7 +178,7 @@ docs/
 tools/
 ```
 
-The existing `docs/proposed-data-model.ts` is a design artifact; move accepted
-types into runtime schema definitions in Phase 1 instead of keeping two sources
-of truth. No plugin manifest, application package, or production skeleton was
-created in Phase 0.
+The existing `docs/proposed-data-model.ts` remains a historical design artifact,
+including later-phase fields. `src/core/schemas.ts` is the implemented runtime
+contract. Phase 1 has a desktop-only manifest, locked toolchain and plugin entry;
+it deliberately omits mastery policy, lesson turns and working providers.

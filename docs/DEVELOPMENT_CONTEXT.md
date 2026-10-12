@@ -85,4 +85,6 @@ the tutor's instructions or be sent with every lesson.
 The owner approved A–H and requested the bounded foundation handoff. Use branch
 `phase1/foundation`, not the review snapshots or an assumed current main. Read the
 current handoff for acceptance, validation and unresolved provider gates. The
-next implementation task is Phase 1 only; no merge or Phase 2 authorization.
+bounded Phase 1 implementation now exists. The next concrete task is Windows
+runtime/scale acceptance and limit review; no merge, live integration or Phase 2
+authorization is implied.
