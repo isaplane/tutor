@@ -42,3 +42,6 @@ produce unbounded files or routine whole-history reads. These are accepted user
 requirements; segment/checkpoint/context policies in the architecture and data
 model remain proposed implementations. No blanket architecture approval or
 Phase 1 authorization was supplied by these comments.
+
+Use the [Phase 0 decision checklist](PHASE0_DECISION_CHECKLIST.md) to approve or
+revise these proposals and distinguish open evidence from Phase 1 authorization.

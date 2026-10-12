@@ -243,3 +243,13 @@ are documented but have not been executed on the user's machine in this task.
 Next: start the local session, validate local development checks, and finish the
 remaining Phase 0 design/provider-use review. The Windows live smoke test needs
 no rerun. Architecture approval and Phase 1 authorization remain separate.
+
+## Decision checklist requested
+
+The owner chose to continue in the web/cloud interface and requested a Phase 0
+checklist. [PHASE0_DECISION_CHECKLIST.md](PHASE0_DECISION_CHECKLIST.md) separates
+settled requirements, eight recommended architecture/scope decisions, evidence
+still needed and explicit Phase 1 authorization. No decisions were approved by
+requesting the checklist. No new live probe or local migration is required.
+Next: owner approves/revises checklist IDs A–H; investigate remaining provider
+use/lifecycle/isolation questions without claiming approval establishes evidence.
