@@ -8,11 +8,11 @@ transport with integration controls, or document the precise unresolved blocker.
 The user confirmed subscription integration as the primary path on October 10,
 2026; optional Ollama cannot fulfill this gate. Claude Code subscription support
 is optional and needs its own feasibility review.
-The October 11 pinned Codex probe is prepared and fixture-tested; cloud startup
-remains blocked by the managed read-only home. The next concrete action is the
-[account-specific local smoke test](GPT_SUBSCRIPTION_FEASIBILITY.md), followed by
-review of subscription suitability, isolation and architecture. Phase 1 has not
-started and is not authorized.
+The Windows probe 0.0.3 passed all nine live checks using official CLI 0.162.1;
+managed cloud startup remains blocked by read-only home. Remaining Phase 0 review
+covers current subscription suitability, production isolation, shared login and
+architecture/data ownership. Windows is the initial desktop target; Linux is
+deferred. Phase 1 has not started and is not authorized.
 
 ## Phase 1 scope
 
@@ -34,6 +34,9 @@ dashboard or Voice import UI in this phase.
 4. **Implement event and snapshot persistence.** Append/import/read/export,
    ID/content deduplication, per-writer serialization, correction/invalidation
    semantics and recoverable transactions. Keep raw conflicting data intact.
+   Enforce reviewed record/segment limits and test rollover. Maintain targeted
+   indexes/checkpoints without removing authoritative history; invalidate affected
+   projections on corrections, missing segments and definition edits.
 5. **Implement replay without mastery claims.** Rebuild evidence indexes and
    effective observation summaries from valid events; surface unresolved
    references. Projection hashes/revisions explain what was rebuilt.
@@ -55,6 +58,10 @@ dashboard or Voice import UI in this phase.
 - Unknown schema versions and unresolved references are explicitly surfaced.
 - Existing note text and unrelated properties remain intact; no primary vault used.
 - Statistics and language fixtures use the same schemas and storage machinery.
+- Bounded segment rollover, oversized-record handling and changed-record replay
+  preserve all evidence. Scale fixtures verify ordinary targeted reads do not scan
+  the full history; record Windows memory/startup/retrieval measurements and review
+  the resulting limits. Full replay and incremental results must agree.
 
 Cloud automation verifies storage/core/build behavior. A real Obsidian desktop
 session verifies loading, editor integration and restart behavior; do not mark

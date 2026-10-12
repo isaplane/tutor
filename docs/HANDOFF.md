@@ -218,3 +218,28 @@ The source docs and implementation are unchanged. GitHub API requests currently
 fail at the proxy CONNECT stage with HTTP 403; Git read/push access works.
 PR creation must be confirmed independently. The review branch must not be merged;
 apply approved revisions to the owning docs later. Phase 1 remains unauthorized.
+
+## Owner comments applied and local Windows handoff
+
+The owner supplied screenshots of four review comments. Accepted requirements:
+Windows only initially (Linux deferred); useful individual Markdown notes and
+progress for concepts/competencies/goals; a navigable linked knowledge graph; and
+bounded files that avoid slowing the vault as history grows. The question about
+large-vault LLM retrieval identified missing design detail: stable IDs/provenance
+alone do not establish retrieval performance. Architecture/data model now propose
+incremental indexes, bounded graph/source selection, context budgets, source-linked
+summaries, revision-based invalidation, segmented records and scale validation.
+These implementation choices remain proposals, not completed/benchmarked code.
+No blanket architecture approval or Phase 1 authorization was given.
+
+The source docs and six PR review snapshots are synchronized with these comments.
+No GitHub discussion was replied to or resolved; API access remains proxy-blocked.
+The branch remains `review/phase0-architecture`; do not merge its snapshots.
+See [LOCAL_DEVELOPMENT_WINDOWS.md](LOCAL_DEVELOPMENT_WINDOWS.md) for local
+PowerShell startup using the already installed CLI, checkout/review-branch setup,
+GitHub browser authentication and equivalent Phase 0 commands with local paths.
+The pinned official CLI README and CLI help were consulted. PowerShell commands
+are documented but have not been executed on the user's machine in this task.
+Next: start the local session, validate local development checks, and finish the
+remaining Phase 0 design/provider-use review. The Windows live smoke test needs
+no rerun. Architecture approval and Phase 1 authorization remain separate.

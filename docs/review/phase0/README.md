@@ -2,8 +2,9 @@
 
 These six files are review snapshots of the current documents in `docs/`.
 They are added in full so GitHub supports review comments on every line.
-Only relative links were adjusted for this folder; proposal text is unchanged.
-The source revision is `bee802c63d3ed3be1814ae7150baaf5ee4213903`.
+Review snapshots are synchronized with their owning documents. Owner comments
+now revise both copies; relative links are adjusted for this folder.
+The initial snapshot source revision was `bee802c63d3ed3be1814ae7150baaf5ee4213903`.
 
 Review in this order:
 

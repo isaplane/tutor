@@ -4,7 +4,7 @@ A proposed TypeScript desktop plugin for interactive Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
 **Status: Phase 0 research and design, awaiting architecture review.** There is
-no loadable application yet. Windows and Linux desktop are the initial targets.
+no loadable application yet. Windows desktop is the initial target; Linux is deferred.
 
 The model teaches and proposes assessments. Application code validates evidence,
 stores it in the vault, derives learning state, and selects candidate activities.
@@ -21,6 +21,8 @@ read the documents relevant to the next task. [Development context guidance](doc
 explains when to start a new chat and how to update the handoff. Chat history is
 not required to recover the documented decisions and project state.
 The copyable [end-of-chat prompt](docs/END_CHAT_PROMPT.md) prepares that handoff.
+
+For local PowerShell setup, see [Windows development instructions](docs/LOCAL_DEVELOPMENT_WINDOWS.md).
 
 ## Phase 0 deliverables
 
