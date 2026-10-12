@@ -143,3 +143,11 @@ Review the architecture/data model and decision proposals before authorizing the
 bounded Phase 1 plan. Its first deliverable is safe, typed persistence in a loadable
 plugin; interactive lessons, automatic assessment, adaptive planning and the
 polished dashboard remain later increments.
+
+## Owner approval and Phase 1 handoff
+
+The owner approved checklist A–H and requested a Phase 1 implementation handoff.
+Architecture directions and Windows-only initial scope are accepted. The next
+task is the bounded plugin/storage foundation; it has not been implemented.
+Production provider terms/lifecycle/isolation remain unresolved evidence and
+must not be described as verified. See HANDOFF.md and ROADMAP.md.

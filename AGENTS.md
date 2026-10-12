@@ -7,11 +7,11 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - GPT through supported ChatGPT subscription integration is the required primary
   path. Claude Code subscription integration and Ollama are optional. A mock or
   local-provider success cannot satisfy primary subscription feasibility.
-- Current authorized scope is Phase 0 research/design and the isolated primary
-  GPT subscription feasibility probe. Follow the user's latest instruction when
-  scope changes; implementing Phase 1 or later requires that phase to be
-  authorized. Routine work within an authorized phase does not need repeated
-  confirmation.
+- The owner approved Phase 0 checklist A–H and requested a handoff for Phase 1
+  implementation. The next task is the bounded Phase 1 foundation in
+  `docs/ROADMAP.md`; no implementation was started in the handoff task. Phases 2
+  and later, live provider integration and merging remain outside authorization.
+  Routine choices within Phase 1 do not need repeated confirmation.
 - Keep proposed architecture choices distinct from approved user requirements.
   Preserve tested/unverified/blocked status accurately and date observations.
 - Use the existing isolated checkout. Do not create a worktree unless requested.

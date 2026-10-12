@@ -79,3 +79,10 @@ The tutor's runtime context contains bounded learner state, relevant evidence,
 selected sources and session history, as described in `ARCHITECTURE.md`. These
 development documents guide coding agents; they should not automatically become
 the tutor's instructions or be sent with every lesson.
+
+## Current Phase 1 pickup
+
+The owner approved A–H and requested the bounded foundation handoff. Use branch
+`phase1/foundation`, not the review snapshots or an assumed current main. Read the
+current handoff for acceptance, validation and unresolved provider gates. The
+next implementation task is Phase 1 only; no merge or Phase 2 authorization.

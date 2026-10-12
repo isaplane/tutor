@@ -1,6 +1,6 @@
-# Proposed data model and ownership
+# Approved data ownership and model direction
 
-Status: review draft. [proposed-data-model.ts](proposed-data-model.ts) expresses
+Status: approved direction through checklist A–H. [proposed-data-model.ts](proposed-data-model.ts) expresses
 the proposed interfaces; runtime schema validation remains Phase 1 work.
 
 ## Entities
@@ -39,6 +39,39 @@ This visible layout keeps records portable and discoverable. Configuration holds
 the chosen root. No credentials or runtime executables belong in these folders.
 Local caches and non-secret settings may be in the plugin configuration directory;
 deleting a cache must not remove learning history.
+
+## Linked notes, bounded records and retrieval indexes
+
+Concepts, competencies and goals have individual linked Markdown definitions at
+useful granularity. General conceptual links support Obsidian graph navigation;
+typed prerequisite edges remain separate and validated. Derived progress links
+back to its evidence and target goals, without treating model suggestions as
+accepted graph changes or note views as demonstrated competence.
+
+Avoid a lifetime event file, a lifetime transcript, or an ever-growing evidence
+array in frontmatter. Rotate per-writer JSONL segments at explicit byte/record
+limits and roll long sessions into linked parts with stable session/turn IDs.
+Validate oversized records before persistence and surface limits without silent
+truncation. Exact response snapshots may be separate bounded immutable records;
+a chunked representation needs a reviewed schema and content hash before use.
+Preserve existing authored notes; never split them automatically.
+
+Index segment offsets, event IDs and target entity IDs for bounded targeted reads.
+Use rebuildable checkpoint/projection metadata with processed segment revisions,
+policy versions and source hashes so routine updates process changed records.
+Corrections and invalidations must recompute affected evidence, including older
+segments when referenced. Detect missing/changed segments and sync conflicts;
+never use a checkpoint to hide unresolved evidence or delete the only audit copy.
+Full replay remains a correctness/recovery operation and runs without blocking
+ordinary editor work. Index/cache loss must be recoverable from authoritative data.
+
+Context retrieval uses small current evidence summaries and selected excerpts;
+raw history is fetched only for a specific audit or explanation. Summary records
+include source references and projection/definition revisions. Budgeted source
+selection, lexical lookup, graph expansion and cache invalidation belong to the
+context builder, not merely the entity schema. No vector store is required for
+the initial design. Numeric file/context limits and scale targets are proposals
+to choose and measure before implementation acceptance, not established results.
 
 ## Observation and correction semantics
 
@@ -113,8 +146,9 @@ or FSRS stability must not substitute for explanation, application or transfer.
 - Update only owned properties/markers. Preserve arbitrary body text and unrelated
   YAML properties; malformed frontmatter is a surfaced error.
 
-## Decisions to review
+## Implementation details to validate
 
-Confirm the visible records folder, per-writer segment layout, active-editor write
-policy, correction applicability rules, and minimum Obsidian version before Phase
-1. Concrete mastery thresholds are deliberately deferred to Phase 4 evaluation.
+The owner approved the visible records folder, bounded per-writer segment direction,
+correction/audit rules and minimum Obsidian version. During Phase 1, choose and
+validate concrete segment/record limits, active-editor write behavior and runtime
+schema details. Concrete mastery thresholds are deliberately deferred to Phase 4 evaluation.

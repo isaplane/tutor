@@ -3,15 +3,15 @@
 A proposed TypeScript desktop plugin for interactive Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: Phase 0 research and design, awaiting architecture review.** There is
-no loadable application yet. Windows and Linux desktop are the initial targets.
+**Status: Phase 0 architecture approved; prepared for bounded Phase 1 implementation.** There is
+no loadable application yet. Windows desktop is the initial target; Linux is deferred.
 
 The model teaches and proposes assessments. Application code validates evidence,
 stores it in the vault, derives learning state, and selects candidate activities.
 
 **Provider requirement:** GPT through supported ChatGPT subscription integration
 is the primary path. Claude Code subscription integration is optional. Ollama is
-an optional local provider. Subscription feasibility remains unresolved; an
+an optional local provider. The Windows subscription smoke test passed; production provider gates remain open. An
 Ollama or mock success does not satisfy the primary-provider requirement.
 
 ## Picking up development
@@ -21,6 +21,8 @@ read the documents relevant to the next task. [Development context guidance](doc
 explains when to start a new chat and how to update the handoff. Chat history is
 not required to recover the documented decisions and project state.
 The copyable [end-of-chat prompt](docs/END_CHAT_PROMPT.md) prepares that handoff.
+
+For local PowerShell setup, see [Windows development instructions](docs/LOCAL_DEVELOPMENT_WINDOWS.md).
 
 ## Phase 0 deliverables
 
@@ -48,6 +50,6 @@ test using the official client and return only its sanitized JSON.
 An isolated disposable vault can be prepared with
 `node tools/phase0/prepare-test-vault.mjs`. No primary vault is used.
 
-Phase 1 should begin after review of the architecture, data ownership, event
-semantics, and provider strategy. Phase 0 does not choose a project license or
+The owner approved checklist A–H. Begin only the bounded Phase 1 foundation
+described in the roadmap and current handoff. Phase 0 does not choose a project license or
 copy third-party implementation code.
