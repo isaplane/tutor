@@ -183,6 +183,21 @@ test('cache write failure never becomes a failure of authoritative transaction p
   assert.equal((await io.list('Learning/Records/Pending')).length, 0);
 });
 
+test('uncommitted recent records never displace earlier committed observations from a cold window', async () => {
+  const { io, ledger, fixture, catalog, competencyId } = await setup();
+  await ledger.importFixture(fixture);
+  const original = fixture.events[0]!;
+  const later = new Date(Date.parse(original.recordedAt) + 1000).toISOString();
+  const pending = eventSchema.parse({ ...original, id: newId(), recordedAt: later, assessedAt: later });
+  io.failure = (op, path) => op === 'write' && path.includes('/Commits/');
+  await assert.rejects(ledger.importFixture({ ...fixture, events: [pending] }), /Injected/);
+  const recent = await ledger.observations(competencyId, catalog, 1);
+  assert.equal(recent.observations.length, 1);
+  assert.equal(recent.observations[0]?.eventId, original.id);
+  assert.equal(recent.observations[0]?.status, 'effective');
+  assert.ok(ledger.diagnostics().some(d => d.code === 'uncommitted_event' && d.id === pending.id));
+});
+
 test('snapshot ancestry is exported, missing lineage is unresolved and cycles are rejected on replay', async () => {
   const { ledger, fixture, catalog, competencyId } = await setup();
   const parent = fixture.snapshots[0]!;

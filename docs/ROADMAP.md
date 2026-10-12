@@ -76,7 +76,7 @@ and [handoff](HANDOFF.md) for exact checks and limits.
 
 | Acceptance | Evidence/status |
 | --- | --- |
-| Typecheck, lint, tests, build | Passed; 31 application cases, no failures/skips |
+| Typecheck, lint, tests, build | Passed; 32 application cases, no failures/skips |
 | Plugin load/unload and listeners | Mock teardown passed; actual Windows pending |
 | Stable catalog/session IDs, renames and copied IDs | Core/mock passed; Windows pending |
 | Restart and cache deletion/rebuild | Core passed; actual Obsidian restart pending |

@@ -12,7 +12,7 @@ npm run deploy:test-vault
 npm run benchmark
 ```
 
-On October 11, 2026 (America/New_York), lint, strict typecheck, build and 31
+On October 11, 2026 (America/New_York), lint, strict typecheck, build and 32
 application cases passed with zero failures/skips. Recovery tests inject six
 distinct interrupted-write stages. Core tests cover author-preserving YAML,
 unsaved buffers through a mock adapter, renames/copied IDs, unknown versions,

@@ -110,8 +110,8 @@ Segment revisions and event ID/hash/line locators feed competency/session,
 snapshot and correction-dependency indexes. Changed-file notifications parse only
 the changed authoritative file; metadata indexes are rebuilt from the retained
 locators. Conservative projection invalidation clears the bounded memory cache.
-Ordinary recent queries select at most the requested assessment window plus its
-correction/invalidation dependencies. They read selected bounded segments, not
+Ordinary recent queries select committed assessments for the requested window
+plus correction/invalidation dependencies. They read selected bounded segments, not
 unrelated history. A fully cached target can supply the same recent window with
 no reads. The returned `coverage` distinguishes those cases. Full target replay
 and full-ledger replay are explicit audit/recovery operations.

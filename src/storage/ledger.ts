@@ -549,7 +549,7 @@ export class EvidenceLedger {
       await this.io.write(path, text); this.errors.delete(path);
     } catch (error) { this.errors.set(path, [{ code: 'cache_unavailable', path, detail: diagnose(error).detail }]); }
   }
-  async observations(competencyId: string, catalog: CatalogIndex, limit = LIMITS.queryRecords): Promise<EvidenceProjection & { coverage: string }> {
+  async observations(competencyId: string, catalog: CatalogIndex, limit: number = LIMITS.queryRecords): Promise<EvidenceProjection & { coverage: string }> {
     if (!Number.isInteger(limit) || limit < 1 || limit > 256) throw new Error('Query limit must be 1..256');
     return this.serial(async () => {
       idSchema.parse(competencyId);
@@ -560,7 +560,9 @@ export class EvidenceLedger {
       if (cached?.catalogRevision === catalog.revision)
         return { ...cached.value, observations: cached.value.observations.filter(o => o.competencyId === competencyId).slice(-limit), coverage: 'recent_with_dependencies' };
       const entries = [...(this.byCompetency.get(competencyId) ?? [])].flatMap(id => {
-        const values = (this.events.get(id) ?? []).filter(e => e.kind === 'assessment.recorded').sort((a, b) => a.contentHash.localeCompare(b.contentHash));
+        const values = (this.events.get(id) ?? []).filter(e => e.kind === 'assessment.recorded' &&
+          this.committedEvents.has(`${id}:${e.contentHash}`) && this.segments.get(e.path)?.eligible)
+          .sort((a, b) => a.contentHash.localeCompare(b.contentHash));
         return values[0] ? [values[0]] : [];
       }).sort((a, b) => (a.assessedAt ?? '').localeCompare(b.assessedAt ?? '') || a.id.localeCompare(b.id));
       const ids = this.closure(entries.slice(-limit).map(e => e.id));

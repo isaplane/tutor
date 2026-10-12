@@ -46,11 +46,12 @@ reference. Records are authoritative; caches/checkpoints are disposable.
 Observed October 11, 2026 in America/New_York (UTC reports extend into October 12).
 
 - `npm run check`: lint, strict typecheck, application tests and desktop bundle
-  passed; **31 tests, zero failures/skips**. Includes mock plugin lifecycle,
+  passed; **32 tests, zero failures/skips**. Includes mock plugin lifecycle,
   unsaved editor preservation, catalog renames/copies, unknown versions,
   idempotency/conflicts, lineage, injected snapshot/event/torn-event/commit/
   torn-commit/cleanup crashes, rollover, oversize handling, cache failure/loss,
-  writer/sync conflicts and targeted/full replay checks.
+  writer/sync conflicts and targeted/full replay checks. A follow-up regression
+  verifies uncommitted records cannot displace committed recent observations.
 - `bash tools/phase0/validate.sh`: strict historical/API compilation plus
   **10 HTTP and 44 synthetic Codex fixtures**, zero failures/skips. The validator
   now ignores the application tsconfig for its explicit historical inputs and
