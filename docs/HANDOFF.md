@@ -91,6 +91,16 @@ cloud home restriction was not repaired or bypassed. See [PROVIDERS.md](PROVIDER
 
 ## Next concrete action
 
+The owner requested more explicit Windows acceptance instructions. The
+[expanded guide](PHASE1_WINDOWS_ACCEPTANCE.md) now separates local checkout/vault
+setup, build/deploy, expected results for each Obsidian command, positive checks,
+benchmark interpretation/application measurements, limit decisions and deliberate
+conflict tests. It includes a fill-in results report and preserves all pending
+Windows/provider gates. Documentation checks validated local links, command and
+report-field names, and fixture-copy edits; no Windows commands or live provider
+requests were run for this documentation-only update. The existing 32 application
+and 54 Phase 0 fixture results above are unchanged.
+
 Run the documented Windows acceptance and measurements, record actual results
 and review provisional limits before declaring Phase 1 accepted. Address any
 foundation failures on this branch. Do not advance to Phase 2, instantiate a live
