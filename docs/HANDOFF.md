@@ -3,8 +3,9 @@
 ## Scope and authorization
 
 The owner approved A–H and explicitly authorized the bounded Phase 1 foundation.
-Implementation is complete for the cloud core/build milestone. The owner reports
-Windows steps 1–9 passed; the new automated acceptance helper needs a Windows run.
+Implementation and the requested Phase 1 verification are complete with documented
+deferrals. The owner reports Windows steps 1–9 passed; the saved Windows automated
+acceptance report passes all three groups. Its benchmark attachment is unavailable.
 Manual app performance/limit review was waived, with evidence unverified and
 limits provisional. Actual Windows sync/locks and unsaved/owned-write paths
 remain unverified. No Phase 2, live provider integration, grading/mastery policy,
@@ -105,15 +106,29 @@ Cloud `npm run check`: **38 tests, zero failures/skips**, lint, strict typecheck
 and build passed. Native filesystem CLI modes and two complete repeat runs
 passed in separately allocated roots inside the marked vault. SHA-256/path
 comparisons proved the original `Learning` and audited fixture trees unchanged;
-the unmarked checkout was refused. Windows execution of the new helper and its
-PowerShell clipboard loops is not yet observed. No desktop run, deployment,
+the unmarked checkout was refused. Windows execution was pending at this point;
+the owner subsequently supplied the passing report below. No desktop run, deployment,
 benchmark regeneration or live GPT request occurred for this update.
+
+On October 17, 2026 at 4:31 p.m. EDT (`2026-10-17T20:31:22.219Z`), the
+owner-supplied [Windows report](phase1-windows-acceptance.json) passed all three
+groups on Windows x64/Node v24.20.0: existing fixture audit, rebuilt cache and
+isolated filesystem acceptance. The raw JSON is preserved without the command
+preamble's local vault path. Its run root is
+`FoundationAcceptance/388f7cc1-af19-4313-b5cd-4204c1f2757f`.
+This confirms Windows execution of the default helper, not every targeted mode
+or PowerShell clipboard loop. `benchmark.status` is `NOT_AVAILABLE`: the saved
+report or referenced fixtures were missing; this does not identify which. Prior
+step 9 success remains owner-reported without archived Windows numeric results.
+No benchmark/GPT rerun or further manual testing is requested. Skipped checks
+and provisional limits remain explicit. This evidence-recording update changes
+documentation only; validation checks the JSON, local links and whitespace.
 
 ## Remaining acceptance and limits
 
 Follow [PHASE1_WINDOWS_ACCEPTANCE.md](PHASE1_WINDOWS_ACCEPTANCE.md) in the marked
 Windows vault. Positive steps 1–9 are owner-reported pass; do not require a rerun.
-The remaining helper Windows run is pending. Windows locks/sync, unsaved buffers,
+The default helper's Windows run passed. Windows locks/sync, unsaved buffers,
 owned-frontmatter write integration and open-dialog unload are **unverified**.
 Manual app memory/startup/retrieval and numeric review are **waived/deferred**,
 with provisional limits retained. Mock lifecycle cleanup is not desktop evidence.
@@ -133,13 +148,9 @@ cloud home restriction was not repaired or bypassed. See [PROVIDERS.md](PROVIDER
 
 ## Next concrete action
 
-Update the Windows checkout from `origin/phase1/foundation` without discarding
-local changes. Keep `$testVault` set to the marked disposable vault and run
-`npm.cmd run acceptance:test-vault -- $testVault | Tee-Object -Variable acceptanceOutput`,
-then `$acceptanceOutput | Set-Clipboard` and paste the generated output. No
-reinstallation, redeployment, manual performance routine, steps 1–9 rerun or GPT
-probe is requested. If the old step 10 changed the plugin root, restore `Learning`
-through the gear/settings, Save, then disable/re-enable. Reconcile the actual
-helper report and address bounded foundation failures on this branch.
-Do not advance to Phase 2, instantiate a live provider or merge the review
-snapshots/main without a new user instruction.
+No further owner testing is requested for this bounded Phase 1 milestone.
+The positive Windows flow is owner-reported pass and automated Windows evidence
+is archived. Keep missing numeric benchmark evidence, waived app performance/
+limit review and unverified platform/provider gates explicit. Address any newly
+reported foundation issue on this branch. Wait for a new user instruction before
+starting Phase 2, instantiating a live provider or merging review snapshots/main.

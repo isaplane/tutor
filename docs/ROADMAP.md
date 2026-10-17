@@ -13,8 +13,11 @@ covers current subscription suitability, production isolation, shared login and
 architecture/data ownership. Windows is the initial desktop target; Linux is
 deferred. The owner approved checklist A–H and requested the Phase 1 implementation handoff.
 The bounded foundation below is implemented and cloud-checked on
-`phase1/foundation`. The owner reports Windows steps 1–9 passed; the new automated
-acceptance helper still needs a Windows run. Manual application performance and
+`phase1/foundation`. The owner reports Windows steps 1–9 passed; the
+[saved Windows automated report](phase1-windows-acceptance.json) passes all three
+groups. Requested Phase 1 verification is complete with documented deferrals.
+The benchmark attachment is unavailable; prior step 9 success remains an owner
+report without archived Windows numeric measurements. Manual application performance and
 numeric limit review were waived on October 17, 2026 (America/New_York), and
 remain unverified/provisional rather than passing. Provider
 review gates remain tracked separately, with no live adapter in Phase 1.
@@ -75,27 +78,29 @@ desktop criteria passed solely on mock adapters.
 
 ## Phase 1 milestone status
 
-Cloud implementation milestone: complete. See [the implementation contract](PHASE1_FOUNDATION.md)
+Bounded implementation and requested Windows verification: complete with documented
+deferrals and provisional limits. See [the implementation contract](PHASE1_FOUNDATION.md)
 and [handoff](HANDOFF.md) for exact checks and limits.
 
 | Acceptance | Evidence/status |
 | --- | --- |
 | Typecheck, lint, tests, build | Cloud passed; 38 tests, no failures/skips; owner reports corrected Windows check passed |
 | Plugin load/unload and listeners | Mock teardown passed; owner reports Windows positive UI steps passed; internal listener counts/open-dialog unload unverified |
-| Stable catalog/session IDs, renames and copied IDs | Core passed; owner reports Windows creation/renames passed; new automated conflict helper Windows run pending |
+| Stable catalog/session IDs, renames and copied IDs | Core passed; owner reports Windows creation/renames passed; Windows audit and isolated copied-ID checks passed |
 | Restart and cache deletion/rebuild | Core passed; owner reports Windows step 8 passed |
-| Same-ID imports and retained conflicts | Core passed, including event/snapshot/submission conflicts |
+| Same-ID imports and retained conflicts | Core passed, including event/snapshot/submission conflicts; Windows event deduplication/retained-conflict checks passed |
 | Deterministic corrections/invalidation | Core passed across import order and segments; no mastery policy |
 | Interrupted writes | Six injected failure stages recover; Windows lock/crash behavior unverified |
-| Unknown versions and unresolved references | Rejected/retained or ineligible with diagnostics; core passed |
+| Unknown versions and unresolved references | Core passed; Windows audit resolves existing references and isolated unknown-schema rejection/retention passed |
 | Authored body/unrelated YAML/unsaved text | Core passed; owner reports positive preservation check passed; unsaved/owned-write Windows paths unverified |
 | Statistics/language shared machinery | Passed with the same version-1 schemas/repository |
 | Segment rollover, oversize and changed/missing records | Core passed without truncation or automatic conflict winners |
-| Targeted/full replay, 10k/100k scale | Cloud passed; owner reports Windows Node benchmark passed; app timings/memory/limit review waived and unverified |
+| Targeted/full replay, 10k/100k scale | Cloud passed; Windows step 9 owner-reported pass, numeric report unavailable; app timings/memory/limit review waived and unverified |
 | Primary vault use | None; helpers/runtime require the marked disposable vault |
 
-Run the new automated acceptance helper on Windows and retain its actual report.
-Do not request the waived manual performance routine again. Automated core checks
+The supplied Windows report completes the requested automated checks; no further
+owner tests or benchmark/GPT reruns are requested. Do not request the waived
+manual performance routine again. Automated core checks
 do not establish actual app performance, sync/lock behavior or a completed limit
 review. No Phase 2, merge or new live probe is authorized.
 

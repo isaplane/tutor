@@ -1,7 +1,13 @@
 # Windows Phase 1 acceptance — step by step
 
-**Status: steps 1–9 passed by owner report; remaining checks are automated or explicitly deferred.** Follow this guide on your Windows PC
-in PowerShell. The cloud `/workspace/tutor` checkout is a different machine;
+**Status: steps 1–9 passed by owner report; all three automated Windows groups passed, with documented deferrals.**
+The [saved report](phase1-windows-acceptance.json), observed October 17, 2026 at
+4:31 p.m. EDT, completes the requested verification. Its benchmark attachment
+is unavailable; no rerun is requested. The remaining guide is retained for
+reproduction and does not request more testing from the owner.
+
+Follow this guide on your Windows PC in PowerShell when reproducing the checks.
+The cloud `/workspace/tutor` checkout is a different machine;
 deploying there does not install the plugin in your Windows Obsidian.
 Development can continue in this cloud chat. You do not need to launch a local
 Codex session, sign in again or rerun the passed Windows GPT smoke test.

@@ -96,7 +96,10 @@ The owner approved A–H and requested the bounded foundation handoff. Use branc
 `phase1/foundation`, not the review snapshots or an assumed current main. Read the
 current handoff for acceptance, validation and unresolved provider gates. The
 bounded Phase 1 implementation now exists. The owner reports Windows steps 1–9
-passed and waived the tedious manual performance/limit routine. Run the new
-automated acceptance helper on Windows and retain its report. Waived measurements
-stay unverified and limits provisional; no merge, live integration or Phase 2
+passed and waived the tedious manual performance/limit routine. The saved
+Windows acceptance report now passes all three automated groups. Requested
+Phase 1 verification is complete with documented deferrals; no further owner
+tests or benchmark/GPT reruns are requested. Its benchmark attachment is
+unavailable. Waived measurements stay unverified and limits provisional;
+no merge, live integration or Phase 2
 authorization is implied.

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase1.acceptance",
+  "observedAt": "2026-10-17T20:31:22.219Z",
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v24.20.0",
+  "runRoot": "FoundationAcceptance/388f7cc1-af19-4313-b5cd-4204c1f2757f",
+  "checks": [
+    {
+      "name": "Existing fixture audit (read-only)",
+      "status": "PASS",
+      "details": [
+        "Existing catalog IDs and references resolve, including renamed notes",
+        "statistics: one stored event, effective observation, matching session/snapshot and intact response",
+        "language: one stored event, effective observation, matching session/snapshot and intact response"
+      ]
+    },
+    {
+      "name": "Existing rebuilt cache (read-only)",
+      "status": "PASS",
+      "details": [
+        "Rebuilt Cache folder exists and contains derived files."
+      ]
+    },
+    {
+      "name": "Isolated filesystem acceptance",
+      "status": "PASS",
+      "details": [
+        "Repeated fixture import preserves one effective observation",
+        "Export parts reimport in reverse order without new evidence",
+        "Fresh ledger and deleted caches rebuild the same evidence",
+        "Copied catalog ID is diagnosed without a winner; both authored notes remain intact",
+        "Conflicting event is ineligible; both variants and original event/snapshot bytes are retained",
+        "Unknown schema is rejected verbatim and conflict/rejection diagnostics survive a fresh ledger"
+      ]
+    }
+  ],
+  "limitsStatus": "provisional; numeric review not completed",
+  "skipped": [
+    "Manual Obsidian memory/startup/timing and responsiveness review (owner authorized skipping)",
+    "Windows write-lock/crash and real sync checks",
+    "Actual Windows unsaved-buffer/owned-frontmatter write path"
+  ],
+  "providerTerms": "unverified",
+  "authenticationLifecycle": "unverified",
+  "productionIsolation": "unverified",
+  "subscriptionFailureBehavior": "unverified",
+  "windowsGptSmokeTest": "previously passed; not rerun",
+  "benchmark": {
+    "status": "NOT_AVAILABLE",
+    "note": "Stored report or its vault fixtures are missing; no benchmark was rerun"
+  },
+  "passed": true
+}

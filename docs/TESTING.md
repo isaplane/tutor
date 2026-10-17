@@ -52,8 +52,21 @@ copied-session validation, renamed authored notes and snapshot-only export parts
 CLI source/audit/cache/export modes and two complete runs passed against new
 fixtures inside the marked vault. File-path/SHA-256 comparisons confirmed every
 existing `Learning` file and every audited fixture file stayed unchanged; the
-unmarked checkout was refused. New helpers have not run on Windows here. The
+unmarked checkout was refused. The Windows run was pending at this point. The
 existing scale report was included, without rerunning the benchmark or GPT.
+
+The owner subsequently supplied the [passing Windows report](phase1-windows-acceptance.json)
+observed October 17, 2026 at 4:31 p.m. EDT (`2026-10-17T20:31:22.219Z`). On
+Windows x64/Node v24.20.0, all three groups passed: existing fixture audit,
+existing rebuilt cache and isolated filesystem acceptance. This verifies the
+default helper on Windows; it does not separately validate every targeted mode
+or clipboard loop. The report's benchmark attachment is `NOT_AVAILABLE` because
+the stored report or referenced fixtures were missing. Step 9 remains an owner
+report without archived Windows numbers; no benchmark rerun is requested.
+`passed: true` covers only the executed automated groups. The requested bounded
+Phase 1 verification is complete with its documented deferrals and provisional
+limits. This documentation-only update validated JSON contents, local links and
+whitespace; application checks were not rerun without a source change.
 
 The marker-guarded fixture/deployment helpers passed and repeated initialization
 preserved existing fixture data. Cloud 10k/100k fixture results are in

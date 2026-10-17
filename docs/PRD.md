@@ -56,8 +56,11 @@ must not depend on the model remembering earlier sessions.
 
 Work in small, buildable, tested phases. Architecture/checklist A–H is approved and the Windows GPT subscription smoke
 test passed. The bounded Phase 1 foundation is implemented and cloud-checked.
-The owner reports Windows positive checks/core scale (steps 1–9) passed; the new
-automated acceptance helper needs a Windows run. Manual app performance/limit
+The owner reports Windows positive checks/core scale (steps 1–9) passed; the saved
+Windows automated acceptance report passes all three groups. Its benchmark
+attachment is unavailable, so no Windows numeric scale report is verified.
+The requested Phase 1 verification is complete with documented deferrals.
+Manual app performance/limit
 review was waived, with measurements unverified and limits provisional.
 Production provider gates remain outstanding. Phase 1
 builds the reliable storage/data core; Phase 2 proves editable lessons with a mock;

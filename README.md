@@ -3,7 +3,7 @@
 A TypeScript desktop plugin foundation for interactive Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: bounded Phase 1 implemented; owner reports Windows steps 1–9 passed.**
+**Status: bounded Phase 1 implemented; Windows positive flow and automated checks passed.**
 The desktop plugin stores catalog/session notes and auditable evidence. Working
 tutoring/providers and all Phase 2 work remain deferred. Windows is the initial
 target; Linux desktop is deferred.
@@ -42,8 +42,9 @@ enable the plugin automatically. [The runtime contract](docs/PHASE1_FOUNDATION.m
 documents provisional bounds and cloud scale results;
 [the Windows checklist](docs/PHASE1_WINDOWS_ACCEPTANCE.md) covers actual desktop
 loading, restart, preservation and automated reporting. Manual app performance/
-limit review was waived; these remain unverified and limits provisional. The new
-acceptance helper needs a Windows run. No primary vault is used.
+limit review was waived; these remain unverified and limits provisional. The
+[owner-supplied Windows report](docs/phase1-windows-acceptance.json) passes all
+three automated groups; its benchmark attachment is unavailable. No primary vault is used.
 
 ## Phase 0 deliverables
 
@@ -72,7 +73,7 @@ and production isolation remain unverified.
 An isolated disposable vault can be prepared with
 `node tools/phase0/prepare-test-vault.mjs`. No primary vault is used.
 
-The owner approved checklist A–H and bounded Phase 1 implementation. Complete
-its Windows acceptance before calling the phase accepted. Do not begin Phase 2,
+The requested Phase 1 verification is complete with documented deferrals and
+provisional limits. No further testing is requested. Do not begin Phase 2,
 integrate a provider or merge by implication. Phase 0 does not choose a project license or
 copy third-party implementation code.

@@ -10,7 +10,9 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The owner approved Phase 0 checklist A–H and requested a handoff for Phase 1
   implementation. The bounded Phase 1 foundation in `docs/ROADMAP.md` is now
   implemented for cloud core/build checks. The owner reports Windows steps 1–9
-  passed; remaining automated acceptance needs a Windows run. Manual app
+  passed, and the saved Windows automated acceptance report passes all three
+  groups. The requested Phase 1 verification is complete with documented deferrals.
+  The Windows benchmark report is unavailable; do not request a rerun. Manual app
   performance/limit review was waived and remains unverified/provisional. Phases 2
   and later, live provider integration and merging remain outside authorization.
   Routine choices within Phase 1 do not need repeated confirmation.

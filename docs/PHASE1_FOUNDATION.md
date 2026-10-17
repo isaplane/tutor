@@ -2,8 +2,10 @@
 
 Implemented October 11, 2026 (America/New_York). This is the bounded development
 foundation approved through A–H and the explicit implementation request.
-The owner reports Windows steps 1–9 passed. New acceptance-tool Windows execution
-remains pending; manual app performance/limit review was waived. No provider, model request,
+The owner reports Windows steps 1–9 passed, and the
+[saved Windows acceptance report](phase1-windows-acceptance.json) passes all
+three automated groups. Its benchmark attachment is unavailable; manual app
+performance/limit review was waived. No provider, model request,
 lesson interaction, grading policy, mastery, planner, FSRS, dashboard or Voice UI
 is implemented.
 
