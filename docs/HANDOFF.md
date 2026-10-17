@@ -69,6 +69,17 @@ Observed October 11, 2026 in America/New_York (UTC reports extend into October 1
   bounded generated segments were checked before delivery. Build/cache/log files,
   credentials and disposable-vault histories are excluded from the commit.
 
+Observed October 17, 2026 (UTC): the owner reported Windows step 4 passed lint
+and typecheck, then failed to find the compiled test files. The runner's
+forward-slash-only substitution left Windows `tests\*.test.ts` paths pointing
+outside `work/tests`. It now uses native basename/join operations. Two added
+regressions exercise Windows/POSIX separators and filenames with spaces.
+`npm run check` passed on Linux Node v24.19.0: lint, strict typecheck, **34 tests,
+zero failures/skips**, and build. Windows separators were simulated with
+`node:path.win32`; the corrected runner still needs the owner's actual Windows
+rerun. No vault, deployment, benchmark or live-provider commands were run for
+this fix. Dependency versions are unchanged.
+
 ## Remaining acceptance and limits
 
 Follow [PHASE1_WINDOWS_ACCEPTANCE.md](PHASE1_WINDOWS_ACCEPTANCE.md) in the marked
@@ -91,17 +102,11 @@ cloud home restriction was not repaired or bypassed. See [PROVIDERS.md](PROVIDER
 
 ## Next concrete action
 
-The owner requested more explicit Windows acceptance instructions. The
-[expanded guide](PHASE1_WINDOWS_ACCEPTANCE.md) now separates local checkout/vault
-setup, build/deploy, expected results for each Obsidian command, positive checks,
-benchmark interpretation/application measurements, limit decisions and deliberate
-conflict tests. It includes a fill-in results report and preserves all pending
-Windows/provider gates. Documentation checks validated local links, command and
-report-field names, and fixture-copy edits; no Windows commands or live provider
-requests were run for this documentation-only update. The existing 32 application
-and 54 Phase 0 fixture results above are unchanged.
-
-Run the documented Windows acceptance and measurements, record actual results
-and review provisional limits before declaring Phase 1 accepted. Address any
-foundation failures on this branch. Do not advance to Phase 2, instantiate a live
-provider or merge the review snapshots/main without a new user instruction.
+Update the Windows checkout from `origin/phase1/foundation` without discarding
+local changes, then rerun `npm.cmd run check` in step 4 of the
+[expanded Windows guide](PHASE1_WINDOWS_ACCEPTANCE.md). Expect 34 passing tests
+and a successful build before deployment. Continue the documented Windows
+acceptance and measurements, record actual results and review provisional limits
+before declaring Phase 1 accepted. Address any foundation failures on this branch.
+Do not advance to Phase 2, instantiate a live provider or merge the review
+snapshots/main without a new user instruction.

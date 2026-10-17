@@ -122,9 +122,17 @@ npm.cmd run check
 if ($LASTEXITCODE -ne 0) { throw 'Foundation checks failed; do not deploy this build' }
 ```
 
-Expected: lint and typecheck pass, **32 application tests pass with zero failures
-or skips**, and `dist/main.js` plus `dist/manifest.json` are built. These are core/
-mock checks; they do not certify your Obsidian runtime.
+Expected: lint and typecheck pass, **34 tests pass with zero failures or skips**
+(32 application cases and two test-runner path regressions), and `dist/main.js`
+plus `dist/manifest.json` are built. These are core/mock/tooling checks; they do
+not certify your Obsidian runtime.
+
+If an older checkout reports `Could not find 'tests\plugin.test.cjs, ...'`, its
+test runner did not handle Windows path separators. The fix is on
+`phase1/foundation`: follow step 2's existing-checkout update instructions,
+preserving local changes, then rerun `npm.cmd run check` here. This fix does not
+change dependencies or require another installation. Continue to deployment
+only after the whole check succeeds.
 
 ```powershell
 npm.cmd run fixtures:test-vault -- $testVault
@@ -460,7 +468,7 @@ Node / npm versions:
 git log -1 --oneline:
 Marked disposable vault only: YES / NO
 
-Build and 32 core/mock tests:
+Build and 34 core/mock/tooling tests:
 Plugin appears/enables; no new console errors:
 Example initialization repeats without changing notes:
 Related-definition links open correctly:

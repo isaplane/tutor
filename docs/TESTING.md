@@ -20,6 +20,15 @@ references/rubrics, lineage, conflict retention, writer/sync copies, cache failu
 deletion, bounds and deterministic targeted/full replay. Node's runner uses
 `--test-isolation=none` so actual cases are reported in this managed runtime.
 
+On October 17, 2026 (UTC), `npm run check` passed again on Linux Node v24.19.0:
+lint, strict typecheck, **34 tests with zero failures/skips**, and build. This
+includes the original 32 application cases plus two test-runner regressions for
+Windows/POSIX path separators and filenames with spaces. The runner now uses
+native path operations to locate compiled tests under `work/tests`, replacing a
+forward-slash-only substitution that failed in the user's Windows step 4.
+Windows path behavior is simulated through `node:path.win32`; an actual Windows
+rerun of the corrected runner remains pending. No live provider test was run.
+
 The marker-guarded fixture/deployment helpers passed and repeated initialization
 preserved existing fixture data. Cloud 10k/100k fixture results are in
 [phase1-cloud-scale.json](phase1-cloud-scale.json), with measurement limitations
