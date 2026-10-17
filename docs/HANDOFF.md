@@ -152,5 +152,14 @@ No further owner testing is requested for this bounded Phase 1 milestone.
 The positive Windows flow is owner-reported pass and automated Windows evidence
 is archived. Keep missing numeric benchmark evidence, waived app performance/
 limit review and unverified platform/provider gates explicit. Address any newly
-reported foundation issue on this branch. Wait for a new user instruction before
-starting Phase 2, instantiating a live provider or merging review snapshots/main.
+reported foundation issue on this branch.
+
+The owner requested a Phase 2 summary and next-chat prompt. The bounded
+[Phase 2 plan and authorization prompt](PHASE2_PLAN.md) are prepared; no Phase 2
+implementation has started. Its outcome is an editable Markdown lesson using a
+deterministic local mock, explicit submission/exact snapshots, safe continuation,
+cancellation, resume and completion. The next chat should use the same checkout
+and a `phase2/mock-lessons` branch from the completed foundation tip after the
+owner pastes the prompt. Automate comparisons/reporting and keep actual Windows
+interaction checks short. Planning changed documentation only; validation checks
+links, scope and whitespace. Live integration and all merging remain outside scope.

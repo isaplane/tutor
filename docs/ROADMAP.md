@@ -106,6 +106,10 @@ review. No Phase 2, merge or new live probe is authorized.
 
 ## Subsequent phases
 
+The [bounded Phase 2 plan and next-chat prompt](PHASE2_PLAN.md) expand the lesson
+milestone below. Planning is complete; implementation has not started and awaits
+the owner's next-chat authorization. Phase 1 evidence/deferrals remain unchanged.
+
 | Phase | Outcome | Dependencies |
 | --- | --- | --- |
 | 2 | Explicit-submit Markdown lesson with deterministic mock, resume and completion | Foundation and provider seam |
