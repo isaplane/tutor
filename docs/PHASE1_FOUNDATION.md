@@ -1,8 +1,9 @@
 # Phase 1 implementation contract
 
 Implemented October 11, 2026 (America/New_York). This is the bounded development
-foundation approved through A–H and the explicit implementation request. Windows
-Obsidian runtime and scale acceptance remain pending. No provider, model request,
+foundation approved through A–H and the explicit implementation request.
+The owner reports Windows steps 1–9 passed. New acceptance-tool Windows execution
+remains pending; manual app performance/limit review was waived. No provider, model request,
 lesson interaction, grading policy, mastery, planner, FSRS, dashboard or Voice UI
 is implemented.
 
@@ -122,7 +123,7 @@ they are never trusted as evidence or used to skip source validation at startup.
 Deleting all caches is supported. Startup validates authoritative segments/commits
 and rebuilds metadata; it still scales with total history. Core replay is
 synchronous within an explicit operation; actual Windows responsiveness during
-large rebuilds remains an acceptance check.
+large rebuilds remains unverified after the manual routine was waived.
 
 | Limit | Implemented value |
 | --- | --- |
@@ -139,8 +140,10 @@ large rebuilds remains an acceptance check.
 These are provisional foundation limits, enforced and tested for rollover and
 rejection without truncation. Semantic correction dependencies may exceed the
 recent window; no claim of a constant-cost arbitrary correction graph is made.
-Windows measurement must review these limits before foundation acceptance. No
-model context selection or budget implementation belongs to this phase.
+The owner waived the manual Windows performance/limit-review routine on October
+17, 2026 (America/New_York). The numeric limits remain provisional; no Windows
+application performance acceptance is claimed. No model context selection or
+budget implementation belongs to this phase.
 
 ## Commands, helpers and evidence
 
@@ -159,6 +162,18 @@ It preserves existing/renamed catalog notes and refuses a changed existing fixtu
 the marked vault, preserving community-plugin enablement/settings. Helpers reject
 unmarked targets and symlinked destinations. See
 [Windows acceptance](PHASE1_WINDOWS_ACCEPTANCE.md).
+
+`npm run acceptance:test-vault -- VAULT` replaces manual comparisons/conflict
+steps and creates a unique JSON report under `work/`. It audits `Learning`
+read-only, including deduplication, status and snapshot links, and checks the
+existing derived cache. Mutation tests use a newly allocated
+`FoundationAcceptance/<run-id>` subtree: duplicate import, export/reimport,
+cache deletion/fresh-ledger replay, authored-content preservation, copied IDs,
+conflicting events and unknown schemas. Deliberate conflicts stay there, leaving
+the ordinary baseline intact. The helper validates the marker and refuses
+symlinked paths; reports/histories are preserved between runs. It does not load
+Obsidian or a provider. `--audit`, `--authored`, `--cache`, `--exports` and
+`--session-stdin` supply targeted read-only checks/clipboard instructions.
 
 Cloud scale results are in [phase1-cloud-scale.json](phase1-cloud-scale.json).
 The measured Node v24.19.0 Linux core run used 100 observations per target; cold

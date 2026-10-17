@@ -14,7 +14,8 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "deploy:test-vault": "node tools/phase1/deploy.mjs",
     "fixtures:test-vault": "node tools/phase1/fixtures.mjs",
-    "benchmark": "node tools/phase1/benchmark.mjs"
+    "benchmark": "node tools/phase1/benchmark.mjs",
+    "acceptance:test-vault": "node tools/phase1/acceptance.mjs"
   },
   "dependencies": {
     "yaml": "2.9.1",

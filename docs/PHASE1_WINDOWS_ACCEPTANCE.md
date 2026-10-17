@@ -1,14 +1,14 @@
 # Windows Phase 1 acceptance — step by step
 
-**Status: Windows acceptance is pending.** Follow this guide on your Windows PC
+**Status: steps 1–9 passed by owner report; remaining checks are automated or explicitly deferred.** Follow this guide on your Windows PC
 in PowerShell. The cloud `/workspace/tutor` checkout is a different machine;
 deploying there does not install the plugin in your Windows Obsidian.
 Development can continue in this cloud chat. You do not need to launch a local
 Codex session, sign in again or rerun the passed Windows GPT smoke test.
 
 The sequence is: get the Windows checkout ready, prepare the disposable vault,
-build/deploy, check normal behavior, measure performance, then deliberately test
-conflicts. Keep this PowerShell window open so its path variables remain available.
+build/deploy, check normal behavior, run the core benchmark, then generate the
+automated acceptance report. Keep this PowerShell window open so its path variables remain available.
 Run each code block separately and check its result before continuing.
 Clean-baseline expectations assume these fixtures have not already been made
 conflicting in an earlier run. If the marked vault contains prior test history or
@@ -122,8 +122,8 @@ npm.cmd run check
 if ($LASTEXITCODE -ne 0) { throw 'Foundation checks failed; do not deploy this build' }
 ```
 
-Expected: lint and typecheck pass, **34 tests pass with zero failures or skips**
-(32 application cases and two test-runner path regressions), and `dist/main.js`
+Expected: lint and typecheck pass, **38 tests pass with zero failures or skips**
+(32 application cases, two runner path regressions and four acceptance-tool checks), and `dist/main.js`
 plus `dist/manifest.json` are built. These are core/mock/tooling checks; they do
 not certify your Obsidian runtime.
 
@@ -139,13 +139,20 @@ npm.cmd run fixtures:test-vault -- $testVault
 if ($LASTEXITCODE -ne 0) { throw 'Fixture preparation failed' }
 npm.cmd run deploy:test-vault -- $testVault
 if ($LASTEXITCODE -ne 0) { throw 'Deployment failed' }
-Get-ChildItem -LiteralPath (Join-Path $testVault '.obsidian\plugins\adaptive-learning-foundation') -Force
-Get-ChildItem -LiteralPath (Join-Path $testVault 'Learning\Fixtures')
+foreach ($requiredFile in @(
+  '.obsidian\plugins\adaptive-learning-foundation\main.js',
+  '.obsidian\plugins\adaptive-learning-foundation\manifest.json',
+  'Learning\Fixtures\generic.json',
+  'Learning\Fixtures\statistics.json',
+  'Learning\Fixtures\language.json'
+)) {
+  if (-not (Test-Path -LiteralPath (Join-Path $testVault $requiredFile) -PathType Leaf)) { throw "Missing deployment/fixture file: $requiredFile" }
+}
+'PASS: plugin and fixture files are present'
 ```
 
-Expected: the plugin folder contains `main.js` and `manifest.json`; `Learning\Fixtures`
-contains `generic.json`, `statistics.json` and `language.json`. The helper also
-creates 12 definitions and three synthetic session notes on a fresh test vault.
+The block checks the plugin/fixture files for you. The helper also creates
+12 definitions and three synthetic session notes on a fresh test vault.
 It imports no evidence. An existing altered fixture is preserved and reported,
 not overwritten. Deployment does not enable the plugin automatically.
 
@@ -162,9 +169,9 @@ not overwritten. Deployment does not enable the plugin automatically.
    absent, check the two deployment files in step 4 and report the error.
 5. Press **Ctrl+P** to open the command palette. Search for `Adaptive Learning
    Foundation` or a command name below. Commands may be prefixed with the plugin name.
-6. Run **Inspect storage conflicts and unresolved records**. On a fresh vault,
-   expect empty `catalog`/`records` lists and issue totals of zero. The provider
-   terms, authentication lifecycle and isolation fields should say `unverified`.
+6. Run **Inspect storage conflicts and unresolved records**, then close its
+   dialog. There is no need to copy or compare its fields; the terminal helper
+   later checks the stored data and records the unverified provider gates.
 
 For error reporting, **Ctrl+Shift+I → Console** opens developer tools. Record new
 errors during these steps, then close the tools before timing performance.
@@ -173,20 +180,20 @@ Enabling the foundation should not prompt for provider login or make a model req
 ## 6. Check examples, authored content and session creation
 
 1. With **Ctrl+P**, run **Initialize generic, statistics and language examples**
-   twice. Since step 4 prepared the definitions, expect `Created 0 example
-   definitions` on both runs. Existing notes should remain unchanged.
-2. Press **Ctrl+Shift+F** for vault search and search:
+   twice. Existing definitions are preserved.
+2. Press **Ctrl+Shift+F** and paste this vault search:
 
    ```text
    path:Learning/Competencies "Explain sampling variability"
    ```
 
-   Open the matching statistics competency. Filenames are UUIDs; the human-readable
-   name is in the note. Follow its related-definition links, and confirm they open
-   the intended concept/domain/goal notes.
-3. Return to that competency. Use the note's three-dot menu to choose **Source mode**
-   (or search `source mode` in the command palette). Add these unrelated properties
-   immediately after the first `---`, keeping the existing `tutor:` block intact:
+   Open the statistics competency. Follow its related-definition links and return
+   to the competency afterward. This remains an actual Obsidian navigation check.
+3. Use the note's three-dot menu → **Source mode**. If properties still appear as
+   form fields, use the properties three-dot menu → **Show source**, or set
+   **Settings → Editor → Properties in document → Source**. The editor should show
+   the opening `---`, the YAML, the closing `---`, and the note body as text.
+4. Insert this immediately after the opening `---`. Keep the `tutor:` block intact:
 
    ```yaml
    user_note: "Windows preservation check"
@@ -195,312 +202,238 @@ Enabling the foundation should not prompt for provider login or make a model req
    # Keep this comment
    ```
 
-   Add `Keep this authored paragraph.` at the end of the body. Do not change any
-   `tutor.id`, reference IDs or application-owned definition fields.
-4. While the note is still active, immediately run **Inspect active catalog/session
-   record**, close the dialog with **Esc**, and run the example initializer again.
-   Confirm your paragraph, YAML values and comment remain. This checks reading an
-   active buffer and preservation across commands; if Obsidian autosaved before
-   inspection, record that unsaved-buffer behavior was not directly observed.
-5. With the competency active, run **Create a session record for the active domain
-   or competency**. A new session note should open. Run **Inspect active catalog/session
-   record**, and record `entity.id` and its `targetCompetencyIds`.
+   Append `Keep this authored paragraph.` to the body. Press **Ctrl+S**.
+5. Run **Inspect active catalog/session record**, then **Esc** to close it. Run the
+   example initializer again. In PowerShell, check preservation automatically:
 
-Expected: the session ID is a UUID and its target matches the competency. On a
-fresh vault there is no evidence yet. Inspection summarizes the target across
-sessions, so a reused vault may show older observations: check each `sessionId`.
-Phase 1 does not start a lesson or grade anything. The adapter's owned-frontmatter
-update has no public command in this phase; its Windows write path remains
-unexercised by this manual procedure.
+   ```powershell
+   npm.cmd run acceptance:test-vault -- $testVault --authored
+   if ($LASTEXITCODE -ne 0) { throw 'Authored-content check failed; preserve the note and report the error' }
+   ```
 
-## 7. Import statistics/language fixtures and check deduplication
+6. With the competency active, run **Create a session record for the active domain
+   or competency**. In the new session note, choose **Source mode** as above, click
+   in the text, press **Ctrl+S**, then **Ctrl+A**, **Ctrl+C**. Copy the complete note,
+   including both `---` delimiters. Do not copy from an inspection modal.
+7. Run this block in PowerShell. It reads the copied note and checks its schema,
+   saved identity and statistics target for you:
 
-The synthetic fixture sessions are different from the new session you just
-created. To identify their note filenames and evidence IDs, run in PowerShell:
+   ```powershell
+   $previousAcceptanceEncoding = $OutputEncoding
+   try {
+     $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+     Get-Clipboard -Raw | node tools/phase1/acceptance.mjs $testVault --session-stdin
+     if ($LASTEXITCODE -ne 0) { throw 'Session check failed; report the terminal output' }
+   } finally {
+     $OutputEncoding = $previousAcceptanceEncoding
+   }
+   ```
 
-```powershell
-$statsFixture = Get-Content -LiteralPath (Join-Path $testVault 'Learning\Fixtures\statistics.json') -Raw | ConvertFrom-Json
-$languageFixture = Get-Content -LiteralPath (Join-Path $testVault 'Learning\Fixtures\language.json') -Raw | ConvertFrom-Json
-$statsFixture.events[0] | Select-Object id, sessionId, competencyId
-$statsFixture.snapshots[0] | Select-Object id
-$languageFixture.events[0] | Select-Object id, sessionId, competencyId
-```
+No UUID transcription or visual comparison is required. Phase 1 creates storage
+records; it does not start a lesson or grade anything. A disk/source check cannot
+prove the unsaved-buffer path or an actual Obsidian owned-frontmatter write;
+those remain separate unverified checks.
 
-1. In Obsidian, run **Import a validated evidence fixture**. Enter
-   `Learning/Fixtures/statistics.json` in **Fixture path**, using the vault-relative
-   path with forward slashes, then click **Import**. Do not enter a `C:\...` path.
-2. On the first import into a fresh vault, expect one ID in `accepted` and empty
-   `duplicates`/`conflicts`. If previously imported, `duplicates` is expected instead.
-3. Repeat for `Learning/Fixtures/language.json`.
-4. Search `path:Learning/Sessions "statistics synthetic storage fixture"`, open
-   that note, and run **Inspect active catalog/session record**. Repeat with
-   `language synthetic storage fixture` for language.
-5. Expect one observation per synthetic session: its `eventId` matches the printed
-   fixture ID, `status` is `effective`, and `source.snapshotId` matches its snapshot.
-   Here `effective` means technically applicable evidence, not mastery or a grade
-   produced by the application.
-6. Import both original fixture files again. Expect zero accepted IDs, one duplicate
-   per fixture and no conflict. Inspect again: the observation should appear once.
+## 7. Import fixtures; let the script check IDs and duplicates
 
-For a file-level duplicate check, record this number before and after reimporting
-the statistics fixture. On this fixture it should stay at `1`:
+Run this PowerShell block. For each prompt it puts the exact fixture path on your
+clipboard. In Obsidian press **Ctrl+P → Import a validated evidence fixture**,
+click the **Fixture path** field, press **Ctrl+A**, **Ctrl+V**, click **Import**,
+then **Esc** to close the result. Return to PowerShell and press **Enter**.
+The sequence imports statistics and language, then repeats both imports.
 
 ```powershell
-$eventFiles = Get-ChildItem -LiteralPath (Join-Path $testVault 'Learning\Records\Events') -Recurse -File -Filter *.jsonl
-$statsEventId = $statsFixture.events[0].id
-@($eventFiles | Select-String -SimpleMatch -Pattern $statsEventId).Count
+foreach ($fixturePath in @(
+  'Learning/Fixtures/statistics.json',
+  'Learning/Fixtures/language.json',
+  'Learning/Fixtures/statistics.json',
+  'Learning/Fixtures/language.json'
+)) {
+  Set-Clipboard -Value $fixturePath
+  Read-Host "Import the clipboard path in Obsidian, close the result, then press Enter here ($fixturePath)" | Out-Null
+}
+npm.cmd run acceptance:test-vault -- $testVault --audit
+if ($LASTEXITCODE -ne 0) { throw 'Fixture verification failed; preserve the data and report the output' }
 ```
 
-The exact snapshot file is `Learning\Records\Responses\<snapshot-id>.json`.
-Reimports should preserve its text/hash. Do not edit that authoritative file.
+The helper checks unique catalog IDs/references, exactly one stored event for
+each fixture, an effective observation with matching session/snapshot IDs, and
+unchanged exact response snapshots. It reads `Learning` without binding a writer,
+recovering pending writes or saving caches. You do not need to inspect or compare
+any modal fields. `effective` is a technical storage status, not a mastery claim.
 
 ## 8. Check renames, disabling, restart, caches and export
 
-### Renames
+### Rename, disable and restart
 
-1. Open the statistics competency and use Obsidian's file-explorer **Rename** action
-   to name it `Statistics competency acceptance.md`.
-2. Rename the statistics synthetic session to `Statistics fixture acceptance.md`.
-3. Inspect both again. The original IDs and the synthetic session's observation
-   should remain unchanged. Record any broken related-definition link separately.
-4. Confirm your authored paragraph/properties/comment from step 6 remain intact.
+1. In Obsidian, rename the statistics competency to
+   `Statistics competency acceptance.md` and its synthetic session to
+   `Statistics fixture acceptance.md`. To find the latter, paste this vault search:
 
-### Disable and restart
+   ```text
+   path:Learning/Sessions "statistics synthetic storage fixture"
+   ```
 
-1. Open the storage-inspection dialog. Try **Ctrl+,** to open Settings, then disable
-   the plugin under **Community plugins**. If the shortcut is blocked, close the
-   dialog with **Esc** first; record that unload with an open dialog was not exercised.
-2. Close Settings. No owned dialog should remain. **Ctrl+P** should no longer list
-   the foundation's commands. Edit a test note; expect no foundation reaction.
-3. Re-enable the plugin. Inspect the renamed session and confirm the same IDs and
-   single observation. Repeat the disable/enable cycle once and look for duplicate
-   notices, unexpected dialogs or new console errors. UI checks show observed
-   behavior; they do not directly count internal listeners.
-4. Completely quit Obsidian with **Alt+F4**, then reopen the same test vault. Inspect
-   the renamed session again; the persisted evidence should still be present.
+2. Close open dialogs with **Esc**. Click the **gear icon at the bottom left** to
+   open Settings, select **Community plugins**, and turn the foundation off.
+   Close Settings. Run **Ctrl+P** and search for the foundation: its commands
+   should be absent. Edit a test note, then enable the plugin again using the gear.
+   Repeat once if desired. Do not use a settings shortcut through a modal;
+   unload while a dialog is open is not exercised here.
+3. Completely quit Obsidian with **Alt+F4** and reopen the marked test vault.
+   Run **Inspect active catalog/session record** on the renamed synthetic session
+   to exercise the live command, then close it. No result transcription is needed.
+4. Back in PowerShell, run the comparisons automatically:
 
-### Delete only the derived cache
+   ```powershell
+   npm.cmd run acceptance:test-vault -- $testVault --audit
+   if ($LASTEXITCODE -ne 0) { throw 'Restart/rename evidence check failed' }
+   npm.cmd run acceptance:test-vault -- $testVault --authored
+   if ($LASTEXITCODE -ne 0) { throw 'Authored-content preservation check failed' }
+   ```
 
-Disable the plugin first. In the same PowerShell window, remove only this path:
+The terminal checks persisted data. Actual UI navigation, enabling/disabling and
+absence of visible errors are still observed in Obsidian; no mock or disk check
+counts internal listeners in the real app.
+
+### Delete only the derived cache and check its return automatically
+
+Disable the plugin with the gear → **Community plugins** first. Run:
 
 ```powershell
 $cachePath = Join-Path $testVault 'Learning\Records\Cache'
-Get-Item -LiteralPath $cachePath
+if (-not (Test-Path -LiteralPath $cachePath -PathType Container)) { throw 'Expected cache folder is missing; report this instead of deleting another folder' }
 Remove-Item -LiteralPath $cachePath -Recurse -Force
+if (Test-Path -LiteralPath $cachePath) { throw 'Cache removal did not complete' }
 ```
 
-Re-enable the plugin and run **Rebuild catalog and evidence indexes**. Expect
-the same observation/status and a recreated `Cache` folder. Keep `Events`,
-`Responses`, `Commits`, `Imports`, `Conflicts` and `Writers` intact.
+Re-enable the plugin and run **Rebuild catalog and evidence indexes**. Close its
+dialog, then run this block instead of looking for a folder or comparing statuses:
 
-### Export and reimport
+```powershell
+npm.cmd run acceptance:test-vault -- $testVault --cache
+if ($LASTEXITCODE -ne 0) { throw 'Cache was not recreated; report the output' }
+npm.cmd run acceptance:test-vault -- $testVault --audit
+if ($LASTEXITCODE -ne 0) { throw 'Evidence changed after cache rebuild' }
+```
 
-1. Open `Statistics fixture acceptance.md` and run **Export validated evidence for
-   the active session**. Do not use the empty session created in step 6 for this check.
-2. Find the exported filenames from PowerShell:
+Keep authoritative `Events`, `Responses`, `Commits`, `Imports`, `Conflicts` and
+`Writers` intact. The helper's isolated checks later delete only their own caches.
+
+### Export and reimport without typing filenames
+
+1. In Obsidian open `Statistics fixture acceptance.md` and run **Export validated
+   evidence for the active session**. Use the synthetic session, which has evidence,
+   rather than the new empty session from step 6.
+2. Run this block. It finds and validates the actual exported parts, puts each
+   exact vault-relative path on the clipboard in reverse filename order, and
+   waits for you to import it through the same dialog used in step 7:
 
    ```powershell
-   Get-ChildItem -LiteralPath (Join-Path $testVault 'Learning\Records\Exports') -File | Select-Object Name
+   $exportPaths = @(node tools/phase1/acceptance.mjs $testVault --exports)
+   if ($LASTEXITCODE -ne 0) { throw 'Could not enumerate validated statistics exports' }
+   foreach ($fixturePath in $exportPaths) {
+     Set-Clipboard -Value $fixturePath
+     Read-Host 'In Obsidian: import the clipboard path, close the result, then press Enter here' | Out-Null
+   }
+   npm.cmd run acceptance:test-vault -- $testVault --audit
+   if ($LASTEXITCODE -ne 0) { throw 'Export/reimport verification failed' }
    ```
 
-3. Import each exported part through the fixture dialog with a path such as
-   `Learning/Records/Exports/<actual-filename>.json`. Expect duplicates and the
-   same single observation. If there are several parts, import all, in reverse
-   filename order, then inspect again.
+No placeholder filenames, ID comparisons or accepted/duplicate counts need to be
+read from a modal. The terminal fails if the original fixture evidence is missing,
+duplicated or no longer technically effective.
 
-## 9. Run and read the Windows core benchmark
+## 9. Run the automated Windows core benchmark
 
-Do this before deliberately introducing conflicts. Disable the plugin or close
-Obsidian while generating the larger fixtures. Run from `$checkoutPath`:
+Disable the plugin or close Obsidian while generating the large fixtures. From
+the checkout run:
 
 ```powershell
 npm.cmd run benchmark -- $testVault
 if ($LASTEXITCODE -ne 0) { throw 'Scale correctness failed; retain the output and report it' }
-$benchmarkReport = Get-Content -LiteralPath 'work\phase1-scale.json' -Raw | ConvertFrom-Json
-$benchmarkReport | Select-Object platform, arch, node, observedAt, limitsStatus
-$benchmarkReport.fixtures | Format-Table events, targets, coldStartupMs, warmStartupMs, targetedMs, warmTargetedMs, targetedSegmentReads, fullIncrementalAgreement
 ```
 
-Expected: `platform` is `win32`; there are fixtures with 10,000/100,000 events and
-100/1,000 targets; both have `targetedSegmentReads = 1` and
-`fullIncrementalAgreement = True`. The script also asserts zero file reads for
-the warm query; failure makes the command exit nonzero. Do not treat an existing
-older report as a result of a failed new run.
+The script checks 10,000/100,000 events, one cold target segment read, zero warm
+query reads, and targeted/full replay agreement. It exits nonzero on failure;
+you do not need to compare its numbers manually. Its report is
+`work\phase1-scale.json`. Each run creates a separate `FoundationBenchmarks`
+history in the marked vault; a new run replaces that one report file. No rerun
+is requested if you already completed this step successfully.
 
-The current report is `<checkout>\work\phase1-scale.json`. Save it under an unused
-name before another benchmark run, because the next run replaces this report.
-Each run creates a separate `FoundationBenchmarks/<run-id>/...` history inside
-the test vault, without replacing earlier fixture histories.
+These measurements are Node core results. They include indexing/replay overhead,
+and cumulative peak memory includes fixture generation and full replay. They
+are not actual Obsidian startup, memory or responsiveness acceptance.
 
-| Report field | Meaning |
-| --- | --- |
-| `coldStartupMs` / `warmStartupMs` | First and second ledger initialization in this Node run; excludes catalog generation/loading |
-| `targetedMs` / `warmTargetedMs` | First full target projection and cached recent query; this fixture has 100 observations per target |
-| `fullReplayMs` | Explicit whole-ledger replay, not an ordinary query |
-| `heapBeforeBytes` / `heapAfterBytes` | Node heap observations around indexing/replay; not an isolated plugin measurement |
-| `rssAfterBytes` / `peakRssBytes` | Process memory and cumulative peak, including generation/full replay/a second index; divide by 1,048,576 for MiB |
-| `root` | Vault-relative fixture folder to use for the Obsidian checks below |
+## 10. Skip the manual performance routine
 
-`limitsStatus` remains provisional after a successful run. These Node results
-are separate from actual Obsidian application timings and memory.
+The owner reported steps 1–9 without issues on October 17, 2026
+(America/New_York), then authorized automating or skipping steps 10–12. The
+Task Manager readings, stopwatch launches/rebuilds, manual count comparisons and
+per-limit decision form are no longer requested. **Do not repeat steps 1–9.**
 
-## 10. Measure the same histories in Obsidian and review limits
+The owner's `331 MB` observation for the 10,000-event root is retained as a single
+reported reading; its memory metric/baseline, repeatability and timing were not
+established. It is not a performance acceptance pass. Windows app performance,
+responsiveness and numeric limit review remain **unverified/deferred**; limits
+remain provisional and enforced. The automated Node benchmark is the available
+scale evidence. No additional Windows automation framework is required for this
+bounded milestone; real app-launch/UI measurements would need a separate harness.
 
-Get the exact fixture roots:
+If you changed **Learning folder** during the old step 10, close any dialog,
+click the gear → **Adaptive Learning Foundation**, enter `Learning`, click
+**Save**, then open **Community plugins** and turn the plugin off and on. This
+restores the ordinary root without moving or deleting benchmark histories.
+
+## 11. Replace the remaining checks with one terminal command
+
+If continuing after the already-completed steps 1–9, update your existing clean
+checkout first. Keep local changes intact if Git cannot fast-forward:
 
 ```powershell
-$benchmarkReport.fixtures | Select-Object events, root
+git pull --ff-only origin phase1/foundation
+if ($LASTEXITCODE -ne 0) { throw 'Update failed; preserve local changes and report the error' }
 ```
 
-Repeat the following for the 10,000-event root, then the 100,000-event root. Copy
-the complete `root` value, for example `FoundationBenchmarks/<run-id>/Events10000`;
-keep its forward slashes and do not prepend the Windows vault path.
-
-1. Open the test vault. With the plugin enabled, open **Settings → Adaptive Learning
-   Foundation → Learning folder**. Paste the chosen `root`, click **Save**, then
-   toggle the plugin **off and on** under Community plugins. Saving alone does not
-   switch the live repository, and no records are moved.
-2. Run **Inspect storage conflicts and unresolved records**. Expect zero catalog/
-   record issues for this generated history. Close its dialog and developer tools.
-3. Open Windows **Task Manager → Processes**, expand the Obsidian group if needed,
-   and record its displayed Memory value. Keep the same view/unit for all samples
-   and avoid having other Obsidian vault windows open. Do not mix this application
-   memory value with Node's `peakRssBytes`.
-4. Record a disabled baseline: turn the plugin off, wait about five seconds, and
-   note Obsidian memory. Turn it on while timing from the toggle until its command
-   **Inspect storage conflicts and unresolved records** can open the status dialog.
-   Record this approximate enable-to-ready time and memory after another five seconds.
-5. Completely quit Obsidian. Reopen this test vault while timing from launch until
-   that status command succeeds. Record this as **first observed app launch**.
-   Quit and reopen once more, using the same endpoint, and record **repeat app launch**.
-   These are manual wall-clock samples, including app/vault overhead; they are not
-   guaranteed operating-system cold-cache measurements or the benchmark's startup fields.
-6. In vault search, use `path:FoundationBenchmarks "Scale ability 0"`. There may be
-   matches from multiple runs/sizes: choose the note whose full path begins with
-   the current `root` and ends in `Catalog/<uuid>.md`. Its `tutor.kind` is `competency`.
-7. Time **Inspect active catalog/session record** from selecting the command until
-   its dialog appears. Close and repeat twice. Record all three values. Expect a
-   recent window of 50 technically effective observations for this scale ability.
-8. Time **Rebuild catalog and evidence indexes** until its status dialog appears.
-   During that rebuild, try typing a short sentence in a test note and switching
-   tabs. Record noticeable input freezes or delays. Verify the same evidence after
-   the rebuild, then remove only your temporary typed sentence if desired.
-9. When both sizes are finished, set **Learning folder** back to `Learning`, click
-   **Save**, and toggle the plugin off/on. Confirm the renamed statistics fixture
-   session is again discoverable and its evidence is unchanged.
-
-Review the numbers against [the enforced limits](PHASE1_FOUNDATION.md#replay-indexes-and-bounds).
-That table is the source of current values: 32 KiB events, 128 KiB snapshots,
-1 MiB/256-event segments, 2 MiB fixtures/derived shards, a 50-observation default
-window and 16 memory projection entries, among the other listed bounds.
-
-Record each limit decision as **keep**, **needs adjustment**, or **not yet reviewed**,
-with the measured reason. Also record what startup/inspection/rebuild delay and
-memory growth you find acceptable on this PC; no numeric latency/memory threshold
-has already been agreed. A benchmark exit code of zero proves its assertions,
-not that the Windows limits/performance have been accepted. Do not edit the
-constants ad hoc to make a test pass; report needed changes for a checked Phase 1 fix.
-
-## 11. Run the deliberate conflict/rejection checks last
-
-These checks intentionally leave diagnostics in the test vault. Perform them
-after the positive checks and measurements, so they do not contaminate that baseline.
-
-### Copied catalog ID
-
-1. In Windows File Explorer, open `$testVault\Learning\Competencies` and copy
-   `Statistics competency acceptance.md` to a new unused filename in that folder.
-   Keep the copied `tutor.id` intact. Do not overwrite an existing note.
-2. In Obsidian, run **Rebuild catalog and evidence indexes**. Expect a
-   `catalog_id_conflict` diagnostic mentioning the two paths. Inspecting either
-   note by the copied identity should fail rather than choose a winner.
-3. Confirm both files still contain your authored body/properties. Remove only
-   the deliberately created copy, rebuild, and confirm the original resolves again.
-
-### Conflicting event and unknown schema version
-
-The following creates two copies of the statistics fixture, leaving its original
-unchanged. Use the snippets as written so timestamps/snapshot hashes are preserved
-and the files are UTF-8 without a byte-order mark in both PowerShell 5.1 and 7:
+No dependency reinstall, plugin redeployment or provider smoke test is needed
+for this tooling update. Keep `$testVault` set to the marked disposable vault
+from step 3. Avoid imports/edits while this command takes its read-only snapshot:
 
 ```powershell
-$fixtureText = Get-Content -LiteralPath (Join-Path $testVault 'Learning\Fixtures\statistics.json') -Raw
-$conflictPath = Join-Path $testVault 'Learning\Fixtures\statistics-conflict-check.json'
-$unknownPath = Join-Path $testVault 'Learning\Fixtures\statistics-unknown-schema-check.json'
-if ((Test-Path -LiteralPath $conflictPath) -or (Test-Path -LiteralPath $unknownPath)) { throw 'Test copies already exist; use new names instead of overwriting them' }
-if (-not $fixtureText.Contains('"confidence":"low"')) { throw 'Unexpected original fixture confidence; leave it intact' }
-if (-not $fixtureText.Contains('"kind":"evidence.fixture","schemaVersion":1')) { throw 'Unexpected fixture format; leave it intact' }
-$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
-[System.IO.File]::WriteAllText($conflictPath, $fixtureText.Replace('"confidence":"low"', '"confidence":"high"'), $utf8NoBom)
-[System.IO.File]::WriteAllText($unknownPath, $fixtureText.Replace('"kind":"evidence.fixture","schemaVersion":1', '"kind":"evidence.fixture","schemaVersion":2'), $utf8NoBom)
+npm.cmd run acceptance:test-vault -- $testVault | Tee-Object -Variable acceptanceOutput
+$acceptanceOutput | Set-Clipboard
 ```
 
-1. Import `Learning/Fixtures/statistics-conflict-check.json` through the fixture
-   dialog. Expect no new accepted event and the original event ID in `conflicts`.
-2. Inspect the statistics synthetic session: its observation should now have
-   `status: conflict`, not be treated as effective. The original event/snapshot
-   and a retained conflict file under `Learning/Records/Conflicts/` should remain.
-3. Import `Learning/Fixtures/statistics-unknown-schema-check.json`. Expect an
-   invalid-schema notice, no new accepted evidence, and a retained rejected import
-   under `Learning/Records/Imports/rejected-<hash>.json`.
-4. Run the storage-diagnostics command and record the deliberate errors. Deleting
-   the two input copies does not resolve the retained event conflict; keep the
-   archive for audit rather than deleting authoritative records to clear the result.
+The helper performs all comparisons and prints a JSON report. It:
 
-Core tests separately cover interrupted/torn writes, oversize records, missing
-segments and writer conflicts. This guide does not deliberately kill Obsidian
-during a write or certify Windows locks/real multi-device sync. Those checks
-remain unverified unless separately reproduced and documented in the disposable vault.
+- Audits the existing statistics/language fixture evidence and rebuilt cache
+  without changing anything under `Learning`.
+- Creates a fresh `FoundationAcceptance/<run-id>` folder inside the marked vault.
+  There it checks duplicate import, reverse-order export/reimport, a fresh ledger
+  after cache deletion, authored-content preservation, copied catalog identities,
+  conflicting event retention/ineligibility and unknown-schema rejection.
+- Leaves deliberate conflict copies/raw rejected data in that separate folder,
+  so the ordinary `Learning` baseline stays usable. Repeated runs use new folders.
+- Includes the existing Node benchmark report if available and consistent with
+  the platform/vault; it does not rerun the benchmark or label it an app measurement.
+- Records skipped desktop checks, provisional limits and unverified provider
+  terms/authentication lifecycle/isolation explicitly. It calls no provider.
 
-## 12. Return the results
+`passed: true` covers the automated checks only. A failure exits nonzero and
+appears in the report; preserve the data and paste the output so it can be fixed.
+These filesystem/core checks do not claim that a real Obsidian conflict dialog,
+Windows write lock/crash, multi-device sync or app responsiveness was exercised.
 
-Fill in the following report, then paste it and the Windows benchmark JSON into
-this chat. Omit credential values and personal paths from copied errors. I can
-then reconcile `docs/HANDOFF.md`/`docs/TESTING.md` and address foundation failures.
-`PASS` means observed on Windows; use `FAIL` or `NOT RUN` otherwise.
+## 12. Paste the generated output
 
-```text
-Windows Phase 1 acceptance
-Date/time and timezone:
-Windows version / total RAM:
-Obsidian version:
-Node / npm versions:
-git log -1 --oneline:
-Marked disposable vault only: YES / NO
+The command in step 11 already copied its output to your clipboard. Paste it in
+chat. There is no hand-filled report or per-limit worksheet. A uniquely named
+copy is also saved as `work\phase1-acceptance-<run-id>.json` in the checkout;
+earlier reports are preserved.
 
-Build and 34 core/mock/tooling tests:
-Plugin appears/enables; no new console errors:
-Example initialization repeats without changing notes:
-Related-definition links open correctly:
-Authored paragraph/unrelated YAML/comment preserved:
-Active unsaved buffer observed: PASS / FAIL / NOT OBSERVED (autosaved)
-New session has stable ID and expected target:
-Statistics/language imports and duplicate checks:
-Renamed catalog/session IDs and evidence preserved:
-Disable/re-enable; no duplicate reactions or leftover dialogs:
-Unload with an open dialog: PASS / FAIL / NOT EXERCISED
-Restart preserves evidence:
-Cache removal/rebuild preserves evidence:
-Export/reimport produces duplicates only:
-Copied catalog ID reported, both notes retained:
-Conflicting event retained and ineligible:
-Unknown schema rejected and retained:
-
-Node benchmark: PASS / FAIL; report observedAt/platform:
-Obsidian measurements (one row for each 10k and 100k history):
-events | disabled/enabled memory (value + displayed unit) | enable-to-ready seconds
-       | first/repeat app-launch seconds | inspection seconds x3
-       | rebuild seconds | editor delay/freeze observations
-
-Limit review: limit/value | KEEP / NEEDS ADJUSTMENT / NOT REVIEWED | reason
-Acceptable startup/inspection/rebuild delays and memory on this PC:
-Unexpected behavior/errors:
-
-Owned-frontmatter Windows write path: NOT EXERCISED by this UI checklist
-Windows write-lock/crash and real sync behavior: UNVERIFIED unless tested separately
-Provider terms / authentication lifecycle / isolation: UNVERIFIED
-Windows GPT smoke test: previously passed; not rerun
-```
-
-Successful desktop checks do not authorize Phase 2, live provider integration or
-a merge. Leave failed/unrun items open instead of substituting a cloud/mock pass.
+Steps 1–9 are recorded as **owner-reported pass**, with the modal/shortcut feedback
+and the unexercised write/unsaved-buffer paths kept distinct. Skipped work is not
+converted into passing evidence. Provider terms, shared authentication lifecycle,
+production isolation and real subscription-failure behavior remain unverified.
+The Windows GPT smoke test previously passed and must not be rerun for this work.
+No Phase 2, live integration or merge is authorized by these acceptance results.

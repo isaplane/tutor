@@ -3,7 +3,7 @@
 A TypeScript desktop plugin foundation for interactive Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: bounded Phase 1 implemented and cloud-checked; Windows acceptance pending.**
+**Status: bounded Phase 1 implemented; owner reports Windows steps 1–9 passed.**
 The desktop plugin stores catalog/session notes and auditable evidence. Working
 tutoring/providers and all Phase 2 work remain deferred. Windows is the initial
 target; Linux desktop is deferred.
@@ -33,6 +33,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run check
 npm run fixtures:test-vault
 npm run deploy:test-vault
+npm run acceptance:test-vault
 ```
 
 Use Node 24. Helpers default to the existing marked `/workspace/tutor-dev-vault-phase0`;
@@ -40,7 +41,9 @@ pass an explicit marked path on Windows. They preserve existing notes and do not
 enable the plugin automatically. [The runtime contract](docs/PHASE1_FOUNDATION.md)
 documents provisional bounds and cloud scale results;
 [the Windows checklist](docs/PHASE1_WINDOWS_ACCEPTANCE.md) covers actual desktop
-loading, restart, preservation and measurements. No primary vault is used.
+loading, restart, preservation and automated reporting. Manual app performance/
+limit review was waived; these remain unverified and limits provisional. The new
+acceptance helper needs a Windows run. No primary vault is used.
 
 ## Phase 0 deliverables
 

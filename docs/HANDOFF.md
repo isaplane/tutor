@@ -3,9 +3,12 @@
 ## Scope and authorization
 
 The owner approved A–H and explicitly authorized the bounded Phase 1 foundation.
-Implementation is complete for the cloud core/build milestone; actual Windows
-Obsidian runtime, sync and performance acceptance remain pending. No Phase 2,
-live provider integration, grading/mastery policy, planner, FSRS, dashboard, Voice
+Implementation is complete for the cloud core/build milestone. The owner reports
+Windows steps 1–9 passed; the new automated acceptance helper needs a Windows run.
+Manual app performance/limit review was waived, with evidence unverified and
+limits provisional. Actual Windows sync/locks and unsaved/owned-write paths
+remain unverified. No Phase 2, live provider integration, grading/mastery policy,
+planner, FSRS, dashboard, Voice
 UI or merge is authorized. Windows is the initial target; Linux desktop is deferred.
 
 Use the existing `/workspace/tutor` checkout and branch `phase1/foundation`.
@@ -76,16 +79,44 @@ outside `work/tests`. It now uses native basename/join operations. Two added
 regressions exercise Windows/POSIX separators and filenames with spaces.
 `npm run check` passed on Linux Node v24.19.0: lint, strict typecheck, **34 tests,
 zero failures/skips**, and build. Windows separators were simulated with
-`node:path.win32`; the corrected runner still needs the owner's actual Windows
-rerun. No vault, deployment, benchmark or live-provider commands were run for
-this fix. Dependency versions are unchanged.
+`node:path.win32`; the corrected runner needed the owner's actual Windows
+rerun at that point (subsequently reported passed below). No vault, deployment,
+benchmark or live-provider commands were run for this fix. Dependency versions
+are unchanged.
+
+Later October 17, 2026 (America/New_York): the owner reported Windows steps 1–9
+without issues, and supplied session `96dd33d7-1c92-4392-b62d-abe7d6c5a738`
+targeting `7fb25605-28fc-41ca-80cc-b1f145bfb8c6`. Feedback: modal text cannot be
+copied; no manual ID/count/status/folder comparisons; use terminal commands,
+Source mode copying and concrete Obsidian actions. The settings shortcut failed
+through the modal, so open-dialog unload remains unexercised. The owner stopped
+the tedious manual step 10 after a `331 MB` reading at 10k events, and authorized
+automating or skipping steps 10–12. This is one observation without a known
+baseline/metric definition or timings; manual app performance/numeric limit
+review is waived, not passed. Do not request that routine again.
+
+The new `npm run acceptance:test-vault -- VAULT` audits the original fixtures and
+cache read-only, runs duplicate/export/cache/authored-preservation/copied-ID/
+event-conflict/unknown-schema checks in a fresh `FoundationAcceptance/<run-id>`,
+and saves a unique JSON report with existing Node benchmark results and explicit
+skipped/unverified gates. Source-YAML, authored-marker, cache and export-queue
+modes replace manual comparisons. No runtime plugin/provider behavior changed.
+Cloud `npm run check`: **38 tests, zero failures/skips**, lint, strict typecheck
+and build passed. Native filesystem CLI modes and two complete repeat runs
+passed in separately allocated roots inside the marked vault. SHA-256/path
+comparisons proved the original `Learning` and audited fixture trees unchanged;
+the unmarked checkout was refused. Windows execution of the new helper and its
+PowerShell clipboard loops is not yet observed. No desktop run, deployment,
+benchmark regeneration or live GPT request occurred for this update.
 
 ## Remaining acceptance and limits
 
 Follow [PHASE1_WINDOWS_ACCEPTANCE.md](PHASE1_WINDOWS_ACCEPTANCE.md) in the marked
-Windows vault. Actual enable/disable/restart, editor integration, link navigation,
-Windows locks/sync behavior, Obsidian memory/startup/retrieval measurements and
-limit review are **unverified**. Mock lifecycle cleanup is not desktop evidence.
+Windows vault. Positive steps 1–9 are owner-reported pass; do not require a rerun.
+The remaining helper Windows run is pending. Windows locks/sync, unsaved buffers,
+owned-frontmatter write integration and open-dialog unload are **unverified**.
+Manual app memory/startup/retrieval and numeric review are **waived/deferred**,
+with provisional limits retained. Mock lifecycle cleanup is not desktop evidence.
 Cloud full replay consumed substantially more memory than a target query; the
 single scale process reached about 1.21 GiB cumulative peak RSS including full
 projections, fixture generation and a second index. There is no promised Windows
@@ -103,10 +134,12 @@ cloud home restriction was not repaired or bypassed. See [PROVIDERS.md](PROVIDER
 ## Next concrete action
 
 Update the Windows checkout from `origin/phase1/foundation` without discarding
-local changes, then rerun `npm.cmd run check` in step 4 of the
-[expanded Windows guide](PHASE1_WINDOWS_ACCEPTANCE.md). Expect 34 passing tests
-and a successful build before deployment. Continue the documented Windows
-acceptance and measurements, record actual results and review provisional limits
-before declaring Phase 1 accepted. Address any foundation failures on this branch.
+local changes. Keep `$testVault` set to the marked disposable vault and run
+`npm.cmd run acceptance:test-vault -- $testVault | Tee-Object -Variable acceptanceOutput`,
+then `$acceptanceOutput | Set-Clipboard` and paste the generated output. No
+reinstallation, redeployment, manual performance routine, steps 1–9 rerun or GPT
+probe is requested. If the old step 10 changed the plugin root, restore `Learning`
+through the gear/settings, Save, then disable/re-enable. Reconcile the actual
+helper report and address bounded foundation failures on this branch.
 Do not advance to Phase 2, instantiate a live provider or merge the review
 snapshots/main without a new user instruction.

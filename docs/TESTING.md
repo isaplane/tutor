@@ -27,7 +27,33 @@ Windows/POSIX path separators and filenames with spaces. The runner now uses
 native path operations to locate compiled tests under `work/tests`, replacing a
 forward-slash-only substitution that failed in the user's Windows step 4.
 Windows path behavior is simulated through `node:path.win32`; an actual Windows
-rerun of the corrected runner remains pending. No live provider test was run.
+rerun was pending at that fix; the owner subsequently reported steps 1–9 passed.
+No live provider test was run.
+
+Later on October 17, 2026 (America/New_York), the owner reported Windows steps
+1–9 without issues, supplying a new session/target pair and one `331 MB` reading
+for the 10,000-event Obsidian root. Treat these as owner observations; no complete
+measurement series, baseline or full app-performance pass was supplied. The
+owner authorized automating or skipping the remaining work. Manual Task Manager/
+stopwatch/per-limit worksheets are waived; app performance and numeric review
+stay unverified/provisional.
+
+`npm run acceptance:test-vault -- VAULT` now checks the existing fixture evidence
+and cache without writing under `Learning`, exercises conflicts/rejections in a
+fresh isolated root, and produces a unique JSON report with explicit skipped/
+unverified gates. Targeted modes check copied session Source YAML, authored
+markers, cache presence and actual export paths. See the revised
+[Windows commands](PHASE1_WINDOWS_ACCEPTANCE.md#11-replace-the-remaining-checks-with-one-terminal-command).
+
+Current cloud verification: lint, strict typecheck, **38 tests with zero failures/
+skips**, and build passed. Four acceptance-tool tests cover read-only behavior,
+actual conflict/rejection assertions, automatic ID/status/snapshot matching,
+copied-session validation, renamed authored notes and snapshot-only export parts.
+CLI source/audit/cache/export modes and two complete runs passed against new
+fixtures inside the marked vault. File-path/SHA-256 comparisons confirmed every
+existing `Learning` file and every audited fixture file stayed unchanged; the
+unmarked checkout was refused. New helpers have not run on Windows here. The
+existing scale report was included, without rerunning the benchmark or GPT.
 
 The marker-guarded fixture/deployment helpers passed and repeated initialization
 preserved existing fixture data. Cloud 10k/100k fixture results are in
@@ -36,8 +62,10 @@ and provisional limits in [PHASE1_FOUNDATION.md](PHASE1_FOUNDATION.md). A
 concentrated 10k target additionally verifies bounded recent-window retrieval.
 No Linux desktop acceptance is implied by Node core measurements.
 
-Actual Windows load/unload/restart, editor behavior, sync/locks and Obsidian
-memory/startup/retrieval remain **pending**. Use
+Windows load/unload/restart and positive UI/storage flow are now **owner-reported
+pass**. Actual unsaved/owned-write paths, open-dialog unload and sync/locks remain
+unverified. Obsidian memory/startup/retrieval and numeric limit review are
+**waived/deferred**, rather than passing. Use
 [PHASE1_WINDOWS_ACCEPTANCE.md](PHASE1_WINDOWS_ACCEPTANCE.md). No Windows GPT
 smoke-test rerun is required; no live provider ran during implementation.
 

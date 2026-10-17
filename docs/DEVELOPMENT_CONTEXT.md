@@ -26,6 +26,16 @@ for the selected task. An entire old transcript is usually unnecessary.
 
 ## During a chat
 
+Owner acceptance-testing preference (October 17, 2026, America/New_York): use
+copy/paste terminal commands and concrete Obsidian actions. Automate ID, count,
+status, folder and report comparisons; do not ask the owner to transcribe modal
+contents or use Task Manager/stopwatch routines. If source data is needed, give
+explicit Source mode/select-all/copy instructions and a clipboard-to-terminal
+check. The owner reported Windows Phase 1 steps 1–9 without issues, then
+authorized automating or skipping steps 10–12. Preserve skipped checks as
+unverified; skipping manual performance review does not accept numeric limits
+or authorize Phase 2, live integration or merging.
+
 Start with one bounded objective, such as a phase, feature or bug. Inspect actual
 Git/file state. Track assumptions and pending decisions. Record an important user
 correction in its owning document immediately, and keep the handoff aligned.
@@ -85,6 +95,8 @@ the tutor's instructions or be sent with every lesson.
 The owner approved A–H and requested the bounded foundation handoff. Use branch
 `phase1/foundation`, not the review snapshots or an assumed current main. Read the
 current handoff for acceptance, validation and unresolved provider gates. The
-bounded Phase 1 implementation now exists. The next concrete task is Windows
-runtime/scale acceptance and limit review; no merge, live integration or Phase 2
+bounded Phase 1 implementation now exists. The owner reports Windows steps 1–9
+passed and waived the tedious manual performance/limit routine. Run the new
+automated acceptance helper on Windows and retain its report. Waived measurements
+stay unverified and limits provisional; no merge, live integration or Phase 2
 authorization is implied.

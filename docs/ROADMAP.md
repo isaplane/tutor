@@ -13,7 +13,10 @@ covers current subscription suitability, production isolation, shared login and
 architecture/data ownership. Windows is the initial desktop target; Linux is
 deferred. The owner approved checklist A–H and requested the Phase 1 implementation handoff.
 The bounded foundation below is implemented and cloud-checked on
-`phase1/foundation`. Windows runtime/scale acceptance remains pending. Provider
+`phase1/foundation`. The owner reports Windows steps 1–9 passed; the new automated
+acceptance helper still needs a Windows run. Manual application performance and
+numeric limit review were waived on October 17, 2026 (America/New_York), and
+remain unverified/provisional rather than passing. Provider
 review gates remain tracked separately, with no live adapter in Phase 1.
 
 ## Phase 1 scope
@@ -62,8 +65,9 @@ dashboard or Voice import UI in this phase.
 - Statistics and language fixtures use the same schemas and storage machinery.
 - Bounded segment rollover, oversized-record handling and changed-record replay
   preserve all evidence. Scale fixtures verify ordinary targeted reads do not scan
-  the full history; record Windows memory/startup/retrieval measurements and review
-  the resulting limits. Full replay and incremental results must agree.
+  the full history. Full replay and incremental results must agree. The owner
+  waived the manual Windows memory/startup/retrieval routine and per-limit review;
+  retain these as deferred evidence and the numeric limits as provisional.
 
 Cloud automation verifies storage/core/build behavior. A real Obsidian desktop
 session verifies loading, editor integration and restart behavior; do not mark
@@ -76,22 +80,24 @@ and [handoff](HANDOFF.md) for exact checks and limits.
 
 | Acceptance | Evidence/status |
 | --- | --- |
-| Typecheck, lint, tests, build | Cloud passed; 32 application + 2 runner path cases, no failures/skips; corrected Windows runner rerun pending |
-| Plugin load/unload and listeners | Mock teardown passed; actual Windows pending |
-| Stable catalog/session IDs, renames and copied IDs | Core/mock passed; Windows pending |
-| Restart and cache deletion/rebuild | Core passed; actual Obsidian restart pending |
+| Typecheck, lint, tests, build | Cloud passed; 38 tests, no failures/skips; owner reports corrected Windows check passed |
+| Plugin load/unload and listeners | Mock teardown passed; owner reports Windows positive UI steps passed; internal listener counts/open-dialog unload unverified |
+| Stable catalog/session IDs, renames and copied IDs | Core passed; owner reports Windows creation/renames passed; new automated conflict helper Windows run pending |
+| Restart and cache deletion/rebuild | Core passed; owner reports Windows step 8 passed |
 | Same-ID imports and retained conflicts | Core passed, including event/snapshot/submission conflicts |
 | Deterministic corrections/invalidation | Core passed across import order and segments; no mastery policy |
 | Interrupted writes | Six injected failure stages recover; Windows lock/crash behavior unverified |
 | Unknown versions and unresolved references | Rejected/retained or ineligible with diagnostics; core passed |
-| Authored body/unrelated YAML/unsaved text | Byte-preservation and mock editor checks passed; desktop pending |
+| Authored body/unrelated YAML/unsaved text | Core passed; owner reports positive preservation check passed; unsaved/owned-write Windows paths unverified |
 | Statistics/language shared machinery | Passed with the same version-1 schemas/repository |
 | Segment rollover, oversize and changed/missing records | Core passed without truncation or automatic conflict winners |
-| Targeted/full replay, 10k/100k scale | Cloud passed; Windows measurements and numeric limit review pending |
+| Targeted/full replay, 10k/100k scale | Cloud passed; owner reports Windows Node benchmark passed; app timings/memory/limit review waived and unverified |
 | Primary vault use | None; helpers/runtime require the marked disposable vault |
 
-The phase is not declared fully accepted while its Windows checks are pending.
-The next task is Windows foundation acceptance, not Phase 2 or another live probe.
+Run the new automated acceptance helper on Windows and retain its actual report.
+Do not request the waived manual performance routine again. Automated core checks
+do not establish actual app performance, sync/lock behavior or a completed limit
+review. No Phase 2, merge or new live probe is authorized.
 
 ## Subsequent phases
 

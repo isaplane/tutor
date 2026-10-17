@@ -9,7 +9,9 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   local-provider success cannot satisfy primary subscription feasibility.
 - The owner approved Phase 0 checklist A–H and requested a handoff for Phase 1
   implementation. The bounded Phase 1 foundation in `docs/ROADMAP.md` is now
-  implemented for cloud core/build checks; Windows runtime/scale acceptance remains pending. Phases 2
+  implemented for cloud core/build checks. The owner reports Windows steps 1–9
+  passed; remaining automated acceptance needs a Windows run. Manual app
+  performance/limit review was waived and remains unverified/provisional. Phases 2
   and later, live provider integration and merging remain outside authorization.
   Routine choices within Phase 1 do not need repeated confirmation.
 - Keep proposed architecture choices distinct from approved user requirements.

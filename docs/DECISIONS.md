@@ -39,7 +39,9 @@ requirements or authorize a later phase.
   1 MiB/256-event segments, 2 MiB/128-event/16-snapshot fixtures, 256 KiB catalog
   notes, 2 MiB derived shards, 50-observation recent windows (max 256 plus semantic
   dependencies) and 16 memory projection entries. Cloud correctness and 10k/100k
-  scale are checked; Windows measurements must review the limits before acceptance.
+  scale are checked. On October 17, 2026 (America/New_York), the owner waived
+  manual Windows performance/limit review after reporting steps 1–9 passed.
+  Limits remain provisional; the waived measurements are unverified, not passed.
 - **ADR-014:** Technical effective-evidence replay only, with explicit conflicts,
   corrections, invalidation and revision checkpoints. Ordinary queries select a
   recent target window/dependencies; full replay/startup validate authoritative
