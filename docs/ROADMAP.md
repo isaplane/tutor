@@ -1,4 +1,4 @@
-# Development roadmap and bounded Phase 1 plan
+# Development roadmap and bounded phase plans
 
 Phase 0 research/design artifacts are prepared. Architecture approval, real
 inference and desktop runtime validation remain distinct milestones.
@@ -102,13 +102,15 @@ The supplied Windows report completes the requested automated checks; no further
 owner tests or benchmark/GPT reruns are requested. Do not request the waived
 manual performance routine again. Automated core checks
 do not establish actual app performance, sync/lock behavior or a completed limit
-review. No Phase 2, merge or new live probe is authorized.
+review. Phase 2 mock lessons were subsequently authorized; merging and new live probes remain outside scope.
 
 ## Subsequent phases
 
 The [bounded Phase 2 plan and next-chat prompt](PHASE2_PLAN.md) expand the lesson
-milestone below. Planning is complete; implementation has not started and awaits
-the owner's next-chat authorization. Phase 1 evidence/deferrals remain unchanged.
+milestone below. The owner authorized this scope on October 17, 2026. Plugin 0.2.0 implements
+its bounded core and Obsidian commands; actual Phase 2 Windows interaction is pending.
+See [the contract](PHASE2_LESSONS.md), [generated cloud report](phase2-cloud-acceptance.json)
+and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferrals remain unchanged.
 
 | Phase | Outcome | Dependencies |
 | --- | --- | --- |

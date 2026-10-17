@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase2.acceptance",
+  "observedAt": "2026-10-17T20:59:13.248Z",
+  "platform": "linux",
+  "node": "v24.19.0",
+  "mode": "--all",
+  "checks": [
+    {
+      "name": "Statistics/language lesson flow and cancellation recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing root file paths and SHA-256 preservation",
+      "status": "PASS",
+      "files": 0
+    }
+  ],
+  "evidence": "Node filesystem/core mock checks; real Obsidian interaction is separately owner-observed",
+  "limits": "provisional; Windows performance review waived",
+  "unverified": [
+    "provider terms",
+    "authentication lifecycle",
+    "production isolation",
+    "subscription failure behavior",
+    "Windows sync/locks"
+  ],
+  "previouslyPassed": [
+    "Phase 1 Windows bounded acceptance",
+    "GPT Windows live smoke test"
+  ],
+  "rerun": false,
+  "runRoot": "MockLessonAcceptance/8db56dc4-9ac2-4c49-8735-780075f648ff",
+  "result": {
+    "checks": [
+      "statistics: exact snapshot, edits without submission, duplicate clicks, pause/restart/resume/completion and authored preservation",
+      "language: exact snapshot, edits without submission, duplicate clicks, pause/restart/resume/completion and authored preservation",
+      "Cancelled draft is incomplete and recoverable; restart reuses the original submission",
+      "Existing version-1 foundation notes, snapshot, event, provenance and effective status are unchanged"
+    ],
+    "sessions": [
+      {
+        "pack": "statistics",
+        "sessionId": "c00e4ae0-b9be-4b0b-8ff8-56b77bf32860",
+        "submissionId": "71f6657c-f92d-4452-9466-8ae86d1f1fd7",
+        "snapshotId": "50ffd442-c532-4f9a-b721-87e11f29e286",
+        "status": "completed",
+        "turnStatus": "inserted",
+        "submissions": 1,
+        "tutorTurns": 1,
+        "path": "MockLessonAcceptance/8db56dc4-9ac2-4c49-8735-780075f648ff/Sessions/c00e4ae0-b9be-4b0b-8ff8-56b77bf32860.md"
+      },
+      {
+        "pack": "language",
+        "sessionId": "7b317dcf-0f29-41d1-b2d4-a625fe8e1c90",
+        "submissionId": "154c3cab-5cdf-4249-8280-fb0f3ad0e5e6",
+        "snapshotId": "cd573295-434a-46e9-9d9d-c10c968f8aa4",
+        "status": "completed",
+        "turnStatus": "inserted",
+        "submissions": 1,
+        "tutorTurns": 1,
+        "path": "MockLessonAcceptance/8db56dc4-9ac2-4c49-8735-780075f648ff/Sessions/7b317dcf-0f29-41d1-b2d4-a625fe8e1c90.md"
+      }
+    ],
+    "folders": [
+      "Competencies",
+      "Concepts",
+      "Domains",
+      "Goals",
+      "Records",
+      "Sessions"
+    ],
+    "files": 131,
+    "foundationPreservation": {
+      "files": 21,
+      "eventId": "02141ef1-8c36-4d1b-85ce-c8e617dce18e",
+      "snapshotId": "c5b5a4fb-2b40-4a2e-84eb-3ec4ab6b6ace",
+      "status": "effective"
+    }
+  },
+  "passed": true
+}

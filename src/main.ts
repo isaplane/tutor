@@ -10,6 +10,11 @@ import { ObsidianNoteIO, ObsidianRecordIO } from './obsidian/adapters';
 import { requireDisposable } from './obsidian/disposable';
 import { EvidenceLedger } from './storage/ledger';
 import { safeFixturePath, safeRoot } from './storage/io';
+import { entityFromNote } from './core/catalog';
+import { LessonService } from './core/lessons';
+import { LessonStore } from './storage/lessons';
+import { MockProvider } from './providers/mock';
+import { MarkdownView } from 'obsidian';
 
 const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema });
 type Settings = z.infer<typeof settingsSchema>;
@@ -38,6 +43,10 @@ export default class FoundationPlugin extends Plugin {
   readonly catalog = new CatalogIndex();
   ledger!: EvidenceLedger;
   notes!: CatalogRepository;
+  lessons!: LessonService;
+  private draftNotice: Notice | undefined;
+  private lessonSubmissions = new Set<string>();
+  private lessonTasks = new Set<Promise<unknown>>();
   private running = true;
   private tasks: Promise<unknown> = Promise.resolve();
   private ready = false;
@@ -64,6 +73,12 @@ export default class FoundationPlugin extends Plugin {
       if (!this.running) return;
       await this.ledger.initialize();
       if (!this.running) return;
+      this.lessons = new LessonService(new LessonStore(io, this.settings.learningRoot), this.ledger, this.notes,
+        new MockProvider({ delayMs: 600 }), text => {
+          if (!this.running) return;
+          if (!this.draftNotice) this.draftNotice = new Notice(text, 0);
+          else this.draftNotice.setMessage(text);
+        });
       await this.saveData(this.settings);
       this.ready = true;
       this.registerEvent(this.app.vault.on('create', file => this.changed(file, false)));
@@ -76,7 +91,13 @@ export default class FoundationPlugin extends Plugin {
         });
       }));
       this.registerEvent(this.app.workspace.on('editor-change', (_editor, view) => {
-        if (this.running && view.editor && view.file?.path.startsWith(`${this.settings.learningRoot}/`)) this.catalog.update(view.file.path, view.editor.getValue());
+        if (this.running && view.editor && view.file?.path.startsWith(`${this.settings.learningRoot}/`)) {
+          const text = view.editor.getValue(); this.catalog.update(view.file.path, text);
+          try {
+            const entity = entityFromNote(text);
+            if (entity?.kind === 'session') this.lessonTask(async () => this.lessons.audit(entity.id, text));
+          } catch { /* Invalid markers/YAML remain untouched; submission reports the error. */ }
+        }
       }));
       this.addSettingTab(new FoundationSettings(this.app, this));
       this.command('initialize-examples', 'Initialize generic, statistics and language examples', () => this.initializeExamples());
@@ -92,6 +113,45 @@ export default class FoundationPlugin extends Plugin {
       });
       this.command('export-fixture', 'Export validated evidence for the active session', () => this.exportActive());
       this.command('storage-status', 'Inspect storage conflicts and unresolved records', async () => this.reportDiagnostics());
+      this.command('start-mock-statistics', 'Start a statistics mock lesson', () => this.startLesson('statistics'));
+      this.command('start-mock-language', 'Start a language mock lesson', () => this.startLesson('language'));
+      // Capture the editor synchronously at invocation, before any queue or disk operation.
+      for (const [id, name, fresh] of [
+        ['submit-mock-answer', 'Submit mock lesson answer', false],
+        ['new-mock-attempt', 'Submit as new mock attempt', true],
+      ] as const) this.addCommand({ id, name, callback: () => {
+        const view = this.app.workspace.getActiveViewOfType(MarkdownView), source = view?.editor.getValue();
+        try {
+          const entity = source === undefined ? undefined : entityFromNote(source);
+          if (entity?.kind !== 'session' || !view?.file || this.catalog.path(entity.id) !== view.file.path)
+            throw new Error('Open the unique mock lesson in an editable Markdown view');
+          if (this.lessonSubmissions.has(entity.id)) return;
+          this.lessonSubmissions.add(entity.id);
+          this.lessonTask(async () => {
+            try { await this.lessons.submit(entity.id, source, fresh); }
+            finally { this.lessonSubmissions.delete(entity.id); }
+          });
+        } catch (error) { new Notice(String(error)); }
+      } });
+      for (const [id, name, action] of [
+        ['cancel-mock-turn', 'Cancel mock continuation', (id: string) => { this.lessons.cancel(id); return Promise.resolve(); }],
+        ['pause-mock-lesson', 'Pause mock lesson', (id: string) => this.lessons.lifecycle(id, 'paused')],
+        ['resume-mock-lesson', 'Resume mock lesson', (id: string) => this.lessons.resume(id)],
+        ['complete-mock-lesson', 'Complete mock lesson', (id: string) => this.lessons.lifecycle(id, 'completed')],
+      ] as const) this.addCommand({ id, name, callback: () => {
+        try {
+          const entity = this.activeEntity();
+          if (entity.kind !== 'session') throw new Error('Open a mock lesson first');
+          this.lessonTask(() => action(entity.id));
+        } catch (error) { new Notice(String(error)); }
+      } });
+      this.command('open-recent-mock-lesson', 'Open most recent mock lesson (without submitting)', async () => {
+        const sessions = this.catalog.entities().filter(e => e.kind === 'session').sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+        for (const session of sessions.slice(0, 50)) if (await this.lessons.store.load(session.id)) {
+          const path = await this.lessons.reopen(session.id); await this.openPath(path); return;
+        }
+        throw new Error('No mock lesson among the 50 most recent sessions; open its note directly');
+      });
       if (this.ledger.diagnostics().length || this.catalog.diagnostics().length) this.reportDiagnostics();
     } catch (error) {
       if (this.running) new Notice(`Adaptive Learning Foundation: ${error instanceof Error ? error.message : String(error)}`, 10000);
@@ -99,6 +159,7 @@ export default class FoundationPlugin extends Plugin {
   }
   onunload(): void {
     this.running = false; this.ready = false;
+    this.lessons?.stop(); this.draftNotice?.hide(); this.draftNotice = undefined;
     for (const modal of this.modals) modal.close(); this.modals.clear();
     this.changedFiles.clear(); this.refreshQueued = false;
   }
@@ -106,6 +167,27 @@ export default class FoundationPlugin extends Plugin {
     let current: Promise<unknown>;
     do { current = this.tasks; await current; } while (current !== this.tasks);
     if (this.ledger) await this.ledger.settled();
+    await Promise.allSettled([...this.lessonTasks]);
+    if (this.lessons) await this.lessons.settled();
+  }
+  private lessonTask(operation: () => Promise<void>): void {
+    const task = (async () => {
+      if (!this.running || !this.ready) return;
+      await requireDisposable(this.ledger.io);
+      if (this.running) await operation();
+    })().catch(error => {
+      if (this.running) new Notice(`Mock lesson: ${error instanceof Error ? error.message : String(error)}`, 10000);
+    });
+    this.lessonTasks.add(task); void task.finally(() => this.lessonTasks.delete(task));
+  }
+  private async openPath(path: string): Promise<void> {
+    const file = this.app.vault.getAbstractFileByPath(path);
+    if (this.running && file instanceof TFile) await this.app.workspace.getLeaf(false).openFile(file);
+  }
+  private async startLesson(pack: 'statistics' | 'language'): Promise<void> {
+    await this.initializeExamples();
+    const session = { ...exampleSession(pack), name: `${pack} mock lesson`, mode: 'guided' as const };
+    await this.openPath(await this.lessons.start(session, pack));
   }
   private enqueue(operation: () => Promise<void>): void {
     this.tasks = this.tasks.then(async () => {
@@ -229,6 +311,6 @@ class FoundationSettings extends PluginSettingTab {
       .addButton(button => button.setButtonText('Save').onClick(() => {
         void this.plugin.changeRoot(value).catch(error => new Notice(error instanceof Error ? error.message : String(error)));
       }));
-    this.containerEl.createEl('p', { text: 'Phase 1 stores definitions and evidence. Provider integration is unavailable.' });
+    this.containerEl.createEl('p', { text: 'Phase 2 offers local scripted mock lessons. Submit explicitly; no grading, mastery or live provider.' });
   }
 }

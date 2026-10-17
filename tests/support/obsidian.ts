@@ -63,6 +63,8 @@ export class VaultStub extends EventsStub {
 export class WorkspaceStub extends EventsStub {
   active: TFile | undefined;
   view: MarkdownView | undefined;
+  leaves: { view: MarkdownView }[] = [];
+  getLeavesOfType(): { view: MarkdownView }[] { return this.leaves; }
   getActiveFile(): TFile | undefined { return this.active; }
   getActiveViewOfType(): MarkdownView | undefined { return this.view; }
   getLeaf() { return { openFile: async (file: TFile) => { this.active = file; } }; }
@@ -103,6 +105,8 @@ export class Modal {
 export class Notice {
   static messages: string[] = [];
   constructor(message: string) { Notice.messages.push(message); }
+  setMessage(message: string): void { Notice.messages.push(message); }
+  hide(): void { /* UI-only operation. */ }
 }
 export class Setting {
   constructor(public element: unknown) {}

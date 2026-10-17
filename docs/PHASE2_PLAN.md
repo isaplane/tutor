@@ -1,9 +1,10 @@
 # Phase 2 handoff: explicit-submit Markdown lessons with a mock
 
-Prepared October 17, 2026 (America/New_York). This is a bounded plan for the next
-chat, not a record of Phase 2 implementation or approval to merge. The owner
-requested this summary and a startup prompt after completing Phase 1. Pasting
-the authorization prompt below into the next chat authorizes that phase's work.
+Prepared October 17, 2026 (America/New_York); subsequently authorized by the owner
+in the implementation chat. The original bounded scope and prompt are retained
+below. Plugin 0.2.0 implements the core/commands; actual Phase 2 Windows interaction
+remains pending. See [the implemented contract](PHASE2_LESSONS.md) and
+[short Windows checks](PHASE2_WINDOWS_ACCEPTANCE.md). No merge is authorized.
 
 ## Starting point
 

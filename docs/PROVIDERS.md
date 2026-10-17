@@ -13,7 +13,8 @@ route. Ollama is an optional local provider. A deterministic mock supports tests
 and early development. No automatic provider or paid API fallback is allowed.
 
 Define provider interfaces in Phase 1 and a deterministic mock in Phase 2.
-Phase 1 now contains the interface only; no provider is instantiated, authenticated
+Phase 1 introduced the interface. Phase 2 instantiates the deterministic local
+`MockProvider` only; no live provider is instantiated, authenticated
 or called. The development foundation and its core checks leave current terms,
 authentication lifecycle and production isolation explicitly unverified.
 Resolve the primary subscription route's feasibility in Phase 0 before treating
@@ -27,7 +28,7 @@ do not redefine the product around Ollama.
 | GPT / ChatGPT subscription | Official app-server/SDK embedding documented at public CLI 0.162.1; 44 synthetic protocol/filesystem checks passed; both managed/public CLIs report cached ChatGPT login | Required primary route. Windows probe 0.0.3 passed all nine live checks on CLI 0.162.1 with included usage allowed, no observed tools/fallback and cleanup passed. Managed cloud startup remains blocked by read-only home. Production controls and non-coding usage suitability still require review |
 | Claude Code subscription | Adaptive Practice documents a subscription CLI route | Optional route. Independent official-interface, eligibility, lifecycle and usage review still required; not demonstrated here |
 | Ollama local | Official source/docs describe unauthenticated local `/api/chat`, NDJSON streaming and JSON-schema `format` | Optional local provider. No server/model installed here; registry access denied, so real inference unverified |
-| Mock | Local HTTP fixture exercises the Ollama message/streaming contract, errors, cancellation and structured response validation | Development-only contract feasibility; no subscription route demonstrated |
+| Mock | Phase 2 in-process scripted statistics/language lessons, chunked output, cancellation and injected errors; historical HTTP fixtures remain separate | Core/mock acceptance only; no teaching, grading, subscription or production-provider gate is established |
 | Paid API | Separate provider could use official API credentials explicitly | Optional future route; no key requested, configured or used |
 
 ## ChatGPT subscription access

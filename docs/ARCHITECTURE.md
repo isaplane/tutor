@@ -1,7 +1,9 @@
 # Accepted architecture direction
 
 Status: approved through checklist A–H; bounded Phase 1 development implementation
-exists. Windows runtime/scale acceptance is pending; no provider adapter exists.
+exists; bounded Phase 2 mock lessons are implemented. Phase 1 Windows verification
+is complete with documented deferrals. Phase 2 desktop interaction is pending.
+Only the local deterministic mock is instantiated; live providers remain deferred.
 See [the implementation contract](PHASE1_FOUNDATION.md).
 
 GPT through supported ChatGPT subscription integration is the primary path.
@@ -181,4 +183,8 @@ tools/
 The existing `docs/proposed-data-model.ts` remains a historical design artifact,
 including later-phase fields. `src/core/schemas.ts` is the implemented runtime
 contract. Phase 1 has a desktop-only manifest, locked toolchain and plugin entry;
-it deliberately omits mastery policy, lesson turns and working providers.
+it omits mastery policy and live providers. Phase 2 adds `core/lessons.ts`,
+`lesson-note.ts`, `lesson-state.ts`, `storage/lessons.ts` and `providers/mock.ts`;
+[the lesson contract](PHASE2_LESSONS.md) owns their actual state machine, bounds
+and recovery rules. The context request contains only the selected mock pack
+and current exact exercise/answer, without broad retrieval.

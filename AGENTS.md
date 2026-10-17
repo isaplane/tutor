@@ -7,15 +7,15 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - GPT through supported ChatGPT subscription integration is the required primary
   path. Claude Code subscription integration and Ollama are optional. A mock or
   local-provider success cannot satisfy primary subscription feasibility.
-- The owner approved Phase 0 checklist A–H and requested a handoff for Phase 1
-  implementation. The bounded Phase 1 foundation in `docs/ROADMAP.md` is now
-  implemented for cloud core/build checks. The owner reports Windows steps 1–9
-  passed, and the saved Windows automated acceptance report passes all three
-  groups. The requested Phase 1 verification is complete with documented deferrals.
-  The Windows benchmark report is unavailable; do not request a rerun. Manual app
-  performance/limit review was waived and remains unverified/provisional. Phases 2
-  and later, live provider integration and merging remain outside authorization.
-  Routine choices within Phase 1 do not need repeated confirmation.
+- The owner authorized bounded Phase 2 in `docs/PHASE2_PLAN.md`: editable Markdown
+  lessons, explicit exact-answer submission, deterministic local mock, cancellation,
+  pause/resume/completion and restart recovery. Implement on `phase2/mock-lessons`
+  from completed `phase1/foundation`; preserve all branch work and local changes.
+  No live providers, automatic grading/mastery, later phases or merges are authorized.
+  Phase 1 is complete with documented deferrals. Do not repeat its Windows acceptance,
+  waived performance review or the passed GPT smoke test. Limits stay provisional;
+  unresolved provider gates stay unverified. See `docs/PHASE2_LESSONS.md` and the
+  short `docs/PHASE2_WINDOWS_ACCEPTANCE.md`; automate comparisons and reporting.
 - Keep proposed architecture choices distinct from approved user requirements.
   Preserve tested/unverified/blocked status accurately and date observations.
 - Use the existing isolated checkout. Do not create a worktree unless requested.

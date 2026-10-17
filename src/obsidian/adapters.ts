@@ -39,6 +39,14 @@ export class ObsidianRecordIO implements RecordIO {
 }
 export class ObsidianNoteIO implements NoteIO {
   constructor(private app: App, private root: string, private active: () => boolean) {}
+  private view(path: string): MarkdownView | undefined {
+    const views = this.app.workspace.getLeavesOfType('markdown').map(leaf => leaf.view)
+      .filter((view): view is MarkdownView => view instanceof MarkdownView && view.file?.path === path);
+    const active = this.app.workspace.getActiveViewOfType(MarkdownView);
+    if (active?.file?.path === path && !views.includes(active)) views.push(active);
+    if (views.length > 1) throw new Error('Close duplicate panes for this note before updating; buffers preserved');
+    return views[0];
+  }
   async list(): Promise<string[]> {
     return this.app.vault.getMarkdownFiles().filter(f => f.path.startsWith(`${this.root}/`) && !f.path.startsWith(`${this.root}/Records/`)).map(f => f.path);
   }
@@ -48,7 +56,7 @@ export class ObsidianNoteIO implements NoteIO {
     return file;
   }
   async read(path: string): Promise<string> {
-    const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+    const view = this.view(path);
     return view?.file?.path === path ? view.editor.getValue() : this.app.vault.read(this.file(path));
   }
   async create(path: string, text: string): Promise<void> {
@@ -60,7 +68,7 @@ export class ObsidianNoteIO implements NoteIO {
   }
   async process(path: string, mutate: (text: string) => string): Promise<void> {
     if (!this.active()) throw new Error('Plugin unloaded');
-    const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+    const view = this.view(path);
     if (view?.file?.path === path) {
       const before = view.editor.getValue(), after = mutate(before);
       let start = 0;

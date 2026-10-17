@@ -1,9 +1,9 @@
 {
   "id": "adaptive-learning-foundation",
   "name": "Adaptive Learning Foundation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minAppVersion": "1.11.4",
-  "description": "Portable learning catalog and auditable evidence storage. Phase 1 foundation.",
+  "description": "Editable Markdown lessons with explicit submissions and a deterministic local mock. No automatic grading.",
   "author": "isaplane",
   "isDesktopOnly": true
 }

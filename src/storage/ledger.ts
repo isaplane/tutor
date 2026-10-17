@@ -465,6 +465,14 @@ export class EvidenceLedger {
     return snapshot;
   }
   async getSnapshot(id: string): Promise<Snapshot | undefined> { return this.serial(() => this.readSnapshotInternal(idSchema.parse(id))); }
+  async getEvent(id: string): Promise<LearningEvent | undefined> {
+    return this.serial(async () => {
+      idSchema.parse(id);
+      if (this.eventConflicts.has(id)) throw new Error('Event identity conflict');
+      const entry = this.events.get(id)?.find(e => this.committedEvents.has(`${id}:${e.contentHash}`) && this.segments.get(e.path)?.eligible);
+      return entry ? this.readEvent(entry) : undefined;
+    });
+  }
   private closure(seed: Iterable<string>): Set<string> {
     const ids = new Set(seed), queue = [...ids];
     for (let i = 0; i < queue.length; i++) {

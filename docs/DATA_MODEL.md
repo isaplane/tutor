@@ -1,7 +1,8 @@
 # Approved data ownership and model direction
 
 Status: approved direction through checklist A–H. The Phase 1 runtime contract is
-`src/core/schemas.ts`; [PHASE1_FOUNDATION.md](PHASE1_FOUNDATION.md) documents fields,
+`src/core/schemas.ts`, with additive Phase 2 lesson state in
+`src/core/lesson-state.ts` ([contract](PHASE2_LESSONS.md)); [PHASE1_FOUNDATION.md](PHASE1_FOUNDATION.md) documents fields,
 ownership, limits and replay. [proposed-data-model.ts](proposed-data-model.ts) is a
 historical design reference, including later-phase fields.
 
@@ -31,6 +32,8 @@ Learning/
   Domains/ Concepts/ Competencies/ Goals/ Sessions/ Graph/
   Records/
     Events/<writer-id>/<segment-id>.jsonl
+    Lessons/<session-id>/Intent/<state-hash>.json
+    Lessons/<session-id>/State/<state-hash>.json
     Responses/<snapshot-id>.json
     Imports/<import-id>.json
     Pending/<transaction-id>.json
@@ -160,3 +163,12 @@ The owner approved the visible records folder, bounded per-writer segment direct
 correction/audit rules and minimum Obsidian version. During Phase 1, choose and
 validate concrete segment/record limits, active-editor write behavior and runtime
 schema details. Concrete mastery thresholds are deliberately deferred to Phase 4 evaluation.
+
+## Phase 2 schema compatibility
+
+Existing version-1 entities, snapshots, events and fixtures are unchanged. Lesson
+revisions use their own version-1 `mock.lesson` schema and content-hash chain.
+Submission/invalidation and session status use the existing evidence ledger.
+Intent precedes evidence, and evidence precedes the mock request. Unknown or
+forked lesson data is preserved read-only. See [exact ownership, bounds and
+recovery](PHASE2_LESSONS.md); no data migration or mastery policy is introduced.

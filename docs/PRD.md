@@ -54,6 +54,11 @@ must not depend on the model remembering earlier sessions.
 
 ## Development boundaries
 
+Current authorized work is bounded Phase 2 mock lessons, explicit submission and
+durable session lifecycle; see [the implemented contract](PHASE2_LESSONS.md).
+Actual Phase 2 Windows interaction remains pending. No live provider, automatic
+grading/mastery, later phase or merge is authorized.
+
 Work in small, buildable, tested phases. Architecture/checklist A–H is approved and the Windows GPT subscription smoke
 test passed. The bounded Phase 1 foundation is implemented and cloud-checked.
 The owner reports Windows positive checks/core scale (steps 1–9) passed; the saved

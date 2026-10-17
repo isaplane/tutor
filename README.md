@@ -1,12 +1,14 @@
 # Adaptive Learning for Obsidian
 
-A TypeScript desktop plugin foundation for interactive Markdown tutoring and
+A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: bounded Phase 1 implemented; Windows positive flow and automated checks passed.**
-The desktop plugin stores catalog/session notes and auditable evidence. Working
-tutoring/providers and all Phase 2 work remain deferred. Windows is the initial
-target; Linux desktop is deferred.
+**Status: bounded Phase 2 mock lessons implemented; Windows interaction pending.**
+Plugin 0.2.0 adds editable lessons, exact explicit submissions, streaming/cancellation
+and durable pause/resume/completion. The current check passes 53 application tests. Phase 1 verification is complete with its
+existing deferrals and provisional limits. No live provider or automatic grading.
+See [the Phase 2 contract](docs/PHASE2_LESSONS.md) and
+[short Windows check](docs/PHASE2_WINDOWS_ACCEPTANCE.md).
 
 The model teaches and proposes assessments. Application code validates evidence,
 stores it in the vault, derives learning state, and selects candidate activities.
@@ -74,6 +76,6 @@ An isolated disposable vault can be prepared with
 `node tools/phase0/prepare-test-vault.mjs`. No primary vault is used.
 
 The requested Phase 1 verification is complete with documented deferrals and
-provisional limits. No further testing is requested. Do not begin Phase 2,
+provisional limits. Phase 2 mock work is authorized; its short Windows interaction check remains pending. Do not begin Phase 3,
 integrate a provider or merge by implication. Phase 0 does not choose a project license or
 copy third-party implementation code.

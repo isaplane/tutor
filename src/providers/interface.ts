@@ -1,4 +1,4 @@
-/** Phase 1 seam only. No provider implementation or authentication in this phase. */
+/** Provider seam. Phase 2 instantiates only the deterministic local mock. */
 export type ProviderId = 'codex' | 'claude_code' | 'ollama' | 'mock';
 export interface TutorRequest {
   requestId: string;

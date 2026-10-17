@@ -73,3 +73,17 @@ the bounded Phase 1 foundation as the next implementation task.
 
 Use the [Phase 0 decision checklist](PHASE0_DECISION_CHECKLIST.md) to approve or
 revise these proposals and distinguish open evidence from Phase 1 authorization.
+
+## Phase 2 implementation choices (October 17, 2026)
+
+The owner authorized the bounded Phase 2 plan, preserving the completed foundation
+and its deferrals. Additive immutable, content-addressed lesson revisions with
+redundant intent/state copies preserve drafts and cross-file recovery without
+changing existing schemas. One exercise and eight explicit attempts bound each
+short lesson; users complete it and start another at the provisional limit.
+The existing ledger commits exact snapshots/submission and lifecycle events; the
+mock never creates assessments. Match open Markdown buffers by file identity
+across panes, refuse duplicate panes, and check markers/input hashes at insertion.
+See [the contract](PHASE2_LESSONS.md) for ownership, limits and fail-closed cases.
+These routine choices implement the authorized scope; they do not verify Windows
+performance, provider gates or authorize live integration/later phases/merging.

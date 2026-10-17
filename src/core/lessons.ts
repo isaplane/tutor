@@ -1,0 +1,272 @@
+import { CatalogRepository, entityFromNote, updateOwned } from './catalog';
+import { bytes, hash, newId } from './canonical';
+import { insertContinuation, lessonBody, readLesson } from './lesson-note';
+import { LESSON_LIMITS } from './lesson-state';
+import type { LessonState, LoadedLesson } from './lesson-state';
+import { eventSchema, snapshotHash, snapshotSchema } from './schemas';
+import type { LearningEvent, Session } from './schemas';
+import { EvidenceLedger } from '../storage/ledger';
+import { LessonStore } from '../storage/lessons';
+import type { ModelProvider, TutorRequest } from '../providers/interface';
+import { MOCK_EXERCISES, MockProvider } from '../providers/mock';
+
+/** One short exercise per lesson, eight explicit attempts at most. No assessment. */
+export class LessonService {
+  private tails = new Map<string, Promise<unknown>>();
+  private controllers = new Map<string, AbortController>();
+  private stopped = false;
+  private cancelled = new Set<string>();
+  private observed = new Map<string, LessonState>();
+  private edited = new Map<string, string>();
+  private audits = new Map<string, Promise<void>>();
+  private auditTexts = new Map<string, string>();
+  constructor(readonly store: LessonStore, readonly ledger: EvidenceLedger, readonly notes: CatalogRepository,
+    private provider: ModelProvider = new MockProvider(), private progress: (text: string) => void = () => {}) {
+    if (provider.id !== 'mock' || provider.processing !== 'mock') throw new Error('Phase 2 accepts only the local mock');
+  }
+  private serial<T>(id: string, op: () => Promise<T>): Promise<T> {
+    if (this.stopped) return Promise.reject(new Error('Lesson service stopped'));
+    const task = (this.tails.get(id) ?? Promise.resolve()).then(op);
+    this.tails.set(id, task);
+    void task.finally(() => { if (this.tails.get(id) === task) this.tails.delete(id); }).catch(() => {});
+    return task;
+  }
+  async settled(): Promise<void> { await Promise.allSettled([...this.tails.values()]); }
+  stop(): void { this.stopped = true; for (const controller of this.controllers.values()) controller.abort(); }
+  cancel(id: string): void { if (this.tails.has(id)) this.cancelled.add(id); this.controllers.get(id)?.abort(); }
+  private event(s: LessonState, content: Record<string, unknown>): LearningEvent {
+    return eventSchema.parse({ schemaVersion: 1, id: newId(), transactionId: newId(), writerId: this.ledger.writerId,
+      recordedAt: new Date().toISOString(), sessionId: s.sessionId, domainId: s.domainId, ...content });
+  }
+  private messages(pack: string, exerciseText: string, responseText: string): TutorRequest['messages'] {
+    const messages: TutorRequest['messages'] = [{ role: 'system', content: pack },
+      { role: 'user', content: JSON.stringify([exerciseText, responseText]) }];
+    if (bytes(JSON.stringify(messages)) > LESSON_LIMITS.requestBytes) throw new Error('Exercise/answer exceeds the provisional 16 KiB request budget; no truncation');
+    return messages;
+  }
+  private async save(loaded: LoadedLesson, changes: Partial<LessonState>): Promise<LoadedLesson> {
+    if (loaded.state.revision >= LESSON_LIMITS.revisions - 2 && changes.status !== 'completed')
+      throw new Error('Lesson revision limit reached; complete this lesson and start another');
+    const next = await this.store.append({ ...loaded.state, ...changes, revision: loaded.state.revision + 1,
+      previous: loaded.digest, recordedAt: new Date().toISOString() }, loaded);
+    this.remember(next.state); return next;
+  }
+  private remember(state: LessonState): void {
+    this.observed.delete(state.sessionId); this.observed.set(state.sessionId, state);
+    while (this.observed.size > 16) this.observed.delete(this.observed.keys().next().value!);
+  }
+  private async required(id: string): Promise<LoadedLesson> {
+    const loaded = await this.store.load(id);
+    if (!loaded) throw new Error('This session is not a mock lesson; start a mock lesson first');
+    this.remember(loaded.state);
+    return loaded;
+  }
+  async start(session: Session, pack: 'statistics' | 'language'): Promise<string> {
+    return this.serial(session.id, async () => {
+      if (await this.store.load(session.id)) throw new Error('Lesson already exists');
+      const state: LessonState = { schemaVersion: 1, kind: 'mock.lesson', sessionId: session.id, domainId: session.domainId,
+        turnId: newId(), exerciseId: newId(), pack, recordedAt: new Date().toISOString(),
+        revision: 0, previous: null, status: 'active', attemptCount: 0 };
+      // An interrupted note creation fails closed; its lesson record is retained.
+      await this.store.append(state);
+      return this.notes.create(session, lessonBody(state, MOCK_EXERCISES[pack]));
+    });
+  }
+  private path(s: LessonState): string {
+    const path = this.notes.index.path(s.sessionId);
+    if (!path) throw new Error('Lesson note missing or copied ID; draft retained');
+    return path;
+  }
+  async reopen(id: string): Promise<string> {
+    return this.serial(id, async () => {
+      const loaded = await this.required(id);
+      const path = this.path(loaded.state);
+      await this.synchronize(loaded.state);
+      return path;
+    });
+  }
+  private async commit(s: LessonState): Promise<void> {
+    // Recover pending evidence before an idempotent retry; avoid generating duplicate commits.
+    await this.ledger.recover();
+    const a = s.attempt;
+    const savedSnapshot = a ? await this.ledger.getSnapshot(a.snapshot.id) : undefined;
+    if (a && savedSnapshot && hash(savedSnapshot) !== hash(a.snapshot)) throw new Error('Snapshot changed; read-only');
+    const savedSubmission = a ? await this.ledger.getEvent(a.submittedEvent.id) : undefined;
+    if (a && savedSubmission && hash(savedSubmission) !== hash(a.submittedEvent)) throw new Error('Submission changed; read-only');
+    if (a && (!savedSnapshot || !savedSubmission)) {
+      const result = await this.ledger.importFixture({ schemaVersion: 1, kind: 'evidence.fixture',
+        snapshots: [a.snapshot], events: [a.submittedEvent] });
+      if (result.conflicts.length || !await this.ledger.getSnapshot(a.snapshot.id)) throw new Error('Submission evidence conflict; draft retained');
+    }
+    // Stable event IDs/content make recovery idempotent (the ledger handles transaction journals).
+    const events: LearningEvent[] = [];
+    for (const event of [a?.invalidationEvent, s.lifecycleEvent]) if (event) {
+      const saved = await this.ledger.getEvent(event.id);
+      if (saved && hash(saved) !== hash(event)) throw new Error('Lesson event conflict');
+      if (!saved) events.push(event);
+    }
+    if (events.length) {
+      const result = await this.ledger.importFixture({ schemaVersion: 1, kind: 'evidence.fixture', snapshots: [], events });
+      if (result.conflicts.length) throw new Error('Lesson lifecycle/invalidation conflict');
+    }
+  }
+  private async synchronize(s: LessonState): Promise<void> {
+    await this.commit(s);
+    const path = this.path(s);
+    let result = '';
+    await this.notes.io.process(path, text => {
+      const entity = entityFromNote(text);
+      if (entity?.kind !== 'session' || entity.id !== s.sessionId || entity.domainId !== s.domainId) throw new Error('Session identity changed');
+      const { endedAt: _oldEnd, ...base } = entity; void _oldEnd;
+      result = updateOwned(text, { ...base, status: s.status, updatedAt: s.recordedAt,
+        ...(s.status === 'completed' ? { endedAt: s.recordedAt } : {}) });
+      return result;
+    });
+    this.notes.index.update(path, result);
+  }
+  /** Caller supplies an immediate editor capture when invoked from Obsidian. */
+  async submit(id: string, source?: string, newAttempt = false): Promise<void> {
+    this.cancelled.delete(id);
+    return this.serial(id, async () => {
+      let loaded = await this.required(id), s = loaded.state;
+      if (s.status !== 'active') throw new Error('Resume this lesson before submitting');
+      const input = readLesson(source ?? await this.notes.io.read(this.path(s)), s);
+      this.messages(s.pack, input.exerciseText, input.responseText);
+      if (!input.responseText.trim()) throw new Error('Write an answer between the markers before submitting');
+      await this.commit(s);
+      loaded = await this.invalidate(loaded, input.inputHash); s = loaded.state;
+      if (s.attempt && !newAttempt) {
+        if (s.attempt.inputHash !== input.inputHash || s.attempt.invalidationEvent)
+          throw new Error('Answer changed. Use Submit as new mock attempt to preserve the earlier submission');
+        await this.continue(loaded); return;
+      }
+      if (s.attemptCount >= LESSON_LIMITS.attempts) throw new Error('Eight-attempt limit reached; complete this lesson and start another');
+      if (s.revision > LESSON_LIMITS.revisions - 25) throw new Error('Lesson revision budget nearly full; complete and start another');
+      const now = new Date().toISOString();
+      const content = { schemaVersion: 1, kind: 'snapshot', id: newId(), createdAt: now, updatedAt: now,
+        sessionId: id, turnId: s.turnId, exerciseId: s.exerciseId, submissionId: newId(), submittedAt: now,
+        exerciseText: input.exerciseText, responseText: input.responseText, assistance: 'independent', contextKey: `mock.${s.pack}.v1`,
+        ...(s.attempt ? { previousSnapshotId: s.attempt.snapshot.id } : {}) };
+      const snapshot = snapshotSchema.parse({ ...content, contentHash: snapshotHash(content) });
+      const submittedEvent = this.event(s, { kind: 'response.submitted', snapshotId: snapshot.id });
+      loaded = await this.save(loaded, { attemptCount: s.attemptCount + 1, attempt: { snapshot, submittedEvent,
+        inputHash: input.inputHash, status: 'pending', draft: '' } });
+      await this.continue(loaded);
+    });
+  }
+  private async invalidate(loaded: LoadedLesson, inputHash: string): Promise<LoadedLesson> {
+    const a = loaded.state.attempt;
+    if (a && a.inputHash !== inputHash && !a.invalidationEvent) {
+      loaded = await this.save(loaded, { attempt: { ...a, invalidationEvent: this.event(loaded.state,
+        { kind: 'response.invalidated', snapshotId: a.snapshot.id, reason: 'edited_after_submission' }) } });
+      await this.commit(loaded.state);
+    }
+    return loaded;
+  }
+  async audit(id: string, text?: string): Promise<void> {
+    const known = this.observed.get(id);
+    if (known?.attempt && text !== undefined) {
+      try { if (readLesson(text, known).inputHash !== known.attempt.inputHash) this.edited.set(id, known.attempt.snapshot.id); }
+      catch { /* Malformed regions are preserved and reported on explicit operations. */ }
+    }
+    if (text !== undefined && bytes(text) <= 256 * 1024) this.auditTexts.set(id, text);
+    const pending = this.audits.get(id); if (pending) return pending;
+    const task = this.serial(id, async () => {
+      do {
+        const latest = this.auditTexts.get(id); this.auditTexts.delete(id);
+        const loaded = await this.store.load(id);
+        if (loaded?.state.attempt) {
+          const input = readLesson(latest ?? await this.notes.io.read(this.path(loaded.state)), loaded.state);
+          const updated = await this.invalidate(loaded, this.edited.get(id) === loaded.state.attempt.snapshot.id ? '0'.repeat(64) : input.inputHash);
+          if (updated.state.attempt?.invalidationEvent) await this.commit(updated.state);
+          this.edited.delete(id);
+        }
+      } while (this.auditTexts.has(id));
+    });
+    this.audits.set(id, task);
+    try { await task; } finally { this.audits.delete(id); this.auditTexts.delete(id); }
+  }
+  private async continue(initial: LoadedLesson): Promise<void> {
+    let loaded = initial;
+    let a = loaded.state.attempt;
+    if (!a || a.status === 'inserted') { await this.commit(loaded.state); return; }
+    if (a.invalidationEvent) throw new Error('Submitted answer was edited; use a new attempt. Draft retained');
+    if (loaded.state.revision > LESSON_LIMITS.revisions - 24) throw new Error('Lesson revision budget nearly full; complete or start another lesson');
+    const controller = new AbortController(); this.controllers.set(loaded.state.sessionId, controller);
+    try {
+      if (this.stopped || this.cancelled.has(loaded.state.sessionId)) controller.abort();
+      await this.commit(loaded.state);
+      if (!['ready', 'conflict'].includes(a.status) || !a.draft) {
+        a = { ...a, status: 'streaming', draft: '' }; delete a.error;
+        loaded = await this.save(loaded, { attempt: a });
+        const messages = this.messages(loaded.state.pack, a.snapshot.exerciseText, a.snapshot.responseText);
+        const request: TutorRequest = { requestId: a.snapshot.submissionId, modelId: 'scripted.v1', messages,
+          context: { inputHash: hash(messages), sourceIds: [], characterBudget: LESSON_LIMITS.requestBytes } };
+        let complete = false;
+        for await (const event of this.provider.stream(request, controller.signal)) {
+          if (controller.signal.aborted || this.stopped) break;
+          if (event.type === 'error') throw new Error(`Mock error: ${event.code}`);
+          if (event.type === 'complete') { if (event.reason !== 'stop') throw new Error('Incomplete mock output'); complete = true; break; }
+          const draft: string = a.draft + event.text;
+          if (bytes(draft) > LESSON_LIMITS.draftBytes) throw new Error('Draft exceeds 8 KiB; last bounded partial retained');
+          a = { ...a, draft }; loaded = await this.save(loaded, { attempt: a });
+          this.progress(`INCOMPLETE mock draft\n${draft}`);
+        }
+        if (controller.signal.aborted || this.stopped) {
+          loaded = await this.save(loaded, { attempt: { ...a, status: 'cancelled', error: 'Cancelled; partial output is incomplete' } });
+          this.progress('Mock cancelled. Incomplete draft retained; Resume explicitly to retry.'); return;
+        }
+        if (!complete || !a.draft) throw new Error('Mock stream ended without a complete response');
+        a = { ...a, status: 'ready' }; loaded = await this.save(loaded, { attempt: a });
+      }
+      // The callback re-reads the live buffer (or uses Vault.process for a closed note).
+      const path = this.path(loaded.state);
+      let result = '';
+      await this.notes.io.process(path, text => {
+        if (this.stopped || controller.signal.aborted) throw new Error('Cancelled before insertion');
+        result = insertContinuation(text, loaded.state, a!.inputHash, a!.snapshot.submissionId, a!.draft); return result;
+      });
+      this.notes.index.update(path, result);
+      await this.save(loaded, { attempt: { ...a, status: 'inserted' } });
+      this.progress('Mock continuation inserted. Pause or complete the lesson explicitly.');
+    } catch (error) {
+      // Reload after a write failure: a durable intent may already contain the next revision.
+      loaded = await this.required(loaded.state.sessionId); a = loaded.state.attempt!;
+      if (a.status === 'ready' || a.status === 'conflict') {
+        try {
+          const input = readLesson(await this.notes.io.read(this.path(loaded.state)), loaded.state);
+          loaded = await this.invalidate(loaded, input.inputHash); a = loaded.state.attempt!;
+        } catch { /* Missing/malformed targets remain recoverable conflicts. */ }
+      }
+      const status = ['ready', 'conflict', 'inserted'].includes(a.status) ? 'conflict' : 'error';
+      await this.save(loaded, { attempt: { ...a, status, error: error instanceof Error ? error.message.slice(0, 200) : 'Mock failure' } });
+      throw error;
+    } finally { this.controllers.delete(loaded.state.sessionId); this.cancelled.delete(loaded.state.sessionId); }
+  }
+  async resume(id: string): Promise<void> {
+    this.cancelled.delete(id);
+    return this.serial(id, async () => {
+      let loaded = await this.required(id);
+      if (loaded.state.status === 'completed') throw new Error('Lesson is completed; start another lesson');
+      await this.commit(loaded.state);
+      if (loaded.state.status !== 'active') loaded = await this.save(loaded, { status: 'active',
+        lifecycleEvent: this.event(loaded.state, { kind: 'session.status_changed', status: 'active' }) });
+      await this.synchronize(loaded.state);
+      const input = readLesson(await this.notes.io.read(this.path(loaded.state)), loaded.state);
+      loaded = await this.invalidate(loaded, input.inputHash);
+      await this.continue(loaded);
+    });
+  }
+  async lifecycle(id: string, status: 'paused' | 'completed'): Promise<void> {
+    this.cancel(id);
+    return this.serial(id, async () => {
+      let loaded = await this.required(id);
+      if (loaded.state.status === 'completed' && status !== 'completed') throw new Error('Completed lesson cannot be reopened');
+      await this.commit(loaded.state);
+      if (loaded.state.status !== status) loaded = await this.save(loaded, { status,
+        lifecycleEvent: this.event(loaded.state, { kind: 'session.status_changed', status }) });
+      await this.synchronize(loaded.state);
+      this.progress(status === 'completed' ? 'Lesson completed. This is a lifecycle action, not assessment.' : 'Lesson paused. Resume explicitly when ready.');
+    });
+  }
+}

@@ -1,4 +1,29 @@
-# Foundation validation and test boundaries
+# Validation and test boundaries
+
+## Phase 2 checks
+
+Use `npm run check` and `npm run acceptance:phase2 -- VAULT`. The latter validates
+the exact disposable marker, tests statistics/language flow and cancellation in
+a fresh root, and proves the existing learning-root paths/content unchanged.
+It prints and saves a unique JSON report. `--audit` and clipboard modes verify
+saved desktop lesson IDs/counts/lifecycle/output automatically and read-only.
+See [the contract](PHASE2_LESSONS.md), [cloud report](phase2-cloud-acceptance.json)
+and [short Windows commands/actions](PHASE2_WINDOWS_ACCEPTANCE.md).
+
+Observed October 17, 2026 (America/New_York): `npm run check` passed lint,
+strict typecheck, **53 application cases with zero failures/skips**, and build
+on Linux Node v24.19.0. This retains all 38 foundation cases and adds 15 lesson/
+command/report cases. Native filesystem default, saved-data audit and base64
+source modes passed; the unmarked checkout was refused. A synthetic prior
+foundation installation's 21 files and effective source-linked evidence remained
+unchanged. The cloud bundle was deployed to the exact marked vault and verified
+against the build. No benchmark or live-provider command was run.
+
+Actual Phase 2 Windows editor interaction remains pending; mocks and Node storage
+reports do not establish it. Do not repeat Phase 1 Windows acceptance, waived
+performance checks, benchmarks or the passed GPT smoke test. Limits remain
+provisional and production provider gates remain unverified. Historical Phase 1
+and Phase 0 results/instructions below are retained for reference.
 
 ## Phase 1 checks
 

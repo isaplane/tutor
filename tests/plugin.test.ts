@@ -6,6 +6,9 @@ import { VAULT_MARKER, VAULT_MARKER_TEXT } from '../src/obsidian/disposable';
 import { examples, seedId } from '../src/domain-packs/examples';
 import { createNote, entityFromNote, updateOwned } from '../src/core/catalog';
 import { AppStub, EditorStub, MarkdownView, Notice, Plugin as PluginStub, TFile } from './support/obsidian';
+import { LessonService } from '../src/core/lessons';
+import { MockProvider } from '../src/providers/mock';
+import { readLesson } from '../src/core/lesson-note';
 
 const manifest = { id: 'adaptive-learning-foundation', name: 'Foundation', version: '0.1.0', minAppVersion: '1.11.4', author: 'isaplane', description: 'test', isDesktopOnly: true };
 
@@ -15,7 +18,7 @@ test('mock lifecycle registers and cleans owned listeners; real Windows load/unl
   await plugin.onload();
   assert.equal(app.vault.listenerCount(), 4); assert.equal(app.workspace.listenerCount(), 1);
   const stub = plugin as unknown as PluginStub;
-  assert.equal(stub.commands.length, 7);
+  assert.equal(stub.commands.length, 16);
   const initialize = stub.commands.find(c => c.id === 'initialize-examples')!;
   initialize.callback!(); await plugin.settled();
   assert.equal(plugin.catalog.entities().length, 12);
@@ -63,4 +66,56 @@ test('active editor updates preserve unsaved authored content; closed notes use 
   await io.process(path, text => updateOwned(text, changed));
   assert.equal(entityFromNote(app.io.files.get(path)!)?.updatedAt, changed.updatedAt);
   assert.ok(app.io.files.get(path)!.endsWith('# Original disk text\n'));
+});
+
+test('mock commands capture the exact unsaved buffer and double clicks reuse one submission across a pane switch', async () => {
+  const app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT);
+  const plugin = new FoundationPlugin(app.asApp(), manifest); await plugin.onload();
+  const stub = plugin as unknown as PluginStub;
+  let switchPane = () => {};
+  plugin.lessons = new LessonService(plugin.lessons.store, plugin.ledger, plugin.notes, new MockProvider(), () => switchPane());
+  stub.commands.find(c => c.id === 'start-mock-statistics')!.callback!(); await plugin.settled();
+  const session = plugin.catalog.entities().find(e => e.kind === 'session')!;
+  const state = (await plugin.lessons.store.load(session.id))!.state, path = plugin.catalog.path(session.id)!;
+  const disk = app.io.files.get(path)!;
+  const source = disk.replace(`<!-- tutor:answer:${state.turnId}:start -->\n\n`,
+    `<!-- tutor:answer:${state.turnId}:start -->\n  UNSAVED α\nwith trailing spaces  \n`) + '\nKeep my unsaved paragraph.\n';
+  const editor = new EditorStub(source), view = new MarkdownView(new TFile(path), editor);
+  app.workspace.view = view; app.workspace.active = view.file; app.workspace.leaves = [{ view }];
+  const other = new MarkdownView(new TFile('Other.md'), new EditorStub('Other unsaved note'));
+  switchPane = () => { app.workspace.view = other; app.workspace.active = other.file; };
+  const submit = stub.commands.find(c => c.id === 'submit-mock-answer')!;
+  submit.callback!(); submit.callback!(); await plugin.settled();
+  let attempt = (await plugin.lessons.store.load(session.id))!.state.attempt!;
+  assert.equal(attempt.snapshot.responseText, readLesson(source, state).responseText);
+  assert.equal(attempt.status, 'inserted'); assert.equal(app.io.files.get(path), disk);
+  assert.equal(other.editor.getValue(), 'Other unsaved note');
+  assert.ok(editor.getValue().endsWith('Keep my unsaved paragraph.\n'));
+  const events = (await plugin.ledger.exportSession(session.id)).flatMap(p => p.events);
+  assert.equal(events.filter(e => e.kind === 'response.submitted').length, 1);
+  app.workspace.view = view; app.workspace.active = view.file;
+  const fresh = stub.commands.find(c => c.id === 'new-mock-attempt')!;
+  fresh.callback!(); fresh.callback!(); await plugin.settled();
+  attempt = (await plugin.lessons.store.load(session.id))!.state.attempt!;
+  assert.equal((await plugin.lessons.store.load(session.id))!.state.attemptCount, 2);
+  assert.equal(attempt.status, 'inserted');
+  stub.unload(); await plugin.settled();
+});
+
+test('an inactive open buffer is preserved; duplicate panes refuse writes and closed notes use the repository', async () => {
+  const app = new AppStub(), example = examples()[0]!, path = `Learning/Domains/${example.entity.id}.md`;
+  const disk = createNote(example.entity, '# Disk\n'); app.io.files.set(path, disk);
+  const view = new MarkdownView(new TFile(path), new EditorStub(disk + '\nInactive UNSAVED\n'));
+  app.workspace.leaves = [{ view }];
+  app.workspace.view = new MarkdownView(new TFile('Other.md'), new EditorStub('Other'));
+  const io = new ObsidianNoteIO(app.asApp(), 'Learning', () => true);
+  const mutate = (text: string) => updateOwned(text, { ...example.entity, updatedAt: '2026-10-17T00:00:00.000Z' });
+  await io.process(path, mutate); assert.equal(app.io.files.get(path), disk);
+  assert.ok(view.editor.getValue().endsWith('Inactive UNSAVED\n'));
+  app.workspace.leaves.push({ view: new MarkdownView(view.file, new EditorStub(disk + 'Different')) });
+  const original = view.editor.getValue(); await assert.rejects(io.process(path, mutate), /duplicate panes/);
+  assert.equal(view.editor.getValue(), original); assert.equal(app.io.files.get(path), disk);
+  app.io.files.set(path, original); app.workspace.leaves = [];
+  await io.process(path, text => text + '\nClosed-note append\n');
+  assert.ok(app.io.files.get(path)!.endsWith('Closed-note append\n'));
 });
