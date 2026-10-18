@@ -1,14 +1,14 @@
 # Short Windows Phase 2 interaction check
 
-The [earlier Windows audit](phase2-windows-acceptance.json) passed the saved lesson,
-pause/cancel and preservation checks. The owner has now tried the revised mock
-and finds its functionality satisfactory. The [new 0.2.1 report](phase2-windows-dialog-acceptance.json)
-failed an exact-input comparison. The returned diagnostic identifies a legacy
-multi-attempt lesson; a matching audit bug is reproduced and fixed.
-**Only the corrected read-only audit below is
-requested**; do not repeat the interaction checklist, completed baseline, Phase 1,
-benchmarks, waived performance checks or GPT smoke test. Earlier actions remain
-below as historical reproduction instructions.
+**Phase 2 Windows acceptance is complete with documented deferrals. No further
+owner checks are requested.** The owner finds the mock satisfactory and the
+[corrected v2 report](phase2-windows-dialog-passed.json), observed at
+`2026-10-18T01:56:08.375Z`, passes both saved-data and preservation groups. It
+checks four completed sessions, including the two-turn Markdown statistics dialog,
+the legacy three-attempt language lesson, pause/cancel history and unchanged paths/
+SHA-256 for 215 files. Limits stay provisional; performance was waived and provider
+gates/sync/locks remain unverified. Commands below are historical reproduction
+instructions, not a request to repeat Phase 2, Phase 1 or the GPT smoke test.
 
 Each Windows machine has its own marked local disposable vault. Keep `$testVault`
 set to this machine's vault path. The source/plugin files are shared through
@@ -16,10 +16,10 @@ OneDrive; no new clone is needed. Update/build on one machine and let source fil
 finish syncing before using the other. Deployed settings/writer IDs and learning
 records remain with each local vault. OneDrive sync/lock behavior is unverified.
 
-## Current status and one read-only diagnostic
+## Completed audit diagnosis
 
 The [returned v1 diagnostic](phase2-windows-audit-diagnostic.json), observed at
-`2026-10-18T01:47:06.859Z`, still fails and identifies completed legacy session
+`2026-10-18T01:47:06.859Z`, failed and identified completed legacy session
 `e1195744-37e5-4016-bc50-82e9cbda491e` (three attempts in the earlier passing report).
 The exercise is unchanged; the answer differs beyond line endings. This is an
 older marker lesson, not proof that the new dialog lesson failed. The diagnostic
@@ -33,33 +33,16 @@ it compares the current answer exactly to the latest applicable snapshot. Dialog
 answers retain their separate-region comparisons. Reports count historical legacy
 attempts/input differences; a genuine mismatch also identifies whether it is the
 current attempt. No answer text is printed and no vault files are changed. Keep
-all original reports; this fix still needs confirmation on the actual Windows data.
-
-Let Obsidian finish saving, then close it. In the shared checkout on the Windows
-machine whose local vault produced the failure, keep `$testVault` set to that
-vault and run:
-
-```powershell
-if ((git branch --show-current) -ne 'phase2/mock-lessons') { throw 'Use the existing phase2/mock-lessons branch' }
-if (git status --porcelain) { throw 'Preserve local source changes before updating' }
-git pull --ff-only origin phase2/mock-lessons
-if ($LASTEXITCODE -ne 0) { throw 'Update failed; preserve the checkout' }
-if (-not $testVault) { throw 'Set $testVault to the same local disposable vault that produced the failed report' }
-npm.cmd run acceptance:phase2 -- "$testVault" --audit
-```
-
-Share the resulting JSON; it should identify `auditDiagnosticVersion: 2`. The
-terminal prints its unique report path. No build, plugin deployment or new lesson
-is needed. If the reproduced history issue is the only discrepancy, this will
-pass; any remaining failure retains its specific diagnostic. Do not
-edit snapshots, resubmit a completed lesson, delete old lessons or normalize note
-text to force a passing audit. If source is subsequently needed, use the Source
-mode/clipboard procedure below for the identified note; no modal transcription.
+all original reports. The actual corrected Windows run now passes: it reports
+two historical legacy attempts/input differences for that session and validates
+the latest input and all applicable output. This closes the discrepancy without
+changing note content, records or prior reports. No source copy, rebuild, plugin
+deployment or new lesson is needed for this completed check.
 
 ## Targeted 0.2.1 follow-up after the passing report
 
-Historical reproduction only; the owner has already tried this flow. See the
-current diagnostic above before doing any more Windows work.
+Historical reproduction only; the owner has already tried this flow and the
+corrected audit passed. No further Windows work is requested.
 
 Close Obsidian. From the shared source checkout, with `$testVault` still set to
 this machine's existing marked vault, run:

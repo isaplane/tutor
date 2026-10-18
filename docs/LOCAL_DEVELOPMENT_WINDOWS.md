@@ -1,9 +1,11 @@
 # Local development with Codex in PowerShell
 
-Current task: bounded Phase 1 is implemented on `phase1/foundation` and its
-Windows acceptance is pending. Follow [PHASE1_WINDOWS_ACCEPTANCE.md](PHASE1_WINDOWS_ACCEPTANCE.md)
-for locked application tooling, safe deployment, fixtures and measurements.
-The research-tool steps below remain optional historical reproduction.
+Current status: bounded Phases 1 and 2 are complete with documented deferrals.
+Use the existing `phase2/mock-lessons` checkout and [current handoff](HANDOFF.md).
+The [Phase 3 plan and next-chat prompt](PHASE3_PLAN.md#copyable-next-chat-prompt)
+prepare the next authorization. Do not repeat completed Windows acceptance,
+waived performance work or the passed GPT smoke test. CLI setup below is optional;
+it is not a request to reinstall tools or repeat authentication.
 
 Use an ordinary Windows checkout outside any Obsidian vault. Your successful
 probe already established Node v24.20.0, Codex CLI 0.162.1 and ChatGPT login.
@@ -36,20 +38,22 @@ pinned probe CLI as part of this handoff without compatibility validation.
 
 Check that Git is installed with `git --version`. If needed, install Git for
 Windows from its official site, then reopen PowerShell and redefine `$codexCli`.
-For a new checkout:
+The owner's Windows machines share the source folder through OneDrive and have
+separate local test vaults; no new clone is needed when using that shared source.
+Only if a new checkout is actually needed:
 
 ```powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\source" | Out-Null
 Set-Location "$env:USERPROFILE\source"
 git clone https://github.com/isaplane/tutor.git
 Set-Location tutor
-git switch --track origin/phase1/foundation
+git switch --track origin/phase2/mock-lessons
 git status
 node $codexCli
 ```
 
 If you already have a checkout, preserve local changes, fetch and switch to the
-existing `phase1/foundation` branch; do not clone over it or reset it.
+existing `phase2/mock-lessons` branch; do not clone over it or reset it.
 Do not merge the preserved review branch or its snapshots. On CLI startup, follow the official
 Windows sandbox setup prompts and trust only this intended checkout. Keep
 approvals enabled; do not use unrestricted or bypass-approval flags.
@@ -61,20 +65,12 @@ files. Optional global CLI installation is unnecessary for this workflow.
 
 ## Give the local session its task
 
-Paste this into the interactive Codex session:
-
-```text
-Continue the bounded Phase 1 foundation of isaplane/tutor on phase1/foundation.
-Read AGENTS.md, docs/HANDOFF.md and docs/PRD.md, then inspect Git/files.
-The Windows subscription probe 0.0.3 passed all nine checks; no rerun is needed.
-Windows is the initial product target; Linux is deferred.
-Checklist A-H and bounded Phase 1 implementation are approved. Run the documented
-Windows foundation acceptance in the marked disposable vault and record actual
-results and limit review. Do not begin Phase 2, integrate a provider or merge.
-Use local paths; cloud /workspace scripts are not Windows setup commands.
-Preserve unrelated work, credentials and the primary vault. Update the handoff
-and follow the standing milestone commit/push authorization.
-```
+When ready to authorize Phase 3, paste the
+[current copyable prompt](PHASE3_PLAN.md#copyable-next-chat-prompt) into the local
+session. It starts from the completed Phase 2 tip, preserves work, retains the
+provider gates and excludes completed acceptance reruns. The old Phase 1 task
+prompt is superseded; do not request foundation acceptance or limit measurements
+again. Use this machine's marked local vault, never a primary vault.
 
 Your repository documents recover project state; this cloud conversation is not
 automatically imported into the local session. Add any further owner instructions

@@ -6,18 +6,14 @@ No merge is proposed.
 
 ## Readiness and starting point
 
-The owner considers the mock functionality satisfactory. Phase 2 implementation,
-cloud checks and the earlier Windows baseline passed. The subsequent
-[0.2.1 Windows report](phase2-windows-dialog-acceptance.json), observed at
-`2026-10-18T01:33:17.396Z`, **failed** an exact submitted-input comparison. It
-contains no session identity, note content or successful result rows. The returned
-[v1 diagnostic](phase2-windows-audit-diagnostic.json) identifies an older legacy
-lesson with three attempts, an unchanged exercise and a changed answer. A matching
-audit bug is reproduced and fixed: historical legacy snapshots are validated
-against their records/output, while the latest shared answer retains exact
-comparison. The corrected v2 Windows result is pending; do not claim closure from
-the reproduction alone. Use the [corrected read-only audit](PHASE2_WINDOWS_ACCEPTANCE.md#current-status-and-one-read-only-diagnostic);
-do not repeat the Windows interaction checklist or change records to force a pass.
+Bounded Phase 2 is complete with documented deferrals. The owner considers the
+mock satisfactory. The [corrected v2 Windows report](phase2-windows-dialog-passed.json),
+observed at `2026-10-18T01:56:08.375Z`, passes both groups: four completed sessions,
+including a two-turn Markdown dialog and legacy three-attempt history, and
+preservation of 215 files. The historical-answer audit discrepancy is closed;
+earlier failed reports remain archived. No further Phase 2 Windows checks or
+audit reruns are requested. Latest application checks passed 61 tests, lint,
+strict typecheck and build. See [the handoff](HANDOFF.md) for evidence boundaries.
 
 The official Codex app-server over stdio is the accepted primary transport
 direction. The Windows CLI 0.162.1 smoke test already passed all nine checks with
@@ -28,9 +24,9 @@ restriction remains a blocker for live cloud use; do not relocate/copy credentia
 or alter HOME/CODEX_HOME to bypass it. See [provider strategy](PROVIDERS.md) and
 [feasibility evidence](GPT_SUBSCRIPTION_FEASIBILITY.md).
 
-After explicit authorization in the next chat, resolve the Phase 2 audit issue on
-`phase2/mock-lessons`, then create or reuse `phase3/gpt-subscription` from its
-completed tip. Inspect actual branches and preserve existing work; no main/review
+After explicit authorization in the next chat, create or reuse
+`phase3/gpt-subscription` from the completed `phase2/mock-lessons`
+tip. Inspect actual branches and preserve existing work; no main/review
 merge, reset, force push or new worktree. Phase 1 is complete with its documented
 deferrals; limits remain provisional and waived performance work stays waived.
 
@@ -126,12 +122,7 @@ specific blocker without a workaround or a claim of Phase 3 completion.
 ## Copyable next-chat prompt
 
 ```text
-Continue isaplane/tutor in the existing checkout. First resolve the specific
-Phase 2 Windows audit mismatch recorded in docs/HANDOFF.md, preserving the failed
-report and all lesson content/records. Request only the updated read-only audit
-if its missing diagnostic is still needed; do not repeat the lesson checklist.
-
-Once that discrepancy is resolved, I authorize bounded Phase 3 as specified in
+Continue isaplane/tutor in the existing checkout. I authorize bounded Phase 3 in
 docs/PHASE3_PLAN.md: supported GPT/ChatGPT subscription tutoring, native provider
 controls, bounded inspectable context, and integration with exact explicit-submit
 lessons and durable recovery. Read AGENTS.md, docs/HANDOFF.md, docs/PRD.md,
@@ -139,9 +130,10 @@ docs/ROADMAP.md and docs/PHASE3_PLAN.md first, then relevant provider, architect
 data-model and testing guidance. This instruction authorizes that phase despite
 earlier documents recording that Phase 3 had not yet been authorized.
 
-Inspect actual Git/files. Finish Phase 2 fixes on phase2/mock-lessons; create or
-reuse phase3/gpt-subscription from the completed Phase 2 tip without losing branch
-work. No main/review merges, resets, force pushes or new worktrees.
+Phase 2 is complete with documented deferrals and a passing corrected Windows
+audit. Inspect actual Git/files. Create or reuse phase3/gpt-subscription from the
+completed phase2/mock-lessons tip without losing branch work. No main/review
+merges, resets, force pushes or new worktrees.
 
 Verify unresolved terms/eligibility, authentication lifecycle, isolation and
 subscription-failure gates accurately. Build/test independent pieces while gates
@@ -155,8 +147,9 @@ Validate the exact marker and inspect the cloud's actual separate vault path.
 Never use a primary vault. Automate comparisons/reports and keep new Windows
 actions short with exact terminal commands and Source-mode/clipboard instructions.
 
-Do not repeat completed Phase 1 acceptance, waived performance work or the passed
-GPT smoke test. Limits stay provisional; unresolved gates stay unverified.
+Do not repeat completed Phase 1/Phase 2 Windows acceptance, waived performance
+work or the passed GPT smoke test. Limits stay provisional; unresolved gates stay
+unverified.
 Record the preference for minimal labels and future heading-localized follow-ups;
 do not implement full nested threading, automatic grading/mastery, later phases,
 optional providers or merges. Make routine choices within scope, update the handoff

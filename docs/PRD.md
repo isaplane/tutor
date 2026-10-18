@@ -69,12 +69,12 @@ must not depend on the model remembering earlier sessions.
 
 ## Development boundaries
 
-Current authorized work is bounded Phase 2 mock lessons, explicit submission and
-durable session lifecycle; see [the implemented contract](PHASE2_LESSONS.md).
-The earlier Windows audit passed. The owner finds the revised mock satisfactory,
-but its 0.2.1 saved-input audit failed on a legacy multi-attempt lesson. A matching
-audit bug is reproduced and fixed; confirmation with the corrected read-only
-Windows audit remains requested. Phase 2 acceptance is not yet closed. The requested
+Bounded Phase 2 mock lessons, explicit submission and durable session lifecycle
+are complete with documented deferrals; see [the implemented contract](PHASE2_LESSONS.md).
+The owner finds the revised mock satisfactory. The
+[corrected v2 Windows audit](phase2-windows-dialog-passed.json) passed saved-data
+and preservation checks, closing the historical-attempt audit discrepancy.
+No further Phase 2 acceptance is requested. The requested
 [Phase 3 plan](PHASE3_PLAN.md) prepares the next chat; it does not authorize live
 providers, automatic grading/mastery, later phase implementation or a merge.
 

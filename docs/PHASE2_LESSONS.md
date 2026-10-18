@@ -6,11 +6,12 @@ conversations using one deterministic in-process mock. No network, credentials,
 automatic grading, mastery or later-phase component is involved. Windows is the
 initial target. The owner supplied a [passing Windows audit](phase2-windows-acceptance.json)
 for the earlier marker layout and feedback from the actual lesson flow. The owner
-now finds the revised mock satisfactory; its [0.2.1 audit](phase2-windows-dialog-acceptance.json)
-failed an exact-input comparison on an older legacy multi-attempt lesson. A matching
-audit bug is reproduced and fixed in helper v2; only its corrected read-only
-Windows run is requested. Core checks do not establish the actual Windows result,
-desktop rendering, sync/locks or performance.
+now finds the revised mock satisfactory. Its
+[corrected v2 Windows audit](phase2-windows-dialog-passed.json) passed both groups:
+four completed sessions, including the new two-turn dialog, and preservation of
+215 files. Bounded Phase 2 is complete with documented deferrals. This saved-data
+audit does not independently establish rendering, unsaved buffers, sync/locks or
+performance; existing evidence boundaries and provisional limits remain.
 
 ## Notes, submissions and insertion
 
@@ -161,4 +162,6 @@ and applicable saved tutor block, and compares the latest answer exactly. Dialog
 turns keep independent answer regions and each applicable region remains checked.
 This is a read-only tooling correction, with no note/record migration or plugin
 behavior change. The [returned Windows diagnostic](phase2-windows-audit-diagnostic.json)
-matches the reproduced legacy case; the corrected actual Windows run is pending.
+matches the reproduced legacy case; the
+[corrected actual Windows run](phase2-windows-dialog-passed.json) now passes and
+closes that discrepancy. Prior failures remain archived without alteration.

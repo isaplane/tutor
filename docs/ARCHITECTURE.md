@@ -3,9 +3,10 @@
 Status: approved through checklist A–H; bounded Phase 1 development implementation
 exists; bounded Phase 2 mock lessons are implemented. Phase 1 Windows verification
 is complete with documented deferrals. The earlier Phase 2 Windows audit passed;
-the owner finds the refined mock satisfactory, but the latest saved-input audit
-failed on a legacy multi-attempt session. An audit comparison bug is reproduced
-and fixed in helper v2, pending corrected Windows confirmation.
+the owner finds the refined mock satisfactory, and the
+[corrected v2 Windows audit](phase2-windows-dialog-passed.json) passed both groups,
+including legacy history, a two-turn Markdown dialog and preservation of 215 files.
+Bounded Phase 2 is complete with documented deferrals.
 [Phase 3 planning](PHASE3_PLAN.md) is prepared,
 not authorization to implement or enable a live provider.
 Only the local deterministic mock is instantiated; live providers remain deferred.

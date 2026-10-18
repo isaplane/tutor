@@ -135,3 +135,16 @@ separate exact region checks. No automatic invalidation, content normalization,
 record rewrite or relaxed snapshot hash validation is introduced. Preserve all
 Windows reports and confirm the corrected helper against the actual local data
 before closing Phase 2. Plugin 0.2.1 and its storage schema are unchanged.
+
+## Phase 2 acceptance closeout
+
+The [corrected Windows v2 report](phase2-windows-dialog-passed.json), observed at
+`2026-10-18T01:56:08.375Z`, passes both groups, preserving 215 files and validating
+four completed sessions including the new two-turn dialog and old three-attempt
+history. This closes the specific discrepancy; prior failures stay archived as
+tooling history. Together with the accepted mock interaction and prior core/
+Windows evidence, bounded Phase 2 is complete with documented deferrals. No more
+owner checks or benchmark/GPT reruns are requested. Provisional limits and
+unverified provider/desktop evidence retain their status. Phase 3 is the proposed
+next development phase and still requires explicit authorization; no merge follows
+from this acceptance.

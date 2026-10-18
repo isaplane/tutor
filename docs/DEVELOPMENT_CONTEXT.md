@@ -93,12 +93,11 @@ the tutor's instructions or be sent with every lesson.
 
 ## Current Phase 2 pickup and Phase 3 preparation
 
-Use the existing `phase2/mock-lessons` checkout and current handoff. The owner
-finds the mock satisfactory, but the latest Windows audit failed an exact-input
-comparison on a legacy multi-attempt session. A reproduced audit bug is fixed in
-helper v2; confirm only its corrected read-only Windows run. Do not repeat lessons
-or modify saved evidence to force a pass. Preserve the earlier
-passing report and latest failure separately. Phase 1 is complete with documented
+Use the existing `phase2/mock-lessons` checkout and current handoff. Phase 2 is
+complete with documented deferrals: the owner finds the mock satisfactory and the
+corrected Windows v2 audit passed both groups, preserving 215 files. Preserve its
+raw report and the prior failures separately. No further Phase 2 lesson/audit
+checks are requested. Phase 1 is complete with documented
 deferrals; its missing benchmark remains unavailable, waived measurements stay
 unverified and limits provisional. No Phase 1/GPT smoke-test rerun is requested.
 

@@ -3,12 +3,12 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: mock functionality accepted; one Phase 2 audit discrepancy remains.**
+**Status: Phase 2 complete with documented deferrals.**
 Plugin 0.2.1 adds a minimal Markdown dialog with paired Tutor/You turns, renderable
 math, exact explicit submissions, status-only notifications and durable session
-recovery. The earlier Windows audit passed; a later audit exposed a historical
-legacy-attempt comparison bug. The corrected read-only helper needs Windows
-confirmation; no lesson checklist repeat is requested. The owner
+recovery. The [corrected Windows audit](docs/phase2-windows-dialog-passed.json)
+passed both groups: four completed sessions, including the new two-turn dialog,
+and preservation of 215 files. No further Phase 2 Windows checks are requested. The owner
 requested [Phase 3 deliverables and a next-chat prompt](docs/PHASE3_PLAN.md);
 implementation is not yet authorized. Phase 1 verification is complete with its
 existing deferrals and provisional limits. No live provider or automatic grading.
@@ -81,7 +81,7 @@ An isolated disposable vault can be prepared with
 `node tools/phase0/prepare-test-vault.mjs`. No primary vault is used.
 
 The requested Phase 1 verification is complete with documented deferrals and
-provisional limits. Phase 2 mock work is authorized; the latest audit discrepancy
-remains open. Do not begin Phase 3,
+provisional limits. Phase 2 acceptance is complete with its documented deferrals.
+Do not begin Phase 3,
 integrate a provider or merge by implication. Phase 0 does not choose a project license or
 copy third-party implementation code.

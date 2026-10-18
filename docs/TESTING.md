@@ -32,8 +32,8 @@ failed on an exact submitted-input hash mismatch before result rows/preservation
 checks; it identifies neither the lesson nor the changed region. The owner now
 finds mock functionality satisfactory and suggests future heading-based threads.
 That observation does not override the failed audit or independently certify
-math rendering. Only the [corrected read-only audit](PHASE2_WINDOWS_ACCEPTANCE.md#current-status-and-one-read-only-diagnostic)
-is requested, not another interaction checklist.
+math rendering. At that point only a corrected read-only audit was requested;
+its passing result below now closes the discrepancy without another checklist.
 
 For this diagnostic/planning milestone, `npm run check` again passed lint,
 strict typecheck, **60 tests, zero failures/skips**, and build on Linux Node
@@ -65,8 +65,27 @@ The regression passes and still rejects edited historical replies and unexpected
 latest-answer edits. It verifies read-only behavior. `npm run check` passed lint,
 strict typecheck, **61 tests, zero failures/skips**, and build on Linux Node
 v24.19.0. Native v2 dialog/legacy read-only audits passed, preserving 175/131 files.
-The actual corrected Windows result is pending; neither the original data nor
-the reports were rewritten to obtain a pass. No plugin/schema change or live call.
+The actual corrected Windows result below now passes. Neither the original data
+nor the reports were rewritten to obtain a pass. No plugin/schema change or live call.
+
+The [final owner-supplied Windows report](phase2-windows-dialog-passed.json),
+observed at `2026-10-18T01:56:08.375Z` (October 17, 9:56 p.m. EDT), reports
+Windows/Node v24.20.0, tool 0.2.1, audit diagnostic v2, `--audit`, `passed: true`.
+Both groups pass: saved IDs/counts/lifecycle/snapshot hashes/output and preservation
+of **215** existing files. Four completed/inserted sessions include the new
+statistics Markdown dialog with two submissions/turns, both legacy language
+sessions (one with cancellation; one with three attempts/two historical input
+differences), and the legacy statistics session with pause history. All three
+earlier baseline IDs remain present. This resolves the audit discrepancy and
+closes bounded Phase 2 acceptance with documented deferrals. All copied-buffer
+flags are false; saved-data results do not independently prove unsaved editor
+capture or math rendering. No further Windows checks are requested.
+
+This closeout changes only documentation/raw evidence. Validation checks the
+uploaded bytes, JSON structure/results, baseline/new session IDs/counts/statuses,
+documentation links and whitespace. Application checks are not rerun without a
+source change; the latest application result remains 61 passing tests, lint,
+strict typecheck and build.
 
 Limits stay provisional; performance review was waived, provider
 gates and sync/locks remain unverified. Do not repeat Phase 1 Windows acceptance,
