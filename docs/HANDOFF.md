@@ -83,6 +83,19 @@ It was not opened in Obsidian here. Windows is a separate machine; the owner's
 vault is `D:\tutor\test_vaults\phase1`. Its marker must be validated by the supplied
 commands before any Windows deployment/testing. No primary vault was used.
 
+The owner clarified that the two Windows machines share source/plugin/app files
+through OneDrive, with a separate local test vault on each machine. Reuse that
+shared source folder; the fresh-clone path suggested in chat is unnecessary for
+this topology. Set `$testVault` separately in each machine's PowerShell session.
+The deployer copies only main.js/manifest.json, preserving local settings and
+writer identity. Actual shared-folder path, current branch/package and OneDrive
+runtime behavior have not been observed. The owner reported npm's `Missing script:
+acceptance:phase2`; diagnose the current folder, Git status/branch and package
+scripts read-only before changing anything. This does not establish a sync fault.
+The Windows guide now distinguishes the pre-interaction isolated check from the
+post-interaction `--audit`. This documentation-only clarification checked local
+links and whitespace; application/Windows/GPT/performance tests were not rerun.
+
 ## Existing completed gates and deferrals
 
 Phase 1 requested verification is complete with documented deferrals. The owner
