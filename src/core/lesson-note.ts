@@ -1,8 +1,10 @@
 import { entityFromNote } from './catalog';
 import { bytes, textHash } from './canonical';
 import { LIMITS } from './schemas';
+import { dialogBody, insertDialogContinuation, readDialog } from './dialog-note';
+import type { LessonState } from './lesson-state';
 
-export interface LessonIdentity { sessionId: string; turnId: string; exerciseId: string; domainId?: string }
+export interface LessonIdentity { sessionId: string; turnId: string; exerciseId: string; domainId?: string; dialog?: LessonState['dialog'] }
 export const lessonMark = (s: LessonIdentity): string => `<!-- tutor:lesson:${s.sessionId}:${s.exerciseId} -->`;
 export const slotMark = (s: LessonIdentity): string => `<!-- tutor:continuation:${s.turnId}:slot -->`;
 const regionMark = (s: LessonIdentity, region: string, end: string): string => `<!-- tutor:${region}:${s.turnId}:${end} -->`;
@@ -19,6 +21,7 @@ export function readLesson(text: string, s: LessonIdentity): { exerciseText: str
   const entity = entityFromNote(text);
   if (entity?.kind !== 'session' || entity.id !== s.sessionId || (s.domainId && entity.domainId !== s.domainId))
     throw new Error('Lesson session identity changed');
+  if (s.dialog) return readDialog(text, s);
   once(text, lessonMark(s));
   const region = (name: string) => {
     const startMark = regionMark(s, name, 'start'), endMark = regionMark(s, name, 'end');
@@ -34,11 +37,13 @@ export function readLesson(text: string, s: LessonIdentity): { exerciseText: str
   return { exerciseText, responseText, inputHash: textHash(JSON.stringify([exerciseText, responseText])) };
 }
 export function lessonBody(s: LessonIdentity, exercise: string): string {
+  if (s.dialog) return dialogBody(s, exercise);
   return `# Mock lesson (local development content)\n\nNo grading or mastery is performed. Edit the answer between the markers, then run **Submit mock lesson answer**.\n\n${lessonMark(s)}\n${regionMark(s, 'exercise', 'start')}\n${exercise}\n${regionMark(s, 'exercise', 'end')}\n\n## Your answer\n${regionMark(s, 'answer', 'start')}\n\n${regionMark(s, 'answer', 'end')}\n\n${slotMark(s)}\n\nYour own notes can go here.\n`;
 }
 export function insertContinuation(text: string, s: LessonIdentity, inputHash: string, attemptId: string, draft: string): string {
   const current = readLesson(text, s);
   if (current.inputHash !== inputHash) throw new Error('Exercise or answer edited after submission; draft retained');
+  if (s.dialog) return insertDialogContinuation(text, s, draft);
   const start = `<!-- tutor:output:${attemptId}:start -->`, end = `<!-- tutor:output:${attemptId}:end -->`;
   const newline = text.includes('\r\n') ? '\r\n' : '\n';
   const block = `${start}${newline}## Mock tutor continuation (development only)${newline}${draft.replace(/\n/g, newline)}${newline}${end}${newline}`;

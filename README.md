@@ -3,9 +3,11 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: bounded Phase 2 mock lessons implemented; Windows interaction pending.**
-Plugin 0.2.0 adds editable lessons, exact explicit submissions, streaming/cancellation
-and durable pause/resume/completion. The current check passes 53 application tests. Phase 1 verification is complete with its
+**Status: Phase 2 Windows audit passed; minimal dialog refinement ready for follow-up.**
+Plugin 0.2.1 adds a minimal Markdown dialog with paired Tutor/You turns, renderable
+math, exact explicit submissions, status-only notifications and durable session
+recovery. The earlier Windows audit is saved; the revised layout needs a short
+follow-up. Phase 1 verification is complete with its
 existing deferrals and provisional limits. No live provider or automatic grading.
 See [the Phase 2 contract](docs/PHASE2_LESSONS.md) and
 [short Windows check](docs/PHASE2_WINDOWS_ACCEPTANCE.md).

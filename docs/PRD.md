@@ -12,6 +12,13 @@ subjects. Windows is the initial target; Linux is deferred. Tutor interaction oc
 ordinary Markdown session notes with explicit answer submission. Learning history
 and state remain inspectable and portable within the vault.
 
+The owner’s Phase 2 Windows feedback specifies a minimal conversation: labeled
+Tutor/You turns, a new response area after each tutor reply, and clear association
+between a submitted answer and its reply. Keep ordinary Markdown and LaTeX math
+renderable; do not enclose all interaction in code blocks or visible HTML tags.
+Notifications show thinking/replying status, never streamed answer text. Repeated
+Submit must explain that the answer was already submitted without duplicating it.
+
 The model teaches, interprets and proposes. Application code retrieves context,
 validates structured output, persists evidence, derives mastery and schedules work.
 The application must supply relevant learner context from persisted records; it
@@ -56,7 +63,8 @@ must not depend on the model remembering earlier sessions.
 
 Current authorized work is bounded Phase 2 mock lessons, explicit submission and
 durable session lifecycle; see [the implemented contract](PHASE2_LESSONS.md).
-Actual Phase 2 Windows interaction remains pending. No live provider, automatic
+The owner supplied a passing Windows audit and UI feedback for the earlier
+layout; the refined minimal Markdown dialog requires a targeted Windows follow-up. No live provider, automatic
 grading/mastery, later phase or merge is authorized.
 
 Work in small, buildable, tested phases. Architecture/checklist A–H is approved and the Windows GPT subscription smoke

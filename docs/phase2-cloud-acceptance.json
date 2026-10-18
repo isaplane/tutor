@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "phase2.acceptance",
-  "observedAt": "2026-10-17T20:59:13.248Z",
+  "observedAt": "2026-10-18T01:14:39.651Z",
+  "toolVersion": "0.2.1",
   "platform": "linux",
   "node": "v24.19.0",
   "mode": "--all",
@@ -30,36 +31,36 @@
     "GPT Windows live smoke test"
   ],
   "rerun": false,
-  "runRoot": "MockLessonAcceptance/8db56dc4-9ac2-4c49-8735-780075f648ff",
+  "runRoot": "MockLessonAcceptance/ade3b0ae-f9ec-4b69-af6b-1aee434ec67a",
   "result": {
     "checks": [
-      "statistics: exact snapshot, edits without submission, duplicate clicks, pause/restart/resume/completion and authored preservation",
-      "language: exact snapshot, edits without submission, duplicate clicks, pause/restart/resume/completion and authored preservation",
+      "statistics: two dialog turns, exact snapshot, edits without submission, duplicate clicks, pause/restart/resume/completion and authored preservation",
+      "language: two dialog turns, exact snapshot, edits without submission, duplicate clicks, pause/restart/resume/completion and authored preservation",
       "Cancelled draft is incomplete and recoverable; restart reuses the original submission",
       "Existing version-1 foundation notes, snapshot, event, provenance and effective status are unchanged"
     ],
     "sessions": [
       {
         "pack": "statistics",
-        "sessionId": "c00e4ae0-b9be-4b0b-8ff8-56b77bf32860",
-        "submissionId": "71f6657c-f92d-4452-9466-8ae86d1f1fd7",
-        "snapshotId": "50ffd442-c532-4f9a-b721-87e11f29e286",
+        "sessionId": "8dadf072-3d26-4152-ab0b-b3a2e06f29ec",
+        "submissionId": "cbbd9cab-5f05-4f45-a76a-25928fb1bfc0",
+        "snapshotId": "7152c684-d921-4add-b5a4-4c128749cc4c",
         "status": "completed",
         "turnStatus": "inserted",
-        "submissions": 1,
-        "tutorTurns": 1,
-        "path": "MockLessonAcceptance/8db56dc4-9ac2-4c49-8735-780075f648ff/Sessions/c00e4ae0-b9be-4b0b-8ff8-56b77bf32860.md"
+        "submissions": 2,
+        "tutorTurns": 2,
+        "path": "MockLessonAcceptance/ade3b0ae-f9ec-4b69-af6b-1aee434ec67a/Sessions/8dadf072-3d26-4152-ab0b-b3a2e06f29ec.md"
       },
       {
         "pack": "language",
-        "sessionId": "7b317dcf-0f29-41d1-b2d4-a625fe8e1c90",
-        "submissionId": "154c3cab-5cdf-4249-8280-fb0f3ad0e5e6",
-        "snapshotId": "cd573295-434a-46e9-9d9d-c10c968f8aa4",
+        "sessionId": "2726ddf3-229e-48e3-8b86-da874c8e45e3",
+        "submissionId": "315c5cf9-7547-4bb3-badf-4750968a8eac",
+        "snapshotId": "ae530a6c-c2de-4f73-a8b9-35fd8f2126c0",
         "status": "completed",
         "turnStatus": "inserted",
-        "submissions": 1,
-        "tutorTurns": 1,
-        "path": "MockLessonAcceptance/8db56dc4-9ac2-4c49-8735-780075f648ff/Sessions/7b317dcf-0f29-41d1-b2d4-a625fe8e1c90.md"
+        "submissions": 2,
+        "tutorTurns": 2,
+        "path": "MockLessonAcceptance/ade3b0ae-f9ec-4b69-af6b-1aee434ec67a/Sessions/2726ddf3-229e-48e3-8b86-da874c8e45e3.md"
       }
     ],
     "folders": [
@@ -70,11 +71,11 @@
       "Records",
       "Sessions"
     ],
-    "files": 131,
+    "files": 175,
     "foundationPreservation": {
       "files": 21,
-      "eventId": "02141ef1-8c36-4d1b-85ce-c8e617dce18e",
-      "snapshotId": "c5b5a4fb-2b40-4a2e-84eb-3ec4ab6b6ace",
+      "eventId": "a0ab53ec-f526-4b5f-8e0b-e51d0f8e75c0",
+      "snapshotId": "c5ef7eb4-45d2-4620-83a4-8501d6d10d92",
       "status": "effective"
     }
   },

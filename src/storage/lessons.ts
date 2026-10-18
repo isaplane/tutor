@@ -10,8 +10,13 @@ function transition(state: LessonState, old?: LessonState): void {
     if (state.attemptCount || state.status !== 'active') throw new Error('Invalid initial lesson');
     return;
   }
-  if (state.domainId !== old.domainId || state.turnId !== old.turnId || state.exerciseId !== old.exerciseId || state.pack !== old.pack)
+  const advancing = !!old.dialog?.next && state.turnId === old.dialog.next.turnId && state.exerciseId === old.dialog.next.exerciseId &&
+    state.dialog?.turn === old.dialog.next.turn && state.attemptCount === old.attemptCount + 1 && old.attempt?.status === 'inserted';
+  if (state.domainId !== old.domainId || state.pack !== old.pack || (!!state.dialog !== !!old.dialog) ||
+    (!advancing && (state.turnId !== old.turnId || state.exerciseId !== old.exerciseId || state.dialog?.turn !== old.dialog?.turn)))
     throw new Error('Lesson identity changed');
+  if (!advancing && old.dialog?.next && hash(state.dialog?.next ?? null) !== hash(old.dialog.next)) throw new Error('Pending dialog identity changed');
+  if ((old.invalidations ?? []).some((e, i) => hash(e) !== hash(state.invalidations?.[i] ?? null))) throw new Error('Invalidation history changed');
   if (state.attemptCount < old.attemptCount || state.attemptCount > old.attemptCount + 1 ||
     (old.status === 'completed' && state.status !== 'completed')) throw new Error('Invalid lesson lifecycle/attempt transition');
   if (state.attemptCount === old.attemptCount && old.attempt) {
@@ -20,7 +25,7 @@ function transition(state: LessonState, old?: LessonState): void {
       (old.attempt.invalidationEvent && hash(state.attempt.invalidationEvent ?? null) !== hash(old.attempt.invalidationEvent)))
       throw new Error('Immutable submission/invalidation changed');
   } else if (state.attemptCount > old.attemptCount &&
-    (state.attempt?.snapshot.previousSnapshotId !== old.attempt?.snapshot.id ||
+    (state.attempt?.snapshot.previousSnapshotId !== (advancing ? undefined : old.attempt?.snapshot.id) ||
       state.attempt?.snapshot.submissionId === old.attempt?.snapshot.submissionId)) throw new Error('Invalid new attempt lineage');
 }
 
@@ -31,6 +36,9 @@ export class LessonStore {
   readonly folder: string;
   constructor(readonly io: RecordIO, root: string) { this.folder = `${safeRoot(root)}/Records/Lessons`; }
   async load(sessionId: string): Promise<LoadedLesson | undefined> {
+    return (await this.history(sessionId)).at(-1);
+  }
+  async history(sessionId: string): Promise<LoadedLesson[]> {
     const folder = `${this.folder}/${idSchema.parse(sessionId)}`;
     const paths = await this.io.list(folder).catch((error: unknown) => {
       if ((error as { code?: string }).code === 'ENOENT') return [];
@@ -55,13 +63,15 @@ export class LessonStore {
     for (const digest of invalid) if (!revisions.has(digest)) throw new Error('Invalid/unknown lesson record retained; read-only');
     const ordered = [...revisions].sort(([, a], [, b]) => a.revision - b.revision);
     let last: LoadedLesson | undefined;
+    const history: LoadedLesson[] = [];
     for (const [digest, state] of ordered) {
       if (state.revision !== (last ? last.state.revision + 1 : 0) || state.previous !== (last?.digest ?? null))
         throw new Error('Lesson fork or missing revision; retained without selecting a winner');
       transition(state, last?.state);
       last = { state, digest };
+      history.push(last);
     }
-    return last;
+    return history;
   }
   async append(state: LessonState, expected?: LoadedLesson): Promise<LoadedLesson> {
     const parsed = lessonStateSchema.parse(state), text = canonical(parsed), digest = hash(parsed);

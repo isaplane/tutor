@@ -1,125 +1,127 @@
-# Phase 2 mock lesson handoff
+# Phase 2 Markdown dialog handoff
 
 Updated October 17, 2026 (America/New_York).
 
-## Authorized scope and actual Git state
+## Scope and current milestone
 
-The owner authorized the bounded [Phase 2 plan](PHASE2_PLAN.md): editable Markdown
-lessons, explicit exact-answer submission, deterministic local mock, cancellation,
-pause/resume/completion and restart recovery. Plugin 0.2.0 implements this scope.
-Actual Phase 2 Windows interaction is pending. No live provider, automatic
-assessment/mastery, later phase or merge is authorized.
+The owner authorized bounded Phase 2: editable Markdown lessons, exact explicit
+submission, deterministic local mock, safe continuation, cancellation and durable
+pause/resume/completion/restart. No live provider, automatic grading/mastery,
+later phase or merge is authorized. Plugin **0.2.1** refines the interaction from
+owner Windows feedback; its targeted Windows layout follow-up remains pending.
 
-Existing checkout: `/workspace/tutor`, working branch `phase2/mock-lessons`.
-Startup had a clean `work` branch at `bee802c`; the local `phase1/foundation` ref
-was stale at `515ff45`. Explicitly fetched the completed remote foundation at
-`185e1ccfe8e898cfd8ac6fdb6cdedc20d7314b07` and created Phase 2 from that tip.
-The older local branches/commits remain intact. No reset, stash, worktree or
-main/review merge occurred. Verify current HEAD/status/remote on pickup.
-Standing authorization covers milestone checks, commits and normal branch pushes.
+Use the existing `/workspace/tutor` checkout and `phase2/mock-lessons`. This
+feedback milestone started clean at `6f0bd2f`. The branch descends from the
+completed remote foundation `185e1cc`; the older local `work`, foundation and
+review branches remain preserved. No reset, stash, new worktree, main/review merge
+or force push occurred. Inspect actual Git state on pickup. Standing authorization
+covers appropriate checks, documentation, milestone commits and normal pushes.
 
-## Implemented
+## Owner evidence and accepted interaction feedback
 
-- Statistics and language lesson start commands share one provider-independent
-  session service, using only the in-process scripted mock. No network/model
-  authentication or tool execution. Continuations explicitly disclaim grading.
-- Stable owned markers and editable exercise/answer regions; synchronous command
-  capture of the active editor includes exact unsaved strings. Durable immutable
-  submission intent precedes committed ledger snapshot/event, then the request.
-  Duplicate clicks/retries reuse IDs; explicit new attempts retain lineage.
-- Changed submitted content appends invalidation without erasing snapshots.
-  Coalesced editor auditing detects edit/revert for loaded lesson state; explicit
-  submission/resume/insertion also check current hashes.
-- Bounded, visibly incomplete streaming notice and durable draft revisions.
-  Insertion rechecks identity/markers/input hash, updates the matching open buffer
-  across pane switches, uses Vault.process for closed notes, and refuses duplicate
-  panes, copied IDs, missing targets and conflicting edits. No authored overwrite.
-- Cancellation independent of the command queue; error/premature-stream handling,
-  durable pause/completion, explicit restart/resume and idempotent post-insertion
-  recovery. Prior lifecycle/submission intents commit before a new action replaces
-  the current state's fields.
-- Additive version-1 lesson records under `Records/Lessons/<session>/Intent|State`.
-  Existing catalog/snapshot/event schemas are unchanged. Content-hash chains and
-  redundant intent copies recover known torn final writes. Unknown/unrecoverable
-  input or forks remain retained/read-only. No migration or destructive repair.
-- Marker-guarded automated acceptance, saved-data audit and exact clipboard modes.
-  Reports compare IDs, counts, lifecycle, snapshot hashes, output and folders;
-  no modal transcription, manual metrics or comparisons. See
-  [implementation contract](PHASE2_LESSONS.md) and
-  [short Windows actions/commands](PHASE2_WINDOWS_ACCEPTANCE.md).
+The supplied [raw Windows audit](phase2-windows-acceptance.json), observed at
+`2026-10-18T01:00:19.671Z` (October 17, 9:00 p.m. EDT), reports Windows/Node
+v24.20.0, `--audit`, `passed: true`. Both executed groups passed: saved lesson
+IDs/counts/status/snapshots/output, and preservation of **160** existing learning
+files. Three sessions are completed: statistics with pause history; language
+with cancellation history; another language session with three attempts.
+The report contains no plugin version or architecture field; do not infer those.
+The owner separately described the actual lesson UI. This is accepted evidence
+for the earlier layout, not proof of the subsequent 0.2.1 refinement.
+
+The owner requested status-only notifications instead of streamed answer text,
+feedback when a duplicate Submit does nothing, clearly paired question/answer/
+tutor replies and a fresh response area. They considered code blocks, then
+preferred minimal normal Markdown so LaTeX renders. The chosen implementation
+keeps the dialog inside the session note, using numbered Tutor/You/reply headings.
+No separate chat pane is introduced. See [PRD](PRD.md) and
+[implemented contract](PHASE2_LESSONS.md).
+
+## Implemented in 0.2.1
+
+- New lessons use plain Markdown headings, with no HTML markers or wrapper code
+  blocks. Existing marker-based notes/records/output remain readable without
+  conversion. Math and code use Obsidian's normal renderer. Source strings,
+  including CRLF, Unicode, code fences and math delimiters, remain exact.
+- Each reply names its corresponding You turn and prepares the next question and
+  response area. Explicit Submit on a newly filled area captures new stable turn/
+  exercise/submission/snapshot IDs. Empty next areas produce an already-submitted
+  message, with no additional record or tutor turn. In-flight double clicks also
+  explain reuse. Eight total responses/attempts bound a short lesson.
+- Only thinking/replying and short terminal status text reaches notices. Draft
+  chunks remain durable and incomplete until safely inserted into the note.
+- Additive optional dialog/current-next metadata and bounded prior-invalidation
+  events in the strict lesson schema. New dialog records require 0.2.1; old
+  records are unchanged. Next identities precede insertion, so post-insertion
+  recovery preserves an already typed next answer and reuses the same headings.
+- Current and earlier submitted input changes append invalidation without erasing
+  snapshots or replies. Loaded input hashes detect edit/revert during pending
+  work. Matching buffers across pane switches, closed-file processing, duplicate
+  pane refusal, marker/heading conflicts and bounded immutable history remain.
+- Automated acceptance now exercises two dialog turns per subject and audits
+  earlier submitted regions/output as well as the latest one. Reports identify
+  legacy versus Markdown format. Windows instructions request only the targeted
+  feedback follow-up, retaining the completed baseline as reference.
 
 ## Actual verification
 
-October 17, 2026: Linux Node v24.19.0, `npm run check` passed lint, strict
-TypeScript, **53 application tests, zero failures/skips**, and desktop build.
-All 38 prior foundation cases remain; 15 added cases cover lesson/command/report
-behavior, exact unsaved capture, pane switches, closed-note writes, duplicate
-clicks/new attempts, cancellation/errors, async edits/markers/renames/copies,
-bounds, unknown/forked data and interruption/restart at submission/ledger/draft/
-insertion/lifecycle stages. These are core/mock checks, not Windows runtime proof.
+Linux Node v24.19.0: `npm run check` passed lint, strict TypeScript, **60 tests,
+zero failures/skips**, and build. Includes all prior foundation/lesson cases plus
+new dialog, paired replies, distinct exercise IDs, repeated Submit feedback,
+status-only output, post-insertion recovery with a typed next answer, prior-answer
+edit/revert/invalidation, finite response count and CRLF/math/code source checks.
+Native Obsidian math rendering itself is not established by these source tests.
 
-`npm run acceptance:phase2` passed against the exact marked cloud vault, with
-fresh isolated roots. [Saved raw cloud report](phase2-cloud-acceptance.json): both
-packs complete with exactly one submission/output each; cancellation remains
-incomplete until explicit restart/resume reuses its snapshot. A synthetic prior
-foundation installation's **21 files**, snapshot/event/provenance and effective
-observation status stay intact. The outer `Learning` folder was absent in this
-restored cloud environment, so its report correctly counts zero prior files;
-existing-record preservation is exercised inside the isolated root instead.
-No Phase 1 fixture/acceptance helper or benchmark was rerun against the old vault.
+`npm run acceptance:phase2` passed in a fresh root of the exact marked cloud
+vault. The [saved raw report](phase2-cloud-acceptance.json), tool 0.2.1, confirms
+two submissions and two tutor replies per subject, pause/restart/completion,
+cancellation recovery, and preservation of a synthetic earlier foundation
+installation's **21** files and effective source-linked observation. Outer
+`Learning` remains absent in this restored cloud snapshot (zero prior outer files),
+so existing-record preservation is deliberately exercised inside the isolated root.
 
-Native CLI `--audit` and base64 clipboard/source comparison passed on that saved
-root, read-only. The unmarked checkout was refused. A nested synchronous-child
-verification wrapper returned EPERM in this managed runtime; direct terminal CLI
-runs supplied the actual passing evidence. No Windows clipboard execution is
-claimed. Reports/logs and disposable histories remain outside Git, except the
-explicit saved cloud JSON. Documentation links/whitespace and package/manifest/
-lockfile/build/deploy consistency were checked for this milestone.
+Native read-only `--audit` passed against both the earlier 0.2.0 cloud acceptance
+root and the new dialog root. Base64/source comparison passed for the new dialog.
+Build and deployment 0.2.1 passed; deployed bundle/manifest hashes match. Local
+links, raw supplied JSON, version consistency and whitespace were checked. No
+benchmark, Phase 1 vault-acceptance helper, GPT request or real provider ran for
+this feedback milestone. Logs and generated histories remain outside Git except
+the explicit raw cloud/Windows reports.
 
-Cloud vault actual path: `/workspace/tutor-dev-vault-phase0`; exact marker
-`.tutor-phase0-test-vault` contains `Disposable Adaptive Learning Phase 0 vault`
-followed by LF. Built 0.2.0 was deployed there; bundle/manifest hashes match.
-It was not opened in Obsidian here. Windows is a separate machine; the owner's
-vault is `D:\tutor\test_vaults\phase1`. Its marker must be validated by the supplied
-commands before any Windows deployment/testing. No primary vault was used.
+## Machines, vaults and deferred gates
 
-The owner clarified that the two Windows machines share source/plugin/app files
-through OneDrive, with a separate local test vault on each machine. Reuse that
-shared source folder; the fresh-clone path suggested in chat is unnecessary for
-this topology. Set `$testVault` separately in each machine's PowerShell session.
-The deployer copies only main.js/manifest.json, preserving local settings and
-writer identity. Actual shared-folder path, current branch/package and OneDrive
-runtime behavior have not been observed. The owner reported npm's `Missing script:
-acceptance:phase2`; diagnose the current folder, Git status/branch and package
-scripts read-only before changing anything. This does not establish a sync fault.
-The Windows guide now distinguishes the pre-interaction isolated check from the
-post-interaction `--audit`. This documentation-only clarification checked local
-links and whitespace; application/Windows/GPT/performance tests were not rerun.
+Cloud vault: `/workspace/tutor-dev-vault-phase0`, exact existing marker
+`.tutor-phase0-test-vault` containing `Disposable Adaptive Learning Phase 0 vault`
+plus LF. It was validated before deployment/tests; Obsidian was not opened here.
+No primary vault was used.
 
-## Existing completed gates and deferrals
+The two Windows machines share source/plugin files through OneDrive but each has
+its own local test vault. Reuse that shared source; set `$testVault` separately on
+the machine being tested. `D:\tutor\test_vaults\phase1` was supplied for one machine,
+not established for the other. Deployer copies only main.js/manifest.json,
+preserving local settings/writer identity/history. OneDrive behavior is unverified.
+The earlier Missing script error was explained by owner-reported checkout status
+`phase1/foundation`; it was not evidence of a OneDrive fault.
 
-Phase 1 requested verification is complete with documented deferrals. The owner
-reported Windows positive steps 1–9 passed; the saved
-[Windows automated report](phase1-windows-acceptance.json) passes its three groups.
-Missing Windows benchmark evidence stays unavailable. Manual app performance and
-numeric-limit review were waived; all limits remain provisional. Do not repeat
-that acceptance or request Task Manager/stopwatch/limit worksheets. Actual Windows
-sync/locks and some foundation editor/unload paths remain unverified.
+Phase 1 verification is complete with documented deferrals and its saved
+[Windows report](phase1-windows-acceptance.json). The missing Windows benchmark
+attachment stays unavailable. App performance and per-limit review were waived;
+all limits remain provisional. Do not request those routines again.
 
-The Windows GPT probe 0.0.3 already passed all nine live checks with CLI 0.162.1,
-Node v24.20.0 and `gpt-6.1-sol`: [saved evidence](gpt-subscription-windows-live-passed.json).
-Do not rerun it. Provider terms/non-coding eligibility, shared authentication
-lifecycle, production tool/hook/vault-read isolation and real subscription-failure
-behavior remain **unverified**. The managed cloud-home restriction was not fixed
-or bypassed. Mock success establishes none of these gates. Linux desktop is deferred.
+The Windows GPT probe already passed all nine live checks with official CLI
+0.162.1 and `gpt-6.1-sol`: [saved evidence](gpt-subscription-windows-live-passed.json).
+Do not rerun it. Current terms/non-coding eligibility, shared authentication
+lifecycle, production tool/hook/vault-read isolation and subscription-failure
+behavior remain unverified. The cloud-home restriction was not repaired or
+bypassed. Windows locks/sync and Linux desktop remain unverified/deferred.
 
 ## Next concrete action
 
-Use the short [Phase 2 Windows check](PHASE2_WINDOWS_ACCEPTANCE.md) on the marked
-disposable vault: deploy 0.2.0, complete a statistics lesson with pause/restart,
-complete a language lesson with cancellation/resume, then generate `--audit` JSON.
-It automates all ID/count/status/output comparisons. Record the returned evidence
-without promoting core/mock checks to desktop proof. No Phase 1/GPT/performance
-rerun or new provider work is requested. Fix Phase 2 issues on this branch,
-update owning docs and commit/push under standing authorization; do not merge or
-begin Phase 3 by implication.
+Use only the [targeted 0.2.1 Windows follow-up](PHASE2_WINDOWS_ACCEPTANCE.md):
+update/build/deploy into the same marked local vault; start one **new** statistics
+lesson, observe ordinary math plus two paired dialog turns and duplicate-Submit
+feedback, complete it, then generate read-only `--audit` JSON. Earlier lessons
+stay in their original format. Do not repeat the completed pause/cancel baseline,
+Phase 1, waived performance or GPT checks. Record the returned evidence without
+promoting Node/source tests to desktop proof. Continue fixes on this branch and
+commit/push under standing authorization; do not merge or begin Phase 3.

@@ -17,7 +17,7 @@ export async function lessonSetup(pack: 'statistics' | 'language' = 'statistics'
   const context = await setup(pack), { io, catalog, ledger } = context;
   const repo = new CatalogRepository(io, catalog, 'Learning'), store = new LessonStore(io, 'Learning');
   const service = new LessonService(store, ledger, repo, provider, progress), session = exampleSession(pack);
-  const path = await service.start(session, pack);
+  const path = await service.start(session, pack, 'legacy');
   const state = (await store.load(session.id))!.state;
   const answer = (text: string, original = io.files.get(path)!) => original.replace(
     `<!-- tutor:answer:${state.turnId}:start -->\n\n`, `<!-- tutor:answer:${state.turnId}:start -->\n${text}`);
@@ -81,7 +81,7 @@ test('ordinary edits do not submit; later edits append one invalidation and new 
 
 test('streaming cancellation keeps partial output incomplete; restart retries same snapshot and inserts once', async () => {
   const hook = { cancel: () => {} };
-  const c = await lessonSetup('statistics', new MockProvider(), () => hook.cancel());
+  const c = await lessonSetup('statistics', new MockProvider(), text => { if (text === 'Tutor is replying…') hook.cancel(); });
   hook.cancel = () => c.service.cancel(c.lesson.id);
   c.io.files.set(c.path, c.answer('answer\n'));
   await c.service.submit(c.lesson.id);

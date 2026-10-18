@@ -2,8 +2,9 @@
 
 Prepared October 17, 2026 (America/New_York); subsequently authorized by the owner
 in the implementation chat. The original bounded scope and prompt are retained
-below. Plugin 0.2.0 implements the core/commands; actual Phase 2 Windows interaction
-remains pending. See [the implemented contract](PHASE2_LESSONS.md) and
+below. Plugin 0.2.1 refines the core/commands into minimal Markdown dialogs. The owner
+supplied a passing Windows audit for the earlier layout; a targeted UI follow-up
+is pending for the refinement. See [the implemented contract](PHASE2_LESSONS.md) and
 [short Windows checks](PHASE2_WINDOWS_ACCEPTANCE.md). No merge is authorized.
 
 ## Starting point

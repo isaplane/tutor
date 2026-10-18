@@ -172,3 +172,10 @@ Submission/invalidation and session status use the existing evidence ledger.
 Intent precedes evidence, and evidence precedes the mock request. Unknown or
 forked lesson data is preserved read-only. See [exact ownership, bounds and
 recovery](PHASE2_LESSONS.md); no data migration or mastery policy is introduced.
+
+The 0.2.1 Markdown dialog adds optional current/next turn metadata and bounded
+prior-snapshot invalidation events to the lesson schema. Advancing to a new
+question atomically commits a distinct turn/exercise/snapshot, using the prepared
+next identity. Same-exercise attempt lineage remains separate. New notes use
+numbered Markdown headings; UUIDs remain in durable records. Old note/record
+formats remain readable and are never converted automatically.

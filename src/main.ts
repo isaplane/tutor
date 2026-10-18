@@ -76,8 +76,10 @@ export default class FoundationPlugin extends Plugin {
       this.lessons = new LessonService(new LessonStore(io, this.settings.learningRoot), this.ledger, this.notes,
         new MockProvider({ delayMs: 600 }), text => {
           if (!this.running) return;
-          if (!this.draftNotice) this.draftNotice = new Notice(text, 0);
-          else this.draftNotice.setMessage(text);
+          if (text === 'Tutor is thinking…' || text === 'Tutor is replying…') {
+            if (!this.draftNotice) this.draftNotice = new Notice(text, 0);
+            else this.draftNotice.setMessage(text);
+          } else { this.draftNotice?.hide(); this.draftNotice = undefined; new Notice(text, 5000); }
         });
       await this.saveData(this.settings);
       this.ready = true;
@@ -125,7 +127,7 @@ export default class FoundationPlugin extends Plugin {
           const entity = source === undefined ? undefined : entityFromNote(source);
           if (entity?.kind !== 'session' || !view?.file || this.catalog.path(entity.id) !== view.file.path)
             throw new Error('Open the unique mock lesson in an editable Markdown view');
-          if (this.lessonSubmissions.has(entity.id)) return;
+          if (this.lessonSubmissions.has(entity.id)) { new Notice('Tutor is already replying. No second answer was submitted.'); return; }
           this.lessonSubmissions.add(entity.id);
           this.lessonTask(async () => {
             try { await this.lessons.submit(entity.id, source, fresh); }

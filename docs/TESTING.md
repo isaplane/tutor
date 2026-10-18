@@ -2,28 +2,35 @@
 
 ## Phase 2 checks
 
-Use `npm run check` and `npm run acceptance:phase2 -- VAULT`. The latter validates
-the exact disposable marker, tests statistics/language flow and cancellation in
-a fresh root, and proves the existing learning-root paths/content unchanged.
-It prints and saves a unique JSON report. `--audit` and clipboard modes verify
-saved desktop lesson IDs/counts/lifecycle/output automatically and read-only.
-See [the contract](PHASE2_LESSONS.md), [cloud report](phase2-cloud-acceptance.json)
-and [short Windows commands/actions](PHASE2_WINDOWS_ACCEPTANCE.md).
+Current 0.2.1 cloud check: lint, strict typecheck, **60 tests with zero failures/
+skips**, and build passed on Linux Node v24.19.0. All earlier foundation/lesson
+cases remain. New dialog tests cover paired multi-turn responses, exact Markdown/
+math/code/CRLF strings, status-only progress, duplicate-submit feedback, distinct
+exercise identities, earlier-answer edits/reverts, finite responses and recovery
+preserving an already typed next answer. These are core/source/mock checks.
 
-Observed October 17, 2026 (America/New_York): `npm run check` passed lint,
-strict typecheck, **53 application cases with zero failures/skips**, and build
-on Linux Node v24.19.0. This retains all 38 foundation cases and adds 15 lesson/
-command/report cases. Native filesystem default, saved-data audit and base64
-source modes passed; the unmarked checkout was refused. A synthetic prior
-foundation installation's 21 files and effective source-linked evidence remained
-unchanged. The cloud bundle was deployed to the exact marked vault and verified
-against the build. No benchmark or live-provider command was run.
+`npm run acceptance:phase2 -- VAULT` validates the exact disposable marker,
+allocates a fresh root, exercises two dialog turns for each subject plus
+cancellation/restart, and compares original paths/SHA-256. A synthetic prior
+foundation installation's 21 files and effective source-linked evidence remain
+unchanged. Native `--audit` passed against both legacy and new dialog cloud roots;
+base64 source mode passed on the new dialog. Reports identify their tool version
+and lesson format. See [the contract](PHASE2_LESSONS.md) and
+[raw current cloud report](phase2-cloud-acceptance.json).
 
-Actual Phase 2 Windows editor interaction remains pending; mocks and Node storage
-reports do not establish it. Do not repeat Phase 1 Windows acceptance, waived
-performance checks, benchmarks or the passed GPT smoke test. Limits remain
-provisional and production provider gates remain unverified. Historical Phase 1
-and Phase 0 results/instructions below are retained for reference.
+The [owner-supplied Windows audit](phase2-windows-acceptance.json) at
+`2026-10-18T01:00:19.671Z` (October 17, 9 p.m. EDT) passed its two groups:
+lesson IDs/counts/lifecycle/snapshots/output and preservation of 160 existing files.
+It reports Windows/Node v24.20.0 and three completed sessions covering both subjects,
+pause/cancel history and a three-attempt session. The owner also supplied UI
+feedback. The report has no plugin-version field; it does not establish the later
+0.2.1 layout. Only the [targeted layout follow-up](PHASE2_WINDOWS_ACCEPTANCE.md)
+is requested; do not repeat the already completed baseline.
+
+Windows math/layout behavior for 0.2.1 remains pending; mock/source checks do not
+prove rendering. Limits stay provisional; performance review was waived, provider
+gates and sync/locks remain unverified. Do not repeat Phase 1 Windows acceptance,
+benchmarks or the passed GPT smoke test. Historical results below are retained.
 
 ## Phase 1 checks
 

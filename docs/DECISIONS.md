@@ -87,3 +87,14 @@ across panes, refuse duplicate panes, and check markers/input hashes at insertio
 See [the contract](PHASE2_LESSONS.md) for ownership, limits and fail-closed cases.
 These routine choices implement the authorized scope; they do not verify Windows
 performance, provider gates or authorize live integration/later phases/merging.
+
+## Phase 2 owner feedback: minimal Markdown dialogs
+
+The owner supplied a passing Windows audit and rejected streaming tutor text in
+notifications and the single-question, unpaired continuation layout. They
+considered code blocks, then preferred a minimal layout that renders LaTeX.
+0.2.1 uses ordinary numbered Tutor/You/reply headings, a fresh response area after
+each scripted question, status-only notifications and explicit repeated-Submit
+feedback. Existing marker notes remain supported without conversion. This is a
+bounded Markdown interaction refinement within Phase 2; a separate chat pane,
+live providers, adaptive teaching/grading and later phases are not introduced.

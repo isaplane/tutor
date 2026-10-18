@@ -2,7 +2,8 @@
 
 Status: approved through checklist A–H; bounded Phase 1 development implementation
 exists; bounded Phase 2 mock lessons are implemented. Phase 1 Windows verification
-is complete with documented deferrals. Phase 2 desktop interaction is pending.
+is complete with documented deferrals. The earlier Phase 2 Windows audit passed; its refined Markdown layout needs
+a targeted follow-up.
 Only the local deterministic mock is instantiated; live providers remain deferred.
 See [the implementation contract](PHASE1_FOUNDATION.md).
 
@@ -188,3 +189,12 @@ it omits mastery policy and live providers. Phase 2 adds `core/lessons.ts`,
 [the lesson contract](PHASE2_LESSONS.md) owns their actual state machine, bounds
 and recovery rules. The context request contains only the selected mock pack
 and current exact exercise/answer, without broad retrieval.
+
+## Phase 2 dialog refinement
+
+`core/dialog-note.ts` implements the new plain Markdown layout, keeping math and
+code renderable through Obsidian. `lesson-note.ts` dispatches by optional dialog
+state and preserves the earlier HTML-marker parser/inserter for existing notes.
+Next-turn identities are durable before insertion; the application never streams
+draft content into notifications. Each explicit new response uses only its own
+bounded question/answer request. See [the contract](PHASE2_LESSONS.md).

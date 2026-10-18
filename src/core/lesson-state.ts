@@ -10,6 +10,11 @@ export const lessonStateSchema = z.strictObject({
   revision: z.number().int().min(0).max(LESSON_LIMITS.revisions - 1), previous: hashSchema.nullable(),
   recordedAt: timestampSchema, status: z.enum(['active', 'paused', 'completed']),
   attemptCount: z.number().int().min(0).max(LESSON_LIMITS.attempts),
+  dialog: z.strictObject({ turn: z.number().int().min(1).max(LESSON_LIMITS.attempts),
+    next: z.strictObject({ turnId: idSchema, exerciseId: idSchema,
+      turn: z.number().int().min(2).max(LESSON_LIMITS.attempts), exerciseText: z.string().min(1).max(4096) }).optional(),
+  }).optional(),
+  invalidations: z.array(eventSchema).max(LESSON_LIMITS.attempts).optional(),
   lifecycleEvent: eventSchema.optional(),
   attempt: z.strictObject({ snapshot: snapshotSchema, submittedEvent: eventSchema,
     inputHash: hashSchema, invalidationEvent: eventSchema.optional(),
@@ -18,6 +23,11 @@ export const lessonStateSchema = z.strictObject({
   }).optional(),
 }).superRefine((s, ctx) => {
   const a = s.attempt;
+  if (s.dialog?.next && (s.dialog.next.turn !== s.dialog.turn + 1 || !a || s.dialog.next.turnId === s.turnId || s.dialog.next.exerciseId === s.exerciseId))
+    ctx.addIssue({ code: 'custom', message: 'Invalid next dialog turn' });
+  if (s.invalidations && (!s.dialog || new Set(s.invalidations.map(e => 'snapshotId' in e ? e.snapshotId : e.id)).size !== s.invalidations.length ||
+    s.invalidations.some(e => e.kind !== 'response.invalidated' || e.sessionId !== s.sessionId || e.domainId !== s.domainId)))
+    ctx.addIssue({ code: 'custom', message: 'Invalid dialog invalidation' });
   if ((s.revision === 0) !== (s.previous === null) || !!a !== (s.attemptCount > 0))
     ctx.addIssue({ code: 'custom', message: 'Invalid lesson revision or attempt count' });
   if (a && (a.snapshot.sessionId !== s.sessionId || a.snapshot.turnId !== s.turnId || a.snapshot.exerciseId !== s.exerciseId ||

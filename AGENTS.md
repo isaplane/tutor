@@ -16,6 +16,9 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   waived performance review or the passed GPT smoke test. Limits stay provisional;
   unresolved provider gates stay unverified. See `docs/PHASE2_LESSONS.md` and the
   short `docs/PHASE2_WINDOWS_ACCEPTANCE.md`; automate comparisons and reporting.
+  Owner feedback prefers minimal renderable Markdown Tutor/You dialogs, labeled
+  reply associations, status-only notifications and visible duplicate-submit feedback.
+  The earlier Windows audit passed; only the revised layout follow-up is pending.
 - Keep proposed architecture choices distinct from approved user requirements.
   Preserve tested/unverified/blocked status accurately and date observations.
 - Use the existing isolated checkout. Do not create a worktree unless requested.

@@ -1,57 +1,75 @@
 # Phase 2 implemented contract
 
 The owner authorized the bounded [Phase 2 plan](PHASE2_PLAN.md) on October 17,
-2026 (America/New_York). Plugin 0.2.0 implements short statistics/language lessons
-through one engine and a deterministic, in-process mock. No network, credentials,
+2026 (America/New_York). Plugin **0.2.1** implements minimal editable Markdown
+conversations using one deterministic in-process mock. No network, credentials,
 automatic grading, mastery or later-phase component is involved. Windows is the
-initial target. Actual Phase 2 desktop interaction remains pending; core/mock
-tests do not establish Windows editor, sync, lock or performance behavior.
+initial target. The owner supplied a [passing Windows audit](phase2-windows-acceptance.json)
+for the earlier marker layout and feedback from the actual lesson flow. The new
+layout/status feedback below still needs its short Windows follow-up; core tests
+do not establish desktop rendering, sync/locks or performance behavior.
 
 ## Notes, submissions and insertion
 
+New lessons use ordinary Markdown headings: **Tutor 1**, **You 1**, **Tutor reply 1**,
+then **Tutor 2**, **You 2**, and so on. Each reply says which numbered answer it
+responds to. There are no HTML markers or wrapper code blocks in new notes. Math
+such as `$\bar{x}$` and `$$...$$`, lists and inline code use Obsidian's normal
+renderer. Users can include fenced code inside an answer; structural headings
+inside code fences or display-math blocks are ignored by the lesson parser.
+`## Your notes` separates the dialog from the user's free-form notes.
+
 Start commands initialize missing example definitions without changing existing
-ones, create a new session and open its Markdown note. Existing Phase 1 sessions
-are not converted. The unchanged version-1 `tutor` session properties contain only
-catalog/lifecycle metadata. A lesson/session marker, exercise/answer start/end
-markers, continuation slot and per-submission output markers carry stable UUIDs.
-Keep markers on their own lines. Write your answer between the answer markers.
+ones, create a new session and open it. Stable session/turn/exercise/submission
+UUIDs live in the catalog and durable lesson records. Numbered headings map to
+those identities without exposing UUIDs in the conversation. Changing or copying
+an owned heading produces a safe error rather than silently claiming another
+region. Existing Phase 1 sessions and earlier marker-based lessons are not
+converted; their notes, records, snapshots and output remain readable.
 
-`Submit mock lesson answer` captures `Editor.getValue()` synchronously at command
-invocation. It retains the exact exercise/answer region strings: only the line
-break immediately after each start marker is structural; all bytes represented
-by the remaining strings, including indentation, Unicode and trailing line breaks,
-belong to the snapshot. Ordinary editing never submits or calls a provider.
-The snapshot has the existing version-1 hash, session/turn/exercise/submission
-IDs, `independent` assistance and a `mock.<pack>.v1` context key. This assistance
-field is capture metadata, not a judgment of the learner's performance.
+`Submit mock lesson answer` captures `Editor.getValue()` synchronously at invocation.
+It preserves the exact Markdown question/response strings, including indentation,
+Unicode and trailing line breaks. The heading line itself is structural; source
+between the question/answer/reply or notes headings belongs to the snapshot.
+Ordinary typing never submits or calls a provider. Snapshot schema/hash is unchanged,
+with `independent` assistance and a `mock.<pack>.v1` context key. Assistance is
+capture metadata, not a judgment about learning performance.
 
-The durable lesson intent is written first. The existing evidence ledger commits
-the immutable snapshot and `response.submitted` event before the provider runs.
-Repeated normal submissions/resumes reuse the current IDs. The command layer
-suppresses in-flight double clicks, including clicks on the new-attempt command.
-`Submit as new mock attempt` explicitly creates a new submission, even with the
-same answer, and links `previousSnapshotId`. Changed submitted exercise/answer
-content appends one `response.invalidated` event; old snapshots/output remain.
-Parsable editor changes are coalesced, with edit-and-revert detection tied to the
-snapshot ID while the service has that lesson loaded. Resume and insertion also
-compare current content. Edits made and reverted entirely outside the running
-plugin cannot be inferred from unchanged files. Malformed regions fail closed.
+A durable intent precedes the ledger's committed immutable snapshot and
+`response.submitted` event, then the mock request. In-flight double clicks show
+**Tutor is already replying** and make no second submission. Repeating Submit
+with an empty next response shows **This answer was already submitted**. Writing
+under the next **You** and explicitly submitting creates a new turn/question/
+response identity. Intentional retries before a completed reply and legacy
+`Submit as new mock attempt` behavior retain same-exercise snapshot lineage;
+different dialog questions have independent exercise/turn IDs. Current and prior
+submitted-region changes append invalidation events without erasing evidence or
+rewriting tutor replies. Loaded dialog input hashes also detect edit/revert while
+an async operation is pending. Changes reverted entirely outside the running
+service cannot be inferred from unchanged files.
 
-Streaming appears in a native notice labeled **INCOMPLETE mock draft**, with every
-accepted chunk durably recorded. Completed output is inserted only after checking
-the unique session/domain identity, owned markers and submitted input hash again.
-Insertion targets a range in the matching open Markdown buffer, including an
-inactive pane; closed notes use `Vault.process`. Multiple panes for the same note
-are refused, preserving their buffers. Unrelated YAML and authored body text stay
-intact. Renames resolve through the catalog ID index. Missing/copied IDs, changed
-markers, changed answers and excessive note size retain a conflict draft instead
-of inserting elsewhere. An existing matching output marker makes insertion
-idempotent; edited prior output is preserved and reported.
+Notifications show only **Tutor is thinking…**, **Tutor is replying…**, and short
+completion/cancellation/error guidance. No answer or draft text is streamed into
+notifications. Every accepted chunk is durably saved as an incomplete draft;
+only completed output is inserted into the note. The next scripted question,
+heading number and UUIDs are saved before insertion, so restart/retry cannot
+produce duplicate questions or replace an already typed next response.
+
+Insertion rechecks unique session/domain identity, headings and submitted input
+hash. The matching open Markdown buffer is updated across pane switches; closed
+notes use `Vault.process`. Duplicate panes, copied IDs, missing targets, edited
+owned output and excessive note size preserve a conflict draft. An already matching
+reply makes insertion idempotent. Authored body/YAML and later responses are
+preserved. Requests contain only the current question/answer and script step;
+they do not load a lifetime transcript or make a learning-quality claim.
 
 ## Storage and recovery
 
 `src/core/lesson-state.ts` is the new strict runtime schema. Existing catalog,
 snapshot, event and fixture schemas remain version 1 without field changes.
+Lesson schema version 1 adds optional dialog fields without changing old records.
+New dialog records require 0.2.1; an older strict reader rejects those additional
+fields read-only. There is no in-place migration or automatic conversion.
 The additive layout is:
 
 ```text
@@ -61,7 +79,9 @@ Learning/Records/Lessons/<session-id>/
 ```
 
 Each immutable revision includes a revision number, previous content hash,
-identities, pack, lifecycle and at most one current attempt. The attempt contains
+identities, pack, lifecycle and at most one current attempt. Optional `dialog`
+metadata holds the current ordinal and one prepared next question/identity; an
+optional bounded invalidation list retains edits to earlier dialog submissions. The attempt contains
 the exact snapshot/submission intent, draft/status and optional invalidation.
 Earlier attempts remain in earlier revisions and the existing response/event
 ledger. No transcript is accumulated in YAML. Neither copy is deleted/overwritten.
@@ -77,7 +97,9 @@ Opening a lesson performs no provider request. `Resume mock lesson` explicitly
 recovers the current submission through the evidence ledger, synchronizes owned
 session status and retries the same scripted request or insertion. A prior partial
 draft remains in history when retry starts from the beginning. A crash after
-insertion but before its status write reuses the output marker. An interrupted
+insertion but before its status write reuses the existing reply/headings and
+preserves a next answer already typed there. Legacy lessons retain output-marker
+recovery. An interrupted
 initial note creation with no usable session note is surfaced; no authored note
 is reconstructed or replaced automatically.
 
@@ -99,8 +121,8 @@ opened directly and resumed by ID. No provider starts automatically after restar
 | Tutor draft | 8 KiB UTF-8; last accepted bounded partial retained on excess |
 | Lesson state record | 128 KiB UTF-8 per copy |
 | Lesson history | 256 revisions, two copies per revision; reserve the final revision for completion |
-| Explicit attempts | 8 per lesson; complete and start another short lesson at the limit |
-| Remembered edit state | At most 16 lesson states; coalesced audit input per active lesson |
+| Explicit responses/attempts | 8 total per lesson; up to 8 dialog questions; complete and start another at the limit |
+| Remembered edit state | At most 16 lessons with at most 8 submitted input hashes/layouts each; coalesced audit input |
 | Event, snapshot, segment and cache | Unchanged [foundation bounds](PHASE1_FOUNDATION.md) |
 
 These limits are provisional. No Windows numeric-limit/performance acceptance is
@@ -110,7 +132,7 @@ claimed or requested. Existing notes are never split automatically.
 
 Run `npm run check` and `npm run acceptance:phase2 -- VAULT`. The latter validates
 the exact disposable marker, allocates a fresh `MockLessonAcceptance/<run-id>`,
-exercises both lessons plus cancellation/restart, and compares every existing
+exercises two dialog turns for each subject plus cancellation/restart, and compares every existing
 learning-root path and SHA-256 before/after. Reports include generated IDs, counts,
 statuses and folders. It does not change existing histories, initialize Phase 1
 fixtures, rerun benchmarks or invoke GPT.

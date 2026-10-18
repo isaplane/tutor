@@ -9,7 +9,6 @@ import { EvidenceLedger } from '../../src/storage/ledger';
 import type { RecordIO } from '../../src/storage/io';
 import { examples, exampleFixture, exampleSession, seedId } from '../../src/domain-packs/examples';
 import { MockProvider } from '../../src/providers/mock';
-import { lessonStateSchema } from '../../src/core/lesson-state';
 import { readOnlyRecords } from '../phase1/acceptance-run';
 
 type IO = RecordIO & NoteIO;
@@ -46,8 +45,8 @@ export async function exerciseLessons(io: IO, root: string) {
   for (const pack of ['statistics', 'language'] as const) {
     const session = exampleSession(pack), path = await service.start(session, pack);
     const state = (await store.load(session.id))!.state;
-    await io.process(path, text => text.replace(`<!-- tutor:answer:${state.turnId}:start -->\n\n`,
-      `<!-- tutor:answer:${state.turnId}:start -->\n  Exact ${pack} answer α\nsecond line  \n`) + '\nAuthored paragraph preserved.\n');
+    await io.process(path, text => text.replace(`### You 1\n\n`,
+      `### You 1\n  Exact ${pack} answer α\nsecond line  \n`) + '\nAuthored paragraph preserved.\n');
     const before = await io.read(path), input = readLesson(before, state);
     await service.audit(session.id); assert.equal((await ledger.exportSession(session.id)).length, 0);
     await service.submit(session.id);
@@ -59,32 +58,34 @@ export async function exerciseLessons(io: IO, root: string) {
     await service.lifecycle(session.id, 'paused');
     ledger = new EvidenceLedger(io, root, writerId, owner); await ledger.initialize();
     service = new LessonService(store, ledger, repo); await service.resume(session.id);
+    assert.equal((await store.load(session.id))!.state.attempt?.snapshot.id, submitted.snapshot.id);
+    // Continue with a distinct response to a distinct question, retaining the first pair.
+    await io.process(path, text => text.replace('### You 2\n\n', '### You 2\nA second dialog response.\n'));
+    await service.submit(session.id);
     await service.lifecycle(session.id, 'completed');
     const stateAfter = (await store.load(session.id))!.state;
     assert.equal(stateAfter.status, 'completed'); assert.equal(stateAfter.attempt?.status, 'inserted');
-    assert.equal(stateAfter.attempt?.snapshot.id, submitted.snapshot.id);
+    assert.equal(stateAfter.dialog?.turn, 2); assert.notEqual(stateAfter.attempt?.snapshot.id, submitted.snapshot.id);
     const text = await io.read(path);
     assert.ok(text.endsWith('Authored paragraph preserved.\n'));
-    assert.equal((text.match(/## Mock tutor continuation/g) ?? []).length, 1);
+    assert.equal((text.match(/### Tutor reply /g) ?? []).length, 2);
     const parts = await ledger.exportSession(session.id), events = parts.flatMap(p => p.events);
-    assert.equal(events.filter(e => e.kind === 'response.submitted').length, 1);
+    assert.equal(events.filter(e => e.kind === 'response.submitted').length, 2);
     assert.equal(events.filter(e => e.kind === 'assessment.recorded').length, 0);
     assert.deepEqual(await ledger.getSnapshot(submitted.snapshot.id), submitted.snapshot);
     sessions.push({ pack, sessionId: session.id, submissionId: submitted.snapshot.submissionId,
       snapshotId: submitted.snapshot.id, status: stateAfter.status, turnStatus: stateAfter.attempt?.status,
-      submissions: 1, tutorTurns: 1, path });
-    checks.push(`${pack}: exact snapshot, edits without submission, duplicate clicks, pause/restart/resume/completion and authored preservation`);
+      submissions: 2, tutorTurns: 2, path });
+    checks.push(`${pack}: two dialog turns, exact snapshot, edits without submission, duplicate clicks, pause/restart/resume/completion and authored preservation`);
   }
   const interrupted = exampleSession('language'); let cancel = () => {};
-  const cancelling = new LessonService(store, ledger, repo, new MockProvider(), () => cancel());
+  const cancelling = new LessonService(store, ledger, repo, new MockProvider(), text => { if (text === 'Tutor is replying…') cancel(); });
   const path = await cancelling.start(interrupted, 'language'); cancel = () => cancelling.cancel(interrupted.id);
-  const state = (await store.load(interrupted.id))!.state;
-  await io.process(path, text => text.replace(`<!-- tutor:answer:${state.turnId}:start -->\n\n`,
-    `<!-- tutor:answer:${state.turnId}:start -->\nCancellation answer\n`));
+  await io.process(path, text => text.replace('### You 1\n\n', '### You 1\nCancellation answer\n'));
   await cancelling.submit(interrupted.id);
   const partial = (await store.load(interrupted.id))!.state.attempt!;
   assert.equal(partial.status, 'cancelled'); assert.ok(partial.draft);
-  assert.ok(!(await io.read(path)).includes('## Mock tutor continuation'));
+  assert.ok(!(await io.read(path)).includes('### Tutor reply '));
   await new LessonService(store, ledger, repo).resume(interrupted.id);
   assert.equal((await store.load(interrupted.id))!.state.attempt?.snapshot.id, partial.snapshot.id);
   checks.push('Cancelled draft is incomplete and recoverable; restart reuses the original submission');
@@ -112,30 +113,30 @@ export async function auditLessons(io: IO, root: string, source?: string) {
   const copied = source === undefined ? undefined : entityFromNote(source.replace(/^\uFEFF/, ''));
   if (source !== undefined) assert.equal(copied?.kind, 'session', 'Copy the entire lesson in Source mode, including YAML');
   for (const entity of index.entities().filter(e => e.kind === 'session')) {
-    const loaded = await store.load(entity.id); if (!loaded) continue;
+    const history = await store.history(entity.id), loaded = history.at(-1); if (!loaded) continue;
     const s = loaded.state, path = index.path(entity.id); assert.ok(path, 'Lesson ID must resolve uniquely');
     assert.equal(entity.status, s.status, 'Saved session status must match lesson lifecycle');
     const sourceText = copied?.id === entity.id ? source!.replace(/^\uFEFF/, '') : await io.read(path);
-    const input = readLesson(sourceText, s), a = s.attempt;
-    if (a) {
-      assert.deepEqual(await ledger.getSnapshot(a.snapshot.id), a.snapshot, 'Exact snapshot must be committed');
-      assert.deepEqual(await ledger.getEvent(a.submittedEvent.id), a.submittedEvent);
-      if (!a.invalidationEvent) assert.equal(input.inputHash, a.inputHash, 'Current exercise/answer differs; run Resume or submit a new attempt');
-      else assert.deepEqual(await ledger.getEvent(a.invalidationEvent.id), a.invalidationEvent);
-      if (a.status === 'inserted' && !a.invalidationEvent)
-        assert.equal(insertContinuation(sourceText, s, a.inputHash, a.snapshot.submissionId, a.draft), sourceText, 'Saved tutor output must match exactly once');
+    readLesson(sourceText, s);
+    const a = s.attempt, attempts = new Map(history.filter(r => r.state.attempt).map(r => [r.state.attempt!.snapshot.id, r.state]));
+    for (const previous of attempts.values()) {
+      const submitted = previous.attempt!;
+      assert.deepEqual(await ledger.getSnapshot(submitted.snapshot.id), submitted.snapshot, 'Exact snapshot must be committed');
+      assert.deepEqual(await ledger.getEvent(submitted.submittedEvent.id), submitted.submittedEvent);
+      const invalidation = submitted.invalidationEvent ?? s.invalidations?.find(e => e.kind === 'response.invalidated' && e.snapshotId === submitted.snapshot.id);
+      if (!invalidation) {
+        assert.equal(readLesson(sourceText, previous).inputHash, submitted.inputHash, 'Current exercise/answer differs; run Resume or submit a new attempt');
+        if (submitted.status === 'inserted')
+          assert.equal(insertContinuation(sourceText, previous, submitted.inputHash, submitted.snapshot.submissionId, submitted.draft), sourceText, 'Saved tutor output must match exactly once');
+      } else assert.deepEqual(await ledger.getEvent(invalidation.id), invalidation);
     }
     const exported = (await ledger.exportSession(entity.id)).flatMap(p => p.events);
     assert.equal(new Set(exported.map(e => e.id)).size, exported.length);
     assert.equal(exported.filter(e => e.kind === 'response.submitted').length, s.attemptCount);
     assert.equal(exported.filter(e => e.kind === 'assessment.recorded').length, 0);
-    const revisions = [];
-    for (const p of await files(io, `${store.folder}/${s.sessionId}/Intent`)) {
-      try { revisions.push(lessonStateSchema.parse(JSON.parse(await io.read(p)))); }
-      catch { /* load() has already required a valid matching redundant copy. */ }
-    }
     results.push({ pack: s.pack, sessionId: s.sessionId, status: s.status, turnStatus: a?.status ?? 'unsubmitted',
-      hasCancelledDraft: revisions.some(r => r.attempt?.status === 'cancelled'),
+      format: s.dialog ? 'markdown-dialog' : 'legacy-markers', dialogTurns: s.dialog?.turn ?? 1,
+      hasCancelledDraft: history.some(r => r.state.attempt?.status === 'cancelled'),
       hasPause: exported.some(e => e.kind === 'session.status_changed' && e.status === 'paused'),
       attempts: s.attemptCount, path, exactCopiedBufferChecked: copied?.id === entity.id });
   }

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase2.acceptance",
+  "observedAt": "2026-10-18T01:00:19.671Z",
+  "platform": "win32",
+  "node": "v24.20.0",
+  "mode": "--audit",
+  "checks": [
+    {
+      "name": "Saved lesson IDs, counts, lifecycle, snapshot hashes and output",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing root file paths and SHA-256 preservation",
+      "status": "PASS",
+      "files": 160
+    }
+  ],
+  "evidence": "Node filesystem/core mock checks; real Obsidian interaction is separately owner-observed",
+  "limits": "provisional; Windows performance review waived",
+  "unverified": [
+    "provider terms",
+    "authentication lifecycle",
+    "production isolation",
+    "subscription failure behavior",
+    "Windows sync/locks"
+  ],
+  "previouslyPassed": [
+    "Phase 1 Windows bounded acceptance",
+    "GPT Windows live smoke test"
+  ],
+  "rerun": false,
+  "result": [
+    {
+      "pack": "language",
+      "sessionId": "54d14d1c-4783-4287-b13e-b1b226b7b9ca",
+      "status": "completed",
+      "turnStatus": "inserted",
+      "hasCancelledDraft": true,
+      "hasPause": false,
+      "attempts": 1,
+      "path": "Learning/Sessions/54d14d1c-4783-4287-b13e-b1b226b7b9ca.md",
+      "exactCopiedBufferChecked": false
+    },
+    {
+      "pack": "language",
+      "sessionId": "e1195744-37e5-4016-bc50-82e9cbda491e",
+      "status": "completed",
+      "turnStatus": "inserted",
+      "hasCancelledDraft": false,
+      "hasPause": false,
+      "attempts": 3,
+      "path": "Learning/Sessions/e1195744-37e5-4016-bc50-82e9cbda491e.md",
+      "exactCopiedBufferChecked": false
+    },
+    {
+      "pack": "statistics",
+      "sessionId": "ee15483f-37f6-436b-8f6e-8fcbc08fa30c",
+      "status": "completed",
+      "turnStatus": "inserted",
+      "hasCancelledDraft": false,
+      "hasPause": true,
+      "attempts": 1,
+      "path": "Learning/Sessions/ee15483f-37f6-436b-8f6e-8fcbc08fa30c.md",
+      "exactCopiedBufferChecked": false
+    }
+  ],
+  "passed": true
+}

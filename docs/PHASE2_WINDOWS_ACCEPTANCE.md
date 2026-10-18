@@ -1,20 +1,65 @@
 # Short Windows Phase 2 interaction check
 
-Phase 2 desktop status: **pending**. Each Windows machine has its own local
-disposable test vault; the previously supplied `D:\tutor\test_vaults\phase1`
-path belongs to the machine where it was created. Set `$testVault` to the marked
-local test vault on the machine currently being tested. The source/plugin files
-are shared between the two Windows machines through OneDrive. The cloud vault is
-a different machine. Do not
-repeat Phase 1 acceptance, benchmarks, performance worksheets or the passed GPT
-probe. No modal transcription, ID comparisons or manual report forms are needed.
+The [earlier Windows audit](phase2-windows-acceptance.json) passed the saved lesson,
+pause/cancel and preservation checks. The owner also reported UI feedback.
+**Only the short 0.2.1 layout follow-up below is pending**; do not repeat the
+completed baseline flow, Phase 1 acceptance, benchmarks, waived performance checks
+or GPT smoke test. The original baseline actions are retained later for reference.
 
-## 1. Update and deploy
+Each Windows machine has its own marked local disposable vault. Keep `$testVault`
+set to this machine's vault path. The source/plugin files are shared through
+OneDrive; no new clone is needed. Update/build on one machine and let source files
+finish syncing before using the other. Deployed settings/writer IDs and learning
+records remain with each local vault. OneDrive sync/lock behavior is unverified.
+
+## Targeted 0.2.1 follow-up after the passing report
+
+Close Obsidian. From the shared source checkout, with `$testVault` still set to
+this machine's existing marked vault, run:
+
+```powershell
+if ((git branch --show-current) -ne 'phase2/mock-lessons') { throw 'Use the phase2/mock-lessons branch first' }
+if (git status --porcelain) { throw 'Preserve local changes before updating' }
+git pull --ff-only origin phase2/mock-lessons
+if ($LASTEXITCODE -ne 0) { throw 'Update failed; preserve local work and report the error' }
+if (-not $testVault) { throw 'Set $testVault to this machine’s existing local disposable vault path' }
+npm.cmd run build
+if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+npm.cmd run deploy:test-vault -- "$testVault"
+if ($LASTEXITCODE -ne 0) { throw 'Deployment or exact marker validation failed' }
+```
+
+In Obsidian, open the same local vault and **start a new statistics mock lesson**.
+Existing lessons retain their earlier format so authored history is preserved.
+
+1. Write under **You 1** as ordinary Markdown, for example `My mean is $\bar{x}$.`
+   In Live Preview or Reading view, math should render normally. Keep the Tutor/
+   You headings and `Your notes` heading intact; no HTML tags need editing.
+2. Run **Submit mock lesson answer**. The notice shows thinking/replying status,
+   with no tutor answer text. The note gets a labeled reply to **You 1**, the next
+   question and **You 2**. Run Submit once more before typing there: it explains
+   that the previous answer was already submitted.
+3. Write under **You 2**, submit, then run **Complete mock lesson** after the reply.
+   The two replies should visibly identify their respective answers. No further
+   pause/restart/cancellation routine is requested for this layout follow-up.
+
+Wait for saving, close Obsidian, then generate the read-only data audit:
+
+```powershell
+npm.cmd run acceptance:phase2 -- "$testVault" --audit
+```
+
+Share its JSON and whether the math/layout/status behaved as described. Counts,
+IDs, prior answers and output links are checked automatically. The existing
+statistics/language/pause/cancel histories satisfy the earlier baseline checks;
+there is no requirement to redo those completed lessons.
+
+## Baseline reproduction: 1. Update and deploy
 
 Open PowerShell in your existing shared Windows **checkout folder** containing
 `package.json` and `tools/` (File Explorer:
 open that folder, type `powershell` in its address bar and press Enter). Close
-Obsidian before deploying. Run:
+Obsidian before deploying.
 
 No new clone is required just because you changed Windows machines. Update the
 shared source on one machine and let OneDrive finish syncing before using it on
@@ -49,7 +94,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
 git show-ref --verify --quiet refs/heads/phase2/mock-lessons
 if ($LASTEXITCODE -eq 0) { git switch phase2/mock-lessons } else { git switch --track origin/phase2/mock-lessons }
 if ($LASTEXITCODE -ne 0) { throw 'Branch switch failed; preserve the checkout' }
-if ((git rev-parse HEAD) -ne (git rev-parse origin/phase2/mock-lessons)) { throw 'Local branch has different commits; preserve it and report this message. Do not reset or merge.' }
+git pull --ff-only origin phase2/mock-lessons
+if ($LASTEXITCODE -ne 0) { throw 'Fast-forward update failed; preserve the checkout' }
 $testVault = 'D:\tutor\test_vaults\phase1'
 node --input-type=module -e "import { markedVault } from './tools/phase1/disposable.mjs'; await markedVault(process.argv[1]); console.log('Exact disposable marker PASS');" "$testVault"
 if ($LASTEXITCODE -ne 0) { throw 'Vault marker validation failed; do not create or change its marker' }
@@ -71,7 +117,7 @@ The helper validates the existing exact marker, including its LF line ending;
 it never creates one. The terminal prints a unique `work/phase2-acceptance-*.json`
 report path. Its isolated filesystem checks do not substitute for the actions below.
 
-## 2. Two short lessons in Obsidian
+## Baseline reproduction: 2. Two short lessons in Obsidian
 
 Open that disposable vault. If needed, enable **Adaptive Learning Foundation**
 under **Settings → Community plugins**. Commands below appear with that prefix
@@ -79,28 +125,27 @@ in **Ctrl+P**. Set one temporary hotkey in **Settings → Hotkeys**, searching
 **Cancel mock continuation** and assigning an unused combination. This allows
 immediate cancellation during the short stream. No other settings change is needed.
 
-1. Run **Start a statistics mock lesson**. Use the note menu **⋮ → Source mode**
-   so the HTML markers are visible. Type two lines of your own answer between
-   `tutor:answer:…:start` and `tutor:answer:…:end`, leaving both markers on their
-   own lines. Immediately run **Submit mock lesson answer**; ordinary typing
+1. Run **Start a statistics mock lesson**. Write two lines below **You 1**,
+   keeping its heading and **Your notes** intact. Immediately run **Submit mock lesson answer**; ordinary typing
    should not start output. Run Submit again; it should reuse the submission.
-   A labeled mock continuation appears. Add a paragraph below the lesson and run
+   A labeled tutor reply and the next question/response area appear. Add a paragraph below the lesson and run
    **Pause mock lesson**.
 2. Close and reopen Obsidian. Run **Open most recent mock lesson (without
    submitting)**, then **Resume mock lesson**, then **Complete mock lesson**.
    The saved answer, continuation and your paragraph should still be visible.
-3. Run **Start a language mock lesson**, use **Source mode**, and type an answer
-   between its answer markers. Run **Submit mock lesson answer** and immediately
+3. Run **Start a language mock lesson** and write below **You 1**. Run **Submit mock lesson answer** and immediately
    press the cancellation hotkey. The notice labels the partial output incomplete.
    Run **Resume mock lesson**, let the continuation finish, then **Complete mock
    lesson**. Remove the temporary hotkey if desired.
 
 If cancellation finishes too late, the final audit will explain that a cancelled
 draft is missing; start one more language lesson and cancel promptly. No existing
-records need deletion. Editing a submitted answer requires **Submit as new mock
-attempt**; ordinary Submit preserves the original snapshot and explains this.
+records need deletion. In new dialogs, continue under the latest **You** heading; ordinary Submit
+creates that next response explicitly. Earlier marker-based lessons retain
+**Submit as new mock attempt** for changed answers. Editing earlier responses
+preserves their original snapshots and appends invalidation.
 
-## 3. Generate the desktop data audit
+## Baseline reproduction: 3. Generate the desktop data audit
 
 Wait for Obsidian to save, close it, then run in the same PowerShell window:
 
@@ -117,7 +162,7 @@ remain unverified; the report does not claim otherwise.
 
 If an exact active-buffer comparison is needed for a reported issue, open the
 lesson, select **⋮ → Source mode**, click in the editor, press **Ctrl+A**, then
-**Ctrl+C**. Copy the full note, including `---` YAML and markers. In PowerShell:
+**Ctrl+C**. Copy the full note, including `---` YAML and all dialog headings (or legacy markers). In PowerShell:
 
 ```powershell
 $clipBytes = [System.Text.Encoding]::UTF8.GetBytes((Get-Clipboard -Raw))

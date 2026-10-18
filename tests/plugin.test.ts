@@ -78,14 +78,15 @@ test('mock commands capture the exact unsaved buffer and double clicks reuse one
   const session = plugin.catalog.entities().find(e => e.kind === 'session')!;
   const state = (await plugin.lessons.store.load(session.id))!.state, path = plugin.catalog.path(session.id)!;
   const disk = app.io.files.get(path)!;
-  const source = disk.replace(`<!-- tutor:answer:${state.turnId}:start -->\n\n`,
-    `<!-- tutor:answer:${state.turnId}:start -->\n  UNSAVED α\nwith trailing spaces  \n`) + '\nKeep my unsaved paragraph.\n';
+  const source = disk.replace(`### You 1\n\n`,
+    `### You 1\n  UNSAVED α\nwith trailing spaces  \n`) + '\nKeep my unsaved paragraph.\n';
   const editor = new EditorStub(source), view = new MarkdownView(new TFile(path), editor);
   app.workspace.view = view; app.workspace.active = view.file; app.workspace.leaves = [{ view }];
   const other = new MarkdownView(new TFile('Other.md'), new EditorStub('Other unsaved note'));
   switchPane = () => { app.workspace.view = other; app.workspace.active = other.file; };
   const submit = stub.commands.find(c => c.id === 'submit-mock-answer')!;
   submit.callback!(); submit.callback!(); await plugin.settled();
+  assert.ok(Notice.messages.includes('Tutor is already replying. No second answer was submitted.'));
   let attempt = (await plugin.lessons.store.load(session.id))!.state.attempt!;
   assert.equal(attempt.snapshot.responseText, readLesson(source, state).responseText);
   assert.equal(attempt.status, 'inserted'); assert.equal(app.io.files.get(path), disk);
@@ -94,6 +95,7 @@ test('mock commands capture the exact unsaved buffer and double clicks reuse one
   const events = (await plugin.ledger.exportSession(session.id)).flatMap(p => p.events);
   assert.equal(events.filter(e => e.kind === 'response.submitted').length, 1);
   app.workspace.view = view; app.workspace.active = view.file;
+  editor.text = editor.getValue().replace('### You 2\n\n', '### You 2\nA second response.\n');
   const fresh = stub.commands.find(c => c.id === 'new-mock-attempt')!;
   fresh.callback!(); fresh.callback!(); await plugin.settled();
   attempt = (await plugin.lessons.store.load(session.id))!.state.attempt!;

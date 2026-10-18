@@ -107,8 +107,9 @@ review. Phase 2 mock lessons were subsequently authorized; merging and new live 
 ## Subsequent phases
 
 The [bounded Phase 2 plan and next-chat prompt](PHASE2_PLAN.md) expand the lesson
-milestone below. The owner authorized this scope on October 17, 2026. Plugin 0.2.0 implements
-its bounded core and Obsidian commands; actual Phase 2 Windows interaction is pending.
+milestone below. The owner authorized this scope on October 17, 2026. Plugin 0.2.1 implements
+its bounded core and Markdown dialog commands. The earlier Windows audit passed;
+the revised layout needs a targeted follow-up.
 See [the contract](PHASE2_LESSONS.md), [generated cloud report](phase2-cloud-acceptance.json)
 and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferrals remain unchanged.
 
@@ -125,3 +126,13 @@ and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferr
 Each phase has its own review and acceptance boundary. Phase 1 does not authorize
 implementation of later phases. A minimal command/picker can support Phase 2
 without bringing the polished dashboard forward.
+
+## Phase 2 Windows feedback milestone
+
+The owner supplied a [passing pre-feedback Windows audit](phase2-windows-acceptance.json)
+for both subjects, pause/cancel history, counts and preserved saved files. 0.2.1
+refines the interaction to minimal Markdown dialogs, paired replies, new response
+areas and status-only notifications. The earlier report remains valid evidence
+for its executed checks; the revised layout needs only the targeted Windows
+follow-up in [the guide](PHASE2_WINDOWS_ACCEPTANCE.md). No completed baseline,
+Phase 1/GPT acceptance, performance review or provider gate is rerun by implication.

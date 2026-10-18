@@ -1,6 +1,6 @@
 import { build } from 'esbuild';
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
@@ -19,6 +19,7 @@ const { NodeIO } = require(resolve('work/phase2-acceptance/tests/support/node-io
 const { safeRoot } = require(resolve('work/phase2-acceptance/src/storage/io.cjs')); safeRoot(root);
 const io = new NodeIO(vault, root), runId = randomUUID();
 const report = { schemaVersion: 1, kind: 'phase2.acceptance', observedAt: new Date().toISOString(),
+  toolVersion: JSON.parse(await readFile('package.json', 'utf8')).version,
   platform: process.platform, node: process.version, mode, checks: [],
   evidence: 'Node filesystem/core mock checks; real Obsidian interaction is separately owner-observed',
   limits: 'provisional; Windows performance review waived',
