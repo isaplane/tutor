@@ -1,7 +1,9 @@
 # Short Windows GPT integration check — gated
 
-**No Windows action is requested now.** Live GPT is blocked by
-[readiness gates](PHASE3_READINESS.md); 0.3.0 cannot launch it. The completed
+**The live plugin flow below is still gated.** Live GPT is blocked by
+[readiness gates](PHASE3_READINESS.md); 0.3.1 refuses before app-server startup.
+A separate [short installation diagnostic](PHASE3_LAUNCHER.md#small-windows-diagnostic-when-needed)
+is available without authentication/model requests. The completed
 Phase 1/2 acceptance and standalone GPT smoke test are not repeated. The flow
 below is prepared for a later gate-cleared build, not executed evidence.
 
@@ -12,7 +14,7 @@ identity and official-client authentication. Never synchronize/copy credentials,
 plugin `data.json` or learning history between those separate test vaults.
 `D:\tutor\test_vaults\phase1` is only one machine's reported path.
 
-When the required gates are closed and a safe launcher is implemented, use PowerShell
+When the required gates are verified, use PowerShell
 from the existing shared repository. Supply this machine's local disposable path:
 
 ```powershell
@@ -26,6 +28,20 @@ Deployment checks the exact `.tutor-phase0-test-vault` marker contents
 and copies only bundle/manifest. Do not change the marker to make another vault
 eligible. The branch must be `phase3/gpt-subscription`; preserve local work.
 Use the existing Node/dependencies; no repeated Phase 1 setup/checklist is needed.
+
+Before starting the new lesson, **disable the plugin** in the local test vault.
+Capture the old files and retain the path printed as `baselineFile`:
+
+```powershell
+npm run acceptance:phase3 -- "$vault" --baseline Learning
+$baseline = Read-Host 'Paste the printed work/phase3-baseline-...json path'
+```
+
+Use this vault's configured learning root in all commands if it differs from
+`Learning`. Baseline reports contain paths/lengths/hashes, no note contents, and
+are bound to this machine's vault/root. Re-enable the plugin after capture so its
+new event segment does not append to a pre-existing segment. Use one new lesson;
+leave old notes unchanged. Keep the two machines' acceptance runs separate.
 
 In Obsidian, enable/reload the gate-cleared build in that local test vault. Select
 GPT, Connect (Sign in through the official browser flow only if needed), and
@@ -42,11 +58,14 @@ Automate saved IDs, counts, snapshots, contexts, statuses and output comparisons
 
 ```powershell
 npm run acceptance:phase3 -- "$vault" --audit Learning
+npm run acceptance:phase3 -- "$vault" --compare Learning "$baseline"
 ```
 
-Use the configured learning root instead of `Learning` if it was changed. The
-report contains metadata/hashes, not answer text, and is saved under `work/`.
-It cannot independently prove the manual actions or an unsaved capture.
+Reports contain metadata/hashes, not answer text, and are saved under `work/`.
+The audit checks saved lessons; compare additionally checks every original file
+against the pre-flow baseline, allowing only added paths. Changed/missing old
+files fail and remain untouched. Neither report proves manual actions or unsaved
+capture by itself. A report from the other machine/root is refused.
 
 Only if a copied-buffer comparison is needed: in the lesson editor choose
 **Source mode** from the editor mode menu, then **Ctrl+A**, **Ctrl+C**. Run:

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase3.codex-diagnostic",
+  "observedAt": "2026-10-18T02:48:45.712Z",
+  "platform": "linux",
+  "node": "v24.19.0",
+  "gates": [
+    {
+      "id": "startup_isolation",
+      "status": "unverified",
+      "requiredForConnection": true,
+      "requiredForLive": true,
+      "detail": "Official-client startup isolation and metadata-only behavior have not been established on Windows."
+    },
+    {
+      "id": "eligibility",
+      "status": "unverified",
+      "requiredForLive": true,
+      "detail": "Current terms/eligibility for this non-coding tutor on the pinned Codex login route are not established."
+    },
+    {
+      "id": "isolation",
+      "status": "unverified",
+      "requiredForLive": true,
+      "detail": "Effective Windows tool/hook/MCP/plugin/instruction and autonomous file-read isolation has not been demonstrated."
+    },
+    {
+      "id": "authentication",
+      "status": "unverified",
+      "requiredForLive": true,
+      "detail": "Shared-cache refresh, external account changes and plugin disconnect have not been exercised on Windows."
+    },
+    {
+      "id": "subscription_failure",
+      "status": "unverified",
+      "requiredForLive": false,
+      "detail": "Real subscription-failure handling has not been observed safely; fixture refusal is separate evidence. Never deliberately exhaust an account."
+    }
+  ],
+  "scope": "installation-and-gated-metadata",
+  "preflight": {
+    "cliVersion": "0.162.1",
+    "packageVersion": "0.162.1",
+    "target": "x86_64-unknown-linux-musl",
+    "schemaHash": "1863f4554bb756be79039561546caf2d6c29d3078f66d1bc4a7931e0f6ebed8f",
+    "methods": [
+      "initialize",
+      "config/read",
+      "account/read",
+      "account/rateLimits/read",
+      "model/list",
+      "thread/start",
+      "turn/start",
+      "turn/interrupt",
+      "account/login/start",
+      "account/login/cancel"
+    ],
+    "authenticationAttempted": false,
+    "modelRequests": 0,
+    "scratchCleaned": true
+  },
+  "connection": "blocked",
+  "inference": "blocked",
+  "authenticationAttempted": false,
+  "officialRefreshRequested": false,
+  "modelRequests": 0,
+  "priorWindowsAcceptanceRerun": false,
+  "cleanup": "confirmed",
+  "status": null,
+  "failure": "startup_isolation_unverified",
+  "passed": false,
+  "toolVersion": "0.3.1"
+}

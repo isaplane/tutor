@@ -1,0 +1,113 @@
+# Phase 3 launcher and zero-inference diagnostics
+
+Plugin 0.3.1, October 18, 2026 UTC. The launcher is implemented and **gated before
+startup**. This is an independent milestone, not completed live integration.
+[Readiness](PHASE3_READINESS.md) owns the outstanding evidence.
+
+## Installation and process boundary
+
+Native settings save the absolute official npm package `bin/codex.js` path in
+this machine's disposable-vault settings. The resolver checks `@openai/codex`
+0.162.1 and its exact npm platform alias, then resolves the contained native
+executable. Windows x64/arm64 and Linux x64/arm64 package layouts are supported;
+Windows native execution is unverified. The plugin launches that native binary
+directly, without a shell, PATH search or package installation. Obsidian's
+`process.execPath` is Electron, so it cannot substitute for the Node CLI launcher.
+Public package metadata is checked; this is not cryptographic package attestation.
+
+The **Check** control and `diagnose:phase3` default run only `--version` and
+`app-server generate-json-schema --experimental --out <owned scratch>`. Pinned
+[CLI dispatch](https://github.com/openai/codex/blob/7a078f6bb4ce0dc2a81408b334ce52979d92c603/codex-rs/cli/src/main.rs#L1410)
+dispatches schema generation separately from app-server startup. No account RPC,
+browser, inference or arbitrary command is exposed by this diagnostic. The
+actual generated request/allowance schemas must contain the adapter's required
+methods, experimental isolation fields and authoritative allowance/account fields.
+Incompatible versions/schemas fail before connection. These checks do not certify
+tool isolation, entitlement, authentication or Windows behavior.
+
+Scratch is an owned system-temp directory, checked to be outside the selected
+vault. HOME/CODEX_HOME, proxies and runtime guard environment remain unchanged.
+API-key/custom-routing selectors and Node injection variables are removed from
+the child environment. Candidate startup overrides select official ChatGPT auth,
+read-only sandbox, no approvals/web/history/project documents/notifications, the
+reviewed disabled features, scratch logs/SQLite, stdio and strict config. Strict
+config refuses invalid configuration rather than falling back to defaults.
+**Candidate flags are not a demonstrated no-tools/no-reads guarantee.**
+
+Utilities have a 20-second deadline and 8-KiB stdout limit; private stderr is
+drained without retention. Schema output is capped at 2,048 entries/32 MiB, with
+fixed required files capped at 4 MiB each; links are refused. The app-server uses
+the existing bounded RPC driver. Disconnect awaits native exit before deleting
+its scratch; failure to confirm shutdown or cleanup surfaces a fixed error code.
+These operational limits remain provisional. No authentication directory is
+relocated, copied or repaired; scratch SQLite/logs alone cannot fix the cloud's
+earlier managed-home restriction.
+
+## Separate connection and inference gates
+
+The source-owned `startup_isolation` gate blocks app-server connection/sign-in.
+Eligibility, effective turn isolation and real authentication lifecycle separately
+block inference. This avoids requiring authentication acceptance before it can be
+tested. Settings and reports cannot promote evidence or bypass either gate.
+
+`MetadataRpc` independently permits initialize/config/account/catalog metadata.
+The diagnostic does not permit login/logout, threads, turns, configuration writes,
+tools or billing operations. The production connection can additionally permit
+official browser login and code-gated thread/turn methods. Inference still needs
+the provider's readiness checks, explicit model, stable opaque account identity
+and `ordinaryUsageAllowed === true` immediately before each requested turn. Email
+may legitimately be null; the same email can represent a different workspace.
+Missing account identity refuses inference. Raw account IDs/emails are not reported.
+
+The pinned
+[startup implementation](https://github.com/openai/codex/blob/7a078f6bb4ce0dc2a81408b334ce52979d92c603/codex-rs/app-server/src/lib.rs#L532)
+loads config/auth/cloud-config/environment components before RPC initialization;
+it also resolves an installation ID in CODEX_HOME. An eventual `config/read`
+echo cannot prove prevention of earlier effects. Environment discovery being
+lazy is useful source evidence, not complete plugin/watcher/hook suppression.
+Debug-only test-config overrides and internal remote-control switches are not
+production interfaces and are not used. Stdio startup does not request remote
+control. No real app-server startup ran in this milestone.
+
+## Small Windows diagnostic, when needed
+
+Keep OneDrive source/plugin files shared and each marked local vault/settings/
+writer/authentication separate. From the shared checkout, without concurrent
+builds on the other machine, run only this installation diagnostic:
+
+```powershell
+$vault = Read-Host 'This machine local marked disposable vault'
+$cli = Read-Host 'Absolute official 0.162.1 package bin\codex.js path'
+npm run diagnose:phase3 -- "$vault" "$cli"
+```
+
+It validates the exact marker before utilities and saves a sanitized report under
+`work/phase3-diagnostic-<id>.json`. It needs no clipboard, browser or credential
+values. It does not repeat the passed standalone GPT smoke test. No installation
+or Windows acceptance rerun is requested automatically by the plugin.
+
+`--connect` is prepared for metadata checks **after** startup isolation is proved.
+Today it returns `startup_isolation_unverified`, exit 1, with no app-server/auth
+startup. The diagnostic never sends model requests, even after connection gates
+are cleared. Real sign-in/cancel/refresh/shared-client preservation checks still
+need a focused native Windows flow after startup is safe.
+
+## Actual evidence and next work
+
+[The real installed Linux CLI preflight](phase3-cloud-preflight.json) passed
+version/experimental schemas and cleanup with zero auth/model requests.
+[The gated connection report](phase3-cloud-connection-blocked.json) precisely
+records the refusal. Synthetic native subprocess/package tests exercise resolver,
+schema mismatch, deadlines, EOF exit and scratch cleanup; they do not prove the
+official Windows client's startup isolation. Windows resolution is tested with a
+synthetic package, not by running `codex.exe` on Linux. POSIX executable/symlink
+tests are explicitly skipped on Windows; actual Windows lifecycle stays unverified.
+
+Next establish supported suppression of startup plugin/watch/hook/MCP/environment
+effects while preserving official auth locations, then verify it on Windows with
+zero inference. If no supported control can establish that boundary, keep the
+precise blocker; do not run arbitrary inherited hooks as a test. Resolve the
+chosen login route's documented product eligibility in parallel. Only then test
+authentication lifecycle, clear its gate on actual evidence, and use the small
+[plugin acceptance flow](PHASE3_WINDOWS_ACCEPTANCE.md). Never exhaust usage to
+manufacture a real subscription-failure observation.

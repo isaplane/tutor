@@ -1,6 +1,6 @@
 # Phase 3 provider readiness
 
-Reviewed October 17, 2026 (America/New_York). Bounded Phase 3 is authorized by the
+Reviewed October 18, 2026 UTC. Bounded Phase 3 is authorized by the
 owner's explicit continuation instruction. This supersedes earlier authorization
 status, not the outstanding evidence gates. **Live GPT remains blocked.**
 
@@ -9,20 +9,25 @@ status, not the outstanding evidence gates. **Live GPT remains blocked.**
 | Gate | Evidence and current status | What remains |
 | --- | --- | --- |
 | Primary transport smoke | **Previously verified**, Windows official CLI 0.162.1, nine checks; [saved report](gpt-subscription-windows-live-passed.json) | Do not repeat this test |
-| Official embedding interface | **Verified documentary evidence**: app-server stdio, official account/model/turn interfaces; version pinned to 0.162.1 / `7a078f6bb4ce0dc2a81408b334ce52979d92c603` | Experimental compatibility must be checked by a future safe launcher before each connection |
+| Official embedding interface | **Verified documentary evidence**: app-server stdio, official account/model/turn interfaces; version pinned to 0.162.1 / `7a078f6bb4ce0dc2a81408b334ce52979d92c603`. Actual installed Linux binary passed version/generated experimental schema checks | Launcher checks actual version/schema before each connection; Windows execution remains unverified |
 | Current non-coding eligibility/terms | **Unverified for this product and pinned Codex-managed login route**; current official pages were retrieved successfully in this review | Establish applicable permission/eligibility for this non-coding embedded tutor on this route; no inference from smoke success or general plan availability |
-| Production isolation | **Unverified; blocks startup/live enablement** | Establish effective Windows suppression of tools, hooks, MCP/plugins, inherited instructions and autonomous file reads, including startup behavior, before adding a production launcher |
+| Startup isolation | **Unverified; blocks connection/sign-in and live enablement** | Prove supported suppression of inherited startup effects before official app-server launch. A metadata-only RPC allowlist cannot prevent effects that precede RPC |
+| Production turn isolation | **Unverified; blocks inference** | Establish effective Windows suppression of tools, hooks, MCP/plugins, inherited instructions and autonomous file reads; a candidate launcher is implemented but does not attest these controls |
 | Authentication lifecycle | **Documented semantics; real plugin lifecycle unverified** | Safely exercise official-client refresh, external account change, cancellation during login, owned launcher/native-child cleanup and plugin-only disconnect on Windows after startup isolation is established |
 | Included-use permission | **Per-turn runtime gate**, not a permanent pass | Require authoritative `ordinaryUsageAllowed === true` for the active account immediately before each turn; null/missing/false refuses |
 | Subscription failures | **Synthetic refusal verified; real failures unverified** | Preserve this distinction until an actual failure is safely observed. Never deliberately exhaust an account. Actual exhaustion is not a prerequisite to enablement |
 | Cloud runtime | Earlier managed-home write restriction **not repaired or re-probed** | No home relocation, credential copy or live cloud attempt; cloud success is not required for initial Windows acceptance |
 | Windows plugin acceptance | **Unrun** | A small new plugin interaction only after required gates permit it; no Phase 1/2 or standalone GPT reruns |
 
-`src/providers/readiness.ts` owns code-level refusal. Settings cannot mark a gate
-verified. The production factory rejects before launching a child, opening a
-browser, authenticating or sending input. There is deliberately **no production
-Codex launcher** in 0.3.0. The adapter/stdio driver operate against injected
-synthetic sessions in tests; these cannot certify provider isolation.
+`src/providers/readiness.ts` owns separate connection and inference policies.
+Settings cannot mark a gate verified. The production factory rejects before
+launching a child, opening a browser, authenticating or sending input. Plugin
+0.3.1 implements a [gated native launcher](PHASE3_LAUNCHER.md) and a separate
+installation-only utility check. That check generates public schemas without
+starting app-server/auth. An authentication gate does not prevent a later safe
+metadata connection once startup isolation is verified; it still prevents turns.
+Synthetic factories must inject an explicit test policy, and cannot certify
+provider isolation. The diagnostic has a separate metadata-only RPC allowlist.
 
 ## Current official sources and interpretation
 
@@ -51,6 +56,29 @@ synthetic sessions in tests; these cannot certify provider isolation.
   pinned Codex-managed login**. It was not adopted as a provider/API fallback,
   no client was registered, and no tokens were obtained or copied. Its existence
   does not retroactively verify the chosen route or Windows isolation.
+- The current [Help Center plan-in-other-apps article](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites)
+  confirms supported open-source integrations and separate consent for plan use;
+  commercial availability has its own conditions. This is positive official
+  evidence for the documented plan-sharing route, not a blanket prohibition on
+  tutoring. Its existence does not establish that Codex-managed shared login
+  supplies the app-specific authorization described by that route.
+
+### Route decision remains explicit
+
+| Route | Authentication owner | Remaining work |
+| --- | --- | --- |
+| Chosen pinned Codex-managed login | Official Codex manages shared cached login/refresh; plugin stores no credentials | Establish applicability of documented embedding/terms to this tutor; prove startup/turn isolation and real shared-client lifecycle |
+| Documented dedicated ChatGPT plan OAuth | Tutor would own app-specific registration, consent and token renewal | Explicitly revise the primary authentication contract, implement browser PKCE/state/nonce/ID-token validation, secure local storage and per-machine host IDs, verify allowance/failure semantics and compatibility; no existing tokens may be copied |
+
+The dedicated route is an official subscription route, **not inherently a paid
+API fallback** merely because it uses `/v1/responses`. Its
+[registration guide](https://developers.openai.com/siwc/token-sharing-open-source/sign-in)
+documents dynamic first-use registration without a client secret or partner key.
+Registration does not require a support message for this documented OSS flow.
+Its app-server catalog may be bundled rather than authenticated entitlement,
+unlike assumptions in the selected adapter. Switching requires a deliberate
+implementation/design revision and new gates, not an endpoint/env-key patch or
+reuse of the owner's Codex credentials. No route switch or registration ran.
 
 Documentation redirects to `learn.chatgpt.com` were followed by the read-only web
 tool. This does not prove shell egress to those domains or alter network policy.
@@ -58,8 +86,9 @@ No support message, enrollment, login or model request was sent.
 
 ## Pinned source findings
 
-Installed public-package metadata is 0.162.1; no new official-client connection
-or authentication check ran. The official source archive for the exact commit
+Installed public-package and actual binary version are 0.162.1. Public generated
+experimental schemas passed [the new preflight](phase3-cloud-preflight.json);
+no new official-client connection or authentication check ran. The official source archive for the exact commit
 was downloaded under ignored
 `work/phase3/` for read-only inspection; it is not a new checkout/worktree.
 

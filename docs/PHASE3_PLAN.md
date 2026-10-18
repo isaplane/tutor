@@ -2,9 +2,15 @@
 
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation
 instruction, superseding earlier documents' authorization status. No merge is
-authorized. Independent 0.3.0 implementation is described in
+authorized. Independent 0.3.1 implementation is described in
 [the contract](PHASE3_INTEGRATION.md); [readiness](PHASE3_READINESS.md) records
 remaining live blockers. Phase 3 is not complete.
+
+The [gated launcher and diagnostic](PHASE3_LAUNCHER.md) now exist. Connection
+requires startup isolation; inference additionally requires eligibility, turn
+isolation and actual authentication lifecycle evidence. Public version/schema
+utilities are safe independent work and do not clear those gates. Before/after
+byte baselines are available for the future focused Windows plugin check.
 
 ## Readiness and starting point
 

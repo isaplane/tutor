@@ -2,8 +2,8 @@
 
 ## Phase 3 independent checks — live remains gated
 
-Plugin 0.3.0 on Linux Node v24.19.0: `npm run check` passed lint, strict typecheck,
-**102 tests, zero failures/skips**, and build. New coverage includes default-factory
+Plugin 0.3.1 on Linux Node v24.19.0: `npm run check` passed lint, strict typecheck,
+**120 tests, zero failures/skips**, and build. Coverage includes default-factory
 refusal before launch; synthetic account/model/ordinary-usage and configuration
 refusal; unsupported CLI/API/custom routes; unknown tools, malformed/mismatched
 protocol; cancellation/partial drafts; real synthetic subprocess UTF-8, unterminated
@@ -11,6 +11,17 @@ buffer overflow, server/tool requests, malformed replies, deadlines, EOF and sig
 cleanup; context selection/hash/budget/omissions; output/markup/heading validation;
 v2 immutable metadata; exact submissions; explicit retries and recovery without
 resending. The prior mock and foundation regression suite remains passing.
+
+The launcher milestone adds separate connection/inference policy tests, an
+independent metadata-only RPC allowlist, direct native package resolution with
+version/alias/containment checks, actual generated-schema compatibility, scratch
+outside-vault refusal, utility deadlines/overflow, EOF exit and cleanup through
+a synthetic installed CLI. It tests same-email account/workspace changes, nullable
+email, unavailable opaque account identity and login URL/browser failures. Baseline
+tests compare raw bytes, allow additions, detect changes/removals and refuse
+wrong vaults/roots/duplicate paths/symlinks. POSIX executable/symlink cases are
+explicitly skipped on Windows; a synthetic Windows package-resolution pass is
+not execution of the official Windows client.
 
 The Phase 3 helper is independent of completed Windows acceptance:
 
@@ -25,6 +36,22 @@ Reports are unique metadata-only JSON files under `work/`. `--audit ROOT` and
 `--source-base64 ROOT` inspect saved GPT records read-only and preserve all root
 paths/hashes. The latter compares copied source without answer normalization.
 No raw snapshot/model text or assertion diffs enter reports.
+
+`--baseline ROOT` saves immutable path/length/SHA-256 metadata outside the vault;
+`--compare ROOT work/phase3-baseline-<id>.json` compares it after the future manual
+flow. These are bounded byte reads (16,384 entries, 16 MiB/file, 128 MiB total;
+all provisional), not the older UTF-8 fingerprint helper. New files are allowed;
+old changed/missing files fail. Disable/re-enable the plugin around capture to
+start a new writer segment, and use only a new lesson. The read-only audit's own
+before/after assertion cannot substitute for that pre-flow baseline.
+
+The actual installed Linux CLI passed the new
+[version/experimental-schema diagnostic](phase3-cloud-preflight.json), including
+scratch cleanup. The [gated connection diagnostic](phase3-cloud-connection-blocked.json)
+returned `startup_isolation_unverified` with exit 1, before app-server/auth/refresh;
+both sent zero model requests. A [baseline CLI roundtrip](phase3-cloud-baseline-compare.json)
+preserved all 65 existing synthetic fixture files (0 added; no manual flow ran).
+Native settings expose the same preflight. See [launcher details](PHASE3_LAUNCHER.md).
 
 The saved [cloud fixture report](phase3-cloud-fixtures.json) passed: zero model
 requests, three synthetic turns and preservation of 16 prior fixture files. Outer
@@ -41,7 +68,8 @@ No completed Windows Phase 1/2 acceptance, waived performance routine, benchmark
 command or standalone GPT smoke test was rerun. Actual subscription failures remain
 unverified; never deliberately exhaust an account. The
 [short future Windows plugin check](PHASE3_WINDOWS_ACCEPTANCE.md) is prepared but
-unrun, and no Windows action is requested while the production factory is blocked.
+unrun. An installation-only diagnostic is available independently; no repeated
+Windows acceptance or new live interaction is requested while startup is blocked.
 Historical checks below retain their original evidence boundaries.
 
 ## Phase 2 checks

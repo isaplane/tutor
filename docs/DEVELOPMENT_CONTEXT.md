@@ -95,9 +95,10 @@ the tutor's instructions or be sent with every lesson.
 
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
 owner explicitly authorized bounded Phase 3; prior planning-only status is
-superseded. The independent 0.3.0 pieces are implemented, but the default factory
-refuses before any provider launch while [live gates](PHASE3_READINESS.md) remain
-unverified. A mock/synthetic pass cannot close them. Follow the
+superseded. The independent 0.3.1 pieces include a gated native launcher, public
+CLI preflight and cross-flow file baselines. The default factory refuses before
+app-server launch while startup isolation is unverified; inference has additional
+[live gates](PHASE3_READINESS.md). A mock/synthetic pass cannot close them. Follow the
 [implementation contract](PHASE3_INTEGRATION.md) and keep scopes separate.
 
 Phase 1/2 are complete with documented deferrals. Preserve all raw evidence,

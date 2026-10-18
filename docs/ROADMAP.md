@@ -155,15 +155,17 @@ Phase 1/GPT acceptance, performance review or provider gate is rerun by implicat
 
 The owner explicitly authorized [the bounded Phase 3 plan](PHASE3_PLAN.md),
 superseding the earlier planning-only status. `phase3/gpt-subscription` starts at
-the completed Phase 2 tip `ad3d1ae`. Plugin 0.3.0 delivers independent native
-controls, bounded context/manifests, output validation, inactive Codex protocol/
-stdio components and version-2 exact-submit/recovery integration. See
+the completed Phase 2 tip `ad3d1ae`. Plugin 0.3.1 delivers independent native
+controls, bounded context/manifests, output validation, Codex protocol/stdio,
+gated native launcher, public installation checks, pre-flow byte baselines and
+version-2 exact-submit/recovery integration. See
 [the contract](PHASE3_INTEGRATION.md) for ownership and provisional limits.
 
 **Phase 3 is not complete.** [Eligibility, production isolation and real
-Windows authentication lifecycle](PHASE3_READINESS.md) remain unverified. There
-is no production launcher; Connect/Sign in and live tutoring refuse before any
-provider process. Authoritative included-use permission remains a per-turn gate.
+Windows authentication lifecycle](PHASE3_READINESS.md) remain unverified.
+Connect/Sign in refuse before app-server startup; inference has separate gates.
+The [launcher diagnostic](PHASE3_LAUNCHER.md) can check version/schemas without
+auth/model requests. Authoritative included-use permission remains a per-turn gate.
 Synthetic subscription failures do not close real failure evidence; deliberate
 exhaustion is not required or permitted. The short future Windows plugin check is
 prepared but unrun. No Phase 1/2 acceptance, waived performance routine, passed

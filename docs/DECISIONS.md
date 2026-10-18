@@ -162,10 +162,12 @@ envelopes incomplete and require explicit new attempts after uncertain delivery,
 while allowing insertion recovery without a live connection. Bound small streaming
 checkpoints to avoid exhausting the existing revision limit.
 
-The production factory stays blocked before child creation: eligibility for this
-non-coding use of the pinned route, effective startup/Windows isolation and real
-authentication lifecycle are unverified. A safe launcher is not implemented merely
-by passing candidate CLI flags. Official documentation confirms shared cached
+The production factory stays blocked before child creation. In 0.3.1 its separate
+startup gate blocks connection; eligibility for this non-coding use of the pinned
+route, effective turn isolation and real authentication lifecycle also block
+inference. This avoids a circular authentication acceptance prerequisite. A
+gated native launcher and public version/schema utilities are implemented, but
+candidate CLI flags do not attest isolation. Official documentation confirms shared cached
 login/logout; Disconnect must never log out shared clients. Require authoritative
 included-use permission per turn and no reserve/API/provider fallback. Real quota
 failures stay unverified until safely observed; do not deliberately exhaust an
@@ -176,3 +178,13 @@ Minimal labels and heading-localized follow-ups remain the recorded design
 preference. Keep the current compatible labels; full nested threading, grading/
 mastery and later phases are excluded. See [readiness](PHASE3_READINESS.md) and
 [the implementation contract](PHASE3_INTEGRATION.md) for evidence and boundaries.
+
+The October 18 UTC launcher milestone resolves the official npm native executable
+directly because Obsidian's executable is Electron. It preserves auth locations,
+uses owned scratch outside the vault and validates actual generated experimental
+schemas. Diagnostics have an independent metadata-only RPC barrier. Exact opaque
+account identity supplements email for workspace changes; missing identity refuses
+turns. Installation checks passed on Linux without authentication/model requests;
+Windows lifecycle stays unverified. The new file baseline is captured before a
+future manual flow and compared afterward; the older read-only audit alone cannot
+prove cross-flow preservation. See [the launcher contract](PHASE3_LAUNCHER.md).

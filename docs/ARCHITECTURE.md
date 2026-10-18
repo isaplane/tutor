@@ -9,9 +9,12 @@ including legacy history, a two-turn Markdown dialog and preservation of 215 fil
 Bounded Phase 2 is complete with documented deferrals.
 The owner explicitly authorized bounded [Phase 3](PHASE3_PLAN.md). Its independent
 [implementation](PHASE3_INTEGRATION.md) adds a context builder, strict output
-validation, version-2 lesson integration and an inactive Codex adapter. The
-production factory refuses before process creation while [gates](PHASE3_READINESS.md)
-remain unverified. Phase 3 is incomplete; only the mock can run in the shipped plugin.
+validation, version-2 lesson integration and a gated Codex adapter/native launcher.
+The production factory refuses before process creation while startup isolation
+is unverified; additional [gates](PHASE3_READINESS.md) block inference. Public
+version/schema utilities run independently without app-server/auth startup. See
+[the launcher boundary](PHASE3_LAUNCHER.md). Phase 3 is incomplete; only the mock
+can tutor in the shipped plugin.
 See [the implementation contract](PHASE1_FOUNDATION.md).
 
 GPT through supported ChatGPT subscription integration is the primary path.

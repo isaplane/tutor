@@ -56,7 +56,7 @@ test('GPT selection and native connection controls stay gated without mutating l
   const plugin = new FoundationPlugin(app.asApp(), manifest); await plugin.onload();
   const before = new Map(app.io.files);
   await plugin.updateProviderSettings({ provider: 'codex' });
-  await assert.rejects(plugin.providerControl('connect'), /GPT is blocked/);
+  await assert.rejects(plugin.providerControl('connect'), /GPT connection is blocked/);
   const stub = plugin as unknown as PluginStub;
   stub.commands.find(c => c.id === 'start-statistics')!.callback!(); await plugin.settled();
   assert.deepEqual(app.io.files, before); assert.equal(plugin.gpt.status().connection, 'disconnected');

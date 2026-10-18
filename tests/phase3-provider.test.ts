@@ -6,7 +6,7 @@ import { hash } from '../src/core/canonical';
 import { CodexProvider } from '../src/providers/codex';
 import { StdioRpc } from '../src/providers/codex-rpc';
 import type { TutorRequest } from '../src/providers/interface';
-import { FixtureRpc, fixtureProvider } from './support/codex';
+import { FixtureRpc, fixtureProvider, FIXTURE_READINESS } from './support/codex';
 import { DISABLED_FEATURES, verifyCandidateConfig } from '../src/providers/codex-controls';
 
 const messages = [{ role: 'system' as const, content: 'Fixture tutor' }, { role: 'user' as const, content: 'Fixture input' }];
@@ -18,7 +18,7 @@ const collect = async (provider: CodexProvider, signal = new AbortController().s
 
 test('production factory refuses connection, sign-in and inference without a process or credentials', async () => {
   const provider = new CodexProvider();
-  await assert.rejects(provider.connect(), /eligibility|non-coding/);
+  await assert.rejects(provider.connect(), /GPT connection is blocked/);
   await assert.rejects(provider.signIn(() => assert.fail('No browser should open')), /isolation/);
   await assert.rejects(collect(provider), /GPT is blocked/);
   await provider.disconnect(); assert.equal(provider.status().connection, 'disconnected');
@@ -33,7 +33,7 @@ test('synthetic subscription protocol uses explicit model, fresh threads, per-tu
   const thread = rpc.calls.find(c => c.method === 'thread/start')!.params as Record<string, unknown>;
   assert.equal(thread.allowProviderModelFallback, false); assert.equal(thread.modelProvider, 'openai'); assert.equal(thread.ephemeral, true);
   assert.deepEqual(thread.environments, []); assert.deepEqual(thread.dynamicTools, []);
-  assert.ok(!JSON.stringify(provider.status()).includes(rpc.email));
+  assert.ok(!JSON.stringify(provider.status()).includes(rpc.email!));
   await provider.disconnect(); assert.equal(rpc.stopped, true); assert.ok(!rpc.calls.some(c => c.method === 'account/logout'));
 });
 
@@ -55,10 +55,26 @@ test('allowance is rechecked after thread creation and an external account chang
   assert.ok(!second.rpc.calls.some(c => c.method === 'turn/start'));
 });
 
+test('opaque account identity detects workspace changes with the same email; nullable email is supported', async () => {
+  const first = await fixtureProvider(); first.rpc.accountId = 'changed-workspace';
+  await assert.rejects(collect(first.provider), /authentication_changed/);
+  assert.ok(!first.rpc.calls.some(c => c.method === 'thread/start'));
+  const rpc = new FixtureRpc(); rpc.email = null; const second = await fixtureProvider(rpc);
+  assert.equal((await collect(second.provider)).at(-1)?.type, 'complete'); await second.provider.disconnect();
+});
+
+test('missing authoritative account identity refuses inference even with affirmative allowance', async () => {
+  const rpc = new FixtureRpc(); rpc.accountId = null;
+  const { provider } = await fixtureProvider(rpc);
+  assert.equal(provider.status().accountIdentity, 'unavailable');
+  await assert.rejects(collect(provider), /account_identity_unavailable/);
+  assert.ok(!rpc.calls.some(c => c.method === 'thread/start'));
+});
+
 test('API authentication, unknown CLI and unsolicited model fallback are refused', async () => {
   const rpc = new FixtureRpc(); rpc.override = method => method === 'account/read' ? { account: { type: 'apiKey', apiKey: 'PRIVATE' } } : undefined;
   await assert.rejects(fixtureProvider(rpc), /subscription_authentication_required/);
-  const wrong = new CodexProvider(async () => ({ rpc: new FixtureRpc(), cliVersion: '0.999.0', scratch: '/synthetic-only' }));
+  const wrong = new CodexProvider(async () => ({ rpc: new FixtureRpc(), cliVersion: '0.999.0', scratch: '/synthetic-only' }), FIXTURE_READINESS);
   await assert.rejects(wrong.connect(), /unsupported_cli_version/);
   const c = await fixtureProvider(); c.rpc.override = method => method === 'thread/start' ? { model: 'other' } : undefined;
   await assert.rejects(collect(c.provider), /invalid_protocol/);
@@ -96,6 +112,17 @@ test('official browser sign-in stays in the client; disconnect never logs out sh
   await c.provider.disconnect(); assert.ok(!rpc.calls.some(c => c.method === 'account/logout'));
 });
 
+test('untrusted login URLs and browser-opening failures cancel login and close the owned connection', async () => {
+  for (const unsafeUrl of [true, false]) {
+    const rpc = new FixtureRpc(); rpc.signedIn = false; const c = await fixtureProvider(rpc);
+    if (unsafeUrl) rpc.override = method => method === 'account/login/start' ? { type: 'chatgpt', loginId: 'fixture-login', authUrl: 'https://example.invalid/private' } : undefined;
+    await assert.rejects(c.provider.signIn(() => { if (unsafeUrl) assert.fail('Untrusted browser URL'); else throw new Error('private browser error'); }),
+      unsafeUrl ? /untrusted_login_url/ : /^Error: login_failed$/);
+    assert.ok(rpc.stopped); assert.ok(rpc.calls.some(call => call.method === 'account/login/cancel'));
+    assert.ok(!rpc.calls.some(call => call.method === 'account/logout'));
+  }
+});
+
 for (const [mode, failure] of [['overflow', 'protocol_overflow'], ['server-request', 'unexpected_server_request'], ['tool', 'unexpected_tool_attempt'], ['malformed', 'invalid_protocol'], ['missing-result', 'invalid_protocol'], ['stall', 'timeout']] as const)
   test(`real subprocess fixture: ${mode} has bounded failure and shutdown`, async () => {
     const child = spawn(process.execPath, [resolve('tools/phase3/fixtures/fake-rpc.mjs'), mode], { stdio: ['pipe', 'pipe', 'pipe'], shell: false });
@@ -128,7 +155,7 @@ test('candidate isolation checks refuse custom routes, enabled MCP/hooks and mis
 test('disconnect during a pending factory does not revive its process', async () => {
   const rpc = new FixtureRpc(); let release!: () => void;
   const gate = new Promise<void>(resolve => { release = resolve; });
-  const provider = new CodexProvider(async () => { await gate; return { rpc, cliVersion: '0.162.1', scratch: '/synthetic-only' }; });
+  const provider = new CodexProvider(async () => { await gate; return { rpc, cliVersion: '0.162.1', scratch: '/synthetic-only' }; }, FIXTURE_READINESS);
   const connecting = provider.connect(); await provider.disconnect(); release();
   await assert.rejects(connecting, /disconnected/); assert.equal(provider.status().connection, 'disconnected'); assert.ok(rpc.stopped);
 });

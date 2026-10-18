@@ -16,6 +16,10 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   eligibility/isolation/authentication gates remain unverified. The production
   factory must stay blocked until evidence permits it; finish independent safe
   pieces. See `docs/PHASE3_READINESS.md` and `docs/PHASE3_INTEGRATION.md`.
+- Plugin 0.3.1 adds a gated native launcher, separate connection/inference gates,
+  a zero-auth/model installation diagnostic and pre-flow byte baselines. Follow
+  `docs/PHASE3_LAUNCHER.md`; a schema/config echo does not attest startup isolation.
+  Native Windows execution, eligibility and auth lifecycle remain unverified.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

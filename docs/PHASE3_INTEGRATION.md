@@ -1,6 +1,6 @@
 # Phase 3 bounded implementation contract
 
-Plugin 0.3.0, October 17, 2026 (America/New_York). Phase 3 is authorized and in
+Plugin 0.3.1, October 18, 2026 UTC. Phase 3 is authorized and in
 progress. **Independent implementation is delivered; primary live integration is
 not complete.** [Readiness](PHASE3_READINESS.md) owns the enabling blockers.
 
@@ -9,22 +9,24 @@ not complete.** [Readiness](PHASE3_READINESS.md) owns the enabling blockers.
 Native settings offer Mock/GPT selection, Connect, Sign in, Disconnect, explicit
 model selection and safe account/allowance metadata. New lessons retain the
 selected provider/model. Changing settings never changes an existing lesson's
-provider or silently falls back. GPT Connect/Sign in currently refuse because
-there is no verified production launcher. Existing mock commands/records remain
+provider or silently falls back. Local Codex path and installation Check controls
+are implemented; Check runs public version/schema utilities only. GPT Connect/
+Sign in refuse at the unverified startup gate. Existing mock commands/records remain
 usable. No connection or model turn starts on plugin load or note opening.
 
-The inactive `CodexProvider` implements pinned initialize/account/catalog/thread/
-turn/interruption interfaces against an injected RPC factory. The shipped
-factory refuses before process creation. `StdioRpc` provides bounded protocol
+The `CodexProvider` implements pinned initialize/account/catalog/thread/
+turn/interruption interfaces. The shipped native launcher is implemented, but its
+connection policy refuses before process creation. `StdioRpc` provides bounded protocol
 parsing, deadlines, fatal server/tool-request refusal and EOF/signal cleanup for
-an owned child; real subprocess fixtures exercise it. A future launcher still
-must prove startup isolation, verify the actual CLI version, use an isolated
-synthetic directory, preserve official authentication locations and prevent
-API/custom provider routes. A fixture factory is not that launcher.
+an owned child; real synthetic subprocess fixtures exercise it. The
+[launcher contract](PHASE3_LAUNCHER.md) records native resolution, actual generated
+schema checks, scratch/environment ownership, separate metadata/inference gates
+and the unverified Windows/isolation boundary. Tests must explicitly inject a
+fixture readiness policy; supplying a factory alone cannot bypass production gates.
 
 Disconnect closes only the owned connection/process and aborts its active turn;
 there is no logout method or credential storage in the plugin. Every synthetic
-turn rechecks account identity, explicit model/catalog membership, candidate
+turn rechecks opaque account identity (including same-email workspace changes), explicit model/catalog membership, candidate
 configuration and authoritative included-use permission. Unknown usage refuses;
 percentages/reset times are display metadata, not permission. Unexpected account
 notifications, tool/unknown items, malformed/mismatched turns, timeouts and failed/
@@ -109,5 +111,12 @@ heading navigation and automatic reparenting remain outside Phase 3.
 
 These limits remain provisional. Checks and reports are documented in
 [TESTING](TESTING.md) and the [short Windows guidance](PHASE3_WINDOWS_ACCEPTANCE.md).
+The helper additionally captures an immutable `--baseline ROOT` outside the vault
+and compares it with `--compare ROOT BASELINE_FILE` after a future manual flow.
+The comparison hashes raw bytes, binds the report to this machine's vault/root,
+permits new files and refuses any changed/missing prior file. Disable the plugin
+before capture, then reload to start a new event segment; do not edit old lessons
+during that focused check. This is separate from the read-only audit's own
+before/after preservation assertion. No report claims the manual flow happened.
 Fixtures, Linux filesystem checks and saved-data audits do not close real provider,
 Windows desktop, teaching quality, sync/lock or performance gates.

@@ -182,6 +182,12 @@ formats remain readable and are never converted automatically.
 
 ## Phase 3 additive schema and exact context
 
+Plugin 0.3.1 keeps the same persisted lesson/event schemas. Local settings gain
+an optional/default-empty `codexEntry` path; no credentials are stored there or
+copied across the two Windows machines. Diagnostics and pre-flow baselines live
+outside the vault under ignored `work/` and are not learning evidence. Baselines
+contain only paths/lengths/hashes and a hashed canonical vault identity.
+
 New GPT lessons use version 2 `tutor.lesson`, retaining the bounded content-addressed
 Intent/State chain. Provider/model/CLI identity and explicit context selection are
 immutable for the lesson. Each submission saves exact messages and a hash-linked

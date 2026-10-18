@@ -12,10 +12,12 @@ path.** Optional Claude Code subscription integration is a second subscription
 route. Ollama is an optional local provider. A deterministic mock supports tests
 and early development. No automatic provider or paid API fallback is allowed.
 
-Bounded Phase 3 is now explicitly authorized. The 0.3.0 inactive Codex adapter,
-native controls and context/recovery integration are implemented and tested with
-synthetic sessions. **The production factory refuses before launch.** There is
-no safe live launcher yet. [PHASE3_READINESS.md](PHASE3_READINESS.md) owns the dated
+Bounded Phase 3 is now explicitly authorized. The 0.3.1 Codex adapter, gated native
+launcher, native controls and context/recovery integration are implemented and
+tested with synthetic sessions. **The production factory refuses before launch.**
+Public installation/version/schema checks work without auth/model requests; they
+do not attest startup isolation. [The launcher contract](PHASE3_LAUNCHER.md) owns
+that boundary. [PHASE3_READINESS.md](PHASE3_READINESS.md) owns the dated
 official-source review, precise eligibility/isolation/authentication blockers and
 the separate unverified real subscription-failure evidence. The
 [implementation contract](PHASE3_INTEGRATION.md) distinguishes shipped behavior
@@ -33,10 +35,14 @@ not a claim of current authentication or production readiness.
 
 ## ChatGPT subscription access
 
-The specification's “Sign in with ChatGPT” should not be treated as a general
-Responses API entitlement for arbitrary third-party applications. The supported
-route found is the **Codex CLI / SDK / app-server** integration, authenticated by
-Codex. Official README names Plus, Pro, Business, Edu and Enterprise plans, but
+The specification's “Sign in with ChatGPT” alone is not inference entitlement.
+The selected route is **Codex CLI / SDK / app-server**, authenticated by Codex.
+Current docs also describe a dedicated app-owned ChatGPT plan OAuth route for
+eligible Responses requests in open-source/local apps, with separate consent.
+That route is official subscription access, not automatically a paid API fallback,
+but it has not replaced the selected authentication contract. See the
+[explicit route comparison](PHASE3_READINESS.md#route-decision-remains-explicit).
+Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 
 Candidate design for the primary path: a desktop-only adapter communicates with an installed

@@ -14,8 +14,9 @@ import { entityFromNote } from './core/catalog';
 import { LessonService } from './core/lessons';
 import { LessonStore } from './storage/lessons';
 import { MockProvider } from './providers/mock';
-import { CodexProvider } from './providers/codex';
-import { liveBlocker, PROVIDER_GATES } from './providers/readiness';
+import { CodexProvider, productionCodexFactory } from './providers/codex';
+import { liveBlocker, connectionBlocker, PROVIDER_GATES } from './providers/readiness';
+import { preflightCodex } from './providers/codex-process';
 import { buildTutorContext, contextSelectionSchema } from './core/tutor-context';
 import { readLesson } from './core/lesson-note';
 import { snapshotHash, snapshotSchema } from './core/schemas';
@@ -23,6 +24,7 @@ import { MarkdownView } from 'obsidian';
 
 const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema,
   provider: z.enum(['mock', 'codex']).default('mock'), modelId: z.string().max(101).default(''),
+  codexEntry: z.string().max(4096).default(''),
   contextSelection: contextSelectionSchema.default({ definitionIds: [], excerpts: [] }),
 });
 type Settings = z.infer<typeof settingsSchema>;
@@ -52,7 +54,7 @@ export default class FoundationPlugin extends Plugin {
   ledger!: EvidenceLedger;
   notes!: CatalogRepository;
   lessons!: LessonService;
-  readonly gpt = new CodexProvider();
+  readonly gpt = new CodexProvider(productionCodexFactory(() => this.settings?.codexEntry ?? '', () => this.vaultPath()));
   private draftNotice: Notice | undefined;
   private lessonSubmissions = new Set<string>();
   private lessonTasks = new Set<Promise<unknown>>();
@@ -129,6 +131,7 @@ export default class FoundationPlugin extends Plugin {
       this.command('start-statistics', 'Start a statistics lesson with selected provider', () => this.startSelectedLesson('statistics'));
       this.command('start-language', 'Start a language lesson with selected provider', () => this.startSelectedLesson('language'));
       this.command('provider-status', 'Inspect GPT readiness and connection', async () => this.show('GPT readiness', { gates: PROVIDER_GATES, status: this.gpt.status() }));
+      this.command('provider-preflight', 'Check installed GPT CLI (no authentication or model request)', () => this.checkProviderInstallation());
       this.addCommand({ id: 'preview-context', name: 'Preview bounded lesson context (local; sends nothing)', callback: () => {
         const source = this.app.workspace.getActiveViewOfType(MarkdownView)?.editor.getValue();
         this.lessonTask(() => this.previewContext(source));
@@ -203,7 +206,8 @@ export default class FoundationPlugin extends Plugin {
   onunload(): void {
     this.running = false; this.ready = false;
     this.lessons?.stop(); this.draftNotice?.hide(); this.draftNotice = undefined;
-    void this.gpt.disconnect();
+    const cleanup = this.gpt.disconnect().catch(() => { new Notice('GPT cleanup could not be confirmed. Check the owned Codex process before reconnecting.', 10000); });
+    this.lessonTasks.add(cleanup); void cleanup.finally(() => this.lessonTasks.delete(cleanup));
     for (const modal of this.modals) modal.close(); this.modals.clear();
     this.changedFiles.clear(); this.refreshQueued = false;
   }
@@ -240,11 +244,22 @@ export default class FoundationPlugin extends Plugin {
     const session = { ...exampleSession(pack), name: `${pack} lesson`, mode: 'guided' as const };
     await this.openPath(await this.lessons.start(session, pack, 'dialog', { modelId: this.settings.modelId, selection: this.settings.contextSelection }));
   }
-  async updateProviderSettings(changes: Partial<Pick<Settings, 'provider' | 'modelId' | 'contextSelection'>>): Promise<void> {
+  private vaultPath(): string {
+    if (!(this.app.vault.adapter instanceof FileSystemAdapter)) throw new Error('Desktop filesystem adapter required');
+    return this.app.vault.adapter.getBasePath();
+  }
+  async checkProviderInstallation(): Promise<void> {
+    await requireDisposable(this.ledger.io);
+    if (!this.running) return;
+    const result = await preflightCodex(this.settings.codexEntry, this.vaultPath());
+    if (this.running) this.show('GPT installation', { ...result, gates: PROVIDER_GATES });
+  }
+  async updateProviderSettings(changes: Partial<Pick<Settings, 'provider' | 'modelId' | 'codexEntry' | 'contextSelection'>>): Promise<void> {
     await requireDisposable(this.ledger.io);
     if (!this.running) return;
     const next = settingsSchema.parse({ ...this.settings, ...changes });
-    if (changes.provider !== undefined && changes.provider !== this.settings.provider) await this.gpt.disconnect();
+    if (changes.provider !== undefined && changes.provider !== this.settings.provider || changes.codexEntry !== undefined && changes.codexEntry !== this.settings.codexEntry)
+      await this.gpt.disconnect();
     if (changes.modelId !== undefined) this.gpt.selectModel(changes.modelId);
     await this.saveData(next); this.settings = next;
   }
@@ -395,10 +410,16 @@ class FoundationSettings extends PluginSettingTab {
       }));
     const run = (operation: () => Promise<void>) => { void operation().then(() => this.display()).catch(error => new Notice(error instanceof Error ? error.message : 'Provider action failed')); };
     const status = this.plugin.gpt.status();
+    let codexEntry = this.plugin.settings.codexEntry;
+    new Setting(this.containerEl).setName('Codex').setDesc('Absolute path to the official 0.162.1 package bin/codex.js on this machine. Check runs version and schema utilities only. Save locally in this disposable vault; do not sync settings.')
+      .addText(text => text.setValue(codexEntry).onChange(value => { codexEntry = value; }))
+      .addButton(button => button.setButtonText('Save').onClick(() => run(() => this.plugin.updateProviderSettings({ codexEntry }))))
+      .addButton(button => button.setButtonText('Check').onClick(() => run(() => this.plugin.checkProviderInstallation())));
     new Setting(this.containerEl).setName('Tutor').setDesc('Selection applies to new lessons. Saved lessons retain their provider and model.')
       .addDropdown(dropdown => dropdown.addOption('mock', 'Mock').addOption('codex', 'GPT (blocked)')
         .setValue(this.plugin.settings.provider).onChange(provider => run(() => this.plugin.updateProviderSettings({ provider: provider as 'mock' | 'codex' }))));
     this.containerEl.createEl('p', { text: liveBlocker() });
+    this.containerEl.createEl('p', { text: connectionBlocker() });
     new Setting(this.containerEl).setName('ChatGPT').setDesc(`Connection: ${status.connection}. Authentication: ${status.authentication}. Plan: ${status.plan}. Included usage: ${status.ordinaryUsageAllowed === null ? 'unavailable' : status.ordinaryUsageAllowed ? 'allowed' : 'unavailable'}.`)
       .addButton(button => button.setButtonText('Connect').onClick(() => run(() => this.plugin.providerControl('connect'))))
       .addButton(button => button.setButtonText('Sign in').setDisabled(status.connection !== 'signed_out').onClick(() => run(() => this.plugin.providerControl('sign_in'))))

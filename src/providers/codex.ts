@@ -4,28 +4,37 @@ import { TUTOR_OUTPUT_JSON_SCHEMA } from '../core/tutor-output';
 import type { ModelProvider, TutorRequest, TutorStreamEvent } from './interface';
 import { ProviderFailure } from './codex-rpc';
 import type { RpcSession } from './codex-rpc';
-import { CODEX_VERSION, requireLiveReadiness } from './readiness';
+import { CODEX_VERSION, PRODUCTION_READINESS } from './readiness';
+import type { ReadinessPolicy } from './readiness';
 import { verifyCandidateConfig } from './codex-controls';
+import { launchCodex } from './codex-process';
+import { MetadataRpc } from './metadata-rpc';
 
-const accountResponse = z.object({ account: z.union([z.object({ type: z.literal('chatgpt'), email: z.string(), planType: z.string() }).passthrough(), z.null()]) });
+const accountResponse = z.object({ account: z.union([z.object({ type: z.literal('chatgpt'), email: z.string().nullable(), planType: z.string() }).passthrough(), z.null()]) });
 const modelResponse = z.object({ data: z.array(z.object({ model: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,100}$/), hidden: z.boolean().optional() })).max(100), nextCursor: z.string().nullable().optional() });
 const usageWindow = z.object({ usedPercent: z.number().min(0).max(100), resetsAt: z.number().int().min(0).nullable().optional() });
-const allowanceResponse = z.object({ ordinaryUsageAllowed: z.boolean().nullable().optional(),
+const allowanceResponse = z.object({ ordinaryUsageAllowed: z.boolean().nullable().optional(), accountId: z.string().min(1).nullable().optional(),
   rateLimits: z.object({ primary: usageWindow.nullable(), secondary: usageWindow.nullable() }).nullable().optional() }).passthrough();
 export interface CodexStatus {
   connection: 'disconnected' | 'connecting' | 'signed_out' | 'connected';
   authentication: 'unknown' | 'signed_out' | 'chatgpt';
   plan: string; ordinaryUsageAllowed: boolean | null; models: string[]; model: string;
   usage: { primaryPercent: number | null; secondaryPercent: number | null; primaryResetsAt: number | null; secondaryResetsAt: number | null };
+  accountIdentity: 'available' | 'unavailable';
 }
 export type RpcFactory = () => Promise<{ rpc: RpcSession; cliVersion: string; scratch: string }>;
-// There is deliberately no production spawn implementation until the readiness gates close.
-const liveFactory: RpcFactory = async () => requireLiveReadiness();
+export function productionCodexFactory(entry: () => string, outside?: () => string): RpcFactory {
+  return async () => {
+    const started = await launchCodex(entry(), PRODUCTION_READINESS, outside?.());
+    return { ...started, rpc: new MetadataRpc(started.rpc, true, PRODUCTION_READINESS) };
+  };
+}
+const liveFactory: RpcFactory = productionCodexFactory(() => '');
 const emptyStatus = (): CodexStatus => ({ connection: 'disconnected', authentication: 'unknown', plan: 'unknown', ordinaryUsageAllowed: null, models: [], model: '',
-  usage: { primaryPercent: null, secondaryPercent: null, primaryResetsAt: null, secondaryResetsAt: null } });
+  usage: { primaryPercent: null, secondaryPercent: null, primaryResetsAt: null, secondaryResetsAt: null }, accountIdentity: 'unavailable' });
 
 /** Official 0.162.1 protocol adapter. Injected factories exercise synthetic RPCs;
- * the default production factory cannot launch, sign in, or infer. */
+ * the production factory and inference have separate code-owned gates. */
 export class CodexProvider implements ModelProvider {
   readonly id = 'codex' as const;
   readonly processing = 'cloud' as const;
@@ -37,15 +46,16 @@ export class CodexProvider implements ModelProvider {
   private generation = 0;
   private active: AbortController | undefined;
   private busy = false;
-  constructor(private factory: RpcFactory = liveFactory) {}
+  constructor(private factory: RpcFactory = liveFactory,
+    private policy: ReadinessPolicy = PRODUCTION_READINESS) {}
   status(): CodexStatus { return structuredClone(this.current); }
   assertReady(modelId: string): void {
-    if (this.factory === liveFactory) requireLiveReadiness();
+    this.policy.inference();
     if (!this.rpc || this.current.authentication !== 'chatgpt' || this.current.connection !== 'connected') throw new ProviderFailure('connect_required');
     if (!modelId || modelId !== this.current.model || !this.current.models.includes(modelId)) throw new ProviderFailure('explicit_model_selection_required');
   }
   async connect(): Promise<void> {
-    if (this.factory === liveFactory) requireLiveReadiness();
+    this.policy.connection();
     if (this.rpc || this.current.connection === 'connecting') throw new ProviderFailure('already_connected');
     const generation = ++this.generation;
     this.current = { ...emptyStatus(), connection: 'connecting' };
@@ -55,7 +65,7 @@ export class CodexProvider implements ModelProvider {
       this.rpc = started.rpc;
       if (started.cliVersion !== CODEX_VERSION) throw new ProviderFailure('unsupported_cli_version');
       this.scratch = started.scratch;
-      await this.rpc.request('initialize', { clientInfo: { name: 'adaptive_learning_tutor', title: 'Adaptive Learning', version: '0.3.0' }, capabilities: { experimentalApi: true, requestAttestation: false } });
+      await this.rpc.request('initialize', { clientInfo: { name: 'adaptive_learning_tutor', title: 'Adaptive Learning', version: '0.3.1' }, capabilities: { experimentalApi: true, requestAttestation: false } });
       this.rpc.notify('initialized');
       verifyCandidateConfig(await this.rpc.request('config/read', { includeLayers: false, cwd: this.scratch }));
       await this.refresh(true);
@@ -75,9 +85,9 @@ export class CodexProvider implements ModelProvider {
       if (!acceptAccount) throw new ProviderFailure('authentication_changed');
       return;
     }
-    const fingerprint = hash(account.account);
-    if (!acceptAccount && fingerprint !== this.accountHash) throw new ProviderFailure('authentication_changed');
     const usage = allowanceResponse.parse(await rpc.request('account/rateLimits/read', { supportsLunaReserve: false, excludeResetCreditDetails: true }));
+    const fingerprint = hash({ email: account.account.email, accountId: usage.accountId ?? null });
+    if (!acceptAccount && fingerprint !== this.accountHash) throw new ProviderFailure('authentication_changed');
     const models = modelResponse.parse(await rpc.request('model/list', { limit: 100, includeHidden: false }));
     if (models.nextCursor) throw new ProviderFailure('catalog_pagination_unsupported');
     if (rpc !== this.rpc) throw new ProviderFailure('disconnected');
@@ -85,6 +95,7 @@ export class CodexProvider implements ModelProvider {
     const plan = ['free', 'go', 'plus', 'pro', 'business', 'enterprise', 'edu'].includes(account.account.planType) ? account.account.planType : 'unknown';
     this.current = { ...this.current, connection: 'connected', authentication: 'chatgpt', plan,
       ordinaryUsageAllowed: usage.ordinaryUsageAllowed ?? null, models: models.data.filter(m => !m.hidden).map(m => m.model),
+      accountIdentity: usage.accountId ? 'available' : 'unavailable',
       usage: { primaryPercent: usage.rateLimits?.primary?.usedPercent ?? null, secondaryPercent: usage.rateLimits?.secondary?.usedPercent ?? null,
         primaryResetsAt: usage.rateLimits?.primary?.resetsAt ?? null, secondaryResetsAt: usage.rateLimits?.secondary?.resetsAt ?? null } };
   }
@@ -95,19 +106,20 @@ export class CodexProvider implements ModelProvider {
     this.current.model = model;
   }
   async signIn(openBrowser: (url: string) => void): Promise<void> {
-    if (this.factory === liveFactory) requireLiveReadiness();
+    this.policy.connection();
     const rpc = this.rpc;
     if (!rpc || this.current.connection !== 'signed_out' || this.loginId) throw new ProviderFailure('sign_in_unavailable');
     let login: { type: 'chatgpt'; loginId: string; authUrl: string };
     try { login = z.object({ type: z.literal('chatgpt'), loginId: z.string().min(1), authUrl: z.url() }).parse(await rpc.request('account/login/start', { type: 'chatgpt' })); }
     catch { throw new ProviderFailure('login_failed'); }
     if (rpc !== this.rpc) throw new ProviderFailure('disconnected');
-    const url = new URL(login.authUrl);
-    if (url.protocol !== 'https:' || !['auth.openai.com', 'auth0.openai.com', 'chatgpt.com'].includes(url.hostname) || url.username || url.password)
-      throw new ProviderFailure('untrusted_login_url');
-    this.loginId = login.loginId; openBrowser(login.authUrl);
+    this.loginId = login.loginId;
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 120_000);
     try {
+      const url = new URL(login.authUrl);
+      if (url.protocol !== 'https:' || !['auth.openai.com', 'auth0.openai.com', 'chatgpt.com'].includes(url.hostname) || url.username || url.password)
+        throw new ProviderFailure('untrusted_login_url');
+      openBrowser(login.authUrl);
       for (let i = 0; i < 128; i++) {
         const n = await rpc.next(controller.signal);
         if (n.method === 'account/login/completed' && n.params?.loginId === login.loginId) {
@@ -145,6 +157,7 @@ export class CodexProvider implements ModelProvider {
     const timer = setTimeout(() => { controller.abort('timeout'); void rpc.stop().catch(() => {}); }, 120_000);
     try {
       await this.refresh(); this.assertReady(request.modelId);
+      if (this.current.accountIdentity !== 'available') throw new ProviderFailure('account_identity_unavailable');
       verifyCandidateConfig(await rpc.request('config/read', { includeLayers: false, cwd: this.scratch }));
       if (this.current.ordinaryUsageAllowed !== true) throw new ProviderFailure(this.current.ordinaryUsageAllowed === false ? 'included_allowance_unavailable' : 'included_allowance_unknown');
       if (controller.signal.aborted) return;
