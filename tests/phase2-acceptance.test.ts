@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { MemoryIO } from './support/memory';
+import { MemoryIO, setup } from './support/memory';
 import { auditLessons, exerciseLessons, fingerprints } from '../tools/phase2/acceptance-run';
+import { CatalogRepository } from '../src/core/catalog';
+import { LessonService } from '../src/core/lessons';
+import { LessonStore } from '../src/storage/lessons';
+import { exampleSession } from '../src/domain-packs/examples';
 
 test('Phase 2 report checks real persisted IDs/counts/status/output and leaves prior files intact', async () => {
   const io = new MemoryIO(); io.files.set('Learning/Existing.md', 'Keep authored history\n');
@@ -33,6 +37,43 @@ test('Phase 2 report checks real persisted IDs/counts/status/output and leaves p
   io.files.set(path, source.replace(/\n/g, '\r\n'));
   await assert.rejects(auditLessons(io, 'MockLessonAcceptance/test'), error => {
     assert.equal((error as Error & { auditIssue: { lineEndingsOnly: boolean } }).auditIssue.lineEndingsOnly, true);
+    return true;
+  });
+});
+
+test('legacy audit preserves explicit attempt history when the shared answer region has a newer response', async () => {
+  const c = await setup('language'), store = new LessonStore(c.io, 'Learning');
+  const service = new LessonService(store, c.ledger, new CatalogRepository(c.io, c.catalog, 'Learning'));
+  const lesson = exampleSession('language'), path = await service.start(lesson, 'language', 'legacy');
+  const firstState = (await store.load(lesson.id))!.state;
+  c.io.files.set(path, (await c.io.read(path)).replace(`<!-- tutor:answer:${firstState.turnId}:start -->\n\n`,
+    `<!-- tutor:answer:${firstState.turnId}:start -->\nFirst answer\n`));
+  await service.submit(lesson.id);
+  const first = (await store.load(lesson.id))!.state.attempt!;
+  // An intentional repeat of the same answer does not invalidate the first snapshot.
+  await service.submit(lesson.id, undefined, true);
+  c.io.files.set(path, (await c.io.read(path)).replace('\nFirst answer\n', '\nRevised answer\n'));
+  await service.audit(lesson.id);
+  await service.submit(lesson.id, undefined, true);
+  await service.lifecycle(lesson.id, 'completed');
+  const latest = (await store.load(lesson.id))!.state.attempt!;
+  assert.notEqual(first.snapshot.id, latest.snapshot.id);
+  assert.deepEqual(await c.ledger.getSnapshot(first.snapshot.id), first.snapshot);
+  const source = await c.io.read(path), before = new Map(c.io.files);
+  const rows = await auditLessons(c.io, 'Learning', source);
+  assert.equal(rows.length, 1); assert.equal(rows[0]!.attempts, 3);
+  assert.equal(rows[0]!.historicalLegacyAttempts, 2);
+  assert.equal(rows[0]!.historicalLegacyInputDifferences, 2);
+  assert.deepEqual(c.io.files, before, 'Historical attempts are audited without repairing or rewriting records');
+  // Historical tutor output is still checked against that attempt's stored draft.
+  const block = `<!-- tutor:output:${first.snapshot.submissionId}:start -->`;
+  c.io.files.set(path, source.replace(block, `${block}\nChanged historical reply`));
+  await assert.rejects(auditLessons(c.io, 'Learning', await c.io.read(path)), /output was edited/);
+  c.io.files.set(path, source.replace('\nRevised answer\n', '\nUnexpected latest edit\n'));
+  await assert.rejects(auditLessons(c.io, 'Learning', await c.io.read(path)), error => {
+    const issue = (error as Error & { auditIssue: Record<string, unknown> }).auditIssue;
+    assert.equal(issue.isCurrentAttempt, true); assert.equal(issue.currentSnapshotId, latest.snapshot.id);
+    assert.equal(issue.snapshotId, latest.snapshot.id); assert.equal(issue.attempts, 3);
     return true;
   });
 });

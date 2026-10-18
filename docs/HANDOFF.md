@@ -10,11 +10,13 @@ pause/resume/completion/restart. No live provider, automatic grading/mastery,
 later phase or merge is authorized. Plugin **0.2.1** refines the interaction from
 owner Windows feedback. The owner now finds the mock functionality satisfactory
 and requests Phase 3 deliverables/a next-chat prompt. The latest Windows audit
-failed an exact-input comparison; Phase 2 acceptance is not yet closed. The
+identifies an older legacy multi-attempt lesson. A matching audit bug is reproduced
+and fixed in helper v2; its actual Windows result is pending, so Phase 2 acceptance
+is not yet closed. The
 [Phase 3 plan](PHASE3_PLAN.md) is prepared, not implementation authorization.
 
 Use the existing `/workspace/tutor` checkout and `phase2/mock-lessons`. This
-planning/diagnostic milestone started clean at `7f66ed6`. The branch descends from the
+legacy-audit correction milestone started clean at `7e3e6df`. The branch descends from the
 completed remote foundation `185e1cc`; the older local `work`, foundation and
 review branches remain preserved. No reset, stash, new worktree, main/review merge
 or force push occurred. Inspect actual Git state on pickup. Standing authorization
@@ -40,13 +42,33 @@ keeps the dialog inside the session note, using numbered Tutor/You/reply heading
 No separate chat pane is introduced. See [PRD](PRD.md) and
 [implemented contract](PHASE2_LESSONS.md).
 
-The latest [raw 0.2.1 Windows report](phase2-windows-dialog-acceptance.json),
+The first failing [raw 0.2.1 Windows report](phase2-windows-dialog-acceptance.json),
 observed at `2026-10-18T01:33:17.396Z` (October 17, 9:33 p.m. EDT), reports
 Windows/Node v24.20.0, `--audit`, **passed: false**. Its sole check failed because
 current exercise/answer text differs from a saved snapshot without recorded
 invalidation. No session ID, source text, result rows or preservation result is
 included. Do not infer the cause, a lost snapshot, a plugin failure or a pass.
 The earlier passing report remains evidence for its own executed checks.
+
+The [returned v1 diagnostic](phase2-windows-audit-diagnostic.json), observed at
+`2026-10-18T01:47:06.859Z` (October 17, 9:47 p.m. EDT), is Windows/Node v24.20.0,
+`--audit`, **passed: false**. It identifies completed legacy session
+`e1195744-37e5-4016-bc50-82e9cbda491e`, snapshot
+`9d672d80-b5c2-4d44-becc-f9745a4ba647`, in the saved note. Exercise unchanged,
+answer changed, not only line endings. The earlier passing report records three
+attempts for this session. This diagnostic does not establish whether the flagged
+snapshot is the latest attempt; it does not establish a new-dialog failure or
+corrupt/lost data. Preservation/result groups were not reached. Keep all reports.
+
+A valid three-attempt reproduction confirmed an audit bug with that exact failure
+shape: an intentional same-answer repeat followed by a revised attempt leaves
+the first snapshot valid history, but the audit compared it with the latest
+shared answer region. Helper v2 now validates historical legacy snapshots/events,
+explicit successor lineage and applicable tutor blocks independently of the
+current answer. The latest legacy answer and each applicable dialog region retain
+exact input checks. No record repair, normalization or invalidation is fabricated.
+Rows count historical legacy attempts/input differences; remaining mismatch
+diagnostics identify the current snapshot and whether the flagged attempt is it.
 
 The owner says the mock functionality is okay, finds `In reply to You 1`
 unnecessary, and questions visible numbering. Eventually they want headings to
@@ -83,7 +105,7 @@ for saved output and recovery. Do not rewrite accepted notes in this handoff.
 
 ## Actual verification
 
-Linux Node v24.19.0: `npm run check` passed lint, strict TypeScript, **60 tests,
+The 0.2.1 dialog milestone on Linux Node v24.19.0 passed lint, strict TypeScript, **60 tests,
 zero failures/skips**, and build. Includes all prior foundation/lesson cases plus
 new dialog, paired replies, distinct exercise IDs, repeated Submit feedback,
 status-only output, post-insertion recovery with a typed next answer, prior-answer
@@ -106,12 +128,12 @@ benchmark, Phase 1 vault-acceptance helper, GPT request or real provider ran for
 this feedback milestone. Logs and generated histories remain outside Git except
 the explicit raw cloud/Windows reports.
 
-This milestone adds a safe read-only mismatch diagnostic: `auditIssue` identifies
+The previous milestone added a safe read-only mismatch diagnostic: `auditIssue` identifies
 session/note/turn/snapshot, lifecycle, changed exercise versus answer and whether
 only CRLF/LF differs, without printing answer text or weakening exact comparisons.
 Failed audits preserve all files. The report sets `auditDiagnosticVersion: 1`.
-This diagnostic cannot explain the old Windows failure without a new read-only
-run against that machine's unchanged local vault. No plugin redeployment is needed.
+The returned Windows run is recorded above; v2 fixes the reproduced historical
+comparison bug. No plugin redeployment is needed.
 `npm run check` passed again: lint, strict typecheck, all **60 tests** with zero
 failures/skips, and build. The extended acceptance regression covers identified
 completed/prior-answer mismatches, no learner-text disclosure, CRLF-only failure
@@ -124,6 +146,14 @@ Git. Local documentation links and whitespace are checked before commit.
 A synthetic clipboard-only CLI mismatch produced the expected failed report with
 the correct safe diagnostic; independent path/SHA-256 comparison preserved all
 175 saved files. No original cloud note was edited for that test.
+
+Current correction: `npm run check` passed lint, strict typecheck, **61 tests,
+zero failures/skips**, and build on Linux Node v24.19.0. The new legacy regression
+first failed with the owner's diagnostic shape before the fix, then passed after
+it; it also rejects edited historical tutor output and unexpected latest-answer
+edits without changing files. Native v2 read-only audits passed saved cloud dialog
+and legacy roots, preserving 175/131 files. These are Linux/core checks, not a
+corrected Windows pass. Plugin 0.2.1 and all storage/runtime schemas are unchanged.
 
 ## Machines, vaults and deferred gates
 
@@ -154,12 +184,13 @@ bypassed. Windows locks/sync and Linux desktop remain unverified/deferred.
 
 ## Next concrete action
 
-Run only the [updated read-only audit](PHASE2_WINDOWS_ACCEPTANCE.md#current-status-and-one-read-only-diagnostic)
+Run only the [corrected v2 read-only audit](PHASE2_WINDOWS_ACCEPTANCE.md#current-status-and-one-read-only-diagnostic)
 in the same local vault that produced the failed report. No new lesson, checklist,
-deploy or old baseline rerun is requested. Use its `auditIssue` to investigate the
-specific region; do not edit snapshots, resubmit a completed lesson or normalize
-the note just to force a pass. If source is necessary, use the guide's Source-mode
-clipboard command; no modal transcription or manual metrics.
+deploy or old baseline rerun is requested. Verify `auditDiagnosticVersion: 2` in
+the JSON. If the reproduced history issue is the only discrepancy, the audit will
+pass; otherwise inspect its specific remaining diagnostic. Do not edit snapshots,
+resubmit a completed lesson or normalize the note to force a pass. Source is not
+requested now; if needed later, use the guide's Source-mode clipboard command.
 
 Resolve this discrepancy before closing Phase 2. Then the next chat can authorize
 [bounded Phase 3](PHASE3_PLAN.md): supported GPT provider, native controls,

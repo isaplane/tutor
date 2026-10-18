@@ -117,3 +117,21 @@ two hashes. The owner requested [Phase 3 deliverables and a next-chat prompt](PH
 not implementation now. Primary GPT integration remains conditional on the
 unresolved provider gates; optional providers and automatic grading remain outside
 the proposed bounded phase.
+
+## Legacy historical-attempt audit correction
+
+The returned Windows diagnostic v1 identifies the previously passing legacy
+three-attempt session, with unchanged exercise and answer changes beyond line
+endings. It does not identify whether the flagged snapshot is the latest attempt.
+A valid same-answer repeat followed by a revised explicit attempt reproduces that
+exact failure shape. The audit incorrectly required every historical legacy
+snapshot to match one mutable answer region. This is a confirmed tooling bug,
+not evidence that the owner's data is corrupt.
+
+Audit v2 checks historical snapshots/events and explicit successor lineage, then
+validates each applicable saved tutor block against its own draft. Only the latest
+legacy attempt is compared with the current answer; dialog turns still have
+separate exact region checks. No automatic invalidation, content normalization,
+record rewrite or relaxed snapshot hash validation is introduced. Preserve all
+Windows reports and confirm the corrected helper against the actual local data
+before closing Phase 2. Plugin 0.2.1 and its storage schema are unchanged.

@@ -10,9 +10,13 @@ The owner considers the mock functionality satisfactory. Phase 2 implementation,
 cloud checks and the earlier Windows baseline passed. The subsequent
 [0.2.1 Windows report](phase2-windows-dialog-acceptance.json), observed at
 `2026-10-18T01:33:17.396Z`, **failed** an exact submitted-input comparison. It
-contains no session identity, note content or successful result rows, so the cause
-is unknown. Close that specific discrepancy before declaring Phase 2 acceptance
-complete. Use the [read-only diagnostic](PHASE2_WINDOWS_ACCEPTANCE.md#current-status-and-one-read-only-diagnostic);
+contains no session identity, note content or successful result rows. The returned
+[v1 diagnostic](phase2-windows-audit-diagnostic.json) identifies an older legacy
+lesson with three attempts, an unchanged exercise and a changed answer. A matching
+audit bug is reproduced and fixed: historical legacy snapshots are validated
+against their records/output, while the latest shared answer retains exact
+comparison. The corrected v2 Windows result is pending; do not claim closure from
+the reproduction alone. Use the [corrected read-only audit](PHASE2_WINDOWS_ACCEPTANCE.md#current-status-and-one-read-only-diagnostic);
 do not repeat the Windows interaction checklist or change records to force a pass.
 
 The official Codex app-server over stdio is the accepted primary transport

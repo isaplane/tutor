@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase2.acceptance",
+  "observedAt": "2026-10-18T01:47:06.859Z",
+  "toolVersion": "0.2.1",
+  "auditDiagnosticVersion": 1,
+  "platform": "win32",
+  "node": "v24.20.0",
+  "mode": "--audit",
+  "checks": [
+    {
+      "name": "Phase 2 checks",
+      "status": "FAIL",
+      "error": "Current exercise/answer differs from its saved snapshot; see auditIssue. Exact snapshots are preserved and this audit changed nothing."
+    }
+  ],
+  "evidence": "Node filesystem/core mock checks; real Obsidian interaction is separately owner-observed",
+  "limits": "provisional; Windows performance review waived",
+  "unverified": [
+    "provider terms",
+    "authentication lifecycle",
+    "production isolation",
+    "subscription failure behavior",
+    "Windows sync/locks"
+  ],
+  "previouslyPassed": [
+    "Phase 1 Windows bounded acceptance",
+    "GPT Windows live smoke test"
+  ],
+  "rerun": false,
+  "auditIssue": {
+    "code": "submitted_input_changed_without_invalidation",
+    "sessionId": "e1195744-37e5-4016-bc50-82e9cbda491e",
+    "path": "Learning/Sessions/e1195744-37e5-4016-bc50-82e9cbda491e.md",
+    "format": "legacy-markers",
+    "status": "completed",
+    "turn": null,
+    "snapshotId": "9d672d80-b5c2-4d44-becc-f9745a4ba647",
+    "turnStatus": "inserted",
+    "source": "saved-note",
+    "exerciseChanged": false,
+    "answerChanged": true,
+    "lineEndingsOnly": false
+  },
+  "passed": false
+}

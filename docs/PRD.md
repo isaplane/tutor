@@ -72,8 +72,9 @@ must not depend on the model remembering earlier sessions.
 Current authorized work is bounded Phase 2 mock lessons, explicit submission and
 durable session lifecycle; see [the implemented contract](PHASE2_LESSONS.md).
 The earlier Windows audit passed. The owner finds the revised mock satisfactory,
-but its 0.2.1 saved-input audit failed; only read-only diagnosis remains requested.
-The cause is not established and Phase 2 acceptance is not closed. The requested
+but its 0.2.1 saved-input audit failed on a legacy multi-attempt lesson. A matching
+audit bug is reproduced and fixed; confirmation with the corrected read-only
+Windows audit remains requested. Phase 2 acceptance is not yet closed. The requested
 [Phase 3 plan](PHASE3_PLAN.md) prepares the next chat; it does not authorize live
 providers, automatic grading/mastery, later phase implementation or a merge.
 

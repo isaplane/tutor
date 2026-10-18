@@ -6,8 +6,9 @@ portable, auditable evidence of learning across subjects.
 **Status: mock functionality accepted; one Phase 2 audit discrepancy remains.**
 Plugin 0.2.1 adds a minimal Markdown dialog with paired Tutor/You turns, renderable
 math, exact explicit submissions, status-only notifications and durable session
-recovery. The earlier Windows audit passed; the revised layout's saved-input audit
-failed and needs only read-only diagnosis, not another lesson checklist. The owner
+recovery. The earlier Windows audit passed; a later audit exposed a historical
+legacy-attempt comparison bug. The corrected read-only helper needs Windows
+confirmation; no lesson checklist repeat is requested. The owner
 requested [Phase 3 deliverables and a next-chat prompt](docs/PHASE3_PLAN.md);
 implementation is not yet authorized. Phase 1 verification is complete with its
 existing deferrals and provisional limits. No live provider or automatic grading.

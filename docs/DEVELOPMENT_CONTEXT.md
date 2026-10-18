@@ -95,8 +95,9 @@ the tutor's instructions or be sent with every lesson.
 
 Use the existing `phase2/mock-lessons` checkout and current handoff. The owner
 finds the mock satisfactory, but the latest Windows audit failed an exact-input
-comparison. Diagnose that discrepancy with the updated read-only helper; do not
-repeat lessons or modify saved evidence to force a pass. Preserve the earlier
+comparison on a legacy multi-attempt session. A reproduced audit bug is fixed in
+helper v2; confirm only its corrected read-only Windows run. Do not repeat lessons
+or modify saved evidence to force a pass. Preserve the earlier
 passing report and latest failure separately. Phase 1 is complete with documented
 deferrals; its missing benchmark remains unavailable, waived measurements stay
 unverified and limits provisional. No Phase 1/GPT smoke-test rerun is requested.

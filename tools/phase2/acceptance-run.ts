@@ -118,15 +118,26 @@ export async function auditLessons(io: IO, root: string, source?: string) {
     assert.equal(entity.status, s.status, 'Saved session status must match lesson lifecycle');
     const sourceText = copied?.id === entity.id ? source!.replace(/^\uFEFF/, '') : await io.read(path);
     readLesson(sourceText, s);
-    const a = s.attempt, attempts = new Map(history.filter(r => r.state.attempt).map(r => [r.state.attempt!.snapshot.id, r.state]));
-    for (const previous of attempts.values()) {
+    const a = s.attempt, attempts = [...new Map(history.filter(r => r.state.attempt).map(r => [r.state.attempt!.snapshot.id, r.state])).values()];
+    let historicalLegacyAttempts = 0, historicalLegacyInputDifferences = 0;
+    for (const [index, previous] of attempts.entries()) {
       const submitted = previous.attempt!;
       assert.deepEqual(await ledger.getSnapshot(submitted.snapshot.id), submitted.snapshot, 'Exact snapshot must be committed');
       assert.deepEqual(await ledger.getEvent(submitted.submittedEvent.id), submitted.submittedEvent);
+      // Legacy attempts reuse a single editable region. Its current text belongs
+      // to the latest attempt, while older answers remain authoritative snapshots.
+      // LessonStore already validates the revision chain; check explicit lineage
+      // here as well before treating a legacy attempt as historical.
+      const historicalLegacy = !s.dialog && index < attempts.length - 1;
+      if (historicalLegacy) {
+        assert.equal(attempts[index + 1]!.attempt!.snapshot.previousSnapshotId, submitted.snapshot.id, 'Historical legacy attempt must have a linked successor');
+        historicalLegacyAttempts++;
+        if (readLesson(sourceText, previous).inputHash !== submitted.inputHash) historicalLegacyInputDifferences++;
+      }
       const invalidation = submitted.invalidationEvent ?? s.invalidations?.find(e => e.kind === 'response.invalidated' && e.snapshotId === submitted.snapshot.id);
       if (!invalidation) {
         const current = readLesson(sourceText, previous);
-        if (current.inputHash !== submitted.inputHash) {
+        if (!historicalLegacy && current.inputHash !== submitted.inputHash) {
           // Identify the exact saved region without printing learner text or misleading
           // owners into resubmitting a completed lesson just to make an audit pass.
           const normalize = (text: string) => text.replace(/\r\n/g, '\n');
@@ -134,6 +145,7 @@ export async function auditLessons(io: IO, root: string, source?: string) {
             auditIssue: { code: 'submitted_input_changed_without_invalidation', sessionId: s.sessionId, path,
               format: s.dialog ? 'markdown-dialog' : 'legacy-markers', status: s.status,
               turn: previous.dialog?.turn ?? null, snapshotId: submitted.snapshot.id, turnStatus: submitted.status,
+              isCurrentAttempt: submitted.snapshot.id === a?.snapshot.id, currentSnapshotId: a?.snapshot.id, attempts: s.attemptCount,
               source: copied?.id === entity.id ? 'copied-buffer' : 'saved-note',
               exerciseChanged: current.exerciseText !== submitted.snapshot.exerciseText,
               answerChanged: current.responseText !== submitted.snapshot.responseText,
@@ -142,7 +154,10 @@ export async function auditLessons(io: IO, root: string, source?: string) {
           });
         }
         if (submitted.status === 'inserted')
-          assert.equal(insertContinuation(sourceText, previous, submitted.inputHash, submitted.snapshot.submissionId, submitted.draft), sourceText, 'Saved tutor output must match exactly once');
+          // For historical legacy output, validate that attempt's exact block
+          // against its stored draft without associating it with the latest answer.
+          assert.ok(insertContinuation(sourceText, previous, historicalLegacy ? current.inputHash : submitted.inputHash,
+            submitted.snapshot.submissionId, submitted.draft) === sourceText, 'Saved tutor output must match exactly once');
       } else assert.deepEqual(await ledger.getEvent(invalidation.id), invalidation);
     }
     const exported = (await ledger.exportSession(entity.id)).flatMap(p => p.events);
@@ -153,7 +168,7 @@ export async function auditLessons(io: IO, root: string, source?: string) {
       format: s.dialog ? 'markdown-dialog' : 'legacy-markers', dialogTurns: s.dialog?.turn ?? 1,
       hasCancelledDraft: history.some(r => r.state.attempt?.status === 'cancelled'),
       hasPause: exported.some(e => e.kind === 'session.status_changed' && e.status === 'paused'),
-      attempts: s.attemptCount, path, exactCopiedBufferChecked: copied?.id === entity.id });
+      attempts: s.attemptCount, historicalLegacyAttempts, historicalLegacyInputDifferences, path, exactCopiedBufferChecked: copied?.id === entity.id });
   }
   if (copied) assert.ok(results.some(r => r.sessionId === copied.id), 'Copied note must be a saved mock lesson in this root');
   else {

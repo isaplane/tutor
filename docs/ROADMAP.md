@@ -110,7 +110,9 @@ The [bounded Phase 2 plan and next-chat prompt](PHASE2_PLAN.md) expand the lesso
 milestone below. The owner authorized this scope on October 17, 2026. Plugin 0.2.1 implements
 its bounded core and Markdown dialog commands. The earlier Windows audit passed;
 the owner now finds the revised mock satisfactory, but its latest audit failed
-an exact-input comparison. Only read-only diagnosis is requested before closure.
+an exact-input comparison on a legacy multi-attempt lesson. A reproduced audit
+bug is fixed in helper v2; only its corrected read-only Windows confirmation is
+requested before closure.
 See [the contract](PHASE2_LESSONS.md), [generated cloud report](phase2-cloud-acceptance.json)
 and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferrals remain unchanged.
 
@@ -136,8 +138,13 @@ refines the interaction to minimal Markdown dialogs, paired replies, new respons
 areas and status-only notifications. The earlier report remains valid evidence
 for its executed checks. The owner considers the revised mock functionality okay;
 the [new report](phase2-windows-dialog-acceptance.json) fails an exact-input
-comparison without enough detail to diagnose it. Use only the updated read-only
-audit in [the guide](PHASE2_WINDOWS_ACCEPTANCE.md); do not repeat the lesson flow.
+comparison. The [returned diagnostic](phase2-windows-audit-diagnostic.json)
+identifies an older legacy three-attempt session. A reproduced audit bug compared
+historical snapshots with the latest shared answer. The v2 helper fixes that
+comparison while retaining snapshot/lineage/output validation and exact current
+input checks. Use only the corrected read-only audit in
+[the guide](PHASE2_WINDOWS_ACCEPTANCE.md); its Windows result remains pending.
+Do not repeat the lesson flow.
 The latest UI direction removes redundant reply-parent labels/numbering as
 requirements and proposes future heading-localized side conversations.
 No completed baseline,

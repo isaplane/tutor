@@ -2,7 +2,7 @@
 
 ## Phase 2 checks
 
-Current 0.2.1 cloud check: lint, strict typecheck, **60 tests with zero failures/
+Current 0.2.1 cloud check: lint, strict typecheck, **61 tests with zero failures/
 skips**, and build passed on Linux Node v24.19.0. All earlier foundation/lesson
 cases remain. New dialog tests cover paired multi-turn responses, exact Markdown/
 math/code/CRLF strings, status-only progress, duplicate-submit feedback, distinct
@@ -32,7 +32,7 @@ failed on an exact submitted-input hash mismatch before result rows/preservation
 checks; it identifies neither the lesson nor the changed region. The owner now
 finds mock functionality satisfactory and suggests future heading-based threads.
 That observation does not override the failed audit or independently certify
-math rendering. Only the [updated read-only diagnostic](PHASE2_WINDOWS_ACCEPTANCE.md#current-status-and-one-read-only-diagnostic)
+math rendering. Only the [corrected read-only audit](PHASE2_WINDOWS_ACCEPTANCE.md#current-status-and-one-read-only-diagnostic)
 is requested, not another interaction checklist.
 
 For this diagnostic/planning milestone, `npm run check` again passed lint,
@@ -47,6 +47,26 @@ The native CLI also passed saved dialog/legacy read-only audits, preserving 175/
 the correct prior-turn `auditIssue` without answer text/ANSI; independent path/
 SHA-256 comparison confirmed all 175 saved dialog files stayed unchanged. This
 checks diagnostic plumbing, not the cause of the supplied Windows failure.
+
+The [returned Windows v1 diagnostic](phase2-windows-audit-diagnostic.json), observed
+at `2026-10-18T01:47:06.859Z`, fails on saved completed legacy session
+`e1195744-37e5-4016-bc50-82e9cbda491e`: unchanged exercise, changed answer beyond
+line endings. The earlier passing report records three attempts. No latest-versus-
+historical flag/result rows/preservation check is present in this failure report.
+
+A new regression creates valid legacy history: submit, explicitly repeat the same
+answer, revise the shared answer and submit a third attempt, then complete. It
+failed before the fix with the exact diagnostic shape. The bug was comparing an
+older snapshot with the latest mutable region. Audit v2 checks historical legacy
+snapshot/event integrity, explicit successor lineage and applicable tutor blocks,
+while keeping latest-answer and dialog-region comparisons exact. Reports count
+historical attempts/differences and identify the latest snapshot on a real mismatch.
+The regression passes and still rejects edited historical replies and unexpected
+latest-answer edits. It verifies read-only behavior. `npm run check` passed lint,
+strict typecheck, **61 tests, zero failures/skips**, and build on Linux Node
+v24.19.0. Native v2 dialog/legacy read-only audits passed, preserving 175/131 files.
+The actual corrected Windows result is pending; neither the original data nor
+the reports were rewritten to obtain a pass. No plugin/schema change or live call.
 
 Limits stay provisional; performance review was waived, provider
 gates and sync/locks remain unverified. Do not repeat Phase 1 Windows acceptance,

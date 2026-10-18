@@ -3,7 +3,9 @@
 The [earlier Windows audit](phase2-windows-acceptance.json) passed the saved lesson,
 pause/cancel and preservation checks. The owner has now tried the revised mock
 and finds its functionality satisfactory. The [new 0.2.1 report](phase2-windows-dialog-acceptance.json)
-failed an exact-input comparison. **Only the read-only diagnostic below is
+failed an exact-input comparison. The returned diagnostic identifies a legacy
+multi-attempt lesson; a matching audit bug is reproduced and fixed.
+**Only the corrected read-only audit below is
 requested**; do not repeat the interaction checklist, completed baseline, Phase 1,
 benchmarks, waived performance checks or GPT smoke test. Earlier actions remain
 below as historical reproduction instructions.
@@ -16,14 +18,22 @@ records remain with each local vault. OneDrive sync/lock behavior is unverified.
 
 ## Current status and one read-only diagnostic
 
-The failed report (`2026-10-18T01:33:17.396Z`) does not identify the lesson or
-whether the exercise or answer changed. It is not a successful preservation check;
-that group was never reached. Keep the original report. The updated helper adds
-`auditDiagnosticVersion: 1` and an `auditIssue` on a mismatch, identifying the
-session, relative note path, turn/snapshot, changed region and line-ending-only
-differences. It prints no answer text, changes no vault files and keeps exact
-snapshot comparison strict. This is a diagnostic improvement, not a claimed fix
-for the unknown cause.
+The [returned v1 diagnostic](phase2-windows-audit-diagnostic.json), observed at
+`2026-10-18T01:47:06.859Z`, still fails and identifies completed legacy session
+`e1195744-37e5-4016-bc50-82e9cbda491e` (three attempts in the earlier passing report).
+The exercise is unchanged; the answer differs beyond line endings. This is an
+older marker lesson, not proof that the new dialog lesson failed. The diagnostic
+does not say whether its snapshot is the latest attempt.
+
+A valid three-attempt reproduction exposed an audit bug: legacy attempts share
+one mutable answer region, so every historical snapshot cannot match its current
+text. The corrected helper (`auditDiagnosticVersion: 2`) validates historical
+snapshots/submission events, explicit successor lineage and saved tutor output;
+it compares the current answer exactly to the latest applicable snapshot. Dialog
+answers retain their separate-region comparisons. Reports count historical legacy
+attempts/input differences; a genuine mismatch also identifies whether it is the
+current attempt. No answer text is printed and no vault files are changed. Keep
+all original reports; this fix still needs confirmation on the actual Windows data.
 
 Let Obsidian finish saving, then close it. In the shared checkout on the Windows
 machine whose local vault produced the failure, keep `$testVault` set to that
@@ -38,9 +48,10 @@ if (-not $testVault) { throw 'Set $testVault to the same local disposable vault 
 npm.cmd run acceptance:phase2 -- "$testVault" --audit
 ```
 
-Share the resulting JSON; the terminal prints its unique report path. No build,
-plugin deployment or new lesson is needed. A failure is expected if the same
-uninvalidated difference remains; the added detail is the useful result. Do not
+Share the resulting JSON; it should identify `auditDiagnosticVersion: 2`. The
+terminal prints its unique report path. No build, plugin deployment or new lesson
+is needed. If the reproduced history issue is the only discrepancy, this will
+pass; any remaining failure retains its specific diagnostic. Do not
 edit snapshots, resubmit a completed lesson, delete old lessons or normalize note
 text to force a passing audit. If source is subsequently needed, use the Source
 mode/clipboard procedure below for the identified note; no modal transcription.

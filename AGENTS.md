@@ -21,8 +21,11 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   reply-parent prose/visible numbering are not requirements; heading-localized
   follow-ups are a future design direction, not authorized nested-thread work.
   The earlier Windows audit passed; the 0.2.1 follow-up failed an exact-input
-  comparison with insufficient diagnostic detail. Preserve that failure and use
-  only the updated read-only audit, not another lesson checklist. The owner finds
+  comparison. Diagnostic v1 identifies a legacy three-attempt lesson. A reproduced
+  audit bug compared historical attempts with the latest shared answer; v2 fixes
+  that check while validating snapshots, lineage, replies and the latest input.
+  Preserve all supplied failures and request only the corrected read-only audit,
+  not another lesson checklist. Its actual Windows result remains pending. The owner finds
   the mock functionality satisfactory. Phase 3 planning is requested, but its
   implementation is not yet authorized; see `docs/PHASE3_PLAN.md` and its prompt.
 - Keep proposed architecture choices distinct from approved user requirements.

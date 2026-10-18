@@ -20,7 +20,7 @@ const { safeRoot } = require(resolve('work/phase2-acceptance/src/storage/io.cjs'
 const io = new NodeIO(vault, root), runId = randomUUID();
 const report = { schemaVersion: 1, kind: 'phase2.acceptance', observedAt: new Date().toISOString(),
   toolVersion: JSON.parse(await readFile('package.json', 'utf8')).version,
-  auditDiagnosticVersion: 1,
+  auditDiagnosticVersion: 2,
   platform: process.platform, node: process.version, mode, checks: [],
   evidence: 'Node filesystem/core mock checks; real Obsidian interaction is separately owner-observed',
   limits: 'provisional; Windows performance review waived',

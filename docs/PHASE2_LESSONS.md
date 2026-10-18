@@ -7,8 +7,10 @@ automatic grading, mastery or later-phase component is involved. Windows is the
 initial target. The owner supplied a [passing Windows audit](phase2-windows-acceptance.json)
 for the earlier marker layout and feedback from the actual lesson flow. The owner
 now finds the revised mock satisfactory; its [0.2.1 audit](phase2-windows-dialog-acceptance.json)
-failed an exact-input comparison. Only updated read-only diagnosis is requested;
-core tests do not establish the cause, desktop rendering, sync/locks or performance.
+failed an exact-input comparison on an older legacy multi-attempt lesson. A matching
+audit bug is reproduced and fixed in helper v2; only its corrected read-only
+Windows run is requested. Core checks do not establish the actual Windows result,
+desktop rendering, sync/locks or performance.
 
 ## Notes, submissions and insertion
 
@@ -151,3 +153,12 @@ committed snapshot without normalizing the answer. Reports are unique JSON files
 under `work/`; they contain metadata/assertions rather than answer text. See the
 [short Windows flow](PHASE2_WINDOWS_ACCEPTANCE.md). A report alone cannot prove
 that a human performed the claimed Obsidian actions or used an unsaved buffer.
+
+Audit diagnostic v2 corrects historical legacy-attempt handling. Those attempts
+share one mutable answer region; older snapshots need not equal the latest answer.
+The audit validates each immutable snapshot/submission, explicit successor lineage
+and applicable saved tutor block, and compares the latest answer exactly. Dialog
+turns keep independent answer regions and each applicable region remains checked.
+This is a read-only tooling correction, with no note/record migration or plugin
+behavior change. The [returned Windows diagnostic](phase2-windows-audit-diagnostic.json)
+matches the reproduced legacy case; the corrected actual Windows run is pending.
