@@ -15,6 +15,7 @@ old transcript. Recheck facts that depend on runtime or external services.
 | `docs/DECISIONS.md` | Accepted/proposed/superseded decisions and rationale |
 | `docs/ARCHITECTURE.md`, `DATA_MODEL.md`, `PROVIDERS.md` | Detailed design and relevant evidence |
 | `docs/ROADMAP.md` | Milestone scope, acceptance criteria and progress |
+| `docs/PHASE2_PLAN.md`, `PHASE3_PLAN.md` | Bounded phase scope and copyable authorization prompts; a plan alone is not authorization |
 | `docs/TESTING.md` | Reproducible checks and limits of what they demonstrate |
 | `docs/END_CHAT_PROMPT.md` | Copyable instruction to update the handoff before switching chats |
 | `docs/GPT_SUBSCRIPTION_FEASIBILITY.md` | Official transport findings, local probe instructions and safe diagnostics |
@@ -90,16 +91,18 @@ selected sources and session history, as described in `ARCHITECTURE.md`. These
 development documents guide coding agents; they should not automatically become
 the tutor's instructions or be sent with every lesson.
 
-## Current Phase 1 pickup
+## Current Phase 2 pickup and Phase 3 preparation
 
-The owner approved A–H and requested the bounded foundation handoff. Use branch
-`phase1/foundation`, not the review snapshots or an assumed current main. Read the
-current handoff for acceptance, validation and unresolved provider gates. The
-bounded Phase 1 implementation now exists. The owner reports Windows steps 1–9
-passed and waived the tedious manual performance/limit routine. The saved
-Windows acceptance report now passes all three automated groups. Requested
-Phase 1 verification is complete with documented deferrals; no further owner
-tests or benchmark/GPT reruns are requested. Its benchmark attachment is
-unavailable. Waived measurements stay unverified and limits provisional;
-no merge, live integration or Phase 2
-authorization is implied.
+Use the existing `phase2/mock-lessons` checkout and current handoff. The owner
+finds the mock satisfactory, but the latest Windows audit failed an exact-input
+comparison. Diagnose that discrepancy with the updated read-only helper; do not
+repeat lessons or modify saved evidence to force a pass. Preserve the earlier
+passing report and latest failure separately. Phase 1 is complete with documented
+deferrals; its missing benchmark remains unavailable, waived measurements stay
+unverified and limits provisional. No Phase 1/GPT smoke-test rerun is requested.
+
+The owner requested Phase 3 deliverables/a next-chat prompt. Use
+[PHASE3_PLAN.md](PHASE3_PLAN.md) for that proposal. It does not authorize live
+integration, another phase or merging in this chat. A subsequent explicit prompt
+can authorize the bounded scope; unresolved provider gates still constrain live
+enablement and cannot be satisfied by fixtures or mock success.

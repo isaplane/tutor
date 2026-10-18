@@ -2,8 +2,10 @@
 
 Status: approved through checklist A–H; bounded Phase 1 development implementation
 exists; bounded Phase 2 mock lessons are implemented. Phase 1 Windows verification
-is complete with documented deferrals. The earlier Phase 2 Windows audit passed; its refined Markdown layout needs
-a targeted follow-up.
+is complete with documented deferrals. The earlier Phase 2 Windows audit passed;
+the owner finds the refined mock satisfactory, but the latest saved-input audit
+failed and needs read-only diagnosis. [Phase 3 planning](PHASE3_PLAN.md) is prepared,
+not authorization to implement or enable a live provider.
 Only the local deterministic mock is instantiated; live providers remain deferred.
 See [the implementation contract](PHASE1_FOUNDATION.md).
 
@@ -198,3 +200,10 @@ state and preserves the earlier HTML-marker parser/inserter for existing notes.
 Next-turn identities are durable before insertion; the application never streams
 draft content into notifications. Each explicit new response uses only its own
 bounded question/answer request. See [the contract](PHASE2_LESSONS.md).
+
+Latest owner direction treats visible numbering and repeated reply-parent prose
+as unnecessary presentation details. A future heading hierarchy should localize
+follow-ups while retaining a parent lesson conversation. This is not yet a
+threading model; keep durable identity independent of display choices, preserve
+old notes/recovery and do not infer routing from arbitrary heading edits. The
+bounded Phase 3 plan integrates a provider without implementing nested threading.

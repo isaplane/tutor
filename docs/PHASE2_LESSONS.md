@@ -5,9 +5,10 @@ The owner authorized the bounded [Phase 2 plan](PHASE2_PLAN.md) on October 17,
 conversations using one deterministic in-process mock. No network, credentials,
 automatic grading, mastery or later-phase component is involved. Windows is the
 initial target. The owner supplied a [passing Windows audit](phase2-windows-acceptance.json)
-for the earlier marker layout and feedback from the actual lesson flow. The new
-layout/status feedback below still needs its short Windows follow-up; core tests
-do not establish desktop rendering, sync/locks or performance behavior.
+for the earlier marker layout and feedback from the actual lesson flow. The owner
+now finds the revised mock satisfactory; its [0.2.1 audit](phase2-windows-dialog-acceptance.json)
+failed an exact-input comparison. Only updated read-only diagnosis is requested;
+core tests do not establish the cause, desktop rendering, sync/locks or performance.
 
 ## Notes, submissions and insertion
 
@@ -18,6 +19,12 @@ such as `$\bar{x}$` and `$$...$$`, lists and inline code use Obsidian's normal
 renderer. Users can include fenced code inside an answer; structural headings
 inside code fences or display-math blocks are ignored by the lesson parser.
 `## Your notes` separates the dialog from the user's free-form notes.
+
+These labels describe the current implementation, not required final presentation.
+The owner now prefers to omit redundant reply-parent prose and probably numbers;
+future heading-localized follow-ups are recorded in [PRD](PRD.md). No saved notes
+are relabeled or threaded in this handoff. The [Phase 3 proposal](PHASE3_PLAN.md)
+keeps full nested conversation work outside the bounded provider integration.
 
 Start commands initialize missing example definitions without changing existing
 ones, create a new session and open it. Stable session/turn/exercise/submission

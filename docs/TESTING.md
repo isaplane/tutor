@@ -24,13 +24,34 @@ lesson IDs/counts/lifecycle/snapshots/output and preservation of 160 existing fi
 It reports Windows/Node v24.20.0 and three completed sessions covering both subjects,
 pause/cancel history and a three-attempt session. The owner also supplied UI
 feedback. The report has no plugin-version field; it does not establish the later
-0.2.1 layout. Only the [targeted layout follow-up](PHASE2_WINDOWS_ACCEPTANCE.md)
-is requested; do not repeat the already completed baseline.
+0.2.1 layout.
 
-Windows math/layout behavior for 0.2.1 remains pending; mock/source checks do not
-prove rendering. Limits stay provisional; performance review was waived, provider
+The [subsequent Windows report](phase2-windows-dialog-acceptance.json), tool 0.2.1,
+observed at `2026-10-18T01:33:17.396Z`, reports `passed: false`. Its only group
+failed on an exact submitted-input hash mismatch before result rows/preservation
+checks; it identifies neither the lesson nor the changed region. The owner now
+finds mock functionality satisfactory and suggests future heading-based threads.
+That observation does not override the failed audit or independently certify
+math rendering. Only the [updated read-only diagnostic](PHASE2_WINDOWS_ACCEPTANCE.md#current-status-and-one-read-only-diagnostic)
+is requested, not another interaction checklist.
+
+For this diagnostic/planning milestone, `npm run check` again passed lint,
+strict typecheck, **60 tests, zero failures/skips**, and build on Linux Node
+v24.19.0. The acceptance regression now verifies that mismatched earlier answers
+identify the correct completed session/turn without learner text; line-ending-only
+changes remain failures; both successful and failed audits leave every file
+unchanged. Reports add `auditDiagnosticVersion: 1` and a structured `auditIssue`
+on this failure. No plugin behavior/schema changes or live requests were made.
+The native CLI also passed saved dialog/legacy read-only audits, preserving 175/
+131 files. A synthetic clipboard-only mismatch exited 1 as expected and serialized
+the correct prior-turn `auditIssue` without answer text/ANSI; independent path/
+SHA-256 comparison confirmed all 175 saved dialog files stayed unchanged. This
+checks diagnostic plumbing, not the cause of the supplied Windows failure.
+
+Limits stay provisional; performance review was waived, provider
 gates and sync/locks remain unverified. Do not repeat Phase 1 Windows acceptance,
 benchmarks or the passed GPT smoke test. Historical results below are retained.
+The proposed [Phase 3 acceptance](PHASE3_PLAN.md) is planning, not executed evidence.
 
 ## Phase 1 checks
 

@@ -1,10 +1,12 @@
 # Short Windows Phase 2 interaction check
 
 The [earlier Windows audit](phase2-windows-acceptance.json) passed the saved lesson,
-pause/cancel and preservation checks. The owner also reported UI feedback.
-**Only the short 0.2.1 layout follow-up below is pending**; do not repeat the
-completed baseline flow, Phase 1 acceptance, benchmarks, waived performance checks
-or GPT smoke test. The original baseline actions are retained later for reference.
+pause/cancel and preservation checks. The owner has now tried the revised mock
+and finds its functionality satisfactory. The [new 0.2.1 report](phase2-windows-dialog-acceptance.json)
+failed an exact-input comparison. **Only the read-only diagnostic below is
+requested**; do not repeat the interaction checklist, completed baseline, Phase 1,
+benchmarks, waived performance checks or GPT smoke test. Earlier actions remain
+below as historical reproduction instructions.
 
 Each Windows machine has its own marked local disposable vault. Keep `$testVault`
 set to this machine's vault path. The source/plugin files are shared through
@@ -12,7 +14,41 @@ OneDrive; no new clone is needed. Update/build on one machine and let source fil
 finish syncing before using the other. Deployed settings/writer IDs and learning
 records remain with each local vault. OneDrive sync/lock behavior is unverified.
 
+## Current status and one read-only diagnostic
+
+The failed report (`2026-10-18T01:33:17.396Z`) does not identify the lesson or
+whether the exercise or answer changed. It is not a successful preservation check;
+that group was never reached. Keep the original report. The updated helper adds
+`auditDiagnosticVersion: 1` and an `auditIssue` on a mismatch, identifying the
+session, relative note path, turn/snapshot, changed region and line-ending-only
+differences. It prints no answer text, changes no vault files and keeps exact
+snapshot comparison strict. This is a diagnostic improvement, not a claimed fix
+for the unknown cause.
+
+Let Obsidian finish saving, then close it. In the shared checkout on the Windows
+machine whose local vault produced the failure, keep `$testVault` set to that
+vault and run:
+
+```powershell
+if ((git branch --show-current) -ne 'phase2/mock-lessons') { throw 'Use the existing phase2/mock-lessons branch' }
+if (git status --porcelain) { throw 'Preserve local source changes before updating' }
+git pull --ff-only origin phase2/mock-lessons
+if ($LASTEXITCODE -ne 0) { throw 'Update failed; preserve the checkout' }
+if (-not $testVault) { throw 'Set $testVault to the same local disposable vault that produced the failed report' }
+npm.cmd run acceptance:phase2 -- "$testVault" --audit
+```
+
+Share the resulting JSON; the terminal prints its unique report path. No build,
+plugin deployment or new lesson is needed. A failure is expected if the same
+uninvalidated difference remains; the added detail is the useful result. Do not
+edit snapshots, resubmit a completed lesson, delete old lessons or normalize note
+text to force a passing audit. If source is subsequently needed, use the Source
+mode/clipboard procedure below for the identified note; no modal transcription.
+
 ## Targeted 0.2.1 follow-up after the passing report
+
+Historical reproduction only; the owner has already tried this flow. See the
+current diagnostic above before doing any more Windows work.
 
 Close Obsidian. From the shared source checkout, with `$testVault` still set to
 this machine's existing marked vault, run:

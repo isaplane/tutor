@@ -16,9 +16,15 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   waived performance review or the passed GPT smoke test. Limits stay provisional;
   unresolved provider gates stay unverified. See `docs/PHASE2_LESSONS.md` and the
   short `docs/PHASE2_WINDOWS_ACCEPTANCE.md`; automate comparisons and reporting.
-  Owner feedback prefers minimal renderable Markdown Tutor/You dialogs, labeled
-  reply associations, status-only notifications and visible duplicate-submit feedback.
-  The earlier Windows audit passed; only the revised layout follow-up is pending.
+  Owner feedback prefers minimal renderable Markdown Tutor/You dialogs,
+  status-only notifications and visible duplicate-submit feedback. Repetitive
+  reply-parent prose/visible numbering are not requirements; heading-localized
+  follow-ups are a future design direction, not authorized nested-thread work.
+  The earlier Windows audit passed; the 0.2.1 follow-up failed an exact-input
+  comparison with insufficient diagnostic detail. Preserve that failure and use
+  only the updated read-only audit, not another lesson checklist. The owner finds
+  the mock functionality satisfactory. Phase 3 planning is requested, but its
+  implementation is not yet authorized; see `docs/PHASE3_PLAN.md` and its prompt.
 - Keep proposed architecture choices distinct from approved user requirements.
   Preserve tested/unverified/blocked status accurately and date observations.
 - Use the existing isolated checkout. Do not create a worktree unless requested.

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase2.acceptance",
+  "observedAt": "2026-10-18T01:33:17.396Z",
+  "toolVersion": "0.2.1",
+  "platform": "win32",
+  "node": "v24.20.0",
+  "mode": "--audit",
+  "checks": [
+    {
+      "name": "Phase 2 checks",
+      "status": "FAIL",
+      "error": "Current exercise/answer differs; run Resume or submit a new attempt\n\u001b[32mactual\u001b[39m \u001b[31mexpected\u001b[39m\n\n\u001b[39m'\u001b[39m\u001b[32md\u001b[39m\u001b[32ma\u001b[39m\u001b[32mc\u001b[39m\u001b[32m5\u001b[39m\u001b[31m4\u001b[39m\u001b[31m1\u001b[39m\u001b[31m3\u001b[39m\u001b[39m7\u001b[39m\u001b[32m6\u001b[39m\u001b[32mc\u001b[39m\u001b[32me\u001b[39m\u001b[32md\u001b[39m\u001b[39m7\u001b[39m\u001b[31m4\u001b[39m\u001b[31m1\u001b[39m\u001b[31ma\u001b[39m\u001b[39m3\u001b[39m\u001b[32m6\u001b[39m\u001b[32me\u001b[39m\u001b[31m1\u001b[39m\u001b[31m0\u001b[39m\u001b[31m0\u001b[39m\u001b[39m8\u001b[39m\u001b[32mf\u001b[39m\u001b[32m3\u001b[39m\u001b[31mb\u001b[39m\u001b[39m6\u001b[39m\u001b[31mf\u001b[39m\u001b[39me\u001b[39m\u001b[32ma\u001b[39m\u001b[32mb\u001b[39m\u001b[31mc\u001b[39m\u001b[39m3\u001b[39m\u001b[32m0\u001b[39m\u001b[39mc\u001b[39m\u001b[32m8\u001b[39m\u001b[39m3\u001b[39m\u001b[32ma\u001b[39m\u001b[31m0\u001b[39m\u001b[31m6\u001b[39m\u001b[31m6\u001b[39m\u001b[31m4\u001b[39m\u001b[31mb\u001b[39m\u001b[31m3\u001b[39m\u001b[31md\u001b[39m\u001b[31mf\u001b[39m\u001b[31m4\u001b[39m\u001b[31m6\u001b[39m\u001b[31m2\u001b[39m\u001b[39m1\u001b[39m\u001b[31me\u001b[39m\u001b[31m1\u001b[39m\u001b[31m3\u001b[39m\u001b[39m8\u001b[39m\u001b[39ma\u001b[39m\u001b[32m8\u001b[39m\u001b[39m7\u001b[39m\u001b[32m5\u001b[39m\u001b[32m9\u001b[39m\u001b[32ma\u001b[39m\u001b[32me\u001b[39m\u001b[32m5\u001b[39m\u001b[31m8\u001b[39m\u001b[39m6\u001b[39m\u001b[32mf\u001b[39m\u001b[32ma\u001b[39m\u001b[32m7\u001b[39m\u001b[32m7\u001b[39m\u001b[32mb\u001b[39m\u001b[32m9\u001b[39m\u001b[39mc\u001b[39m\u001b[32md\u001b[39m\u001b[32mc\u001b[39m\u001b[32m6\u001b[39m\u001b[39m1\u001b[39m\u001b[32m4\u001b[39m\u001b[31m8\u001b[39m\u001b[39m9\u001b[39m\u001b[32mb\u001b[39m\u001b[32ma\u001b[39m\u001b[32m6\u001b[39m\u001b[39mf\u001b[39m\u001b[32m9\u001b[39m\u001b[31m3\u001b[39m\u001b[31m8\u001b[39m\u001b[39m0\u001b[39m\u001b[31md\u001b[39m\u001b[31me\u001b[39m\u001b[31md\u001b[39m\u001b[39m4\u001b[39m\u001b[32mb\u001b[39m\u001b[31m2\u001b[39m\u001b[31mc\u001b[39m\u001b[31m3\u001b[39m\u001b[31m7\u001b[39m\u001b[31m7\u001b[39m\u001b[39mf\u001b[39m\u001b[32m9\u001b[39m\u001b[32m5\u001b[39m\u001b[31m3\u001b[39m\u001b[31m6\u001b[39m\u001b[39m2\u001b[39m\u001b[31mf\u001b[39m\u001b[39m2\u001b[39m\u001b[32m4\u001b[39m\u001b[39m'\u001b[39m\n"
+    }
+  ],
+  "evidence": "Node filesystem/core mock checks; real Obsidian interaction is separately owner-observed",
+  "limits": "provisional; Windows performance review waived",
+  "unverified": [
+    "provider terms",
+    "authentication lifecycle",
+    "production isolation",
+    "subscription failure behavior",
+    "Windows sync/locks"
+  ],
+  "previouslyPassed": [
+    "Phase 1 Windows bounded acceptance",
+    "GPT Windows live smoke test"
+  ],
+  "rerun": false,
+  "passed": false
+}

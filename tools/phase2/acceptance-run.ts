@@ -125,7 +125,22 @@ export async function auditLessons(io: IO, root: string, source?: string) {
       assert.deepEqual(await ledger.getEvent(submitted.submittedEvent.id), submitted.submittedEvent);
       const invalidation = submitted.invalidationEvent ?? s.invalidations?.find(e => e.kind === 'response.invalidated' && e.snapshotId === submitted.snapshot.id);
       if (!invalidation) {
-        assert.equal(readLesson(sourceText, previous).inputHash, submitted.inputHash, 'Current exercise/answer differs; run Resume or submit a new attempt');
+        const current = readLesson(sourceText, previous);
+        if (current.inputHash !== submitted.inputHash) {
+          // Identify the exact saved region without printing learner text or misleading
+          // owners into resubmitting a completed lesson just to make an audit pass.
+          const normalize = (text: string) => text.replace(/\r\n/g, '\n');
+          throw Object.assign(new Error('Current exercise/answer differs from its saved snapshot; see auditIssue. Exact snapshots are preserved and this audit changed nothing.'), {
+            auditIssue: { code: 'submitted_input_changed_without_invalidation', sessionId: s.sessionId, path,
+              format: s.dialog ? 'markdown-dialog' : 'legacy-markers', status: s.status,
+              turn: previous.dialog?.turn ?? null, snapshotId: submitted.snapshot.id, turnStatus: submitted.status,
+              source: copied?.id === entity.id ? 'copied-buffer' : 'saved-note',
+              exerciseChanged: current.exerciseText !== submitted.snapshot.exerciseText,
+              answerChanged: current.responseText !== submitted.snapshot.responseText,
+              lineEndingsOnly: normalize(current.exerciseText) === normalize(submitted.snapshot.exerciseText) &&
+                normalize(current.responseText) === normalize(submitted.snapshot.responseText) },
+          });
+        }
         if (submitted.status === 'inserted')
           assert.equal(insertContinuation(sourceText, previous, submitted.inputHash, submitted.snapshot.submissionId, submitted.draft), sourceText, 'Saved tutor output must match exactly once');
       } else assert.deepEqual(await ledger.getEvent(invalidation.id), invalidation);

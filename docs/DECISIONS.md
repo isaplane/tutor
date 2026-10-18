@@ -98,3 +98,22 @@ each scripted question, status-only notifications and explicit repeated-Submit
 feedback. Existing marker notes remain supported without conversion. This is a
 bounded Markdown interaction refinement within Phase 2; a separate chat pane,
 live providers, adaptive teaching/grading and later phases are not introduced.
+
+## Latest mock acceptance and Phase 3 planning
+
+The owner considers mock functionality satisfactory but now finds the repeated
+`In reply to You 1` text unnecessary and questions numbering. Clear association
+and stable turn identity remain required; the exact visible labels do not.
+Heading-localized follow-ups and return to a parent lesson are a future design
+direction, not an approved threading algorithm or authorized implementation.
+Leave current notes/output intact; label changes must preserve recovery and
+legacy records. Keep real-provider work independent of a full conversation UI.
+
+The 0.2.1 Windows audit failed an exact saved-input comparison. Preserve that
+report and the earlier passing report separately; neither supersedes the other's
+actual results. A diagnostic-only helper update identifies the affected region
+without learner text or mutations. Do not claim closure or infer a cause from
+two hashes. The owner requested [Phase 3 deliverables and a next-chat prompt](PHASE3_PLAN.md),
+not implementation now. Primary GPT integration remains conditional on the
+unresolved provider gates; optional providers and automatic grading remain outside
+the proposed bounded phase.

@@ -23,6 +23,14 @@ provider cannot substitute for that requirement. If supported GPT integration
 remains unavailable, report the blocker and revisit the transport with the user;
 do not redefine the product around Ollama.
 
+The requested [bounded Phase 3 plan](PHASE3_PLAN.md) now details the primary
+adapter, native controls, inspectable context and acceptance. It is preparation
+for a new authorization, not a live integration or a new feasibility pass. Terms,
+authentication lifecycle, production isolation and actual subscription-failure
+behavior retain their existing unverified status; the passed Windows smoke test
+is not requested again. Optional Claude/Ollama implementations are outside that
+bounded next-phase proposal.
+
 | Route | Evidence gathered | Current status |
 | --- | --- | --- |
 | GPT / ChatGPT subscription | Official app-server/SDK embedding documented at public CLI 0.162.1; 44 synthetic protocol/filesystem checks passed; both managed/public CLIs report cached ChatGPT login | Required primary route. Windows probe 0.0.3 passed all nine live checks on CLI 0.162.1 with included usage allowed, no observed tools/fallback and cleanup passed. Managed cloud startup remains blocked by read-only home. Production controls and non-coding usage suitability still require review |

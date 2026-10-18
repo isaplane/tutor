@@ -3,8 +3,12 @@
 Prepared October 17, 2026 (America/New_York); subsequently authorized by the owner
 in the implementation chat. The original bounded scope and prompt are retained
 below. Plugin 0.2.1 refines the core/commands into minimal Markdown dialogs. The owner
-supplied a passing Windows audit for the earlier layout; a targeted UI follow-up
-is pending for the refinement. See [the implemented contract](PHASE2_LESSONS.md) and
+supplied a passing Windows audit for the earlier layout and now finds the mock
+functionality satisfactory. The refinement's 0.2.1 Windows audit failed an
+exact-input comparison with insufficient diagnostic detail; only an updated
+read-only audit is requested, not another checklist. Phase 2 acceptance is not
+yet closed. The requested [Phase 3 plan and next-chat prompt](PHASE3_PLAN.md) are
+prepared without authorizing implementation. See [the implemented contract](PHASE2_LESSONS.md) and
 [short Windows checks](PHASE2_WINDOWS_ACCEPTANCE.md). No merge is authorized.
 
 ## Starting point

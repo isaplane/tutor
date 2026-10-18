@@ -8,10 +8,13 @@ The owner authorized bounded Phase 2: editable Markdown lessons, exact explicit
 submission, deterministic local mock, safe continuation, cancellation and durable
 pause/resume/completion/restart. No live provider, automatic grading/mastery,
 later phase or merge is authorized. Plugin **0.2.1** refines the interaction from
-owner Windows feedback; its targeted Windows layout follow-up remains pending.
+owner Windows feedback. The owner now finds the mock functionality satisfactory
+and requests Phase 3 deliverables/a next-chat prompt. The latest Windows audit
+failed an exact-input comparison; Phase 2 acceptance is not yet closed. The
+[Phase 3 plan](PHASE3_PLAN.md) is prepared, not implementation authorization.
 
 Use the existing `/workspace/tutor` checkout and `phase2/mock-lessons`. This
-feedback milestone started clean at `6f0bd2f`. The branch descends from the
+planning/diagnostic milestone started clean at `7f66ed6`. The branch descends from the
 completed remote foundation `185e1cc`; the older local `work`, foundation and
 review branches remain preserved. No reset, stash, new worktree, main/review merge
 or force push occurred. Inspect actual Git state on pickup. Standing authorization
@@ -36,6 +39,21 @@ preferred minimal normal Markdown so LaTeX renders. The chosen implementation
 keeps the dialog inside the session note, using numbered Tutor/You/reply headings.
 No separate chat pane is introduced. See [PRD](PRD.md) and
 [implemented contract](PHASE2_LESSONS.md).
+
+The latest [raw 0.2.1 Windows report](phase2-windows-dialog-acceptance.json),
+observed at `2026-10-18T01:33:17.396Z` (October 17, 9:33 p.m. EDT), reports
+Windows/Node v24.20.0, `--audit`, **passed: false**. Its sole check failed because
+current exercise/answer text differs from a saved snapshot without recorded
+invalidation. No session ID, source text, result rows or preservation result is
+included. Do not infer the cause, a lost snapshot, a plugin failure or a pass.
+The earlier passing report remains evidence for its own executed checks.
+
+The owner says the mock functionality is okay, finds `In reply to You 1`
+unnecessary, and questions visible numbering. Eventually they want headings to
+localize a side question beneath feedback and return to the parent lesson when
+ready. These are recorded requirements/design direction, not implemented nested
+threading. Current 0.2.1 labels remain intact; changing them needs compatibility
+for saved output and recovery. Do not rewrite accepted notes in this handoff.
 
 ## Implemented in 0.2.1
 
@@ -88,6 +106,25 @@ benchmark, Phase 1 vault-acceptance helper, GPT request or real provider ran for
 this feedback milestone. Logs and generated histories remain outside Git except
 the explicit raw cloud/Windows reports.
 
+This milestone adds a safe read-only mismatch diagnostic: `auditIssue` identifies
+session/note/turn/snapshot, lifecycle, changed exercise versus answer and whether
+only CRLF/LF differs, without printing answer text or weakening exact comparisons.
+Failed audits preserve all files. The report sets `auditDiagnosticVersion: 1`.
+This diagnostic cannot explain the old Windows failure without a new read-only
+run against that machine's unchanged local vault. No plugin redeployment is needed.
+`npm run check` passed again: lint, strict typecheck, all **60 tests** with zero
+failures/skips, and build. The extended acceptance regression covers identified
+completed/prior-answer mismatches, no learner-text disclosure, CRLF-only failure
+and file preservation. This is Linux/core evidence, not resolution of the Windows
+discrepancy. There are no plugin behavior/schema changes in this milestone.
+The updated native CLI read-only audits passed against the saved cloud dialog
+and legacy roots, preserving **175** and **131** files respectively. Those reports
+remain under ignored `work/`; the Windows failure is retained byte-for-byte in
+Git. Local documentation links and whitespace are checked before commit.
+A synthetic clipboard-only CLI mismatch produced the expected failed report with
+the correct safe diagnostic; independent path/SHA-256 comparison preserved all
+175 saved files. No original cloud note was edited for that test.
+
 ## Machines, vaults and deferred gates
 
 Cloud vault: `/workspace/tutor-dev-vault-phase0`, exact existing marker
@@ -117,11 +154,17 @@ bypassed. Windows locks/sync and Linux desktop remain unverified/deferred.
 
 ## Next concrete action
 
-Use only the [targeted 0.2.1 Windows follow-up](PHASE2_WINDOWS_ACCEPTANCE.md):
-update/build/deploy into the same marked local vault; start one **new** statistics
-lesson, observe ordinary math plus two paired dialog turns and duplicate-Submit
-feedback, complete it, then generate read-only `--audit` JSON. Earlier lessons
-stay in their original format. Do not repeat the completed pause/cancel baseline,
-Phase 1, waived performance or GPT checks. Record the returned evidence without
-promoting Node/source tests to desktop proof. Continue fixes on this branch and
-commit/push under standing authorization; do not merge or begin Phase 3.
+Run only the [updated read-only audit](PHASE2_WINDOWS_ACCEPTANCE.md#current-status-and-one-read-only-diagnostic)
+in the same local vault that produced the failed report. No new lesson, checklist,
+deploy or old baseline rerun is requested. Use its `auditIssue` to investigate the
+specific region; do not edit snapshots, resubmit a completed lesson or normalize
+the note just to force a pass. If source is necessary, use the guide's Source-mode
+clipboard command; no modal transcription or manual metrics.
+
+Resolve this discrepancy before closing Phase 2. Then the next chat can authorize
+[bounded Phase 3](PHASE3_PLAN.md): supported GPT provider, native controls,
+inspectable bounded context and the existing safe lesson/recovery engine. Its
+copyable prompt preserves all provider gates and excludes full nested threads,
+grading/mastery and optional-provider implementations. Do not infer authorization
+from the plan itself. Continue fixes on this branch and commit/push under standing
+authorization; do not merge or start Phase 3 in this chat.

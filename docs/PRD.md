@@ -19,6 +19,14 @@ renderable; do not enclose all interaction in code blocks or visible HTML tags.
 Notifications show thinking/replying status, never streamed answer text. Repeated
 Submit must explain that the answer was already submitted without duplicating it.
 
+Latest owner feedback: the repeated `In reply to You 1` blurb is unnecessary, and
+visible numbering is probably unnecessary. Association and stable identity must
+not depend on those presentation choices. Eventually heading hierarchy should
+allow a follow-up localized beneath feedback, then a return to the parent lesson
+conversation. This is a future interaction direction; arbitrary heading edits
+must not silently submit or reparent turns. The accepted mock keeps its current
+layout for now; no nested-thread implementation or old-note rewrite is requested.
+
 The model teaches, interprets and proposes. Application code retrieves context,
 validates structured output, persists evidence, derives mastery and schedules work.
 The application must supply relevant learner context from persisted records; it
@@ -63,9 +71,11 @@ must not depend on the model remembering earlier sessions.
 
 Current authorized work is bounded Phase 2 mock lessons, explicit submission and
 durable session lifecycle; see [the implemented contract](PHASE2_LESSONS.md).
-The owner supplied a passing Windows audit and UI feedback for the earlier
-layout; the refined minimal Markdown dialog requires a targeted Windows follow-up. No live provider, automatic
-grading/mastery, later phase or merge is authorized.
+The earlier Windows audit passed. The owner finds the revised mock satisfactory,
+but its 0.2.1 saved-input audit failed; only read-only diagnosis remains requested.
+The cause is not established and Phase 2 acceptance is not closed. The requested
+[Phase 3 plan](PHASE3_PLAN.md) prepares the next chat; it does not authorize live
+providers, automatic grading/mastery, later phase implementation or a merge.
 
 Work in small, buildable, tested phases. Architecture/checklist A–H is approved and the Windows GPT subscription smoke
 test passed. The bounded Phase 1 foundation is implemented and cloud-checked.

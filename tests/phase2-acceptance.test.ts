@@ -17,5 +17,22 @@ test('Phase 2 report checks real persisted IDs/counts/status/output and leaves p
   assert.equal(copied.filter(r => r.exactCopiedBufferChecked).length, 1);
   assert.deepEqual(io.files, before, 'Audit is strictly read-only');
   io.files.set(path, source.replace('Exact statistics answer', 'Altered statistics answer'));
-  await assert.rejects(auditLessons(io, 'MockLessonAcceptance/test'), /differs/);
+  const changed = new Map(io.files);
+  await assert.rejects(auditLessons(io, 'MockLessonAcceptance/test'), error => {
+    assert.ok(error instanceof Error && /differs/.test(error.message));
+    const issue = (error as Error & { auditIssue: Record<string, unknown> }).auditIssue;
+    assert.equal(issue.code, 'submitted_input_changed_without_invalidation');
+    assert.equal(issue.sessionId, result.sessions[0]!.sessionId);
+    assert.equal(issue.path, path); assert.equal(issue.turn, 1); assert.equal(issue.status, 'completed');
+    assert.equal(issue.exerciseChanged, false); assert.equal(issue.answerChanged, true);
+    assert.equal(issue.lineEndingsOnly, false); assert.equal(issue.source, 'saved-note');
+    assert.ok(!JSON.stringify(issue).includes('Altered statistics answer'));
+    return true;
+  });
+  assert.deepEqual(io.files, changed, 'A failed audit also preserves every file');
+  io.files.set(path, source.replace(/\n/g, '\r\n'));
+  await assert.rejects(auditLessons(io, 'MockLessonAcceptance/test'), error => {
+    assert.equal((error as Error & { auditIssue: { lineEndingsOnly: boolean } }).auditIssue.lineEndingsOnly, true);
+    return true;
+  });
 });

@@ -109,14 +109,15 @@ review. Phase 2 mock lessons were subsequently authorized; merging and new live 
 The [bounded Phase 2 plan and next-chat prompt](PHASE2_PLAN.md) expand the lesson
 milestone below. The owner authorized this scope on October 17, 2026. Plugin 0.2.1 implements
 its bounded core and Markdown dialog commands. The earlier Windows audit passed;
-the revised layout needs a targeted follow-up.
+the owner now finds the revised mock satisfactory, but its latest audit failed
+an exact-input comparison. Only read-only diagnosis is requested before closure.
 See [the contract](PHASE2_LESSONS.md), [generated cloud report](phase2-cloud-acceptance.json)
 and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferrals remain unchanged.
 
 | Phase | Outcome | Dependencies |
 | --- | --- | --- |
 | 2 | Explicit-submit Markdown lesson with deterministic mock, resume and completion | Foundation and provider seam |
-| 3 | Required GPT/ChatGPT subscription integration and controls; optional Claude Code/Ollama; bounded context, streaming/cancellation | Demonstrated supported subscription transport and desktop tests |
+| 3 | Required GPT/ChatGPT subscription integration and controls; bounded context, streaming/cancellation; optional providers deferred in the bounded plan | Resolve Phase 2 audit discrepancy; supported usage, lifecycle/isolation gates and desktop tests |
 | 4 | Validated automatic assessment, mastery policy, evidence correction | Reliable observations and versioned rubrics |
 | 5 | Goals, prerequisites, candidate planner and explanations | Trustworthy mastery and graph validation |
 | 6 | `ts-fsrs`, cards, due queues and linked review evidence | Separate review-item and competency states |
@@ -133,6 +134,21 @@ The owner supplied a [passing pre-feedback Windows audit](phase2-windows-accepta
 for both subjects, pause/cancel history, counts and preserved saved files. 0.2.1
 refines the interaction to minimal Markdown dialogs, paired replies, new response
 areas and status-only notifications. The earlier report remains valid evidence
-for its executed checks; the revised layout needs only the targeted Windows
-follow-up in [the guide](PHASE2_WINDOWS_ACCEPTANCE.md). No completed baseline,
+for its executed checks. The owner considers the revised mock functionality okay;
+the [new report](phase2-windows-dialog-acceptance.json) fails an exact-input
+comparison without enough detail to diagnose it. Use only the updated read-only
+audit in [the guide](PHASE2_WINDOWS_ACCEPTANCE.md); do not repeat the lesson flow.
+The latest UI direction removes redundant reply-parent labels/numbering as
+requirements and proposes future heading-localized side conversations.
+No completed baseline,
 Phase 1/GPT acceptance, performance review or provider gate is rerun by implication.
+
+## Phase 3 preparation
+
+The owner requested deliverables and a next-chat prompt. The proposed
+[bounded Phase 3 plan](PHASE3_PLAN.md) covers GPT subscription transport, native
+controls, bounded inspectable context and safe integration with the lesson engine.
+Resolve the Phase 2 saved-input discrepancy first. Then authorization in the next
+chat can begin Phase 3 readiness/implementation work; live enablement still depends
+on supported terms/usage, authentication and production isolation. No new live
+call or Phase 3 implementation is authorized by the planning request alone.

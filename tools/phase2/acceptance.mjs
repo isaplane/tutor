@@ -20,6 +20,7 @@ const { safeRoot } = require(resolve('work/phase2-acceptance/src/storage/io.cjs'
 const io = new NodeIO(vault, root), runId = randomUUID();
 const report = { schemaVersion: 1, kind: 'phase2.acceptance', observedAt: new Date().toISOString(),
   toolVersion: JSON.parse(await readFile('package.json', 'utf8')).version,
+  auditDiagnosticVersion: 1,
   platform: process.platform, node: process.version, mode, checks: [],
   evidence: 'Node filesystem/core mock checks; real Obsidian interaction is separately owner-observed',
   limits: 'provisional; Windows performance review waived',
@@ -56,6 +57,7 @@ try {
   report.checks.push({ name: 'Existing root file paths and SHA-256 preservation', status: 'PASS', files: Object.keys(baseline).length });
   report.passed = true;
 } catch (error) {
+  if (error.auditIssue) report.auditIssue = error.auditIssue;
   report.checks.push({ name: 'Phase 2 checks', status: 'FAIL', error: String(error.message).split(vault).join('<test-vault>') });
   report.passed = false; process.exitCode = 1;
 }
