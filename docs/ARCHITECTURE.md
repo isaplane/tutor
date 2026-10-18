@@ -7,9 +7,11 @@ the owner finds the refined mock satisfactory, and the
 [corrected v2 Windows audit](phase2-windows-dialog-passed.json) passed both groups,
 including legacy history, a two-turn Markdown dialog and preservation of 215 files.
 Bounded Phase 2 is complete with documented deferrals.
-[Phase 3 planning](PHASE3_PLAN.md) is prepared,
-not authorization to implement or enable a live provider.
-Only the local deterministic mock is instantiated; live providers remain deferred.
+The owner explicitly authorized bounded [Phase 3](PHASE3_PLAN.md). Its independent
+[implementation](PHASE3_INTEGRATION.md) adds a context builder, strict output
+validation, version-2 lesson integration and an inactive Codex adapter. The
+production factory refuses before process creation while [gates](PHASE3_READINESS.md)
+remain unverified. Phase 3 is incomplete; only the mock can run in the shipped plugin.
 See [the implementation contract](PHASE1_FOUNDATION.md).
 
 GPT through supported ChatGPT subscription integration is the primary path.
@@ -134,7 +136,9 @@ for the mock lesson in Phase 2.
 The current data model supplies IDs, links, provenance and derived evidence, but
 these alone do not establish scalable LLM retrieval. Add a context-selection
 policy and rebuildable indexes behind the existing context/storage interfaces.
-This is a design proposal; no retrieval implementation or scale benchmark exists.
+The bounded Phase 3 builder implements explicit indexed selection and a small
+same-lesson window. Broader retrieval/ranking and a retrieval-specific scale
+benchmark remain proposals; no performance certification is claimed.
 
 - Maintain stable-ID, typed adjacency, goal-target and evidence indexes. Observe
   changed notes/segments and update affected projections incrementally. A full

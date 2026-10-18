@@ -1,5 +1,13 @@
 # Phase 0 GPT subscription feasibility
 
+Current Phase 3 status (October 17, 2026): bounded implementation is authorized;
+[the readiness record](PHASE3_READINESS.md) supersedes earlier current-status/
+authorization statements below. The Windows smoke pass is retained and must not
+be repeated. Current official docs were retrieved, but product eligibility,
+production isolation and real authentication lifecycle remain unverified. No
+production launcher or live enablement is supplied by the independent 0.3.0 work.
+
+
 Observed October 11, 2026 UTC. GPT through ChatGPT subscription integration stays
 primary. This is an isolated research probe, not a plugin or Phase 1 implementation.
 

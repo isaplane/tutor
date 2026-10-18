@@ -24,6 +24,7 @@
     "src/**/*.ts",
     "tests/**/*.ts",
     "tools/phase1/**/*.ts",
-    "tools/phase2/**/*.ts"
+    "tools/phase2/**/*.ts",
+    "tools/phase3/**/*.ts"
   ]
 }

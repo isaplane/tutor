@@ -148,3 +148,31 @@ owner checks or benchmark/GPT reruns are requested. Provisional limits and
 unverified provider/desktop evidence retain their status. Phase 3 is the proposed
 next development phase and still requires explicit authorization; no merge follows
 from this acceptance.
+
+## Authorized bounded Phase 3 (October 17, 2026)
+
+The owner's explicit continuation authorizes the prepared Phase 3 scope despite
+earlier documents saying it was not authorized. Continue from the completed
+Phase 2 tip without merges, resets, force pushes or new worktrees.
+
+Implement independent pieces while gates are investigated. Use separate version-2
+GPT lesson records and exact immutable context bundles; keep the v1 mock unchanged.
+Validate a reply/next-question envelope before app-owned insertion. Keep raw partial
+envelopes incomplete and require explicit new attempts after uncertain delivery,
+while allowing insertion recovery without a live connection. Bound small streaming
+checkpoints to avoid exhausting the existing revision limit.
+
+The production factory stays blocked before child creation: eligibility for this
+non-coding use of the pinned route, effective startup/Windows isolation and real
+authentication lifecycle are unverified. A safe launcher is not implemented merely
+by passing candidate CLI flags. Official documentation confirms shared cached
+login/logout; Disconnect must never log out shared clients. Require authoritative
+included-use permission per turn and no reserve/API/provider fallback. Real quota
+failures stay unverified until safely observed; do not deliberately exhaust an
+account or treat exhaustion as an enabling prerequisite. The new separately
+registered OAuth plan-usage route is documented but not silently adopted.
+
+Minimal labels and heading-localized follow-ups remain the recorded design
+preference. Keep the current compatible labels; full nested threading, grading/
+mastery and later phases are excluded. See [readiness](PHASE3_READINESS.md) and
+[the implementation contract](PHASE3_INTEGRATION.md) for evidence and boundaries.

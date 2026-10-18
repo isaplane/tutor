@@ -1,10 +1,12 @@
 import { z } from 'zod';
 import { eventSchema, hashSchema, idSchema, snapshotSchema, timestampSchema } from './schemas';
 import { textHash } from './canonical';
+import { contextBundleSchema, contextSelectionSchema } from './tutor-context';
+import { parseTutorOutput, tutorOutputSchema } from './tutor-output';
 
 export const LESSON_LIMITS = Object.freeze({ recordBytes: 128 * 1024, requestBytes: 16 * 1024,
   draftBytes: 8 * 1024, revisions: 256, attempts: 8 });
-export const lessonStateSchema = z.strictObject({
+const legacyLessonObject = z.strictObject({
   schemaVersion: z.literal(1), kind: z.literal('mock.lesson'), sessionId: idSchema, domainId: idSchema,
   turnId: idSchema, exerciseId: idSchema, pack: z.enum(['statistics', 'language']),
   revision: z.number().int().min(0).max(LESSON_LIMITS.revisions - 1), previous: hashSchema.nullable(),
@@ -21,7 +23,8 @@ export const lessonStateSchema = z.strictObject({
     status: z.enum(['pending', 'streaming', 'cancelled', 'error', 'conflict', 'ready', 'inserted']),
     draft: z.string().max(LESSON_LIMITS.draftBytes), error: z.string().max(200).optional(),
   }).optional(),
-}).superRefine((s, ctx) => {
+});
+function validateLesson(s: Omit<z.infer<typeof legacyLessonObject>, 'schemaVersion' | 'kind'>, ctx: z.RefinementCtx): void {
   const a = s.attempt;
   if (s.dialog?.next && (s.dialog.next.turn !== s.dialog.turn + 1 || !a || s.dialog.next.turnId === s.turnId || s.dialog.next.exerciseId === s.exerciseId))
     ctx.addIssue({ code: 'custom', message: 'Invalid next dialog turn' });
@@ -43,6 +46,28 @@ export const lessonStateSchema = z.strictObject({
   if (s.lifecycleEvent && (s.lifecycleEvent.kind !== 'session.status_changed' || s.lifecycleEvent.status !== s.status ||
     s.lifecycleEvent.sessionId !== s.sessionId || s.lifecycleEvent.domainId !== s.domainId))
     ctx.addIssue({ code: 'custom', message: 'Lifecycle identity mismatch' });
+}
+const gptLessonObject = z.strictObject({ ...legacyLessonObject.shape, schemaVersion: z.literal(2), kind: z.literal('tutor.lesson'),
+  provider: z.strictObject({ id: z.literal('codex'), modelId: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,100}$/), cliVersion: z.literal('0.162.1') }),
+  selection: contextSelectionSchema, request: contextBundleSchema.optional(), output: tutorOutputSchema.optional(),
 });
+export const lessonStateSchema = z.union([legacyLessonObject.superRefine(validateLesson), gptLessonObject.superRefine((s, ctx) => {
+  validateLesson(s, ctx);
+  if (s.output) {
+    try { parseTutorOutput(JSON.stringify(s.output)); } catch { ctx.addIssue({ code: 'custom', message: 'Unsafe tutor Markdown' }); }
+    if (s.dialog?.next && s.dialog.next.exerciseText !== s.output.nextQuestion) ctx.addIssue({ code: 'custom', message: 'Next question differs from validated output' });
+  }
+  const completedOutput = !!s.attempt && ['ready', 'conflict', 'inserted'].includes(s.attempt.status);
+  if (!s.dialog || !!s.request !== !!s.attempt || !!s.output !== completedOutput ||
+    (s.output?.nextQuestion && s.attemptCount < LESSON_LIMITS.attempts && s.dialog.turn < LESSON_LIMITS.attempts && !s.dialog.next))
+    ctx.addIssue({ code: 'custom', message: 'Invalid GPT lesson request/output' });
+  if (s.attempt && s.request) {
+    const a = s.attempt, m = s.request.manifest;
+    let input: { question?: unknown; answer?: unknown } = {};
+    try { input = JSON.parse(s.request.messages[1]!.content) as typeof input; } catch { /* Rejected below. */ }
+    if (m.snapshotId !== a.snapshot.id || m.inputHash !== a.inputHash || input.question !== a.snapshot.exerciseText || input.answer !== a.snapshot.responseText ||
+      (s.output && a.draft !== s.output.replyMarkdown)) ctx.addIssue({ code: 'custom', message: 'GPT request/output identity mismatch' });
+  }
+})]);
 export type LessonState = z.infer<typeof lessonStateSchema>;
 export interface LoadedLesson { state: LessonState; digest: string }

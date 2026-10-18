@@ -1,5 +1,49 @@
 # Validation and test boundaries
 
+## Phase 3 independent checks — live remains gated
+
+Plugin 0.3.0 on Linux Node v24.19.0: `npm run check` passed lint, strict typecheck,
+**102 tests, zero failures/skips**, and build. New coverage includes default-factory
+refusal before launch; synthetic account/model/ordinary-usage and configuration
+refusal; unsupported CLI/API/custom routes; unknown tools, malformed/mismatched
+protocol; cancellation/partial drafts; real synthetic subprocess UTF-8, unterminated
+buffer overflow, server/tool requests, malformed replies, deadlines, EOF and signal
+cleanup; context selection/hash/budget/omissions; output/markup/heading validation;
+v2 immutable metadata; exact submissions; explicit retries and recovery without
+resending. The prior mock and foundation regression suite remains passing.
+
+The Phase 3 helper is independent of completed Windows acceptance:
+
+```sh
+npm run acceptance:phase3 -- /workspace/tutor-dev-vault-phase0
+```
+
+It validates the exact marker, allocates a fresh `GptIntegrationFixtures/<run-id>`,
+uses a synthetic RPC factory (never Codex, network, authentication or inference),
+and compares old files, exact snapshots, contexts, IDs/counts/statuses and output.
+Reports are unique metadata-only JSON files under `work/`. `--audit ROOT` and
+`--source-base64 ROOT` inspect saved GPT records read-only and preserve all root
+paths/hashes. The latter compares copied source without answer normalization.
+No raw snapshot/model text or assertion diffs enter reports.
+
+The saved [cloud fixture report](phase3-cloud-fixtures.json) passed: zero model
+requests, three synthetic turns and preservation of 16 prior fixture files. Outer
+`Learning` was absent, so that outer comparison covers 0 files; the nonempty v1
+compatibility check is explicitly inside the isolated root. The native
+[read-only audit](phase3-cloud-audit.json) and [source check](phase3-cloud-source.json)
+passed, preserving 65 files. Source input came from saved synthetic bytes, not a
+real Windows clipboard or unsaved editor. Exact-marker deployment and independent
+bundle/manifest byte/hash comparison passed in the separate cloud test vault;
+Obsidian was not opened here.
+
+These results do not close [real provider/desktop gates](PHASE3_READINESS.md).
+No completed Windows Phase 1/2 acceptance, waived performance routine, benchmark
+command or standalone GPT smoke test was rerun. Actual subscription failures remain
+unverified; never deliberately exhaust an account. The
+[short future Windows plugin check](PHASE3_WINDOWS_ACCEPTANCE.md) is prepared but
+unrun, and no Windows action is requested while the production factory is blocked.
+Historical checks below retain their original evidence boundaries.
+
 ## Phase 2 checks
 
 Current 0.2.1 cloud check: lint, strict typecheck, **61 tests with zero failures/

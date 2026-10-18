@@ -1,134 +1,138 @@
-# Phase 2 complete; Phase 3 handoff
+# Phase 3 in progress; live GPT blocked
 
-Updated October 17, 2026 (America/New_York).
+Updated October 17, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
+[the authorized plan](PHASE3_PLAN.md), [readiness](PHASE3_READINESS.md) and
+[the implementation contract](PHASE3_INTEGRATION.md). Inspect actual Git/files.
 
-## Status and scope
+## Authorization and checkout
 
-Bounded Phase 2 is **complete with documented deferrals**: editable Markdown
-lessons, explicit exact-answer submission, deterministic local mock, safe
-continuation, cancellation and durable pause/resume/completion/restart. The owner
-finds the mock functionality satisfactory. Plugin **0.2.1** and audit helper v2
-are the completed implementation. No live provider, automatic grading/mastery,
-Phase 3 implementation or merge has been authorized in this chat.
+The owner explicitly authorized bounded Phase 3, superseding earlier documents'
+planning-only status: supported GPT/ChatGPT subscription tutoring, native provider
+controls, bounded inspectable context and exact explicit-submit/durable recovery
+integration. Phase 1/2 are complete with documented deferrals. No optional provider,
+automatic grading/mastery, full nested threading, later phase or merge is authorized.
 
-The [Phase 3 plan and copyable next-chat prompt](PHASE3_PLAN.md) are ready for the
-next authorization: supported GPT subscription tutoring, native provider controls,
-bounded inspectable context and integration with the existing lesson/recovery
-engine. Phase 2 no longer has an outstanding audit discrepancy.
+Existing checkout `/workspace/tutor`; working branch `phase3/gpt-subscription`,
+created from actual completed remote `phase2/mock-lessons` tip `ad3d1ae` after
+fetching it. The starting local `work` checkout was stale Phase 0, not the actual
+Phase 2 tip. Local foundation/work/review branches and the completed Phase 2
+remote are preserved. No reset, stash, worktree, main/review merge or force push.
+Standing authorization covers checks, owning docs, milestone commits and normal
+pushes. Inspect current upstream/HEAD rather than assuming a commit identity.
 
-Use the existing `/workspace/tutor` checkout. This evidence closeout started clean
-on `phase2/mock-lessons` at `b19f917`. The branch descends from completed remote
-foundation `185e1cc`; old local foundation/work/review branches remain preserved.
-No reset, stash, new worktree, main/review merge or force push occurred. Inspect
-actual Git state on pickup. Standing authorization covers routine checks, owning
-document updates, milestone commits and normal pushes; another phase needs the
-owner's instruction.
+## Delivered independent milestone — plugin 0.3.0
 
-## Final Windows evidence
+- Native Mock/GPT selection, connection/sign-in/disconnect controls, explicit
+  authenticated model selection, safe status/allowance display and context
+  selection/inspection. **The production factory refuses before launch**; these
+  controls cannot enable live tutoring while required gates are unverified.
+- Inactive pinned Codex protocol adapter plus bounded stdio driver, tested with
+  in-memory protocol fixtures and real synthetic subprocesses. There is no
+  production launcher. Candidate config validation is not isolation attestation.
+- Exact bounded context bundles with snapshot/payload/source hashes, selection
+  reasons/revisions, omissions and disclosed byte/token estimates. Only explicit
+  indexed definitions/excerpts and a small eligible same-lesson window are used.
+- Strict reply/next-question envelope validation and app-owned insertion through
+  the existing engine. Markdown/math render normally; structural collisions,
+  active markup/embeds and malformed output retain an incomplete draft.
+- Additive v2 `tutor.lesson` records preserve v1 mock/marker/dialog formats unchanged.
+  Immutable context precedes inference; raw partial envelopes and validated output
+  are separate. Reopen/Resume never resend uncertain GPT delivery; explicit new
+  attempts can send again. Validated insertion recovers without a provider.
+- Fresh Phase 3 fixture/report helper and prepared, unrun
+  [short Windows plugin check](PHASE3_WINDOWS_ACCEPTANCE.md). No owner action is
+  requested while gates block live use.
 
-The [raw corrected Windows report](phase2-windows-dialog-passed.json), observed at
-`2026-10-18T01:56:08.375Z` (October 17, 9:56 p.m. EDT), reports Windows/Node
-v24.20.0, tool 0.2.1, `auditDiagnosticVersion: 2`, `--audit`, **passed: true**.
-Both groups passed: saved lesson IDs/counts/lifecycle/snapshot hashes/output and
-preservation of all **215** existing learning files by path/SHA-256.
+Minimal labels and future heading-localized follow-ups returning to a parent
+lesson remain recorded preferences. Existing numbering/reply-parent text is
+retained for compatibility. No old-note relabeling or nested-thread implementation.
 
-Four sessions are completed with inserted output:
+## Actual validation and evidence
 
-- New statistics Markdown dialog `71621347-88d4-4297-ac8e-ba5b0c35c6c4`: two
-  submissions/dialog turns.
-- Legacy language `e1195744-37e5-4016-bc50-82e9cbda491e`: three attempts, including
-  two historical attempts/input differences, with valid current input/output.
-- Legacy language `54d14d1c-4783-4287-b13e-b1b226b7b9ca`: cancellation history.
-- Legacy statistics `ee15483f-37f6-436b-8f6e-8fcbc08fa30c`: pause history.
+Linux Node v24.19.0: **`npm run check` passed lint, strict typecheck, 102 tests,
+zero failures/skips, and build.** Source/fixture checks do not certify Windows
+Obsidian, effective provider isolation, account lifecycle or teaching quality.
 
-All three earlier baseline IDs remain present. The audit checks saved data;
-all copied-buffer flags are false. Actual Obsidian interaction is owner-observed,
-not independently established by the Node report. Do not promote it to separate
-math-renderer, exact-unsaved-buffer, sync/lock or performance proof.
+`npm run acceptance:phase3 -- /workspace/tutor-dev-vault-phase0` passed with
+**zero model requests**, three synthetic turns, exact snapshots/context hashes,
+generated follow-up, duplicate reuse, invalid-output retention, explicit retry/
+completion and restart refusal to resend. It preserved **16** earlier fixture
+files, including a v1 lesson, in a fresh `GptIntegrationFixtures/<run-id>` root.
+Outer `Learning` was absent (**0** files), so nonempty compatibility/preservation
+was deliberately verified inside that isolated root. [Raw report](phase3-cloud-fixtures.json).
+The native [read-only audit](phase3-cloud-audit.json) and
+[base64-source comparison](phase3-cloud-source.json) also passed, preserving all
+**65** files in that root. The source comparison used saved synthetic file bytes,
+not a human Windows clipboard or an unsaved editor. Reports contain metadata/hashes.
 
-The [earlier passing baseline](phase2-windows-acceptance.json) is retained along
-with the [first failed 0.2.1 audit](phase2-windows-dialog-acceptance.json) and
-[v1 diagnostic](phase2-windows-audit-diagnostic.json). The failure was reproduced
-with valid legacy history: an intentional same-answer repeat followed by a revised
-attempt. The old audit compared every snapshot with one latest editable region.
-Helper v2 validates historical snapshots/events, explicit successor lineage and
-applicable tutor blocks independently, retaining exact latest-answer and dialog
-region checks. The corrected Windows pass closes this discrepancy. No note,
-snapshot or prior report was rewritten to force a pass.
+The exact marker and real separate vault path were inspected and validated:
+`/workspace/tutor-dev-vault-phase0`, `.tutor-phase0-test-vault` containing exactly
+`Disposable Adaptive Learning Phase 0 vault` plus LF. The 0.3.0 bundle/manifest were
+deployed there, independently byte/SHA-256 compared with `dist`, and contain no
+fixture provider. Obsidian was not opened here. No primary vault was used. Local documentation validation
+passed 169 links and whitespace checks; prior Windows evidence files are unchanged.
 
-## Implemented contract and verification
+Dependency installation passed using
+`npm ci --ignore-scripts --no-audit --no-fund --cache /workspace/.cache/npm`.
+The default npm cache was unwritable; no home/authentication location was changed.
+Synthetic subprocess diagnostics found that this managed Node's child stream
+writes to pipes dropped output; raw stdin/stdout fixture I/O made the test valid.
+This is not evidence of a Codex/Windows failure or repair. Real synthetic child
+EOF, timeout, overflow/refusal and bounded signal cleanup are tested separately
+from the unrun official-client lifecycle.
 
-[PHASE2_LESSONS.md](PHASE2_LESSONS.md) owns the implemented schemas, state machine,
-note layout, provisional bounds and recovery behavior. New lessons use ordinary
-Markdown Tutor/You/reply headings, a prepared next question/response area and no
-HTML markers or wrapper code blocks. Existing marker notes/records remain readable
-without conversion. Notifications contain thinking/replying status, not draft
-answer text; duplicate Submit explains reuse. Each explicit new response saves
-stable IDs and exact immutable exercise/answer snapshots before the mock request.
+## Precise live blockers
 
-The engine preserves authored content across open buffers and closed-file writes,
-refuses ambiguous targets/duplicate panes, rechecks input hashes before insertion,
-retains partial/conflict drafts and recovers durable intents without duplicate
-submissions or output. Completion is a lifecycle action, not assessment or mastery.
-Notes, requests, drafts, records and revision history stay bounded; eight total
-responses/attempts bound a short mock lesson. Old records are not migrated.
+Current official documentation and the pinned public source were reviewed; links,
+interpretations and closure criteria are in [PHASE3_READINESS.md](PHASE3_READINESS.md).
 
-Latest application check at the audit-fix milestone: Linux Node v24.19.0,
-`npm run check` passed lint, strict typecheck, **61 tests, zero failures/skips**, and
-build. The new legacy regression failed before the fix and passes after it, while
-still rejecting edited historical tutor output and unexpected latest-answer edits.
-Native v2 read-only cloud dialog/legacy audits passed, preserving 175/131 files.
-The [saved cloud acceptance](phase2-cloud-acceptance.json) covers two turns per
-subject, cancellation/restart/lifecycle and preservation of a synthetic earlier
-foundation installation's 21 files/effective evidence. Outer cloud `Learning` was
-absent, so that existing-record check was deliberately inside the isolated root.
-Cloud source/base64 checks and exact-marker deployment previously passed; Obsidian
-was not opened here. Core/source checks do not certify native desktop behavior.
+1. Eligibility/terms for this non-coding embedded product on the pinned
+   Codex-managed login route remain **unverified**, not declared prohibited.
+2. Supported effective Windows startup/tool/hook/MCP/plugin/instruction and
+   autonomous-file-read isolation remain **unverified**. Empty environments and
+   candidate flags are promising controls, not a full tool inventory or prevention
+   proof. There is deliberately no production launcher to run before this gate.
+3. Shared-cache refresh, external account changes, login cancellation, owned
+   launcher/native-child cleanup and plugin disconnect remain **unverified on Windows**. Official docs confirm shared login/
+   logout semantics; the adapter never sends logout and synthetic lifecycle tests
+   do not certify the real shared-client behavior.
 
-This closeout changes only documentation and raw supplied evidence. Validate
-uploaded bytes, JSON/results, IDs/counts/statuses, local links and whitespace;
-do not rerun application checks without source changes or request more Windows
-acceptance, benchmarks, waived performance work or the passed GPT smoke test.
+Authoritative `ordinaryUsageAllowed === true` is required per turn. Percentages,
+credits/reset times and missing metadata cannot establish permission. Real
+subscription-failure behavior remains unverified until safely observed; it is not
+an exhaustion prerequisite. No deliberate exhaustion, reserve credits, purchases,
+resets or separately billed/provider fallback is allowed.
 
-## Interaction direction
+The newly documented separately registered OAuth ChatGPT plan-usage route was
+investigated but not adopted. It has distinct registration/token ownership and
+provider configuration, so it cannot silently replace the chosen route or verify
+its eligibility/isolation. No login, token read/copy, inference, support message or
+client registration ran. Installed public package metadata is 0.162.1; actual new
+app-server/runtime compatibility was not probed. The earlier cloud managed-home
+restriction was neither bypassed nor repaired.
 
-The owner prefers minimal renderable Markdown and status-only notifications.
-They find `In reply to You 1` unnecessary and question numbering. Eventually they
-want heading-localized follow-ups beneath feedback and a return to the parent
-lesson conversation. These are recorded in [PRD](PRD.md), not implemented nested
-threading. Current mock labels are retained; future changes must preserve saved
-output/recovery and keep stable identity independent of visible labels. Full
-threading is outside the bounded Phase 3 integration proposal.
+## Preserved acceptance and machine layout
 
-## Machines, vaults and deferrals
+The [corrected Phase 2 Windows v2 report](phase2-windows-dialog-passed.json),
+observed `2026-10-18T01:56:08.375Z`, passed both groups: four completed sessions,
+a two-turn dialog, legacy history and preservation of 215 files. Prior failed
+audit reports remain unchanged as tooling history. Phase 1 and the
+[all-nine-check GPT smoke test](gpt-subscription-windows-live-passed.json) remain
+accepted with their documented boundaries. Do not repeat these checks or waived
+performance work. Numeric limits remain provisional; sync/locks, Linux desktop
+and unmeasured performance stay deferred/unverified.
 
-Cloud disposable vault: `/workspace/tutor-dev-vault-phase0`, exact marker
-`.tutor-phase0-test-vault` containing `Disposable Adaptive Learning Phase 0 vault`
-plus LF. It was validated for prior tests/deployment. This documentation closeout
-does not write to any vault. No primary vault was used.
-
-The Windows machines share source/plugin files through OneDrive, with separate
-local marked disposable vaults. `D:\tutor\test_vaults\phase1` is one machine's
-supplied path, not a universal path. Keep settings/writer identities/history local;
-deploy only the bundle/manifest. OneDrive/sync/locks remain unverified.
-
-Phase 1 is complete with documented deferrals and its saved Windows report.
-The missing benchmark attachment remains unavailable. Manual app performance and
-per-limit review were waived; limits remain provisional. No repeat is requested.
-The Windows GPT smoke test already passed all nine checks on official CLI 0.162.1
-with `gpt-6.1-sol`; [evidence](gpt-subscription-windows-live-passed.json) is retained.
-Current terms/non-coding eligibility, shared authentication lifecycle, production
-tool/hook/vault-read isolation and actual subscription-failure behavior remain
-unverified. The cloud managed-home restriction was not bypassed or repaired.
-Linux desktop remains deferred.
+The two Windows machines share source/plugin files through OneDrive, with separate
+local marked disposable vaults, settings, writer IDs and authentication. One
+reported local path is `D:\tutor\test_vaults\phase1`; it is not universal. Deploy
+only bundle/manifest. Do not copy settings, history or credentials between machines.
 
 ## Next concrete action
 
-No further Phase 2 owner checks are needed. In a fresh chat, use the
-[updated Phase 3 prompt](PHASE3_PLAN.md#copyable-next-chat-prompt) to authorize its
-bounded scope. Then create or reuse `phase3/gpt-subscription` from the actual
-completed Phase 2 tip, preserving branch/local work. Verify unresolved provider
-gates before live enablement; finish independent safe implementation/tests if a
-gate blocks live work and report the precise blocker. No automatic paid fallback,
-optional-provider implementation, grading/mastery, later phases or merge follows
-from this acceptance. Do not begin Phase 3 in the current chat.
+Continue within authorized Phase 3: establish product eligibility and supported
+startup/Windows isolation, implement a safe launcher only when those controls are
+proved, then validate real authentication lifecycle before enabling tutoring.
+Only then run the small prepared Windows **plugin integration** check. No more
+Phase 1/2 Windows actions, standalone GPT smoke tests, benchmark routines or
+credential workarounds are requested. An inactive adapter does not complete
+primary integration; Phase 3 remains incomplete and no merge is authorized.

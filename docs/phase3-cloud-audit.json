@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase3.acceptance",
+  "observedAt": "2026-10-18T02:26:24.643Z",
+  "toolVersion": "0.3.0",
+  "platform": "linux",
+  "node": "v24.19.0",
+  "mode": "--audit",
+  "gates": [
+    {
+      "id": "eligibility",
+      "status": "unverified",
+      "requiredForLive": true,
+      "detail": "Current terms/eligibility for this non-coding tutor on the pinned Codex login route are not established."
+    },
+    {
+      "id": "isolation",
+      "status": "unverified",
+      "requiredForLive": true,
+      "detail": "Effective Windows tool/hook/MCP/plugin/instruction and autonomous file-read isolation has not been demonstrated."
+    },
+    {
+      "id": "authentication",
+      "status": "unverified",
+      "requiredForLive": true,
+      "detail": "Shared-cache refresh, external account changes and plugin disconnect have not been exercised on Windows."
+    },
+    {
+      "id": "subscription_failure",
+      "status": "unverified",
+      "requiredForLive": false,
+      "detail": "Real subscription-failure handling has not been observed safely; fixture refusal is separate evidence. Never deliberately exhaust an account."
+    }
+  ],
+  "evidence": "Read-only saved GPT lesson data; no provider or desktop interaction",
+  "limits": "provisional",
+  "modelRequests": 0,
+  "priorWindowsAcceptanceRerun": false,
+  "checks": [
+    {
+      "name": "Bounded GPT integration fixtures or saved-data audit",
+      "status": "PASS"
+    },
+    {
+      "name": "Original selected-root paths/SHA-256 preserved",
+      "status": "PASS",
+      "files": 65
+    }
+  ],
+  "result": {
+    "sessions": [
+      {
+        "sessionId": "1da17ac0-7ca9-48a9-8b9e-bc975fc9e14c",
+        "path": "GptIntegrationFixtures/351eca7d-caa2-4d0b-ad53-a9b73e8a3e39/Sessions/1da17ac0-7ca9-48a9-8b9e-bc975fc9e14c.md",
+        "schemaVersion": 2,
+        "provider": "codex",
+        "model": "fixture-model",
+        "status": "completed",
+        "turnStatus": "inserted",
+        "submissions": 3,
+        "snapshotIds": [
+          "371ac1cb-3b9c-4a6c-b3d1-1e2ef94ea2cb",
+          "4622619c-8db2-487c-b4c4-fafc456c8db7",
+          "e1fa9f59-a27a-4025-a171-ac6021b4f02f"
+        ],
+        "contextHashes": [
+          "184321f7b0517740c7e23902e9090d8e46056791d272337e4402e46cb83445be",
+          "b5afc4c0fca053bc657cb4ad9edd254e86fa78424091dd5abc8bf7e1c7c835f6",
+          "b5afc4c0fca053bc657cb4ad9edd254e86fa78424091dd5abc8bf7e1c7c835f6"
+        ]
+      }
+    ],
+    "copiedBufferCompared": false,
+    "evidence": "Saved data only; no claim of unsaved capture or desktop interaction"
+  },
+  "passed": true
+}

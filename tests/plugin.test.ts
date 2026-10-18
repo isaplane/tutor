@@ -18,7 +18,9 @@ test('mock lifecycle registers and cleans owned listeners; real Windows load/unl
   await plugin.onload();
   assert.equal(app.vault.listenerCount(), 4); assert.equal(app.workspace.listenerCount(), 1);
   const stub = plugin as unknown as PluginStub;
-  assert.equal(stub.commands.length, 16);
+  assert.equal(new Set(stub.commands.map(c => c.id)).size, stub.commands.length);
+  for (const id of ['start-mock-statistics', 'submit-mock-answer', 'start-statistics', 'submit-answer', 'provider-status', 'inspect-submitted-context'])
+    assert.ok(stub.commands.some(c => c.id === id), `Command ${id} is registered`);
   const initialize = stub.commands.find(c => c.id === 'initialize-examples')!;
   initialize.callback!(); await plugin.settled();
   assert.equal(plugin.catalog.entities().length, 12);
@@ -47,6 +49,18 @@ test('unmarked vault and unsupported settings cause no writes or command/listene
   app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT); app.saved = { schemaVersion: 2 };
   const unknown = new FoundationPlugin(app.asApp(), manifest); await unknown.onload();
   assert.equal(app.io.writes.length, 0); assert.equal((unknown as unknown as PluginStub).commands.length, 0);
+});
+
+test('GPT selection and native connection controls stay gated without mutating lesson files', async () => {
+  const app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT);
+  const plugin = new FoundationPlugin(app.asApp(), manifest); await plugin.onload();
+  const before = new Map(app.io.files);
+  await plugin.updateProviderSettings({ provider: 'codex' });
+  await assert.rejects(plugin.providerControl('connect'), /GPT is blocked/);
+  const stub = plugin as unknown as PluginStub;
+  stub.commands.find(c => c.id === 'start-statistics')!.callback!(); await plugin.settled();
+  assert.deepEqual(app.io.files, before); assert.equal(plugin.gpt.status().connection, 'disconnected');
+  await plugin.providerControl('disconnect'); stub.unload();
 });
 
 test('active editor updates preserve unsaved authored content; closed notes use vault.process', async () => {

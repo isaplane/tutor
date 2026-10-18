@@ -151,12 +151,20 @@ requirements and proposes future heading-localized side conversations.
 No completed baseline,
 Phase 1/GPT acceptance, performance review or provider gate is rerun by implication.
 
-## Phase 3 preparation
+## Phase 3 authorized implementation
 
-The owner requested deliverables and a next-chat prompt. The proposed
-[bounded Phase 3 plan](PHASE3_PLAN.md) covers GPT subscription transport, native
-controls, bounded inspectable context and safe integration with the lesson engine.
-Phase 2 acceptance is closed with documented deferrals. Authorization in the next
-chat can begin Phase 3 readiness/implementation work; live enablement still depends
-on supported terms/usage, authentication and production isolation. No new live
-call or Phase 3 implementation is authorized by the planning request alone.
+The owner explicitly authorized [the bounded Phase 3 plan](PHASE3_PLAN.md),
+superseding the earlier planning-only status. `phase3/gpt-subscription` starts at
+the completed Phase 2 tip `ad3d1ae`. Plugin 0.3.0 delivers independent native
+controls, bounded context/manifests, output validation, inactive Codex protocol/
+stdio components and version-2 exact-submit/recovery integration. See
+[the contract](PHASE3_INTEGRATION.md) for ownership and provisional limits.
+
+**Phase 3 is not complete.** [Eligibility, production isolation and real
+Windows authentication lifecycle](PHASE3_READINESS.md) remain unverified. There
+is no production launcher; Connect/Sign in and live tutoring refuse before any
+provider process. Authoritative included-use permission remains a per-turn gate.
+Synthetic subscription failures do not close real failure evidence; deliberate
+exhaustion is not required or permitted. The short future Windows plugin check is
+prepared but unrun. No Phase 1/2 acceptance, waived performance routine, passed
+standalone GPT smoke test, optional provider, later phase or merge is included.

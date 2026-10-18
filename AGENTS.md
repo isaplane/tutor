@@ -7,25 +7,25 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - GPT through supported ChatGPT subscription integration is the required primary
   path. Claude Code subscription integration and Ollama are optional. A mock or
   local-provider success cannot satisfy primary subscription feasibility.
-- The owner authorized bounded Phase 2 in `docs/PHASE2_PLAN.md`: editable Markdown
-  lessons, explicit exact-answer submission, deterministic local mock, cancellation,
-  pause/resume/completion and restart recovery. Implement on `phase2/mock-lessons`
-  from completed `phase1/foundation`; preserve all branch work and local changes.
-  No live providers, automatic grading/mastery, later phases or merges are authorized.
-  Phase 1 is complete with documented deferrals. Do not repeat its Windows acceptance,
-  waived performance review or the passed GPT smoke test. Limits stay provisional;
-  unresolved provider gates stay unverified. See `docs/PHASE2_LESSONS.md` and the
-  short `docs/PHASE2_WINDOWS_ACCEPTANCE.md`; automate comparisons and reporting.
-  Owner feedback prefers minimal renderable Markdown Tutor/You dialogs,
-  status-only notifications and visible duplicate-submit feedback. Repetitive
-  reply-parent prose/visible numbering are not requirements; heading-localized
-  follow-ups are a future design direction, not authorized nested-thread work.
-  Phase 2 is complete with documented deferrals. The owner finds the mock
-  satisfactory; the corrected Windows v2 audit passed both groups, including
-  the new two-turn dialog, legacy history and preservation of 215 files. Keep
-  prior failed reports as history of the corrected audit bug. No further Phase 2
-  Windows checks or audit reruns are requested. Phase 3 planning is prepared, but its
-  implementation is not yet authorized; see `docs/PHASE3_PLAN.md` and its prompt.
+- The owner now authorizes bounded Phase 3 in `docs/PHASE3_PLAN.md`, explicitly
+  superseding older authorization status. Work on `phase3/gpt-subscription` from
+  completed Phase 2 tip `ad3d1ae`; preserve branch/local work. No main/review merges,
+  resets, force pushes, new worktrees, optional providers or later phases.
+- Phase 3 includes supported GPT subscription tutoring, native controls, bounded
+  inspectable context and exact-submit/durable recovery integration. Required
+  eligibility/isolation/authentication gates remain unverified. The production
+  factory must stay blocked until evidence permits it; finish independent safe
+  pieces. See `docs/PHASE3_READINESS.md` and `docs/PHASE3_INTEGRATION.md`.
+- Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
+  acceptance, waived performance work or the passed GPT smoke test. Limits remain
+  provisional; synthetic checks do not close real provider/desktop gates.
+- Windows is initial. Preserve shared OneDrive source/plugin files and separate
+  local marked disposable vaults/settings/writer IDs on both machines. Inspect the
+  actual cloud vault path and exact marker before writes; never use a primary vault.
+- The owner prefers minimal labels, renderable Markdown/math, status-only notices
+  and visible duplicate-submit feedback. Heading-localized follow-ups returning
+  to a parent lesson remain a future direction; full nested threading, grading/
+  mastery, later phases and old-note relabeling are outside this scope.
 - Keep proposed architecture choices distinct from approved user requirements.
   Preserve tested/unverified/blocked status accurately and date observations.
 - Use the existing isolated checkout. Do not create a worktree unless requested.

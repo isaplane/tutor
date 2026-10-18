@@ -91,18 +91,18 @@ selected sources and session history, as described in `ARCHITECTURE.md`. These
 development documents guide coding agents; they should not automatically become
 the tutor's instructions or be sent with every lesson.
 
-## Current Phase 2 pickup and Phase 3 preparation
+## Current Phase 3 pickup
 
-Use the existing `phase2/mock-lessons` checkout and current handoff. Phase 2 is
-complete with documented deferrals: the owner finds the mock satisfactory and the
-corrected Windows v2 audit passed both groups, preserving 215 files. Preserve its
-raw report and the prior failures separately. No further Phase 2 lesson/audit
-checks are requested. Phase 1 is complete with documented
-deferrals; its missing benchmark remains unavailable, waived measurements stay
-unverified and limits provisional. No Phase 1/GPT smoke-test rerun is requested.
+Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
+owner explicitly authorized bounded Phase 3; prior planning-only status is
+superseded. The independent 0.3.0 pieces are implemented, but the default factory
+refuses before any provider launch while [live gates](PHASE3_READINESS.md) remain
+unverified. A mock/synthetic pass cannot close them. Follow the
+[implementation contract](PHASE3_INTEGRATION.md) and keep scopes separate.
 
-The owner requested Phase 3 deliverables/a next-chat prompt. Use
-[PHASE3_PLAN.md](PHASE3_PLAN.md) for that proposal. It does not authorize live
-integration, another phase or merging in this chat. A subsequent explicit prompt
-can authorize the bounded scope; unresolved provider gates still constrain live
-enablement and cannot be satisfied by fixtures or mock success.
+Phase 1/2 are complete with documented deferrals. Preserve all raw evidence,
+including corrected Windows v2 acceptance and prior failed tooling reports. No
+more Phase 1/2 Windows checks, waived performance routines or standalone GPT
+smoke-test reruns are requested. Limits remain provisional. Preserve the two
+Windows machines' shared OneDrive source/plugin files and separate local marked
+disposable vaults/settings/writers; never use a primary vault.

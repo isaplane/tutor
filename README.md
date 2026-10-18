@@ -3,17 +3,15 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: Phase 2 complete with documented deferrals.**
-Plugin 0.2.1 adds a minimal Markdown dialog with paired Tutor/You turns, renderable
-math, exact explicit submissions, status-only notifications and durable session
-recovery. The [corrected Windows audit](docs/phase2-windows-dialog-passed.json)
-passed both groups: four completed sessions, including the new two-turn dialog,
-and preservation of 215 files. No further Phase 2 Windows checks are requested. The owner
-requested [Phase 3 deliverables and a next-chat prompt](docs/PHASE3_PLAN.md);
-implementation is not yet authorized. Phase 1 verification is complete with its
-existing deferrals and provisional limits. No live provider or automatic grading.
-See [the Phase 2 contract](docs/PHASE2_LESSONS.md) and
-[short Windows check](docs/PHASE2_WINDOWS_ACCEPTANCE.md).
+**Status: bounded Phase 3 authorized and in progress; live GPT blocked.**
+Plugin 0.3.0 adds native provider controls, bounded inspectable context, strict
+reply validation and version-2 lesson/recovery integration tested with synthetic
+GPT sessions. The production factory refuses before launch while
+[eligibility, isolation and authentication gates](docs/PHASE3_READINESS.md) remain
+unverified. See [the implementation contract](docs/PHASE3_INTEGRATION.md).
+Phase 1/2 remain complete with documented deferrals; their Windows acceptance and
+the GPT smoke test are not repeated. Limits remain provisional; no automatic
+grading/mastery, optional provider, later phase or merge is included.
 
 The model teaches and proposes assessments. Application code validates evidence,
 stores it in the vault, derives learning state, and selects candidate activities.

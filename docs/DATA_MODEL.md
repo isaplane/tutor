@@ -179,3 +179,23 @@ question atomically commits a distinct turn/exercise/snapshot, using the prepare
 next identity. Same-exercise attempt lineage remains separate. New notes use
 numbered Markdown headings; UUIDs remain in durable records. Old note/record
 formats remain readable and are never converted automatically.
+
+## Phase 3 additive schema and exact context
+
+New GPT lessons use version 2 `tutor.lesson`, retaining the bounded content-addressed
+Intent/State chain. Provider/model/CLI identity and explicit context selection are
+immutable for the lesson. Each submission saves exact messages and a hash-linked
+manifest before inference; the strict bundle validates snapshot identity, exact
+question/answer, payload digest and byte usage. A completed validated reply/next
+question is separate from the raw incomplete envelope revisions. Neither the model
+nor a settings change can choose IDs, trusted provenance, write targets or silently
+replace provider/model. Existing v1 mock/marker/dialog records and all foundational
+snapshot/event schemas remain unchanged. Old readers reject new lesson records
+read-only; no migration is attempted. See [the contract](PHASE3_INTEGRATION.md).
+
+Pending/streaming/error/cancelled GPT delivery is uncertain after restart. Reopen
+and Resume do not infer again; a validated insertion can recover without a provider.
+An explicit new attempt may send again, preserving prior context/draft/snapshot.
+No remote exactly-once claim, assessment, mastery, new storage authority or lifetime
+transcript is introduced. Settings remain local to each disposable vault; tokens
+are not stored in settings, records or reports.

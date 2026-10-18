@@ -1,11 +1,9 @@
 import type { ModelProvider, TutorRequest, TutorStreamEvent } from './interface';
 import { bytes, hash } from '../core/canonical';
 import { LESSON_LIMITS } from '../core/lesson-state';
+import { LESSON_STARTERS } from '../domain-packs/lesson-starters';
 
-export const MOCK_EXERCISES = {
-  statistics: 'Two random samples of the same size from one population have different means. Explain why, using an example.',
-  language: 'In “The room was cold, so Ana closed the window,” what does “so” connect? Explain in your own words.',
-};
+export const MOCK_EXERCISES = LESSON_STARTERS;
 const followups = {
   statistics: ['If the sample size $n$ grows, what might happen to the variability of the sample mean $\\bar{x}$?',
     'Why is one large sample still not a guarantee of an unbiased result?', 'Describe a biased way to sample a population.',

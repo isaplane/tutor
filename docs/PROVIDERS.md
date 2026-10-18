@@ -12,24 +12,16 @@ path.** Optional Claude Code subscription integration is a second subscription
 route. Ollama is an optional local provider. A deterministic mock supports tests
 and early development. No automatic provider or paid API fallback is allowed.
 
-Define provider interfaces in Phase 1 and a deterministic mock in Phase 2.
-Phase 1 introduced the interface. Phase 2 instantiates the deterministic local
-`MockProvider` only; no live provider is instantiated, authenticated
-or called. The development foundation and its core checks leave current terms,
-authentication lifecycle and production isolation explicitly unverified.
-Resolve the primary subscription route's feasibility in Phase 0 before treating
-the architecture as validated, then implement it in Phase 3. A working local
-provider cannot substitute for that requirement. If supported GPT integration
-remains unavailable, report the blocker and revisit the transport with the user;
-do not redefine the product around Ollama.
-
-The requested [bounded Phase 3 plan](PHASE3_PLAN.md) now details the primary
-adapter, native controls, inspectable context and acceptance. It is preparation
-for a new authorization, not a live integration or a new feasibility pass. Terms,
-authentication lifecycle, production isolation and actual subscription-failure
-behavior retain their existing unverified status; the passed Windows smoke test
-is not requested again. Optional Claude/Ollama implementations are outside that
-bounded next-phase proposal.
+Bounded Phase 3 is now explicitly authorized. The 0.3.0 inactive Codex adapter,
+native controls and context/recovery integration are implemented and tested with
+synthetic sessions. **The production factory refuses before launch.** There is
+no safe live launcher yet. [PHASE3_READINESS.md](PHASE3_READINESS.md) owns the dated
+official-source review, precise eligibility/isolation/authentication blockers and
+the separate unverified real subscription-failure evidence. The
+[implementation contract](PHASE3_INTEGRATION.md) distinguishes shipped behavior
+from fixture results. No completed Windows/GPT acceptance is repeated; optional
+providers remain excluded. Earlier feasibility observations below are historical,
+not a claim of current authentication or production readiness.
 
 | Route | Evidence gathered | Current status |
 | --- | --- | --- |
@@ -67,8 +59,8 @@ validation: text-only behavior, tool suppression, sandbox behavior, local histor
 streaming granularity, cancellation, schema output, account eligibility and
 acceptable usage for this non-coding application. Read-only sandboxing alone
 does not stop file reads; do not run it in a real vault or inherit arbitrary local
-tools, plugins or instructions. No production integration is approved by this
-Phase 0 research.
+tools, plugins or instructions. The owner subsequently authorized bounded Phase 3; this Phase 0 evidence
+alone still does not permit live enablement.
 
 ### Integration controls
 
@@ -139,8 +131,18 @@ already reachable. No unknown allowlist entries were removed.
 - [Updated pinned official interface sources](GPT_SUBSCRIPTION_FEASIBILITY.md#evidence-and-remaining-decisions)
 - [Official Ollama local/API documentation](https://github.com/ollama/ollama/tree/eab97e9f92b9a25c2d52d2cc6c1b1c99bd9fae21/docs)
 
-Direct documentation domains `developers.openai.com`, `help.openai.com`, `docs.ollama.com`,
+In the earlier Phase 0 shell investigation, direct documentation domains `developers.openai.com`, `help.openai.com`, `docs.ollama.com`,
 `docs.obsidian.md`, and `help.obsidian.md` were denied by the proxy. Official GitHub
 source mirrors supplied the evidence above; current web-only eligibility terms
 were not verified. Existing documentation allowlist entries still encountered
 proxy denial; adding an entry does not prove current runtime access.
+
+## Phase 3 current-source review
+
+Current official web documentation was retrieved in the October 17, 2026 review.
+The old proxy limitation above is historical and is not a current web-tool blocker.
+Codex shared-login/logout semantics are documented; real plugin lifecycle and
+Windows effective isolation remain unverified. The newly documented separately
+registered ChatGPT plan-usage route was investigated but not adopted. See
+[the dated source ledger](PHASE3_READINESS.md) for links, interpretation and closure
+requirements. No API keys, external tokens, credentials or inference were used.

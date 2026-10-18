@@ -1,13 +1,13 @@
 {
   "name": "adaptive-learning-foundation",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24 <25"
   },
   "scripts": {
-    "lint": "eslint src tests tools/phase1 tools/phase2",
+    "lint": "eslint src tests tools/phase1 tools/phase2 tools/phase3",
     "typecheck": "tsc --noEmit",
     "test": "node tools/phase1/test.mjs",
     "build": "node tools/phase1/build.mjs",
@@ -16,7 +16,8 @@
     "fixtures:test-vault": "node tools/phase1/fixtures.mjs",
     "benchmark": "node tools/phase1/benchmark.mjs",
     "acceptance:test-vault": "node tools/phase1/acceptance.mjs",
-    "acceptance:phase2": "node tools/phase2/acceptance.mjs"
+    "acceptance:phase2": "node tools/phase2/acceptance.mjs",
+    "acceptance:phase3": "node tools/phase3/acceptance.mjs"
   },
   "dependencies": {
     "yaml": "2.9.1",

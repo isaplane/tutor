@@ -1,4 +1,4 @@
-/** Provider seam. Phase 2 instantiates only the deterministic local mock. */
+/** Provider seam. The live Codex factory remains gated by the readiness record. */
 export type ProviderId = 'codex' | 'claude_code' | 'ollama' | 'mock';
 export interface TutorRequest {
   requestId: string;
@@ -13,5 +13,7 @@ export type TutorStreamEvent =
 export interface ModelProvider {
   readonly id: ProviderId;
   readonly processing: 'local' | 'cloud' | 'mock';
+  /** Must refuse before any durable submission when required live gates are open. */
+  assertReady?(modelId: string): void;
   stream(request: TutorRequest, signal: AbortSignal): AsyncIterable<TutorStreamEvent>;
 }

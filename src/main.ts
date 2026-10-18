@@ -3,7 +3,7 @@ import { FileSystemAdapter, Modal, Notice, Plugin, PluginSettingTab, Setting, TF
 import type { App, TAbstractFile } from 'obsidian';
 import { z } from 'zod';
 import { CatalogIndex, CatalogRepository } from './core/catalog';
-import { bytes, canonical, hash, newId } from './core/canonical';
+import { bytes, canonical, hash, newId, textHash } from './core/canonical';
 import { idSchema, LIMITS } from './core/schemas';
 import { examples, exampleSession } from './domain-packs/examples';
 import { ObsidianNoteIO, ObsidianRecordIO } from './obsidian/adapters';
@@ -14,9 +14,17 @@ import { entityFromNote } from './core/catalog';
 import { LessonService } from './core/lessons';
 import { LessonStore } from './storage/lessons';
 import { MockProvider } from './providers/mock';
+import { CodexProvider } from './providers/codex';
+import { liveBlocker, PROVIDER_GATES } from './providers/readiness';
+import { buildTutorContext, contextSelectionSchema } from './core/tutor-context';
+import { readLesson } from './core/lesson-note';
+import { snapshotHash, snapshotSchema } from './core/schemas';
 import { MarkdownView } from 'obsidian';
 
-const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema });
+const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema,
+  provider: z.enum(['mock', 'codex']).default('mock'), modelId: z.string().max(101).default(''),
+  contextSelection: contextSelectionSchema.default({ definitionIds: [], excerpts: [] }),
+});
 type Settings = z.infer<typeof settingsSchema>;
 
 class TextModal extends Modal {
@@ -44,6 +52,7 @@ export default class FoundationPlugin extends Plugin {
   ledger!: EvidenceLedger;
   notes!: CatalogRepository;
   lessons!: LessonService;
+  readonly gpt = new CodexProvider();
   private draftNotice: Notice | undefined;
   private lessonSubmissions = new Set<string>();
   private lessonTasks = new Set<Promise<unknown>>();
@@ -62,8 +71,8 @@ export default class FoundationPlugin extends Plugin {
       if (!this.running) return;
       const saved: unknown = await this.loadData();
       if (!this.running) return;
-      this.settings = saved === null || saved === undefined ?
-        { schemaVersion: 1, learningRoot: 'Learning', writerId: newId() } : settingsSchema.parse(saved);
+      this.settings = settingsSchema.parse(saved === null || saved === undefined ?
+        { schemaVersion: 1, learningRoot: 'Learning', writerId: newId() } : saved);
       safeRoot(this.settings.learningRoot);
       if (!(this.app.vault.adapter instanceof FileSystemAdapter)) throw new Error('Desktop filesystem adapter required');
       const ownerKey = hash({ host: hostname(), vault: this.app.vault.adapter.getBasePath() });
@@ -80,7 +89,7 @@ export default class FoundationPlugin extends Plugin {
             if (!this.draftNotice) this.draftNotice = new Notice(text, 0);
             else this.draftNotice.setMessage(text);
           } else { this.draftNotice?.hide(); this.draftNotice = undefined; new Notice(text, 5000); }
-        });
+        }, this.gpt);
       await this.saveData(this.settings);
       this.ready = true;
       this.registerEvent(this.app.vault.on('create', file => this.changed(file, false)));
@@ -117,10 +126,38 @@ export default class FoundationPlugin extends Plugin {
       this.command('storage-status', 'Inspect storage conflicts and unresolved records', async () => this.reportDiagnostics());
       this.command('start-mock-statistics', 'Start a statistics mock lesson', () => this.startLesson('statistics'));
       this.command('start-mock-language', 'Start a language mock lesson', () => this.startLesson('language'));
+      this.command('start-statistics', 'Start a statistics lesson with selected provider', () => this.startSelectedLesson('statistics'));
+      this.command('start-language', 'Start a language lesson with selected provider', () => this.startSelectedLesson('language'));
+      this.command('provider-status', 'Inspect GPT readiness and connection', async () => this.show('GPT readiness', { gates: PROVIDER_GATES, status: this.gpt.status() }));
+      this.addCommand({ id: 'preview-context', name: 'Preview bounded lesson context (local; sends nothing)', callback: () => {
+        const source = this.app.workspace.getActiveViewOfType(MarkdownView)?.editor.getValue();
+        this.lessonTask(() => this.previewContext(source));
+      } });
+      this.command('inspect-submitted-context', 'Inspect exact saved GPT request and context manifest', async () => {
+        const entity = this.activeEntity();
+        const loaded = entity.kind === 'session' ? await this.lessons.store.load(entity.id) : undefined;
+        if (loaded?.state.schemaVersion !== 2 || !loaded.state.request) throw new Error('No saved GPT request in this lesson');
+        this.show('Exact saved GPT request', loaded.state.request);
+      });
+      this.addCommand({ id: 'select-source-excerpt', name: 'Include selected source excerpt in new GPT lessons', callback: () => {
+        const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+        if (!view?.file) return;
+        const source = view.editor.getValue(), start = view.editor.posToOffset(view.editor.getCursor('from')), end = view.editor.posToOffset(view.editor.getCursor('to'));
+        this.lessonTask(async () => {
+          const entity = entityFromNote(source);
+          if (!entity || !['domain', 'goal', 'competency', 'concept'].includes(entity.kind) || this.catalog.path(entity.id) !== view.file!.path || end <= start || bytes(source.slice(start, end)) > 2048)
+            throw new Error('Select at most 2 KiB in a unique indexed definition/source note.');
+          await this.updateProviderSettings({ contextSelection: { ...this.settings.contextSelection,
+            excerpts: [...this.settings.contextSelection.excerpts.filter(e => e.id !== entity.id), { id: entity.id, start, end, hash: textHash(source.slice(start, end)) }] } });
+          new Notice('Selected excerpt saved locally for new GPT lessons.');
+        });
+      } });
       // Capture the editor synchronously at invocation, before any queue or disk operation.
       for (const [id, name, fresh] of [
         ['submit-mock-answer', 'Submit mock lesson answer', false],
         ['new-mock-attempt', 'Submit as new mock attempt', true],
+        ['submit-answer', 'Submit lesson answer', false],
+        ['new-attempt', 'Submit as new attempt (may send GPT again)', true],
       ] as const) this.addCommand({ id, name, callback: () => {
         const view = this.app.workspace.getActiveViewOfType(MarkdownView), source = view?.editor.getValue();
         try {
@@ -140,6 +177,10 @@ export default class FoundationPlugin extends Plugin {
         ['pause-mock-lesson', 'Pause mock lesson', (id: string) => this.lessons.lifecycle(id, 'paused')],
         ['resume-mock-lesson', 'Resume mock lesson', (id: string) => this.lessons.resume(id)],
         ['complete-mock-lesson', 'Complete mock lesson', (id: string) => this.lessons.lifecycle(id, 'completed')],
+        ['cancel-turn', 'Cancel tutor continuation', (id: string) => { this.lessons.cancel(id); return Promise.resolve(); }],
+        ['pause-lesson', 'Pause lesson', (id: string) => this.lessons.lifecycle(id, 'paused')],
+        ['resume-lesson', 'Resume lesson (recover without resending uncertain GPT)', (id: string) => this.lessons.resume(id)],
+        ['complete-lesson', 'Complete lesson', (id: string) => this.lessons.lifecycle(id, 'completed')],
       ] as const) this.addCommand({ id, name, callback: () => {
         try {
           const entity = this.activeEntity();
@@ -162,6 +203,7 @@ export default class FoundationPlugin extends Plugin {
   onunload(): void {
     this.running = false; this.ready = false;
     this.lessons?.stop(); this.draftNotice?.hide(); this.draftNotice = undefined;
+    void this.gpt.disconnect();
     for (const modal of this.modals) modal.close(); this.modals.clear();
     this.changedFiles.clear(); this.refreshQueued = false;
   }
@@ -178,7 +220,7 @@ export default class FoundationPlugin extends Plugin {
       await requireDisposable(this.ledger.io);
       if (this.running) await operation();
     })().catch(error => {
-      if (this.running) new Notice(`Mock lesson: ${error instanceof Error ? error.message : String(error)}`, 10000);
+      if (this.running) new Notice(`Lesson: ${error instanceof Error ? error.message : String(error)}`, 10000);
     });
     this.lessonTasks.add(task); void task.finally(() => this.lessonTasks.delete(task));
   }
@@ -190,6 +232,44 @@ export default class FoundationPlugin extends Plugin {
     await this.initializeExamples();
     const session = { ...exampleSession(pack), name: `${pack} mock lesson`, mode: 'guided' as const };
     await this.openPath(await this.lessons.start(session, pack));
+  }
+  private async startSelectedLesson(pack: 'statistics' | 'language'): Promise<void> {
+    if (this.settings.provider === 'mock') return this.startLesson(pack);
+    this.gpt.assertReady(this.settings.modelId);
+    await this.initializeExamples();
+    const session = { ...exampleSession(pack), name: `${pack} lesson`, mode: 'guided' as const };
+    await this.openPath(await this.lessons.start(session, pack, 'dialog', { modelId: this.settings.modelId, selection: this.settings.contextSelection }));
+  }
+  async updateProviderSettings(changes: Partial<Pick<Settings, 'provider' | 'modelId' | 'contextSelection'>>): Promise<void> {
+    await requireDisposable(this.ledger.io);
+    if (!this.running) return;
+    const next = settingsSchema.parse({ ...this.settings, ...changes });
+    if (changes.provider !== undefined && changes.provider !== this.settings.provider) await this.gpt.disconnect();
+    if (changes.modelId !== undefined) this.gpt.selectModel(changes.modelId);
+    await this.saveData(next); this.settings = next;
+  }
+  async providerControl(action: 'connect' | 'sign_in' | 'disconnect'): Promise<void> {
+    await requireDisposable(this.ledger.io);
+    if (!this.running) return;
+    if (action === 'disconnect') await this.gpt.disconnect();
+    else if (action === 'connect') await this.gpt.connect();
+    else await this.gpt.signIn(url => { window.open(url); });
+    if (!this.running) await this.gpt.disconnect();
+  }
+  private async previewContext(source?: string): Promise<void> {
+    if (source === undefined) throw new Error('Open a lesson in an editable Markdown view');
+    const entity = entityFromNote(source);
+    if (entity?.kind !== 'session') throw new Error('Open a lesson first');
+    const loaded = await this.lessons.store.load(entity.id);
+    if (!loaded) throw new Error('Lesson record missing');
+    const state = loaded.state, identity = state.dialog?.next ? { ...state, ...state.dialog.next, dialog: { turn: state.dialog.next.turn } } : state;
+    const input = readLesson(source, identity), now = new Date().toISOString();
+    const content = { schemaVersion: 1, kind: 'snapshot', id: newId(), createdAt: now, updatedAt: now, sessionId: entity.id,
+      turnId: identity.turnId, exerciseId: identity.exerciseId, submissionId: newId(), submittedAt: now,
+      exerciseText: input.exerciseText, responseText: input.responseText, assistance: 'independent', contextKey: 'gpt.preview.v1' };
+    const snapshot = snapshotSchema.parse({ ...content, contentHash: snapshotHash(content) });
+    const bundle = await buildTutorContext(snapshot, state.domainId, state.schemaVersion === 2 ? state.selection : this.settings.contextSelection, this.notes);
+    this.show('Local context preview — unsent (recent turns omitted from preview)', bundle);
   }
   private enqueue(operation: () => Promise<void>): void {
     this.tasks = this.tasks.then(async () => {
@@ -313,6 +393,37 @@ class FoundationSettings extends PluginSettingTab {
       .addButton(button => button.setButtonText('Save').onClick(() => {
         void this.plugin.changeRoot(value).catch(error => new Notice(error instanceof Error ? error.message : String(error)));
       }));
-    this.containerEl.createEl('p', { text: 'Phase 2 offers local scripted mock lessons. Submit explicitly; no grading, mastery or live provider.' });
+    const run = (operation: () => Promise<void>) => { void operation().then(() => this.display()).catch(error => new Notice(error instanceof Error ? error.message : 'Provider action failed')); };
+    const status = this.plugin.gpt.status();
+    new Setting(this.containerEl).setName('Tutor').setDesc('Selection applies to new lessons. Saved lessons retain their provider and model.')
+      .addDropdown(dropdown => dropdown.addOption('mock', 'Mock').addOption('codex', 'GPT (blocked)')
+        .setValue(this.plugin.settings.provider).onChange(provider => run(() => this.plugin.updateProviderSettings({ provider: provider as 'mock' | 'codex' }))));
+    this.containerEl.createEl('p', { text: liveBlocker() });
+    new Setting(this.containerEl).setName('ChatGPT').setDesc(`Connection: ${status.connection}. Authentication: ${status.authentication}. Plan: ${status.plan}. Included usage: ${status.ordinaryUsageAllowed === null ? 'unavailable' : status.ordinaryUsageAllowed ? 'allowed' : 'unavailable'}.`)
+      .addButton(button => button.setButtonText('Connect').onClick(() => run(() => this.plugin.providerControl('connect'))))
+      .addButton(button => button.setButtonText('Sign in').setDisabled(status.connection !== 'signed_out').onClick(() => run(() => this.plugin.providerControl('sign_in'))))
+      .addButton(button => button.setButtonText('Disconnect').onClick(() => run(() => this.plugin.providerControl('disconnect'))));
+    new Setting(this.containerEl).setName('Model').setDesc('Choose from the connected account catalog. No automatic model or billing fallback.')
+      .addDropdown(dropdown => {
+        dropdown.addOption('', 'Connect to select');
+        for (const model of status.models) dropdown.addOption(model, model);
+        dropdown.setValue(status.model).onChange(modelId => run(() => this.plugin.updateProviderSettings({ modelId })));
+      });
+    this.containerEl.createEl('p', { text: `Reported usage: ${status.usage.primaryPercent === null ? 'primary unavailable' : `primary ${status.usage.primaryPercent}%`}; ${status.usage.secondaryPercent === null ? 'secondary unavailable' : `secondary ${status.usage.secondaryPercent}%`}. Reset times, when supplied, are available in Inspect GPT readiness. Percentages never grant permission to send.` });
+    let definitionId = '';
+    new Setting(this.containerEl).setName('Context').setDesc('Optional definitions for new GPT lessons. Only selected IDs are included; at most four.')
+      .addDropdown(dropdown => {
+        dropdown.addOption('', 'Choose definition');
+        for (const entity of this.plugin.catalog.entities().filter(e => ['domain', 'goal', 'competency'].includes(e.kind)).slice(0, 50))
+          if ('name' in entity) dropdown.addOption(entity.id, entity.name);
+        dropdown.onChange(id => { definitionId = id; });
+      })
+      .addButton(button => button.setButtonText('Include').onClick(() => {
+        if (definitionId) run(() => this.plugin.updateProviderSettings({ contextSelection: { ...this.plugin.settings.contextSelection,
+          definitionIds: [...new Set([...this.plugin.settings.contextSelection.definitionIds, definitionId])] } }));
+      }));
+    const selection = this.plugin.settings.contextSelection;
+    new Setting(this.containerEl).setName('Selected context').setDesc(`${selection.definitionIds.length} definitions; ${selection.excerpts.length} excerpts. Select source text and run “Include selected source excerpt” to add up to two excerpts. Preview is local; saved requests remain inspectable.`)
+      .addButton(button => button.setButtonText('Clear').onClick(() => run(() => this.plugin.updateProviderSettings({ contextSelection: { definitionIds: [], excerpts: [] } }))));
   }
 }

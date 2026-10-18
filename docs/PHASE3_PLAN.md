@@ -1,8 +1,10 @@
-# Proposed bounded Phase 3: GPT subscription tutoring
+# Authorized bounded Phase 3: GPT subscription tutoring
 
-Prepared October 17, 2026 (America/New_York). This is the next-phase plan requested
-by the owner, **not authorization to implement Phase 3 in the current chat**.
-No merge is proposed.
+Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation
+instruction, superseding earlier documents' authorization status. No merge is
+authorized. Independent 0.3.0 implementation is described in
+[the contract](PHASE3_INTEGRATION.md); [readiness](PHASE3_READINESS.md) records
+remaining live blockers. Phase 3 is not complete.
 
 ## Readiness and starting point
 
@@ -24,9 +26,8 @@ restriction remains a blocker for live cloud use; do not relocate/copy credentia
 or alter HOME/CODEX_HOME to bypass it. See [provider strategy](PROVIDERS.md) and
 [feasibility evidence](GPT_SUBSCRIPTION_FEASIBILITY.md).
 
-After explicit authorization in the next chat, create or reuse
-`phase3/gpt-subscription` from the completed `phase2/mock-lessons`
-tip. Inspect actual branches and preserve existing work; no main/review
+The authorized continuation created `phase3/gpt-subscription` from the actual
+completed `phase2/mock-lessons` tip `ad3d1ae` in the existing checkout. Inspect actual branches and preserve existing work; no main/review
 merge, reset, force push or new worktree. Phase 1 is complete with its documented
 deferrals; limits remain provisional and waived performance work stays waived.
 
