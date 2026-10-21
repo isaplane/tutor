@@ -1,0 +1,180 @@
+# Proposed architecture
+
+Status: recommendation for review; no production components implemented.
+
+GPT through supported ChatGPT subscription integration is the primary path.
+Claude Code subscription integration and Ollama are optional. Resolve the GPT
+transport's feasibility before declaring this architecture validated; the current
+candidate is the official Codex interface. See [PROVIDERS.md](../../PROVIDERS.md).
+
+## Boundaries
+
+| Component | Responsibility | Must not own |
+| --- | --- | --- |
+| Obsidian adapter | Commands, editor integration, files, metadata events, settings, secret references | Mastery rules or provider-specific prompts |
+| Session service | Session/turn IDs, explicit submissions, immutable snapshots, resume/completion | Unvalidated model writes |
+| Context builder | Selected sources, relevant goals and evidence, bounded context manifest | Automatic whole-vault disclosure |
+| Tutor engine | Shared turn orchestration, mode configuration, hints and assistance tracking | Disk paths or Obsidian UI |
+| Provider adapters | Streaming, diagnostics, cancellation and typed errors | Evidence authority or automatic paid fallback |
+| Assessment processor | Schema, references, rubric and provenance validation; proposed entities queued separately | Direct database changes from model output |
+| Event repository | Idempotent imports, append-only history, conflicts, recovery | Grading policy |
+| Projection engine | Deterministic event replay and versioned mastery derivation | LLM-dependent replay |
+| Candidate planner | Goal/prerequisite readiness, weak competencies and due activities | Arbitrary LLM-created prerequisites |
+| Review scheduler | FSRS recall state and separate competency reassessment dates | Treating recall stability as universal mastery |
+| Domain packs | Configurable rubrics, dimensions, seed competencies and mode instructions | Executable arbitrary plugins in the first release |
+
+```mermaid
+flowchart TD
+    A[Explicit Submit Answer] --> B[Session service: response snapshot]
+    B --> C[Bounded context and source manifest]
+    C --> D[Provider: tutor and assessment proposals]
+    D --> E[Assessment validation]
+    E --> F[Append-only evidence ledger]
+    F --> G[Deterministic projections]
+    G --> H[Competency properties and review dates]
+    G --> I[Candidate activities and rationale]
+    D --> J[Safe tutor turn insertion]
+```
+
+## Platform and tools
+
+- Desktop Obsidian on Windows initially; Linux is deferred. Proposed minimum app version: **1.11.4**,
+  because public `SecretStorage` is available there. Confirm on Windows desktop
+  before release; a type-level API check is not runtime certification.
+- Node 24 for development, strict TypeScript, esbuild with `obsidian` external,
+  and a committed npm lockfile once Phase 1 initializes the project. The Obsidian
+  Electron runtime is distinct from the development Node runtime.
+- Runtime schemas from a maintained library such as Zod; choose/pin the version
+  during Phase 1. TypeScript interfaces alone do not validate persisted JSON.
+- Vitest or Node's test runner for core tests. The Phase 0 harness uses Node's
+  built-in runner; choose one consistent application runner in Phase 1.
+- Native Obsidian components initially; no React dependency needed for foundation.
+
+## Verified API surfaces
+
+Official API definitions and developer guides provide:
+
+- `Plugin.addCommand` with `editorCallback`, `MarkdownView.editor`,
+  `Editor.getValue`, `replaceRange`, `replaceSelection`, and transactions.
+- `Vault.create/read/process/append/createFolder`; `Vault.process` supports a
+  synchronous atomic read-modify-write on one file. It does not provide a
+  transaction across a session note, snapshots and an event ledger.
+- `FileManager.processFrontMatter` for property updates and `renameFile` for
+  intentional moves; metadata and vault events maintain the ID-to-path index.
+- `DataAdapter` for non-Markdown records; hidden files need adapter access.
+- Standard `.base` files use YAML `filters`, `properties`, `formulas`, and `views`.
+  Table views can use projected note properties without a custom view. Public
+  `registerBasesView` exists since 1.10.0; custom views remain outside early scope.
+- `app.secretStorage` since 1.11.4. Prefer provider-managed login for Codex; do
+  not store OAuth tokens in learning notes or plugin `data.json`.
+
+The active note must be read from the editor to capture unsaved edits. Use editor
+transactions for targeted changes in that active buffer and `Vault.process` for
+closed-file updates. Do not mix whole-file disk replacement with a live editor
+buffer. Recheck stable markers and content hashes after asynchronous model calls.
+
+## Session integrity
+
+Use stable session, turn and exercise IDs in Markdown markers and frontmatter.
+On explicit submission, capture a durable immutable response snapshot containing
+the exercise, response text, assistance context and content hash. Assessment
+events reference that snapshot, never only a mutable note offset.
+
+Stream into a temporary UI/owned draft region, preserving incomplete status.
+Commit the completed tutor turn only if the target session/marker still matches;
+on conflict, retain the draft for insertion/retry. Cancellation must not create a
+successful assessment. Editing a submitted response invalidates its applicability
+through a new event; it does not erase the old response or assessment.
+
+## Storage and synchronization
+
+The configured learning root defaults to `Learning/` but is user-selectable.
+Markdown catalog notes are authoritative for authored entities. Immutable
+snapshots and event records are authoritative for observations. Derived mastery
+properties and indexes can be rebuilt. See [DATA_MODEL.md](../../DATA_MODEL.md).
+
+Propose per-writer, rotating JSONL segments under `Records/Events/`. This avoids
+different devices appending to one shared file, but does not eliminate sync
+conflicts. Keep this layout behind an interface and review it before Phase 1.
+Detect writer/segment conflicts, duplicate IDs with differing content, partial
+records and unresolved event references. Never resolve them by last-writer-wins.
+
+Persist a response snapshot before its evidence, then commit accepted events,
+then update projections and note properties. A recoverable transaction journal
+allows replay after crashes. Cross-file filesystem atomicity is not assumed.
+An orphan snapshot is recoverable; an assessment without its referenced snapshot
+is ineligible until repaired. Caches must never become the only evidence copy.
+
+## Model processing
+
+Include domain, goal, relevant competencies, prerequisites, evidence summaries,
+selected source excerpts, bounded dialogue, and mode instructions. Record the
+context manifest and prompt/provider versions. Treat retrieved note content as
+untrusted source material, separate from higher-priority tutor instructions.
+
+Teaching and assessment may initially use separate requests for clearer
+validation. Assessment output is a proposal; application code assigns trusted
+provenance and eligibility. Automatic assessment is Phase 4, not a prerequisite
+for the mock lesson in Phase 2.
+
+## Retrieval and large-vault performance
+
+The current data model supplies IDs, links, provenance and derived evidence, but
+these alone do not establish scalable LLM retrieval. Add a context-selection
+policy and rebuildable indexes behind the existing context/storage interfaces.
+This is a design proposal; no retrieval implementation or scale benchmark exists.
+
+- Maintain stable-ID, typed adjacency, goal-target and evidence indexes. Observe
+  changed notes/segments and update affected projections incrementally. A full
+  scan is for initial construction or explicit recovery, not each tutoring turn.
+- Start with explicit goal/session targets and selected source notes. Retrieve
+  relevant definitions, a bounded prerequisite neighborhood, current eligible
+  evidence summaries and a limited recent dialogue window. Use deterministic
+  ranking and local lexical lookup for extra sources; do not default to whole-vault
+  disclosure. Embeddings remain outside early scope and require separate review.
+- Budget context by category and total size before sending it. Prefer compact,
+  source-linked summaries over raw histories, retaining exact evidence for drilldown.
+  Record source IDs, content hashes/revisions, selection reasons, omitted categories,
+  prompt version and budget usage. Use the provider tokenizer when available;
+  otherwise reserve a conservative margin and disclose estimation.
+- Cache selection inputs by entity/content/projection revision. Definition edits,
+  corrections, invalidations, renames and missing sources invalidate affected cache
+  entries. A cache or LLM-written summary never becomes authoritative evidence.
+- Keep retrieved notes as untrusted source content. Users can inspect the context
+  manifest; model proposals cannot silently add sources or rewrite prerequisites.
+
+Segment rollover, bounded reads, background rebuilds and context selection need
+large synthetic-vault tests. Measure cold/warm startup, targeted retrieval latency,
+memory and changed-file work at growing catalog/history sizes. Select file/budget
+limits and performance targets from Windows measurements; do not promise an
+untested latency or treat later Phase 8 tuning as permission for unbounded Phase 1
+storage. See [DATA_MODEL.md](../../DATA_MODEL.md) and [ROADMAP.md](../../ROADMAP.md).
+
+## Proposed repository structure
+
+```text
+src/
+  main.ts
+  obsidian/       # commands, editor adapter, views, settings, vault repository
+  core/
+    schemas/     # runtime schemas and inferred entity types
+    sessions/    # turns, submissions, lifecycle
+    evidence/    # validation, correction, replay
+    context/     # bounded selection and manifest
+    planning/    # later: candidate selection and prerequisite checks
+    reviews/     # later: FSRS and reassessment
+  providers/     # interface/mock; primary GPT subscription; optional Claude/Ollama
+  storage/       # interfaces, JSONL, snapshots, recovery, cache
+  domain-packs/  # generic, statistics, language fixtures
+tests/
+  unit/
+  integration/
+  fixtures/
+docs/
+tools/
+```
+
+The existing `docs/proposed-data-model.ts` is a design artifact; move accepted
+types into runtime schema definitions in Phase 1 instead of keeping two sources
+of truth. No plugin manifest, application package, or production skeleton was
+created in Phase 0.

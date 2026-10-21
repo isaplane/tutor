@@ -1,0 +1,64 @@
+# Current product requirements
+
+Updated following the owner’s Phase 0 review. This is the concise product baseline. The original
+[handoff specification](../../reference/ORIGINAL_HANDOFF.md) preserves full detail;
+later explicit user requirements take precedence over that reference and proposed
+architecture. Accepted decisions are recorded in [DECISIONS.md](../../DECISIONS.md).
+
+## Product
+
+A TypeScript Obsidian desktop plugin for a self-directed adult learning multiple
+subjects. Windows is the initial target; Linux is deferred. Tutor interaction occurs in
+ordinary Markdown session notes with explicit answer submission. Learning history
+and state remain inspectable and portable within the vault.
+
+The model teaches, interprets and proposes. Application code retrieves context,
+validates structured output, persists evidence, derives mastery and schedules work.
+The application must supply relevant learner context from persisted records; it
+must not depend on the model remembering earlier sessions.
+
+## Accepted provider requirement
+
+- GPT through supported ChatGPT subscription integration is the **primary path**.
+- Claude Code subscription integration is optional.
+- Ollama is an optional local provider; a mock supports tests/early development.
+- A separately billed API cannot be required or used as an automatic fallback.
+- Supported authentication and explicit integration controls are required. Exact
+  transport selection remains a feasibility/architecture decision.
+
+## Learning and data requirements
+
+- Separate concepts, observable competencies, goals, sessions, assessments and
+  review items. Support domain-configurable teaching modes and rubrics.
+- Track progress against individual concepts, competencies and goals. Use separate
+  linked Markdown notes at a useful granularity; do not split every small fact or
+  observation into a new note. Definitions and derived progress remain distinct.
+- Use Obsidian links to form a navigable knowledge graph from simpler ideas to
+  advanced ones. Typed prerequisite relationships guide planning; a general link
+  is not automatically a prerequisite or evidence of mastery.
+- Keep storage files bounded and retrieval incremental as history grows. Avoid
+  loading whole histories for ordinary tutoring or rebuilding the whole vault
+  for every interaction; validate scale with representative large-vault fixtures.
+- Distinguish exposure, recognition, independent recall, explanation, application
+  and transfer. Track assistance, confidence, rubric version and provenance.
+- Use append-only observations and auditable corrections. Preserve exact submitted
+  response snapshots and detect later edits without losing old evidence.
+- Maintain prerequisite relationships, derive explained activity recommendations,
+  and allow user overrides.
+- Use FSRS for suitable recall reviews while keeping retention separate from
+  broader mastery. Start with generic/statistics/language fixtures.
+- Support source-linked lessons, learning dashboards, standard Bases views and
+  manual external Voice assessment import in later phases.
+- Bound and disclose model context; protect credentials and user-authored notes;
+  support recovery, schema versioning, idempotent imports and sync-conflict detection.
+
+## Development boundaries
+
+Work in small, buildable, tested phases. Current work is Phase 0. Primary GPT
+subscription feasibility and architecture review remain outstanding. Phase 1
+builds the reliable storage/data core; Phase 2 proves editable lessons with a mock;
+Phase 3 implements the required real subscription integration. See [ROADMAP.md](../../ROADMAP.md).
+
+Initial non-goals include mobile, native speech, classrooms, cloud databases,
+advanced knowledge tracing/vector search and integrated subject-specific execution
+tools. No primary personal vault should be touched during development.

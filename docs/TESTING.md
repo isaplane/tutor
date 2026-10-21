@@ -84,7 +84,7 @@ or missing model exits nonzero. This script was not run successfully in Phase 0.
 
 ## Desktop acceptance still required
 
-Open the disposable vault in Obsidian on Windows and Linux. Phase 1 must test
+Open the disposable vault in Obsidian on Windows; Linux acceptance is deferred. Phase 1 must test
 actual plugin load/unload and restart. Phase 2 must test live editor edits, explicit
 submission, interrupted streaming, closed-note updates and resuming sessions.
 Phase 7 must test generated `.base` files with Bases enabled and disabled.
@@ -131,3 +131,15 @@ quota exhaustion behavior, Linux desktop behavior, shared connect/disconnect
 semantics or approval under current non-coding product-use terms. No further live
 rerun is needed for this smoke-test gate. Architecture remains proposed; Phase 1
 has not been authorized.
+
+## Growth and context-selection acceptance
+
+The owner requires bounded files and responsive retrieval as the learning vault
+grows. Before accepting the storage/context implementation, test segment and
+session rollover, oversize handling without silent truncation, incremental/full
+replay equivalence, source-revision cache invalidation and bounded graph expansion.
+Use synthetic catalogs/history at increasing sizes (proposed starting fixtures:
+10,000 and 100,000 events), measuring Windows memory, cold/warm startup and targeted
+retrieval. Choose actual limits/latency targets from measured results. Verify
+ordinary interactions do not scan/send all history, and deleting derived caches
+preserves authoritative evidence. No scale result is claimed yet.

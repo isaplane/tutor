@@ -38,9 +38,9 @@ flowchart TD
 
 ## Platform and tools
 
-- Desktop Obsidian on Windows/Linux. Proposed minimum app version: **1.11.4**,
-  because public `SecretStorage` is available there. Confirm on both desktop
-  platforms before release; a type-level API check is not runtime certification.
+- Desktop Obsidian on Windows initially; Linux is deferred. Proposed minimum app version: **1.11.4**,
+  because public `SecretStorage` is available there. Confirm on Windows desktop
+  before release; a type-level API check is not runtime certification.
 - Node 24 for development, strict TypeScript, esbuild with `obsidian` external,
   and a committed npm lockfile once Phase 1 initializes the project. The Obsidian
   Electron runtime is distinct from the development Node runtime.
@@ -116,6 +116,39 @@ Teaching and assessment may initially use separate requests for clearer
 validation. Assessment output is a proposal; application code assigns trusted
 provenance and eligibility. Automatic assessment is Phase 4, not a prerequisite
 for the mock lesson in Phase 2.
+
+## Retrieval and large-vault performance
+
+The current data model supplies IDs, links, provenance and derived evidence, but
+these alone do not establish scalable LLM retrieval. Add a context-selection
+policy and rebuildable indexes behind the existing context/storage interfaces.
+This is a design proposal; no retrieval implementation or scale benchmark exists.
+
+- Maintain stable-ID, typed adjacency, goal-target and evidence indexes. Observe
+  changed notes/segments and update affected projections incrementally. A full
+  scan is for initial construction or explicit recovery, not each tutoring turn.
+- Start with explicit goal/session targets and selected source notes. Retrieve
+  relevant definitions, a bounded prerequisite neighborhood, current eligible
+  evidence summaries and a limited recent dialogue window. Use deterministic
+  ranking and local lexical lookup for extra sources; do not default to whole-vault
+  disclosure. Embeddings remain outside early scope and require separate review.
+- Budget context by category and total size before sending it. Prefer compact,
+  source-linked summaries over raw histories, retaining exact evidence for drilldown.
+  Record source IDs, content hashes/revisions, selection reasons, omitted categories,
+  prompt version and budget usage. Use the provider tokenizer when available;
+  otherwise reserve a conservative margin and disclose estimation.
+- Cache selection inputs by entity/content/projection revision. Definition edits,
+  corrections, invalidations, renames and missing sources invalidate affected cache
+  entries. A cache or LLM-written summary never becomes authoritative evidence.
+- Keep retrieved notes as untrusted source content. Users can inspect the context
+  manifest; model proposals cannot silently add sources or rewrite prerequisites.
+
+Segment rollover, bounded reads, background rebuilds and context selection need
+large synthetic-vault tests. Measure cold/warm startup, targeted retrieval latency,
+memory and changed-file work at growing catalog/history sizes. Select file/budget
+limits and performance targets from Windows measurements; do not promise an
+untested latency or treat later Phase 8 tuning as permission for unbounded Phase 1
+storage. See [DATA_MODEL.md](DATA_MODEL.md) and [ROADMAP.md](ROADMAP.md).
 
 ## Proposed repository structure
 
