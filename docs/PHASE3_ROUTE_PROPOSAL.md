@@ -125,11 +125,13 @@ until safely observed; deliberate exhaustion is not required.
    The [authentication boundary](PHASE3_OAUTH.md) is now implemented and tested,
    including HTTP/JWKS validation, owned loopback and checkpointed protected rotation.
    Request/durable variants and actual provider evidence remain unfinished.
-3. The storage/authentication boundary now permits the prepared
-   [Windows browser-consent/model-metadata check](PHASE3_WINDOWS_CONSENT_CHECK.md)
-   with **zero inference**, using the existing local marked vault. It is ready
-   but unrun. Do not repeat utility/protection/store, Phase 1/2 or GPT smoke tests;
-   keep both machines' local state separate.
+3. The first Windows consent check passed ID-token/grant validation, protected
+   read-back and sign-out/revocation, with **zero inference**. Catalog access hit a
+   response-bounds guard; its exact cause/size was not recorded. The
+   [focused v2 retry](PHASE3_WINDOWS_CONSENT_CHECK.md) is ready but unrun, using a
+   separate bounded catalog budget, safe HTTP diagnostics and the saved registration.
+   Do not repeat utility/protection/store, Phase 1/2 or GPT smoke tests; keep both
+   machines' local state separate.
 4. Enable a live plugin lesson only after route eligibility, included-use,
    isolation, authentication and durable compatibility gates permit it. Limits
    stay provisional; no grading, threading, optional provider, merge or later phase.

@@ -197,7 +197,7 @@ rotation, OAuth, crash/power-loss recovery or Obsidian lifecycle. None is claime
 ## Subscription OAuth authentication boundary — current milestone
 
 Full Linux x64 Node **26.13.1 / npm 12.2.2**: `npm run check` passes lint,
-strict typecheck, **182 tests, zero failures/skips**, and build. Twenty-three new
+strict typecheck, **187 tests, zero failures/skips**, and build. The original 23
 cases cover signed JWT claims/keys/grants, bounded official HTTP/discovery/JWKS,
 loopback ownership, selected registrations, refresh rotation/checkpoints, late
 cancellation, local/remote sign-out and helper redaction/ownership. A real separate
@@ -206,18 +206,51 @@ HTTP and generated RSA tokens do not certify real OAuth or Windows concurrency.
 The test bundler keeps esbuild external for the contender build; Node 24 targets
 and ES2022 plugin output remain unchanged.
 
-The new [Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md) is ready
-but unrun. It performs no inference, forced refresh or vault writes and signs out
-afterward. The [real Linux wrapper](phase3-cloud-consent-blocked.json) refuses
+Five catalog follow-up cases reproduce a rich response beyond the old 256 KiB
+budget, accept a 2 MiB catalog only within the new cap, retain the smaller limit
+for every auth endpoint, distinguish header/body refusal without remote text,
+cover timeout/cancelled bodies and retain failure diagnostics through sign-out.
+Saved-registration reauthorization uses a new browser flow, with no refresh or
+hidden retry. No provider requests run in these fixtures.
+
+The [real Linux wrapper](phase3-cloud-consent-blocked.json) refuses
 `windows_protection_required` before credential/browser/OpenAI access. Exact
 marker and absent Learning root (0 files) are preserved. No completed Windows
 diagnostic/acceptance, performance work or GPT smoke test was repeated.
 
+## Returned Windows consent report and focused v2 retry
+
+The [raw schema-1 report](phase3-windows-consent-catalog-blocked.json) is archived
+unchanged (1,245 bytes), observed `2026-11-12T20:31:40.835Z`, Windows Node 26.13.1,
+tool 0.3.2. SHA-256:
+`b6e9551150def9d2b051ec7c629ec779ea97c25d40eaf698819cfae0822277b5`.
+It passes consent/ID-token/grant validation, protected read-back, local sign-out,
+confirmed remote revocation and cleanup. Exact marker and one Learning file were
+preserved, with no added/changed/missing files. Inference is zero; readiness is
+blocked. Overall `passed: false` is retained.
+
+`oauth_http_response_bounds` occurred at catalog access. The report cannot
+distinguish invalid/oversized Content-Length from streamed-body overflow or give
+actual response size/status. Its zero visible-model count means the catalog was
+not read; Disconnect preservation was not reached. These are not failed model
+eligibility or session-preservation assertions.
+
+The [v2 retry guide](PHASE3_WINDOWS_CONSENT_CHECK.md) reuses that machine's saved
+signed-out registration, with fresh browser consent because its tokens were
+cleared. It checks Disconnect before the catalog, uses a separate provisional
+2 MiB catalog cap (auth stays 256 KiB) and reports only fixed HTTP status/stage/
+byte counts/size-refusal enums. Unread model count is null; original and cleanup
+failures are separate. It performs no inference, forced refresh or vault writes
+and signs out afterward. **V2 is ready but unrun.** Actual catalog/Disconnect,
+renewal, multiple Windows processes, account switching and Obsidian remain open;
+this partial pass cannot clear included-only usage enforcement.
+
 Commands used the isolated npm-12 bin directory before the isolated Node-26 bin
 directory in PATH, so nested `npm run` scripts also used npm 12.2.2. A first
 contender test exposed bundled-esbuild loading, fixed by the external declaration;
-the final suite above passes. Native OAuth, renewal, remote revocation and desktop
-evidence remain unverified. See [the contract](PHASE3_OAUTH.md) for all bounds.
+the final suite above passes. Actual renewal, multiple Windows processes and
+desktop evidence remain unverified; the returned consent/sign-out report has the
+narrower scope above. See [the contract](PHASE3_OAUTH.md) for all bounds.
 
 ## Offline subscription OAuth protocol — prior milestone
 

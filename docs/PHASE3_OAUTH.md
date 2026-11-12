@@ -39,8 +39,19 @@ gated Codex adapter and v1/v2 learning records remain unchanged.
   hints from browser URLs; the browser owns its own URL/history handling.
 
 Provisional bounds: ten-minute attempts, 15-second HTTP requests, 256 KiB
-responses, 16 keys, five-minute caches, 30-second key-refresh cooldown and 256
-catalog entries. Existing [protection](PHASE3_LOCAL_PROTECTION.md) and
+authentication/discovery/JWKS responses, **2 MiB model-catalog responses**, 16 keys,
+five-minute caches, 30-second key-refresh cooldown and 256 catalog entries. The
+catalog has a separate budget because it can contain richer metadata than the
+three fields projected by Tutor. Both declared size and decoded streamed bytes
+are bounded, including when a compressed response declares a smaller wire size.
+Invalid length headers still refuse. This is an application budget, not an
+official provider limit or a measurement of the owner's response.
+
+Catalog diagnostics expose only fixed stage/refusal enums, HTTP status, byte
+limit and declared/received byte counts. They retain no response/header text,
+identity, model names or credentials. Sign-out cannot overwrite this diagnostic;
+unread bodies are cancelled even when a response is refused at its headers.
+Existing [protection](PHASE3_LOCAL_PROTECTION.md) and
 [store](PHASE3_CREDENTIAL_STORE.md) bounds also apply. JavaScript strings cannot
 be guaranteed erased from memory. Power-loss durability and protection against
 malicious processes already running as the same OS user are not claimed.
@@ -84,21 +95,37 @@ Tutor in ChatGPT Settings. No shared-client logout or unbounded retry occurs.
 
 ## Evidence and remaining gates
 
-Full Linux x64 **Node 26.13.1 / npm 12.2.2**: lint, strict typecheck, **182 tests
+Full Linux x64 **Node 26.13.1 / npm 12.2.2**: lint, strict typecheck, **187 tests
 (zero failures/skips)** and build pass. New tests use generated RSA tokens,
 fixture cryptography/HTTP, real loopback sockets and a separate synthetic contender
 process. They cover bad claims/grants/signatures, endpoint/size/deadline refusal,
 key rotation, selected identity, late cancellation, checkpoint faults, terminal/
 uncertain refresh, sign-out and helper redaction/ownership. They are not real
-Windows OAuth or DPAPI reruns.
+Windows OAuth or DPAPI reruns. Five additional cases cover the separate catalog
+budget/projection, unchanged auth limits, header/body refusal diagnostics,
+cancellation/deadlines and helper cleanup plus fresh consent with a saved client.
 
 The [real Linux wrapper](phase3-cloud-consent-blocked.json) refuses with
 `windows_protection_required` before credentials/browser/OpenAI access. Exact
 marker and zero Learning files were preserved; Learning was absent on restoration.
 The accepted Windows utility, primitive and store reports remain unchanged.
-The new [consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md) is ready but
-**unrun**. Actual eligibility, consent/renewal/revocation, multi-process Windows
-refresh and Obsidian lifecycle remain unverified.
+The [first Windows report](phase3-windows-consent-catalog-blocked.json), observed
+`2026-11-12T20:31:40.835Z` on Node 26.13.1, verifies consent/ID-token/grant validation,
+protected read-back, local sign-out, confirmed revocation and owned cleanup on one
+machine. Its one Learning file and exact marker were preserved; inference was
+zero. Catalog access failed `oauth_http_response_bounds`. The v1 report cannot
+distinguish malformed/oversized Content-Length from streamed-body overflow or
+establish actual response size/status. `visibleModelCount: 0` and
+`disconnectPreservedSession: false` were unrun checks, not negative model/session
+findings. The original 256 KiB bound was shared with authentication responses.
+
+The [focused v2 retry](PHASE3_WINDOWS_CONSENT_CHECK.md) is ready but unrun. It
+checks Disconnect before the catalog, distinguishes the size-refusal reason,
+uses null for an unread model count and preserves primary versus cleanup failures.
+Fresh browser sign-in is necessary because the first run cleared its tokens;
+reuse the saved registration. Actual catalog/disconnect evidence, renewal,
+multi-process Windows refresh, account switching and Obsidian lifecycle remain
+unverified. This partial pass does not establish full route eligibility.
 
 No reviewed official contract establishes authoritative **included-only permission
 before each turn**. Scopes, catalog access, preferences and successful inference

@@ -50,9 +50,12 @@ and multiple atomic checkpoints under one exclusive lease. The OAuth controller
 commits pending state before token exchange/rotation and checks cancellation again
 before final rename. Failed replacements invalidate that transaction; post-rename
 uncertainty never replays HTTP. A separate synthetic process was refused at the
-lease before refresh/decryption. Full Node 26.13.1/npm 12.2.2 checks pass 182 tests,
+lease before refresh/decryption. Full Node 26.13.1/npm 12.2.2 checks pass 187 tests,
 lint/typecheck/build. Real Windows OAuth rotation and power-loss behavior remain
 unverified. The earlier Windows generated-record report below is not rerun.
+The [subsequent consent report](phase3-windows-consent-catalog-blocked.json) passed
+protected read-back of a fresh real OAuth session and local token clearing on one
+machine; its catalog failure does not erase that evidence or prove renewal.
 
 ## Accepted Windows result
 

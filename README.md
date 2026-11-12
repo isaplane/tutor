@@ -22,8 +22,10 @@ an optional local provider. The Windows subscription smoke test passed; producti
 Ollama or mock success does not satisfy the primary-provider requirement.
 
 The [app-specific OAuth boundary](docs/PHASE3_OAUTH.md) is implemented behind
-live gates. The only new owner test is a [zero-inference Windows consent/catalog check](docs/PHASE3_WINDOWS_CONSENT_CHECK.md),
-ready but unrun. Included-only usage enforcement remains unresolved.
+live gates. Windows consent, protected read-back and sign-out/revocation passed;
+catalog access hit a response-bounds guard. A [focused zero-inference retry](docs/PHASE3_WINDOWS_CONSENT_CHECK.md)
+with safe size diagnostics is ready but unrun. Included-only usage enforcement
+remains unresolved.
 
 ## Picking up development
 

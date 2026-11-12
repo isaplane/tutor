@@ -42,9 +42,14 @@ registrations. Pending checkpoints precede exchange/refresh under the same lease
 uncertain operations require explicit recovery rather than automatic token reuse.
 Disconnect preserves records; sign-out clears selected tokens and distinguishes
 confirmed from unconfirmed revocation. These are implementation choices within
-ADR-015, not new scope. The zero-inference Windows consent check is ready but
-unrun. Actual renewal/lifecycle and authoritative included-only usage remain
-unverified; no plugin factory or inference gate is enabled.
+ADR-015, not new scope. The first Windows consent check passed validation,
+protected read-back and sign-out/revocation, with zero inference. Catalog access
+failed a response-bounds guard whose exact cause was not recorded. A separate
+provisional 2 MiB catalog budget preserves 256 KiB auth/discovery/JWKS limits;
+v2 diagnostics expose only fixed stages/status/counts/refusal reasons. The focused
+retry reuses the saved registration with fresh consent. Actual renewal/lifecycle
+and authoritative included-only usage remain unverified; no plugin factory or
+inference gate is enabled.
 
 ## Phase 1 implementation choices
 

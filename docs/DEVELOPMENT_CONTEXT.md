@@ -97,9 +97,12 @@ The current [copyable continuation prompt](PHASE3_NEXT_CHAT_PROMPT.md) focuses o
 finishing the approved app-specific OAuth authentication boundary. The Windows
 utility, DPAPI primitive and generated-record store checks passed and must not
 be repeated. The authentication boundary is now implemented and fixture-tested;
-the only new owner action is the [Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md),
-ready but unrun. It makes no inference requests. Actual OAuth/renewal/desktop and
-included-only usage gates remain unresolved.
+the first Windows consent check passed validation, protected read-back and
+sign-out/revocation while catalog access failed a response-bounds guard. The only
+new owner action is the [focused v2 retry](PHASE3_WINDOWS_CONSENT_CHECK.md), ready
+but unrun, with a separate catalog limit and safe HTTP stage/size diagnostics.
+It reuses the saved registration with fresh sign-in and sends zero inference.
+Actual catalog/Disconnect, renewal/desktop and included-only gates remain open.
 
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
 owner explicitly authorized bounded Phase 3; prior planning-only status is

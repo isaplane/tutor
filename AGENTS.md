@@ -31,21 +31,27 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   Codex records/adapter and never automatically move an uncertain attempt.
   The [Windows DPAPI primitive report](docs/phase3-windows-protection-passed.json)
   passed roundtrip, tamper/entropy refusal, cleanup and one-file preservation.
-  Do not repeat it; actual token renewal and OAuth remain unverified.
+  Do not repeat it; actual token renewal remains unverified.
   Only generated data was used and no real credentials were accessed.
   The [generated-record Windows store report](docs/phase3-windows-store-passed.json)
   passed all 15 checks on Node 26.13.1, including permissions/replacement/cleanup
-  and 1 unchanged Learning file. Do not repeat it; actual multi-process refresh,
-  OAuth and desktop lifecycle remain unverified. OAuth/live factories stay disabled.
+  and 1 unchanged Learning file. Do not repeat it; actual multi-process refresh
+  and desktop lifecycle remain unverified. OAuth/live factories stay disabled.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 182 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
-  The [new Windows consent/catalog check](docs/PHASE3_WINDOWS_CONSENT_CHECK.md) is
-  ready but unrun: zero inference, one machine, automatic local sign-out and
-  accurate revocation status. This is the only new owner test requested. Actual
-  OAuth/refresh/desktop evidence and included-only enforcement remain unverified;
-  plugin factories stay disabled. Never replay an uncertain exchange/refresh.
+  Current checks: 187 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  The [first Windows consent report](docs/phase3-windows-consent-catalog-blocked.json)
+  passed consent/ID-token/grant validation, protected read-back, local sign-out,
+  confirmed revocation and cleanup, with 1 unchanged Learning file and zero
+  inference. Catalog access failed a response-bounds guard; its size/status/reason
+  were not recorded and Disconnect preservation was not reached. Preserve this
+  partial evidence. The [focused v2 retry](docs/PHASE3_WINDOWS_CONSENT_CHECK.md)
+  is ready but unrun: separate bounded catalog budget, safe HTTP size/stage
+  diagnostics, same saved registration with fresh browser sign-in. This is the
+  only owner test requested. Refresh/desktop evidence and included-only enforcement
+  remain unverified; plugin factories stay disabled. Never replay an uncertain
+  exchange/refresh.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

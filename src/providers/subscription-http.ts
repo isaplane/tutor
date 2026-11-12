@@ -11,7 +11,7 @@ export const SUBSCRIPTION_ENDPOINTS = Object.freeze({
   revoke: 'https://auth.openai.com/api/accounts/oauth/revoke',
   models: 'https://api.openai.com/v1/models',
 });
-export const AUTH_HTTP_LIMITS = Object.freeze({ timeoutMs: 15_000, bytes: 256 * 1024,
+export const AUTH_HTTP_LIMITS = Object.freeze({ timeoutMs: 15_000, bytes: 256 * 1024, catalogBytes: 2 * 1024 * 1024,
   cacheMs: 5 * 60_000, keyCooldownMs: 30_000, keys: 16, models: 256 });
 export function authFailure(code: string): never { throw new SubscriptionAuthFailure(code); }
 export function assertAuthActive(signal: AbortSignal): void { if (signal.aborted) authFailure('oauth_cancelled'); }
@@ -65,6 +65,15 @@ export interface TokenExpectation {
   clientId: string; nonce: string; identity?: SubscriptionIdentity; refresh?: boolean; previous?: SubscriptionTokens;
 }
 export interface SubscriptionModel { slug: string; displayName: string }
+/** Fixed metadata only: never response/header text, model names or credentials. */
+export interface SubscriptionCatalogHttp {
+  stage: 'request' | 'headers' | 'body' | 'json' | 'complete';
+  status: number | null;
+  byteLimit: number;
+  declaredBytes: number | null;
+  receivedBytes: number;
+  sizeRefusal: 'invalid_length' | 'declared_length' | 'streamed_body' | null;
+}
 
 /** Only the five pinned metadata/auth endpoints exist here. No inference method,
  * custom origins, cookie jar, redirects, remote JWT URLs or automatic retry. */
@@ -75,13 +84,20 @@ export class SubscriptionHttpClient {
   #discoveryAt: number | undefined;
   #keys: { resolver: KeyResolver; kids: Set<string>; at: number } | undefined;
   #lastKeyFetch: number | undefined;
+  #catalogHttp: SubscriptionCatalogHttp | undefined;
   constructor(fetcher: typeof fetch = fetch, clock: () => number = Date.now, timeoutMs: number = AUTH_HTTP_LIMITS.timeoutMs) {
     if (process.env.NODE_TLS_REJECT_UNAUTHORIZED === '0') authFailure('oauth_tls_required');
     if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > AUTH_HTTP_LIMITS.timeoutMs) authFailure('oauth_http_options_refused');
     this.#fetch = fetcher; this.#clock = clock; this.#timeout = timeoutMs;
   }
+  get lastCatalogHttp(): SubscriptionCatalogHttp | undefined { return this.#catalogHttp && { ...this.#catalogHttp }; }
   private async request(route: keyof typeof SUBSCRIPTION_ENDPOINTS, signal: AbortSignal,
     form?: URLSearchParams, accessToken?: string): Promise<unknown> {
+    const byteLimit = route === 'models' ? AUTH_HTTP_LIMITS.catalogBytes : AUTH_HTTP_LIMITS.bytes;
+    const diagnostic: SubscriptionCatalogHttp | undefined = route === 'models' ? {
+      stage: 'request', status: null, byteLimit, declaredBytes: null, receivedBytes: 0, sizeRefusal: null,
+    } : undefined;
+    if (diagnostic) this.#catalogHttp = diagnostic;
     assertAuthActive(signal);
     if ((route === 'token' || route === 'revoke') !== !!form || (route === 'models') !== !!accessToken) authFailure('oauth_http_route_refused');
     if (accessToken && !secret.safeParse(accessToken).success) authFailure('oauth_http_token_refused');
@@ -89,6 +105,7 @@ export class SubscriptionHttpClient {
     if (body && Buffer.byteLength(body) > 128 * 1024) authFailure('oauth_http_request_bounds');
     const controller = new AbortController();
     let expired = false, reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+    let responseBody: ReadableStream<Uint8Array> | null | undefined;
     const abort = () => controller.abort();
     signal.addEventListener('abort', abort, { once: true });
     const timer = setTimeout(() => { expired = true; controller.abort(); }, this.#timeout);
@@ -107,23 +124,43 @@ export class SubscriptionHttpClient {
         if (controller.signal.aborted) void response.body?.cancel().catch(() => {});
         return response;
       }), stopped]);
+      responseBody = response.body;
+      if (diagnostic) { diagnostic.stage = 'headers'; diagnostic.status = response.status; }
       assertAuthActive(controller.signal);
       if (response.redirected || (response.url && response.url !== SUBSCRIPTION_ENDPOINTS[route])) authFailure('oauth_http_redirect_refused');
       const length = response.headers.get('content-length');
-      if (length !== null && (!/^\d+$/.test(length) || Number(length) > AUTH_HTTP_LIMITS.bytes)) authFailure('oauth_http_response_bounds');
+      if (length !== null) {
+        const declared = Number(length);
+        if (!/^\d+$/.test(length) || !Number.isSafeInteger(declared)) {
+          if (diagnostic) diagnostic.sizeRefusal = 'invalid_length';
+          authFailure('oauth_http_response_bounds');
+        }
+        if (diagnostic) diagnostic.declaredBytes = declared;
+        if (declared > byteLimit) {
+          if (diagnostic) diagnostic.sizeRefusal = 'declared_length';
+          authFailure('oauth_http_response_bounds');
+        }
+      }
       let size = 0;
       reader = response.body?.getReader();
+      if (diagnostic) diagnostic.stage = 'body';
       if (reader) while (true) {
         const part = await Promise.race([reader.read(), stopped]);
         assertAuthActive(controller.signal);
         if (part.done) break;
         size += part.value.byteLength;
-        if (size > AUTH_HTTP_LIMITS.bytes) authFailure('oauth_http_response_bounds');
+        if (diagnostic) diagnostic.receivedBytes = size;
+        if (size > byteLimit) {
+          part.value.fill(0);
+          if (diagnostic) diagnostic.sizeRefusal = 'streamed_body';
+          authFailure('oauth_http_response_bounds');
+        }
         chunks.push(part.value);
       }
       assertAuthActive(controller.signal);
       const bytes = Buffer.concat(chunks);
       try {
+        if (diagnostic) diagnostic.stage = 'json';
         if (route === 'revoke' && response.status === 200 && !bytes.length) return undefined;
         if (!/^application\/(?:json|jwk-set\+json)(?:\s*;|$)/i.test(response.headers.get('content-type') ?? '')) authFailure('oauth_http_content_refused');
         let data: unknown;
@@ -135,6 +172,7 @@ export class SubscriptionHttpClient {
           authFailure(response.status === 429 ? 'oauth_http_rate_limited' : 'oauth_http_rejected');
         }
         if (route === 'revoke') authFailure('oauth_revocation_unconfirmed');
+        if (diagnostic) diagnostic.stage = 'complete';
         return data;
       } finally { bytes.fill(0); }
     } catch (error) {
@@ -144,7 +182,8 @@ export class SubscriptionHttpClient {
       authFailure('oauth_http_failed');
     } finally {
       clearTimeout(timer); signal.removeEventListener('abort', abort); controller.abort();
-      void reader?.cancel().catch(() => {});
+      if (reader) void reader.cancel().catch(() => {});
+      else void responseBody?.cancel().catch(() => {});
       for (const chunk of chunks) chunk.fill(0);
     }
   }

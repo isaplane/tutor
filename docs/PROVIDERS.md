@@ -57,9 +57,12 @@ passed all 15 generated-record checks on Node 26.13.1. Actual multi-process OAut
 renewal and desktop authentication remain unverified; no rerun is requested.
 The [OAuth boundary](PHASE3_OAUTH.md) now implements bounded official HTTP/JWKS,
 maintained ID-token verification, owned loopback and protected checkpointed session/
-refresh/sign-out lifecycle. The standalone [Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md)
-is ready but unrun, with zero inference. Plugin controls remain gated; authenticated
-metadata cannot grant included-only permission. Full checks pass 182 tests.
+refresh/sign-out lifecycle. The first Windows consent check passed validation,
+protected read-back and sign-out/revocation with zero inference; catalog access
+hit a response-bounds guard. The [focused retry](PHASE3_WINDOWS_CONSENT_CHECK.md)
+adds a separate bounded catalog budget and safe stage/size diagnostics. Plugin
+controls remain gated; authenticated metadata cannot grant included-only
+permission. Full checks pass 187 tests.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 

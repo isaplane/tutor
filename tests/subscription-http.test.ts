@@ -136,3 +136,73 @@ test('model metadata sends only the selected bearer to the official catalog; rev
   await assert.rejects(duplicates.client.models('generated', signal()), /models_refused/);
   assert.equal(SUBSCRIPTION_ENDPOINTS.models, 'https://api.openai.com/v1/models');
 });
+
+test('catalog has a separate bounded budget and projects only visible model names, never rich remote content', async () => {
+  const raw = JSON.stringify({ models: [{ slug: 'visible', display_name: 'Visible', visibility: 'list',
+    instructions: 'PRIVATE-REMOTE-CONTENT'.repeat(20_000) }] });
+  assert.ok(Buffer.byteLength(raw) > AUTH_HTTP_LIMITS.bytes);
+  const body = raw.padEnd(AUTH_HTTP_LIMITS.catalogBytes, ' ');
+  const { client, calls } = testAuthHttp(async route => route === 'models' ? new Response(body,
+    { headers: { 'content-type': 'application/json', 'content-length': String(Buffer.byteLength(body)) } }) : undefined);
+  assert.deepEqual(await client.models('generated-access', signal()), [{ slug: 'visible', displayName: 'Visible' }]);
+  assert.deepEqual(client.lastCatalogHttp, { stage: 'complete', status: 200, byteLimit: AUTH_HTTP_LIMITS.catalogBytes,
+    declaredBytes: AUTH_HTTP_LIMITS.catalogBytes, receivedBytes: AUTH_HTTP_LIMITS.catalogBytes, sizeRefusal: null });
+  const snapshot = client.lastCatalogHttp!; snapshot.status = 999;
+  assert.equal(client.lastCatalogHttp!.status, 200);
+  assert.ok(!JSON.stringify(client.lastCatalogHttp).includes('PRIVATE'));
+  assert.deepEqual(calls, [{ route: 'models', method: 'GET' }]);
+  const oversized = testAuthHttp(async route => route === 'models' ? jsonResponse({ models:
+    Array.from({ length: AUTH_HTTP_LIMITS.models + 1 }, (_, i) => ({ slug: `model-${i}`, display_name: 'Fixture', visibility: 'list' })) }) : undefined);
+  await assert.rejects(oversized.client.models('generated', signal()), /models_refused/);
+});
+
+test('authentication and discovery responses retain the smaller limit independently of the catalog', async () => {
+  for (const endpoint of ['discovery', 'jwks', 'token', 'revoke']) {
+    const { client, calls } = testAuthHttp(async route => route === endpoint ? jsonResponse({ private: 'x'.repeat(AUTH_HTTP_LIMITS.bytes) }) : undefined);
+    const action = endpoint === 'discovery' ? client.discover(signal())
+      : endpoint === 'jwks' ? client.validateTokens(await testTokens(), expectation, signal())
+      : endpoint === 'token' ? client.exchange(new URLSearchParams({ code: 'generated' }), expectation, signal())
+      : client.revoke(new URLSearchParams({ token: 'generated' }), signal());
+    await assert.rejects(action, /oauth_http_response_bounds/);
+    assert.equal(calls.filter(call => call.route === endpoint).length, 1);
+    assert.equal(client.lastCatalogHttp, undefined);
+  }
+});
+
+test('catalog diagnostics distinguish invalid headers, declared overflow and streamed overflow without remote text or retries', async () => {
+  const limit = AUTH_HTTP_LIMITS.catalogBytes;
+  for (const item of [
+    { length: 'PRIVATE-INVALID-LENGTH', bodyBytes: 0, declaredBytes: null, reason: 'invalid_length' },
+    { length: '99999999999999999999', bodyBytes: 0, declaredBytes: null, reason: 'invalid_length' },
+    { length: String(limit + 1), bodyBytes: 0, declaredBytes: limit + 1, reason: 'declared_length' },
+    { length: undefined, bodyBytes: limit + 1, declaredBytes: null, reason: 'streamed_body' },
+    // A compressed/incorrectly small wire length must not bypass the decoded-body cap.
+    { length: '100', bodyBytes: limit + 1, declaredBytes: 100, reason: 'streamed_body' },
+  ]) {
+    let cancelled = false;
+    const { client, calls } = testAuthHttp(async () => new Response(new ReadableStream<Uint8Array>({
+      start(controller) { if (item.bodyBytes) controller.enqueue(new Uint8Array(item.bodyBytes).fill(120)); },
+      cancel() { cancelled = true; },
+    }), { headers: { 'content-type': 'application/json', ...(item.length ? { 'content-length': item.length } : {}) } }));
+    await assert.rejects(client.models('generated-access', signal()), /^Error: oauth_http_response_bounds$/);
+    assert.deepEqual(client.lastCatalogHttp, { stage: item.bodyBytes ? 'body' : 'headers', status: 200, byteLimit: limit,
+      declaredBytes: item.declaredBytes, receivedBytes: item.bodyBytes, sizeRefusal: item.reason });
+    assert.equal(cancelled, true); assert.equal(calls.length, 1);
+    assert.ok(!JSON.stringify(client.lastCatalogHttp).includes('PRIVATE'));
+  }
+});
+
+test('catalog deadlines and cancellation retain safe progress and close the owned body', async () => {
+  let cancelled = false;
+  const client = new SubscriptionHttpClient(async () => new Response(new ReadableStream({
+    start(controller) { controller.enqueue(new TextEncoder().encode('{')); }, cancel() { cancelled = true; },
+  }), { headers: { 'content-type': 'application/json' } }), Date.now, 15);
+  await assert.rejects(client.models('generated', signal()), /oauth_http_timeout/);
+  assert.equal(cancelled, true);
+  assert.deepEqual(client.lastCatalogHttp, { stage: 'body', status: 200, byteLimit: AUTH_HTTP_LIMITS.catalogBytes,
+    declaredBytes: null, receivedBytes: 1, sizeRefusal: null });
+  const stopped = new AbortController(); stopped.abort();
+  await assert.rejects(client.models('generated', stopped.signal), /oauth_cancelled/);
+  assert.deepEqual(client.lastCatalogHttp, { stage: 'request', status: null, byteLimit: AUTH_HTTP_LIMITS.catalogBytes,
+    declaredBytes: null, receivedBytes: 0, sizeRefusal: null });
+});

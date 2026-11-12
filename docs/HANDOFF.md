@@ -1,4 +1,4 @@
-# Phase 3 authentication boundary implemented; Windows consent check ready
+# Phase 3 Windows consent passed; catalog boundary retry ready
 
 Updated November 12, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 [the authorized plan](PHASE3_PLAN.md), [OAuth contract](PHASE3_OAUTH.md),
@@ -13,11 +13,11 @@ No merges, resets, force pushes, new worktrees, optional providers or later phas
 Phase 1/2 are complete with documented deferrals. Do not repeat their acceptance,
 waived performance work or the passed nine-check GPT smoke test.
 
-This executor restored clean `/workspace/tutor` on old `work` at `bee802c`.
-Fetched the exact Phase 3 branch and switched in place to its actual tip
-`09a3139` (implementation baseline `d8354d5`), adding the narrow tracking mapping.
-Old branches/history were preserved. Inspect HEAD/upstream for this milestone;
-no reset, stash, alternate checkout or main/review merge was used.
+The authentication milestone was committed/pushed as `c2883f2`; this continuation
+started from that clean tracked tip in `/workspace/tutor`. Earlier restoration
+switched the existing checkout from `work` to the fetched Phase 3 branch without
+rewriting history. Inspect HEAD/upstream for the current milestone; no reset,
+stash, alternate checkout or main/review merge was used.
 
 The approved new primary route is official app-specific ChatGPT subscription
 OAuth/direct Responses with fresh protected per-machine credentials. It supersedes
@@ -44,24 +44,42 @@ The [authentication boundary](PHASE3_OAUTH.md) now implements:
 - Distinct Disconnect versus explicit sign-out; local token clearing with retained
   mapping/host, confirmed versus unconfirmed revocation, no shared-client logout.
 
-The [short Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md) is now
-**ready but unrun**. This is the only new owner action. It uses the existing local
-marked vault, sends zero inference requests, compares Learning bytes and signs out
-its selected registration afterward. Keep native plugin OAuth controls/live
-factories disabled. Direct request serialization/streaming and v3 lesson/v2
-manifest compatibility are still unfinished.
+The owner returned the [first Windows consent report](phase3-windows-consent-catalog-blocked.json).
+It passed consent/ID-token/grant validation, protected read-back, local sign-out,
+confirmed revocation and owned cleanup. Catalog access failed the shared 256 KiB
+HTTP guard. The report lacks the response size/status and specific guard reason;
+malformed/oversized Content-Length and streamed-body overflow remain distinct
+possibilities. The zero model count and false Disconnect-preservation field were
+unrun checks, not evidence of no available models or lost sessions.
+
+The catalog now has a separate **provisional 2 MiB** budget. Auth/discovery/JWKS
+retain 256 KiB; deadlines, model-count bounds, endpoint pinning and no retries
+remain. Fixed stage/status/byte-count/refusal diagnostics exclude private text;
+unread response bodies are cancelled. V2 checks Disconnect before catalog access,
+uses null for an unread model count and retains primary versus cleanup failures.
+A synthetic rich catalog reproduces the old bound and passes the new bounded
+projection; this does not establish the cause or size of the owner's response.
+
+The [focused v2 Windows retry](PHASE3_WINDOWS_CONSENT_CHECK.md) is **ready but
+unrun**, the only next owner action. Reuse the prior signed-out registration on
+the same machine. Browser reauthorization is needed because the first run cleared
+its tokens. It sends zero inference, compares Learning bytes and signs out again.
+Keep native plugin OAuth controls/live factories disabled. Direct serialization/
+streaming and v3 lesson/v2 manifest compatibility remain unfinished.
 
 ## Actual validation
 
 **Linux x64, exact Node 26.13.1 / npm 12.2.2: `npm run check` passed lint, strict
-typecheck, 182 tests, zero failures/skips, and build.** Twenty-three added cases
+typecheck, 187 tests, zero failures/skips, and build.** The authentication cases
 use generated RSA tokens, fixture HTTP/crypto, real loopback sockets and a separate
 synthetic process contending for the refresh lease. They cover wrong identities/
 claims/grants, bounded HTTP/key handling, checkpoint faults, cancellation, token
-rotation and sign-out/helper ownership. Synthetic evidence does not establish
-real Windows OAuth, DPAPI refresh races, remote revocation or Obsidian lifecycle.
-Documentation validation checked 308 relative Markdown targets, parsed saved JSON,
-matched package/lock/manifest metadata and verified accepted reports byte-for-byte.
+rotation and sign-out/helper ownership. Five new cases cover the separate catalog
+budget/projection, unchanged auth limits, refusal diagnostics, timeout/cancellation
+and helper cleanup plus saved-registration reauthorization. Synthetic evidence
+does not establish DPAPI refresh races or Obsidian lifecycle. The returned report
+supplies the narrower real Windows evidence below. Documentation links, report
+JSON, package metadata and archived report bytes were checked separately.
 
 The first full contender test found that esbuild cannot itself be bundled; test
 builds now mark it external. The final check passed. The Node-26 archive was
@@ -78,6 +96,12 @@ OAuth registration/exchange/refresh/revocation or model requests ran here.
 
 ## Accepted Windows evidence — do not repeat
 
+- [Consent report](phase3-windows-consent-catalog-blocked.json), observed
+  `2026-11-12T20:31:40.835Z`, Node 26.13.1/tool 0.3.2/schema 1: accepted **partial**
+  pass for consent/ID token/grant, protected read-back, local sign-out, confirmed
+  revocation and cleanup. One Learning file unchanged; exact marker passed;
+  zero inference and blocked readiness. Overall `passed: false` remains unchanged.
+  SHA-256 `b6e9551150def9d2b051ec7c629ec779ea97c25d40eaf698819cfae0822277b5`.
 - [Native utility](phase3-windows-installation-passed.json): version/schema/cleanup,
   one Learning file preserved; zero authentication/model requests. Tool 0.3.2,
   CLI 0.162.1, Windows Node 24.20.0.
@@ -96,17 +120,19 @@ within their documented limits. No further completed diagnostic rerun is request
 
 ## Precise blockers and next action
 
-1. Return the one new [Windows consent/catalog report](PHASE3_WINDOWS_CONSENT_CHECK.md).
-   It will establish only the checks actually reported; no forced refresh or
-   tutoring is included. Treat fixed errors as evidence before proposing another
-   run, and never request tokens/browser URLs/account screenshots.
+1. Return the [focused v2 catalog retry](PHASE3_WINDOWS_CONSENT_CHECK.md), using the
+   saved registration and fresh browser sign-in. It will establish only its actual
+   checks; no forced refresh or tutoring is included. If it fails, assess the fixed
+   stage/status/size diagnostics before another run. Never request tokens, browser
+   URLs, response bodies, credential files or account screenshots.
 2. **Included-only enforcement remains unresolved.** Current official guides,
    discovery, devkit source and plan/credit guidance do not establish an
    authoritative permission check before each direct-route turn. Scopes, model
    lists, credit preferences and successful inference cannot clear this gate.
-3. Actual selected-account eligibility/auth lifecycle, renewal/revocation,
-   Windows multi-process refresh and Obsidian controls remain unverified. Independent
-   direct request/durable variants can follow; do not enable tutoring yet.
+3. Full selected-account eligibility/auth lifecycle, catalog and Disconnect
+   preservation, renewal, account switching, Windows multi-process refresh and
+   Obsidian controls remain unverified. One-machine consent/revocation now passed.
+   Independent direct request/durable variants can follow; do not enable tutoring yet.
 4. Legacy Codex startup/turn isolation and eligibility remain blocked/unverified;
    see [readiness](PHASE3_READINESS.md) and [startup audit](PHASE3_STARTUP_AUDIT.md).
    Neither the new route nor a utility pass silently clears those gates. The old

@@ -7,6 +7,7 @@ import { SubscriptionOAuthAttempt, SubscriptionAuthFailure, OAUTH_LIMITS,
   subscriptionRefreshForm, subscriptionRevocationForm } from './subscription-oauth';
 import { assertAuthActive, authFailure, authTime, sameSubscriptionIdentity, subscriptionIdentitySchema,
   subscriptionTokensSchema, SubscriptionHttpClient, TERMINAL_REFRESH_CODES } from './subscription-http';
+import type { SubscriptionCatalogHttp } from './subscription-http';
 import { bindSubscriptionLoopback } from './subscription-loopback';
 import type { OAuthLoopback } from './subscription-loopback';
 
@@ -54,6 +55,7 @@ export class SubscriptionSessions {
   #running: { controller: AbortController; promise: Promise<unknown> } | undefined;
   #active: string | undefined;
   #lastSignInRegistration: string | undefined;
+  #catalogHttp: SubscriptionCatalogHttp | undefined;
   #cleanupFailed = false;
   constructor(store: LocalCredentialStore, http = new SubscriptionHttpClient(), clock: () => number = Date.now,
     bind: BindSubscriptionLoopback = bindSubscriptionLoopback) {
@@ -63,6 +65,7 @@ export class SubscriptionSessions {
   // Only set after this attempt successfully writes its owned checkpoint. Never
   // infer ownership from a directory diff or a colliding client ID.
   get lastSignInRegistration(): string | undefined { return this.#lastSignInRegistration; }
+  get lastCatalogHttp(): SubscriptionCatalogHttp | undefined { return this.#catalogHttp && { ...this.#catalogHttp }; }
   private decode(value: Buffer | null, id: string): SessionRecord {
     try {
       if (!value) authFailure('oauth_session_missing');
@@ -204,12 +207,15 @@ export class SubscriptionSessions {
   }
   async models(id: string) {
     return this.run(async signal => {
+      this.#catalogHttp = undefined;
       const saved = await this.read(id);
       const result = await this.transaction(id, saved.revision, async tx => {
         assertAuthActive(signal); const record = this.decode(tx.value, id), tokens = record.tokens, now = authTime(this.#clock);
         if (record.status !== 'ready' || !tokens) authFailure('oauth_reauthorization_required');
         if (now < tokens.receivedAt || now >= tokens.expiresAt - 5000) authFailure('oauth_access_expired');
-        const models = await this.#http.models(tokens.accessToken, signal); assertAuthActive(signal); return models;
+        try {
+          const models = await this.#http.models(tokens.accessToken, signal); assertAuthActive(signal); return models;
+        } finally { this.#catalogHttp = this.#http.lastCatalogHttp; }
       });
       assertAuthActive(signal); this.#active = id; return result;
     });

@@ -10,6 +10,7 @@ import type { CredentialStoreFault } from '../src/providers/credential-store';
 import { SubscriptionSessions } from '../src/providers/subscription-session';
 import { bindSubscriptionLoopback } from '../src/providers/subscription-loopback';
 import { SUBSCRIPTION_OAUTH } from '../src/providers/subscription-oauth';
+import { AUTH_HTTP_LIMITS } from '../src/providers/subscription-http';
 import { exerciseSubscriptionConsent } from '../tools/phase3/oauth-check';
 import { fixtureProtector, FIXTURE_FILE_ACCESS } from './support/local-protection';
 import { jsonResponse, testAuthHttp, testTokens, TEST_AUTH_NOW } from './support/subscription-auth';
@@ -21,6 +22,7 @@ async function fixture(options: { fault?: CredentialStoreFault; realListener?: b
   const store = await LocalCredentialStore.open(context, protector, FIXTURE_FILE_ACCESS, true, options.fault);
   let now = TEST_AUTH_NOW, nonce = '', clientId = 'oaiapp_test', subject = 'subject-A', tokenCalls = 0, refreshCalls = 0;
   let onToken: (() => Promise<Response | undefined>) | undefined, onRevoke: (() => Promise<Response | undefined>) | undefined;
+  let onModels: (() => Promise<Response | undefined>) | undefined;
   let callback!: (value: string) => void, closed = 0, browserCalls = 0;
   const http = testAuthHttp(async (route, init) => {
     if (route === 'token') {
@@ -30,6 +32,7 @@ async function fixture(options: { fault?: CredentialStoreFault; realListener?: b
         refresh_token: `generated-rotation-${tokenCalls}` });
     }
     if (route === 'revoke') return onRevoke?.();
+    if (route === 'models') return onModels?.();
     return undefined;
   }, () => now);
   const bind = options.realListener ? bindSubscriptionLoopback : async () => ({ redirectUri: 'http://127.0.0.1:54321/auth/callback',
@@ -48,6 +51,7 @@ async function fixture(options: { fault?: CredentialStoreFault; realListener?: b
   return { local, root, store, context, protector, sessions, browser, http, reopen,
     setNow: (value: number) => { now = value; }, changeAccount: (client: string, sub: string) => { clientId = client; subject = sub; },
     onToken: (handler: typeof onToken) => { onToken = handler; }, onRevoke: (handler: typeof onRevoke) => { onRevoke = handler; },
+    onModels: (handler: typeof onModels) => { onModels = handler; },
     counts: () => ({ tokenCalls, refreshCalls, browserCalls, closed }), remove: () => rm(local, { recursive: true, force: true }) };
 }
 
@@ -260,6 +264,7 @@ test('consent helper confines requests to metadata/auth, signs out, and reports 
       async choose(rows) { assert.equal(rows.length, 0); return undefined; }, status() {} });
     assert.equal(report.passed, true); assert.equal(report.modelRequests, 0); assert.equal(report.remoteRevocation, 'confirmed');
     assert.equal(report.visibleModelCount, 1); assert.equal(report.liveReadiness, 'blocked');
+    assert.equal(report.catalogHttp?.stage, 'complete'); assert.equal(report.failureStage, null); assert.equal(report.cleanupFailure, null);
     assert.ok(f.http.calls.every(call => ['discovery', 'jwks', 'token', 'models', 'revoke'].includes(call.route)));
     const printed = JSON.stringify(report);
     for (const secret of ['generated-', 'subject-A', 'oaiapp_', 'nonce', f.store.hostIdentifier]) assert.ok(!printed.includes(secret));
@@ -287,5 +292,33 @@ test('consent helper cleans its owned interrupted registration without claiming 
     assert.equal(report.passed, false); assert.equal(report.failure, 'oauth_http_failed');
     assert.equal(report.localSignOut, true); assert.equal(report.remoteRevocation, 'unconfirmed');
     assert.equal((await f.sessions.registrations())[0]!.status, 'signed_out');
+  } finally { await f.remove(); }
+});
+
+test('consent helper retains catalog failure diagnostics across sign-out and can retry the saved registration with fresh consent', async () => {
+  const f = await fixture();
+  try {
+    f.onModels(async () => new Response(null, { headers: { 'content-length': String(AUTH_HTTP_LIMITS.catalogBytes + 1) } }));
+    const report = await exerciseSubscriptionConsent(f.sessions, f.browser, { signal: new AbortController().signal,
+      async choose() { return undefined; }, status() {} });
+    assert.equal(report.passed, false); assert.equal(report.failure, 'oauth_http_response_bounds');
+    assert.equal(report.failureStage, 'catalog'); assert.equal(report.cleanupFailure, null);
+    assert.equal(report.consentValidated, true); assert.equal(report.protectedReadBack, true);
+    assert.equal(report.disconnectPreservedSession, true); assert.equal(report.modelCatalogRead, false); assert.equal(report.visibleModelCount, null);
+    assert.deepEqual(report.catalogHttp, { stage: 'headers', status: 200, byteLimit: AUTH_HTTP_LIMITS.catalogBytes,
+      declaredBytes: AUTH_HTTP_LIMITS.catalogBytes + 1, receivedBytes: 0, sizeRefusal: 'declared_length' });
+    assert.equal(report.localSignOut, true); assert.equal(report.remoteRevocation, 'confirmed'); assert.equal(report.ownedCleanup, true);
+    assert.equal(report.modelRequests, 0); assert.equal(report.liveReadiness, 'blocked');
+    assert.deepEqual(f.http.calls.map(call => call.route), ['discovery', 'token', 'jwks', 'models', 'revoke']);
+    const [saved] = await f.sessions.registrations(); assert.equal(saved!.status, 'signed_out');
+    await assert.rejects(f.sessions.models(saved!.id), /reauthorization_required/);
+    assert.equal(f.sessions.lastCatalogHttp, undefined); // No stale request diagnostics for a refused operation.
+    f.onModels(undefined);
+    const retry = await exerciseSubscriptionConsent(f.sessions, f.browser, { signal: new AbortController().signal,
+      async choose(rows) { assert.equal(rows.length, 1); return saved!.id; }, status() {} });
+    assert.equal(retry.passed, true); assert.equal(retry.catalogHttp?.stage, 'complete');
+    assert.equal((await f.sessions.registrations())[0]!.id, saved!.id);
+    assert.equal(f.counts().refreshCalls, 0); assert.equal(f.counts().browserCalls, 2);
+    for (const secret of ['generated-', 'subject-A', 'oaiapp_', 'nonce', f.store.hostIdentifier]) assert.ok(!JSON.stringify(report).includes(secret));
   } finally { await f.remove(); }
 });
