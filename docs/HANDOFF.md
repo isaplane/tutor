@@ -26,6 +26,12 @@ and `cc04cd7` is 0.3.0. Inspect actual HEAD/upstream for the current milestone.
 
 ## Current milestone — plugin 0.3.2
 
+- The new [Windows launcher check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is ready for
+  one machine first. Diagnostic schema v2 checks the exact marker and selected
+  learning folder before/after version/schema utilities. Added/changed/missing
+  files fail; reports contain counts, not filenames/bytes. Output stays outside
+  the vault; no app-server/auth/refresh/model request or deployment is needed.
+  This is tooling only: plugin version/bundle remain 0.3.2 and byte-identical.
 - Native installation Check and pending connections have owned cancellation.
   Disconnect and provider/path changes stop pending version/schema utilities,
   wait for process exit and then remove owned scratch. Unload initiates abort and
@@ -51,15 +57,23 @@ nested threading, grading/mastery or later phase was added.
 
 ## Actual validation and separate disposable vault
 
-Linux Node v24.19.0: **`npm run check` passed lint, strict typecheck, 133 tests,
+Linux Node v24.19.0: **`npm run check` passed lint, strict typecheck, 137 tests,
 zero failures/skips, and build.** New coverage includes cancellation before work,
 during version/schema utilities and pending native connection; plugin Disconnect/
 unload/path changes, duplicate refusal, late initialization/account responses,
 confirmed PID exit/scratch removal and refusal after unconfirmed cleanup.
 POSIX synthetic-executable/symlink cases are explicitly skipped on Windows;
 Windows package resolution fixtures do not execute the official Windows client.
-Document validation passed 201 repository-relative Markdown links, report JSON,
-package/manifest version agreement and whitespace checks.
+Repository-relative Markdown links, report JSON, package/manifest version
+agreement and whitespace checks passed.
+
+Four new tests cover byte-preserving diagnostic reports, added/changed/missing
+file refusal, invalid marker/unsafe-root refusal before utilities, and combined
+native utility/preservation results, including independent utility failure.
+The [real v2 utility/preservation report](phase3-cloud-installation-preservation.json)
+passed pinned 0.162.1 and the same experimental schema, confirmed cleanup and
+preserved all 65 files in the **fresh restored-runtime** fixture root named below.
+This is not a claim that the older October fixture files survived restoration.
 
 [The real installed CLI utility diagnostic](phase3-cloud-preflight-0.3.2.json)
 passed 0.162.1/generated experimental schemas and cleanup, with zero authentication,
@@ -100,6 +114,10 @@ teaching quality. See [testing guidance](TESTING.md) for checks and limits.
    plugin warmups do have a Plugins feature guard; a constructed watcher is not
    itself evidence of a recursive scan. Do not use debug hooks, later config
    echoes, empty placeholder files/maps or profiles as an isolation workaround.
+   Source review of official release 0.167.2 / `ce21072` finds the same pre-start
+   role/instruction reads; its new `--print-startup-config` loads managed config
+   before printing. It is not a replacement for the zero-auth schema utility.
+   No upgrade or execution of that release ran; the installed pin stays 0.162.1.
 2. **Turn isolation: unverified.** Empty environments and disabled candidate
    features do not prove a completely tool-free runtime. Read-only sandboxing
    permits reads; rejecting an observed tool can happen after execution begins.
@@ -118,13 +136,18 @@ cannot grant permission. Real subscription failures remain unverified and are no
 an exhaustion prerequisite; never deliberately exhaust, purchase/reset, opt into
 reserve credits or use paid API/provider fallback.
 
-Next identify a supported pre-start boundary for the pinned per-layer discovery,
-or explicitly document a supported primary integration design revision if the
-pin cannot provide it. Continue safe independent work; keep gates unverified.
-Only once startup is established request a short zero-inference Windows metadata
-check, then authentication lifecycle checks; only after all live gates permit it
-run the [small plugin flow](PHASE3_WINDOWS_ACCEPTANCE.md) with a pre-flow baseline.
-No local Windows test is requested now.
+Next obtain the [short installation-only Windows report](PHASE3_WINDOWS_LAUNCHER_CHECK.md)
+from one machine; close its disposable Obsidian vault for the file comparison.
+This checks native version/schema execution and successful utility cleanup, not
+startup isolation or cancellation. No Source-mode/clipboard or live action is
+needed. If source update/CLI resolution fails, stop and return that error; do not
+reinstall, force-update or alter credentials. Preserve the second machine's layout.
+
+In parallel, identify a supported pre-start boundary for per-layer discovery or
+document a deliberate primary integration design revision. The newer release
+review did not remove that blocker. Only after startup is established request
+metadata/authentication lifecycle checks; only after all live gates permit it run
+the [small plugin flow](PHASE3_WINDOWS_ACCEPTANCE.md) with a pre-flow baseline.
 
 Preserve the two Windows machines' shared OneDrive source/plugin files and separate
 local marked disposable vaults/settings/writer IDs/authentication. One reported

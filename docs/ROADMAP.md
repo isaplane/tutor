@@ -165,7 +165,11 @@ version-2 exact-submit/recovery integration. See
 Windows authentication lifecycle](PHASE3_READINESS.md) remain unverified.
 Connect/Sign in refuse before app-server startup; inference has separate gates.
 The [launcher diagnostic](PHASE3_LAUNCHER.md) can check version/schemas without
-auth/model requests. Authoritative included-use permission remains a per-turn gate.
+auth/model requests. Diagnostic v2 adds selected-root preservation; the
+[short Windows utility check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is ready for one
+machine first. It does not attest app-server isolation/authentication. Source-only
+review of current Codex 0.167.2 found the inherited role/instruction reads still
+present; the installed pin remains 0.162.1. Authoritative included-use permission remains a per-turn gate.
 Synthetic subscription failures do not close real failure evidence; deliberate
 exhaustion is not required or permitted. The short future Windows plugin check is
 prepared but unrun. No Phase 1/2 acceptance, waived performance routine, passed

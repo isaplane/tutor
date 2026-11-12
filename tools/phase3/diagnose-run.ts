@@ -4,6 +4,13 @@ import type { CodexPreflight } from '../../src/providers/codex-process';
 import { ProviderFailure } from '../../src/providers/codex-rpc';
 import { MetadataRpc } from '../../src/providers/metadata-rpc';
 import { PROVIDER_GATES, PRODUCTION_READINESS } from '../../src/providers/readiness';
+import { withDiagnosticPreservation } from './diagnostic-preservation';
+
+export async function diagnoseCodexPreservingFiles(entry: string, vault: string, root: string, connect = false) {
+  const { result, preservation } = await withDiagnosticPreservation(vault, root, () => diagnoseCodex(entry, vault, connect));
+  return { ...result, schemaVersion: 2, preservation, passed: result.passed && preservation.passed,
+    failure: preservation.passed ? result.failure : 'selected_root_changed' };
+}
 
 /** Fixed public installation utilities; optional metadata startup remains gated.
  * No browser login, account logout, thread, turn, tools or learner text. */

@@ -3,7 +3,7 @@
 ## Phase 3 independent checks — live remains gated
 
 Plugin 0.3.2, November 12, 2026 (America/New_York), Linux Node v24.19.0:
-**`npm run check` passed lint, strict typecheck, 133 tests, zero failures/skips,
+**`npm run check` passed lint, strict typecheck, 137 tests, zero failures/skips,
 and build.** The reattached executor first restored the older checkout; Phase 3
 was fetched in place without discarding work. The earlier 120-test 0.3.1 result
 and source-only review remain dated evidence, not substitutes for this run.
@@ -17,6 +17,23 @@ mutation and no late modal. No shared-client logout or credential copy is added.
 POSIX executable/symlink cases are explicitly skipped on Windows; synthetic Windows
 package resolution does not establish official Windows execution/lifecycle.
 Standalone terminal interruption remains separate from native-control coverage.
+
+Diagnostic v2 adds four tests: exact-byte preservation with counts-only reports;
+refusal of additions/changes/removals; invalid marker/hidden or escaping root
+refusal before utilities; and combined utility/preservation results, including
+independent utility failure. Its CLI accepts `--root Learning` (or this vault's
+configured visible root), refuses output inside the vault or symlinked output,
+and saves a fixed error rather than file contents if preservation cannot be
+checked. Unlike the future lesson baseline, this diagnostic permits no added
+learning files. The plugin bundle/version remain unchanged at 0.3.2.
+
+The [real v2 Linux utility report](phase3-cloud-installation-preservation.json)
+passed pinned 0.162.1, the same generated experimental schema and confirmed cleanup,
+preserving all 65 files in the fresh restored-runtime fixture root. No new fixture
+or vault writes were needed for this run. A
+[short Windows installation-only check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is now
+ready for one machine first. It cannot establish Windows cancellation, Obsidian
+controls, app-server startup/turn isolation or actual authentication lifecycle.
 
 Existing coverage remains: default gate refusal; account/model/ordinary-usage and
 candidate-config refusal; CLI/API/custom-route mismatches; bounded RPC parsing,
@@ -80,8 +97,8 @@ No completed Windows Phase 1/2 acceptance, waived performance routine, benchmark
 command or standalone GPT smoke test was rerun. Actual subscription failures remain
 unverified; never deliberately exhaust an account. The
 [short future Windows plugin check](PHASE3_WINDOWS_ACCEPTANCE.md) is prepared but
-unrun. An installation-only diagnostic is available independently; no repeated
-Windows acceptance or new live interaction is requested while startup is blocked.
+unrun. The new installation-only Windows diagnostic is requested independently;
+no repeated Windows acceptance or new live interaction is requested while startup is blocked.
 Historical checks below retain their original evidence boundaries.
 
 ## Phase 2 checks

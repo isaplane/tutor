@@ -1,7 +1,7 @@
 # Phase 3 provider readiness
 
 Reviewed November 12, 2026 (America/New_York). Execution is restored: 0.3.2 passed
-133 tests/lint/typecheck/build and a zero-auth/model utility diagnostic. The
+137 tests/lint/typecheck/build and a zero-auth/model utility diagnostic. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
 owner's explicit continuation instruction. This supersedes earlier authorization
@@ -21,6 +21,7 @@ status, not the outstanding evidence gates. **Live GPT remains blocked.**
 | Subscription failures | **Synthetic refusal verified; real failures unverified** | Preserve this distinction until an actual failure is safely observed. Never deliberately exhaust an account. Actual exhaustion is not a prerequisite to enablement |
 | Cloud runtime | Earlier managed-home write restriction **not repaired or re-probed** | No home relocation, credential copy or live cloud attempt; cloud success is not required for initial Windows acceptance |
 | Windows plugin acceptance | **Unrun** | A small new plugin interaction only after required gates permit it; no Phase 1/2 or standalone GPT reruns |
+| Windows native installation utilities | **Unrun; short local test ready** | [One-machine installation/preservation diagnostic](PHASE3_WINDOWS_LAUNCHER_CHECK.md), no app-server/auth/model request; does not clear live gates |
 
 `src/providers/readiness.ts` owns separate connection and inference policies.
 Settings cannot mark a gate verified. The production factory rejects before
@@ -118,10 +119,19 @@ was downloaded under ignored
   filters it against the active account/user. The adapter refuses unknown/false,
   advertises no reserve fallback, and performs no credit purchase/reset/API route.
 
+Source-only review of official release 0.167.2 / `ce21072c90d32c40af7a55b60b2fb35c84a43a6a`
+finds the same pre-start role/instruction reads. Its new print-config command
+still loads managed startup config. This does not supply the missing boundary;
+no upgrade, new-release execution or auth route change ran. See the
+[dated source follow-up](PHASE3_STARTUP_AUDIT.md#current-release-follow-up).
+
 The next enabling work is preventing the identified inherited config-file reads
 before startup while resolving eligibility. The gated launcher exists; prove its
 supported startup/turn boundary, then validate real Windows authentication.
 The [November source audit](PHASE3_STARTUP_AUDIT.md) distinguishes actual gaps,
 positive feature guards and debug-only controls. Current official guidance was
-rechecked, but no gate was promoted and no local test is requested yet. Do not toggle a settings flag, replace credentials, launch
+rechecked, but no gate was promoted. A separate
+[Windows installation-only check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is now ready;
+the [real Linux v2 report](phase3-cloud-installation-preservation.json) preserves
+65 current synthetic fixture files with zero auth/model requests. Do not toggle a settings flag, replace credentials, launch
 against a vault or reinterpret synthetic evidence to skip these gates.

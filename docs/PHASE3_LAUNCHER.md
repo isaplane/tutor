@@ -89,6 +89,10 @@ control. No real app-server startup ran in this milestone.
 
 ## Small Windows diagnostic, when needed
 
+The [focused one-machine Windows check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is now
+ready. It includes safe shared-checkout update commands and uses the existing
+sibling CLI installation; no reinstall, deployment or login is needed.
+
 Keep OneDrive source/plugin files shared and each marked local vault/settings/
 writer/authentication separate. From the shared checkout, without concurrent
 builds on the other machine, run only this installation diagnostic:
@@ -96,11 +100,16 @@ builds on the other machine, run only this installation diagnostic:
 ```powershell
 $vault = Read-Host 'This machine local marked disposable vault'
 $cli = Read-Host 'Absolute official 0.162.1 package bin\codex.js path'
-npm run diagnose:phase3 -- "$vault" "$cli"
+npm run diagnose:phase3 -- "$vault" "$cli" --root Learning
 ```
 
 It validates the exact marker before utilities and saves a sanitized report under
-`work/phase3-diagnostic-<id>.json`. It needs no clipboard, browser or credential
+`work/phase3-diagnostic-<id>.json`. Diagnostic schema v2 also captures bounded byte
+baselines of the selected learning root before/after utilities, and fails on any
+added/changed/missing files. Use this vault's configured root in place of `Learning`.
+Only preservation counts enter the report; bounds match the provisional
+[pre-flow baseline](TESTING.md). Close the disposable vault in Obsidian so normal
+activity cannot interfere with comparison. It needs no clipboard, browser or credential
 values. It does not repeat the passed standalone GPT smoke test. No installation
 or Windows acceptance rerun is requested automatically by the plugin.
 
@@ -128,6 +137,14 @@ passed. New native subprocess fixtures cancel separately during version and
 schema checks, verify dead PIDs/removed scratch, and exercise plugin Disconnect,
 unload and path changes without vault mutations. Real app-server startup was
 not run, and the earlier managed-home restriction was not re-probed.
+
+The new [v2 utility/preservation report](phase3-cloud-installation-preservation.json)
+also passed on the official Linux CLI, preserving all 65 files in the current
+isolated fixture root without auth/model requests. Lint/typecheck/build and 137
+tests passed. The plugin bundle/version remain unchanged at 0.3.2. Its
+[focused Windows counterpart](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is ready; a pass
+would establish successful native utility execution/cleanup, not app-server
+isolation, cancellation or authentication lifecycle.
 
 The [November 12 source audit](PHASE3_STARTUP_AUDIT.md) narrows the next work:
 prevent inherited instruction/compact-prompt/catalog file reads before config

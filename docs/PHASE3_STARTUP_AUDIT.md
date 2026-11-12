@@ -3,7 +3,9 @@
 Reviewed November 12, 2026 (America/New_York). Source-only follow-up to plugin
 0.3.1 at `a0d609f2ea859bc29c325c4a6298455aef74b336`. The Codex source remains pinned
 to `7a078f6bb4ce0dc2a81408b334ce52979d92c603` / CLI 0.162.1.
-**No readiness gate is promoted and no local Windows test is requested yet.**
+**No readiness gate is promoted.** The initial source-only review requested no
+Windows test; the later [installation-only check](PHASE3_WINDOWS_LAUNCHER_CHECK.md)
+is now ready and does not start app-server.
 
 ## Confirmed source findings
 
@@ -129,3 +131,41 @@ app-server/auth/model requests. These results close lifecycle implementation
 gaps, not the startup boundary above or real Windows authentication. The existing
 checkout, actual separate vault and exact marker were inspected after restoration;
 [the current handoff](HANDOFF.md) records their changed state and fresh evidence.
+
+## Current-release follow-up
+
+On November 12, 2026 (America/New_York), read the official
+[0.167.2 release](https://github.com/openai/codex/releases/tag/rust-v0.167.2) and
+source at `ce21072c90d32c40af7a55b60b2fb35c84a43a6a`. This is a source-only comparison,
+not an installed upgrade or execution result. The production pin stays 0.162.1.
+
+- [The public app-server CLI](https://github.com/openai/codex/blob/ce21072c90d32c40af7a55b60b2fb35c84a43a6a/codex-rs/cli/src/main.rs#L1257)
+  adds `--print-startup-config` but still passes default loader overrides to both
+  that command and normal app-server startup. The internal ignore-user-config
+  loader option is not thereby exposed as a supported release CLI boundary.
+- [Printing startup config](https://github.com/openai/codex/blob/ce21072c90d32c40af7a55b60b2fb35c84a43a6a/codex-rs/app-server/src/startup_config.rs#L112)
+  constructs ConfigManager and calls `load_managed_startup_config` before returning
+  JSON. It is not a no-config/no-auth utility. Its optional startup sign-out path
+  changes managed authentication; neither path was run or added to diagnostics.
+- [Current config materialization](https://github.com/openai/codex/blob/ce21072c90d32c40af7a55b60b2fb35c84a43a6a/codex-rs/core/src/config/mod.rs#L4034)
+  still calls the role loader; instruction/compact/catalog reads remain at lines
+  4229, 4306 and 4317. [The role loader](https://github.com/openai/codex/blob/ce21072c90d32c40af7a55b60b2fb35c84a43a6a/codex-rs/agent-roles/src/loader.rs#L23)
+  still processes active layers before merging and has no multi-agent feature
+  argument. [Its role-file reads](https://github.com/openai/codex/blob/ce21072c90d32c40af7a55b60b2fb35c84a43a6a/codex-rs/agent-roles/src/loader.rs#L224)
+  still use no sandbox. An upgrade alone is not a demonstrated fix.
+
+The official [plan OAuth inference guide](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference)
+also documents direct subscription-OAuth calls to public `/v1/responses` without
+app-server. This could avoid an agent runtime, but requires a deliberate revision
+of the accepted official-client-owned credentials contract, fresh app-specific
+consent, protected per-machine credentials/renewal and verified included-use
+semantics. General scope availability does not attest those gates. No registration,
+login, copied tokens, provider/API fallback or architecture switch was made.
+
+Independent diagnostic v2 now compares bounded selected-root bytes around the
+safe version/schema utilities and fails on added, changed or missing files. The
+[real Linux report](phase3-cloud-installation-preservation.json) passed cleanup
+and preserved 65 current fixture files. A
+[short Windows installation test](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is ready for
+one machine first. It supplies new native utility evidence only; startup/turn
+isolation, eligibility and real Windows authentication remain unverified.
