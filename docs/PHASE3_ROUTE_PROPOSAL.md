@@ -122,6 +122,8 @@ until safely observed; deliberate exhaustion is not required.
    serialization and new durable variants. Cover wrong state/nonce/client,
    same-email/different-registration identity, refresh races, late callbacks,
    partial/terminal failures, old record byte preservation and no hidden resend.
+   The [offline attempt/form core](PHASE3_OAUTH.md) is now implemented and tested;
+   listener/HTTP/JWT validation and protected rotation still need implementation.
 3. Only after the storage/connection boundary is established, prepare one short
    Windows browser-consent/model-metadata check with **zero inference**, using the
    existing local test vault. Do not request it now or repeat the passed utility,

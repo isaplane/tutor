@@ -52,7 +52,12 @@ included-only usage and authentication evidence remain open; no existing attempt
 is automatically moved to another transport.
 The Windows primitive now passed. The next
 [encrypted-store candidate/check](PHASE3_CREDENTIAL_STORE.md) adds owner-only
-file permissions, replacement and lease/CAS; its Windows acceptance is pending.
+file permissions, replacement and lease/CAS; its [Windows report](phase3-windows-store-passed.json)
+passed all 15 generated-record checks on Node 26.13.1. Actual multi-process OAuth
+renewal and desktop authentication remain unverified; no rerun is requested.
+The [offline OAuth core](PHASE3_OAUTH.md) supplies one-use PKCE/state/nonce attempts
+and request forms; listener/HTTP/JWT validation and protected rotation remain
+unfinished. This module cannot authenticate or grant inference permission.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 

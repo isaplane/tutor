@@ -16,9 +16,10 @@ integrity before extraction. Only package/root lock engine metadata changes to
 Node 24 remains the helper/type compilation baseline; Obsidian's Electron runtime
 is separate. This checks compatibility, not vulnerability remediation or Windows
 acceptance. Historical Windows reports keep their actual Node 24 versions.
-The pending [generated-record store test](PHASE3_CREDENTIAL_STORE.md#short-new-windows-check)
-will report the new Windows runtime; no completed acceptance, utility, DPAPI
-primitive or GPT smoke test is requested again. Provider gates remain unverified.
+The [accepted generated-record store test](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result)
+now records Windows Node v26.13.1. It does not report npm version. No completed
+acceptance, utility, DPAPI primitive, store or GPT smoke test is requested again.
+Provider gates remain unverified.
 
 ## Phase 3 independent checks — live remains gated
 
@@ -149,8 +150,9 @@ The explicit fixture cipher is AES-GCM, not a claim of Windows DPAPI execution.
 `windows_protection_required`, exit 1, after exact-marker validation and before
 Windows protection/probe-directory creation. No real credentials or OpenAI/model
 requests occurred. Current plugin main/manifest hashes are unchanged from 0.3.2.
-The Windows generated-data result is pending; token-store ACLs, atomic replacement,
-renewal/identity, OAuth, direct inference, new records and desktop remain unverified.
+At that primitive milestone the Windows generated-data result was pending.
+The primitive and store results are now accepted below; actual renewal/identity,
+OAuth, direct inference, new records and desktop remain unverified.
 
 ## Encrypted store candidate and accepted Windows primitive
 
@@ -167,9 +169,42 @@ They exercise encrypted bytes/reopen, context binding, private ACL transport,
 lease-held callbacks, stale CAS/locks, replacement faults, plaintext/alias/size
 refusal and captured-root immutability. Fixtures do not attest Windows ACLs or
 real token renewal. [The cloud wrapper](phase3-cloud-store-blocked.json) refuses
-Linux before allocation; the new Windows generated-record report is pending.
+Linux before allocation. The Windows generated-record report is now accepted
+below; actual multi-process renewal/OAuth/desktop acceptance remain unverified.
 A generic preservation-report label now says diagnostic operation instead of
 installation utilities; historical raw report strings/bytes remain untouched.
+
+## Accepted Windows encrypted-store result
+
+The [owner-returned report](phase3-windows-store-passed.json) at
+`2026-11-12T19:32:23.420Z` passed on Windows/Node v26.13.1, tool 0.3.2, native
+DPAPI/current-user owner-only ACL backend. All 15 result booleans are true:
+permissions, encrypted save/reopen, replacement, stale/competing store refusal,
+injected pre/post-replace recovery, scope/tamper refusal, deletion, stable host
+metadata, no pending files and cleanup. Exact marker verified; 1 Learning file
+unchanged with 0 additions/changes/removals. No real credentials, authentication,
+OpenAI or model requests occurred; live readiness remains blocked.
+
+The uploaded report was checked against its schema/fixed fields and the helper's
+result keys. Preservation counts/root/marker match the earlier Windows primitive
+report. Archived bytes are exact; SHA-256:
+`ed1d9da939b2b3bbbe284c4e63f3e387d2f58a7be5d288ae8ac095e71e940c94`.
+Report acceptance alone changes documentation/evidence; application checks were
+run for the new offline OAuth source below. No completed Windows test is rerun.
+Two store instances in one process do not certify actual multi-process token
+rotation, OAuth, crash/power-loss recovery or Obsidian lifecycle. None is claimed.
+
+## Offline subscription OAuth protocol
+
+The [new module](PHASE3_OAUTH.md) adds six security-boundary tests: fresh
+PKCE/state/nonce and exact public-client forms; selected registration capture;
+wrong state/client, duplicate/error/replayed callback refusal; cancellation,
+expiry/clock rollback and late exchange refusal; canonical loopback/host checks;
+and renewal/revocation forms. Full `npm run check` on isolated Linux x64
+Node v26.13.1/npm 12.2.2 passed lint, strict typecheck, **159 tests**, zero
+failures/skips and build. The new tests use no listener/browser/network or real
+credentials. ID-token validation, actual renewal and desktop/live gates remain
+unverified. Bundle/manifest are byte-identical to deployed 0.3.2.
 
 ## Phase 2 checks
 

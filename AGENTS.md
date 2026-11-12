@@ -31,10 +31,16 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   Codex records/adapter and never automatically move an uncertain attempt.
   The [Windows DPAPI primitive report](docs/phase3-windows-protection-passed.json)
   passed roundtrip, tamper/entropy refusal, cleanup and one-file preservation.
-  Do not repeat it; full credential-store ACL/atomicity/renewal and OAuth remain
-  unverified. Only generated data was used and no real credentials were accessed.
-  The [encrypted-store candidate](docs/PHASE3_CREDENTIAL_STORE.md) and a separate
-  generated-record Windows test are ready; OAuth/live factories remain disabled.
+  Do not repeat it; actual token renewal and OAuth remain unverified.
+  Only generated data was used and no real credentials were accessed.
+  The [generated-record Windows store report](docs/phase3-windows-store-passed.json)
+  passed all 15 checks on Node 26.13.1, including permissions/replacement/cleanup
+  and 1 unchanged Learning file. Do not repeat it; actual multi-process refresh,
+  OAuth and desktop lifecycle remain unverified. OAuth/live factories stay disabled.
+- The [offline OAuth core](docs/PHASE3_OAUTH.md) constructs PKCE/state/nonce,
+  one-use bounded callbacks and public-client forms. It performs no HTTP, JWT
+  validation, browser login, credential activation or refresh. Current checks:
+  159 tests/lint/typecheck/build on isolated Node 26.13.1/npm 12.2.2.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

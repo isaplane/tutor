@@ -32,9 +32,9 @@ unimplemented controller; this storage module grants no inference permission.
   the callback. Unknown native cleanup retains owned scratch. No plaintext,
   raw process errors or sensitive record values enter diagnostic reports.
 
-Operational bounds remain provisional. This is a candidate store, not verified
-Windows storage/renewal or power-loss recovery. No real tokens are created,
-imported, copied or read by its diagnostic. Existing v1/v2 lessons and the shipped
+Operational bounds remain provisional. Generated-record Windows storage passed;
+actual OAuth renewal and crash/power-loss recovery remain unverified. No real
+tokens are created, imported, copied or read by its diagnostic. Existing v1/v2 lessons and the shipped
 0.3.2 plugin bundle remain unchanged. Direct-route included-only usage, OAuth,
 Obsidian lifecycle and new request/durable variants remain gated.
 
@@ -43,7 +43,25 @@ installation. The project engine range admits Node 24/26; the command below is
 unchanged and reports the actual Node version. This is not a request to repeat
 the passed version/schema or DPAPI primitive checks.
 
+## Accepted Windows result
+
+The [owner-returned raw report](phase3-windows-store-passed.json) passed at
+`2026-11-12T19:32:23.420Z`, Windows/Node v26.13.1/tool 0.3.2. All 15 checks below
+are true, including native permissions/replacement and cleanup. The exact marker
+was verified and the 1 Learning file was unchanged (0 added/changed/missing).
+No real credentials/authentication/OpenAI/model requests occurred. SHA-256:
+`ed1d9da939b2b3bbbe284c4e63f3e387d2f58a7be5d288ae8ac095e71e940c94`.
+Do not repeat this check. Actual multi-process refresh, OAuth, crash/power-loss
+recovery and Obsidian lifecycle remain unverified; live readiness stays blocked.
+
+The owner's initial usage error came from an empty `$vault` variable in a new
+PowerShell terminal. Resetting it to the existing test vault allowed this run.
+PowerShell variables last only in their current session; no vault update/move or
+Node downgrade is required.
+
 ## Short new Windows check
+
+Historical reproduction instructions for the completed test; no rerun requested.
 
 Use the same machine and existing local marked test vault, kept closed in
 Obsidian. Let OneDrive finish source sync and avoid concurrent source changes on
@@ -52,6 +70,9 @@ the second machine. From the existing Phase 3 shared checkout:
 ```powershell
 git pull --ff-only origin phase3/gpt-subscription
 if ($LASTEXITCODE -ne 0) { throw 'Update failed; preserve work and stop.' }
+if ([string]::IsNullOrWhiteSpace($vault)) {
+    $vault = Read-Host 'Full path of your existing local marked disposable test vault'
+}
 npm.cmd run diagnose:phase3-store -- "$vault"
 ```
 
@@ -77,7 +98,7 @@ absolute private paths. Expected: `passed: true`, every `result` boolean true,
 `preservation.passed: true`, one unchanged Learning file in the fresh setup, and
 zero authentication/OpenAI/model requests. `liveReadiness` must remain `blocked`.
 If local policy refuses the helper, return the error; do not run elevated or
-weaken execution policy. No successful Windows store result is claimed yet.
+weaken execution policy. The accepted result above closes only this exercise.
 
 ## Actual checks
 

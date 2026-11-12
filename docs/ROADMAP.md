@@ -173,14 +173,20 @@ with zero auth/model requests. No rerun is requested. It does not attest
 app-server isolation/authentication. The owner approved the
 [primary-route revision](PHASE3_ROUTE_PROPOSAL.md) for gated implementation:
 fresh app-specific OAuth, direct Responses and protected local credentials.
-A [Windows generated-data protection check](PHASE3_LOCAL_PROTECTION.md) is ready;
-153 automated tests passed. The Windows primitive check passed; the
-[encrypted-store candidate](PHASE3_CREDENTIAL_STORE.md) now has a separate
-generated-record check ready. OAuth login/inference and new durable variants
-are not enabled; full storage/live gates remain. Source-only
+The [Windows primitive check](PHASE3_LOCAL_PROTECTION.md) passed;
+153 automated tests passed. The [encrypted-store candidate](PHASE3_CREDENTIAL_STORE.md)
+also passed its one-machine Windows generated-record exercise: all 15 checks,
+cleanup and 1 unchanged Learning file on Node 26.13.1. Do not repeat either test.
+OAuth login/inference and new durable variants are not enabled; actual
+multi-process renewal and live gates remain. Source-only
 review of current Codex 0.167.2 found the inherited role/instruction reads still
 present; the installed pin remains 0.162.1. Authoritative included-use permission remains a per-turn gate.
 Synthetic subscription failures do not close real failure evidence; deliberate
 exhaustion is not required or permitted. The short future Windows plugin check is
 prepared but unrun. No Phase 1/2 acceptance, waived performance routine, passed
 standalone GPT smoke test, optional provider, later phase or merge is included.
+
+The [offline OAuth core](PHASE3_OAUTH.md) adds one-use bounded PKCE/state/nonce
+attempts, callback/registration refusal and public-client forms. Full checks now
+pass 159 tests on Linux Node 26.13.1/npm 12.2.2. Listener/HTTP/JWT validation,
+protected rotation and real OAuth/desktop acceptance remain unfinished.

@@ -35,9 +35,11 @@ On November 12, 2026 (America/New_York), the owner replied “sure lets try the
 alternative.” This revises ADR-007's initial transport and the plan's Codex-owned
 credential contract for new primary-route work. Preserve Codex code/records and
 all production gates. Approval authorizes gated implementation, not live use.
-The first candidate is a Windows DPAPI protection primitive with a
-[generated-data local check](PHASE3_LOCAL_PROTECTION.md); no token store/login is
-wired. Secure storage and authoritative included-only usage remain unverified.
+The Windows DPAPI primitive and [generated-record encrypted store](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result)
+passed on one machine. An [offline OAuth protocol core](PHASE3_OAUTH.md) now
+constructs bounded one-use attempts/forms; no browser/login or actual token store
+is wired. Actual OAuth renewal/lifecycle and authoritative included-only usage
+remain unverified.
 
 ## Phase 1 implementation choices
 

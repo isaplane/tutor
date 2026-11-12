@@ -1,7 +1,8 @@
 # Phase 3 provider readiness
 
 Reviewed November 12, 2026 (America/New_York). Execution is restored: 0.3.2 passed
-153 tests/lint/typecheck/build and a zero-auth/model utility diagnostic. The
+159 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
+also passed. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
 owner's explicit continuation instruction. This supersedes earlier authorization
@@ -16,15 +17,19 @@ only the gated legacy Codex adapter; no OAuth registration or inference is wired
 
 | New-route gate | Current status |
 | --- | --- |
-| Protected Windows storage | **Partial evidence only.** The [Windows primitive report](phase3-windows-protection-passed.json) passed encryption/tamper/cleanup and 1-file preservation. An [encrypted store candidate](PHASE3_CREDENTIAL_STORE.md) implements owner-only ACL checks, atomic replacement and lease/CAS; its Windows result, actual renewal and Obsidian lifecycle remain unverified |
+| Protected Windows storage | **Generated-record store exercise verified on one machine.** The [Windows store report](phase3-windows-store-passed.json) passed all 15 checks on Node 26.13.1, including owner-only ACLs, encrypted save/reopen, lease/CAS refusal, injected replacement failures, tamper/context refusal and cleanup; exact marker and 1 Learning file preserved. Actual multi-process OAuth renewal, crash/power-loss recovery and Obsidian lifecycle remain unverified |
 | Included-only usage | **Unverified; blocks all inference.** Reviewed direct-route docs do not establish an authoritative pre-turn permission check. Scopes/catalog access or successful inference are insufficient; do not silently use credits |
 | Eligibility/auth lifecycle | **Unverified.** Official route guidance is positive evidence, not this app/account's registration/consent, refresh, revocation or account/workspace-switch acceptance |
 | Request isolation/compatibility | **Unverified.** The design removes the agent runtime; direct serialization/streaming, v3 lessons/v2 manifests and old-record regression evidence still need implementation |
 
-The primitive report accessed no real OAuth credentials; no rerun is needed.
-The [new generated-record store check](PHASE3_CREDENTIAL_STORE.md#short-new-windows-check)
-is ready on the same machine/vault. A pass would establish only that store
-exercise, not OAuth, included-use, multi-process refresh or desktop acceptance.
+The primitive and [store reports](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result)
+accessed no real OAuth credentials. Both passed; no rerun is needed. The store
+exercise does not establish OAuth, included-use, multi-process refresh or desktop
+acceptance.
+
+An [offline OAuth protocol core](PHASE3_OAUTH.md) now constructs/consumes bounded
+attempts and forms; its six new tests bring the suite to 159 passed. No browser,
+HTTP/JWT validation, credentials or account activation are wired by that module.
 [The real cloud store wrapper](phase3-cloud-store-blocked.json) refuses Linux
 before allocation. Production login/inference remain disabled.
 
@@ -113,9 +118,10 @@ reuse of the owner's Codex credentials. The design revision is approved; no
 production factory switch or registration ran.
 
 The [primary-route revision](PHASE3_ROUTE_PROPOSAL.md) is approved for gated
-implementation. Protected Windows storage and authoritative included-only
-permission remain unresolved. The [new diagnostic](PHASE3_LOCAL_PROTECTION.md)
-tests generated data only; another Codex installation/smoke test is not needed.
+implementation. Generated-record Windows storage passed; actual OAuth/renewal
+and authoritative included-only permission remain unresolved. The
+[completed diagnostics](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result) used
+generated data only; another Codex installation/smoke test is not needed.
 
 Documentation redirects to `learn.chatgpt.com` were followed by the read-only web
 tool. This does not prove shell egress to those domains or alter network policy.

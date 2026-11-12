@@ -36,11 +36,22 @@ see [testing](TESTING.md#node-26-and-npm-12-compatibility). Official archive has
 were verified before extraction, and the built plugin bytes remain unchanged.
 Helper compilation/types keep their Node 24 baseline; the plugin target is still
 ES2022 and Obsidian's Electron runtime is separate. Existing raw Windows reports
-remain accurate Node 24 history. The pending store check will report its actual
-new Node runtime automatically; it is not yet a verified Windows store result.
+remain accurate Node 24 history. The accepted store report below records the
+actual new Windows runtime, v26.13.1.
+The initial missing-argument error was an empty `$vault` in a new PowerShell
+window; the owner restored it and completed the test. No Node downgrade is needed.
 
 ## Current milestone — plugin 0.3.2
 
+- Accepted the one-machine Windows generated-record store result below and added
+  an [offline OAuth protocol core](PHASE3_OAUTH.md): fresh PKCE/state/nonce,
+  one-use bounded callbacks, registration matching, cancellation/expiry and
+  public-client exchange/refresh/revocation forms. It has no HTTP, listener,
+  browser, JWT verification or credential activation. Six new tests bring the
+  exact Linux Node v26.13.1/npm 12.2.2 full check to **159 passed, 0 failed/skipped**,
+  plus lint/typecheck/build. Plugin bundle/manifest and live factories are unchanged.
+  Next add supported ID-token validation and owned listener/HTTP/session lifecycle
+  before preparing any zero-inference consent/metadata test. No new local test yet.
 - The [owner-supplied Windows utility report](phase3-windows-installation-passed.json)
   **passed** at `2026-11-12T17:54:39.202Z` (November 12, America/New_York): Windows
   x64, Node 24.20.0, tool 0.3.2 and native CLI/package 0.162.1. Generated experimental
@@ -77,8 +88,12 @@ new Node runtime automatically; it is not yet a verified Windows store result.
   lease across read/callback/CAS replacement. Flushed temporary files plus rename
   preserve prior state before replacement and report uncertain commit afterward;
   no callback replay or automatic stale-lock deletion. Paths/records are bounded.
-  Nine new tests pass; a new generated-record Windows test is ready on the same
-  existing vault. No Codex path/install, new vault, login or clipboard is needed.
+  Nine new automated tests pass. The [owner-returned Windows store report](phase3-windows-store-passed.json)
+  passed all 15 generated-record checks at `2026-11-12T19:32:23.420Z`, on
+  Node v26.13.1/tool 0.3.2. Exact marker verified; 1 Learning file unchanged,
+  0 added/changed/missing, cleanup passed, no credentials/auth/OpenAI/model calls.
+  This closes that one-machine exercise, not actual multi-process OAuth renewal
+  or desktop lifecycle. No rerun or new vault is requested.
 - Native installation Check and pending connections have owned cancellation.
   Disconnect and provider/path changes stop pending version/schema utilities,
   wait for process exit and then remove owned scratch. Unload initiates abort and
@@ -104,8 +119,10 @@ nested threading, grading/mastery or later phase was added.
 
 ## Actual validation and separate disposable vault
 
-Linux Node v24.19.0: **`npm run check` passed lint, strict typecheck, 153 tests,
-zero failures/skips, and build.** New coverage includes cancellation before work,
+Current isolated Linux Node v26.13.1/npm 12.2.2: **`npm run check` passed lint,
+strict typecheck, 159 tests, zero failures/skips, and build**, including the six
+offline OAuth cases above. Earlier Linux Node v24.19.0 passed 153 tests plus
+lint/typecheck/build before that module was added. Earlier coverage includes cancellation before work,
 during version/schema utilities and pending native connection; plugin Disconnect/
 unload/path changes, duplicate refusal, late initialization/account responses,
 confirmed PID exit/scratch removal and refusal after unconfirmed cleanup.
@@ -162,9 +179,11 @@ main/manifest hashes still match the deployed 0.3.2 bytes.
 
 ## Precise remaining gates and next action
 
-For the approved direct route, **protected storage, authoritative included-only
-permission, actual eligibility/auth lifecycle and direct request/durable
-compatibility remain unverified**. No documented pre-turn allowance equivalent
+For the approved direct route, **authoritative included-only permission, actual
+eligibility/auth lifecycle and direct request/durable compatibility remain
+unverified**. Generated-record Windows storage passed; actual multi-process
+renewal, crash/power-loss recovery and Obsidian lifecycle remain unverified.
+No documented pre-turn allowance equivalent
 was established in the reviewed direct-route guides. Scopes/model catalogs or
 credit preferences do not replace that guard. Production stays disabled.
 
@@ -201,17 +220,21 @@ cannot grant permission. Real subscription failures remain unverified and are no
 an exhaustion prerequisite; never deliberately exhaust, purchase/reset, opt into
 reserve credits or use paid API/provider fallback.
 
-Both requested Windows checks are complete: version/schema utilities and the
-DPAPI primitive. Keep their raw reports and do not repeat them. Next obtain the
-[new generated-record store report](PHASE3_CREDENTIAL_STORE.md) on the same
-machine/vault, reusing `$vault`. Git updates source code; it does not update or
-move the vault. The test writes only its own new local probe directory and reads
-Learning for before/after preservation. Windows ACL/replacement and actual
-OAuth/token renewal still need evidence. No real credentials or API requests run.
+All three requested Windows diagnostics are complete: version/schema utilities,
+DPAPI primitive and generated-record encrypted store. Keep their byte-exact raw
+reports; do not repeat them. The [store report](phase3-windows-store-passed.json)
+SHA-256 is `ed1d9da939b2b3bbbe284c4e63f3e387d2f58a7be5d288ae8ac095e71e940c94`.
+The offline OAuth attempt/form boundary is implemented; actual listener/HTTP,
+ID-token verification and protected token rotation remain unfinished. Next finish
+those boundaries and supported request/durable variants behind gates. Prepare a
+short zero-inference browser-consent/metadata check only after its
+storage/connection boundary is established. Git updates
+source, not the separate local vault. No real credentials or API requests ran.
 
 The real cloud store wrapper returned expected `windows_protection_required`
-after exact-marker validation, before Windows crypto/store allocation. Full
-lint/typecheck/153 tests/build passed. Existing lesson schemas, source gates,
+after exact-marker validation, before Windows crypto/store allocation. That
+milestone passed lint/typecheck/153 tests/build; the current OAuth milestone
+passes 159 tests. Existing lesson schemas, source gates,
 package version and plugin bundle remain unchanged at 0.3.2. Reports/links and
 raw Windows bytes were validated; unknown live gates remain unverified.
 

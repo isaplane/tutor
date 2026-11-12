@@ -37,8 +37,9 @@ Obsidian SecretStorage as this route's OAuth backend.
 
 This milestone is a protection **primitive and diagnostic**, not a finished token
 store, browser sign-in or connection. Windows primitive execution is now verified
-on one machine; the new store candidate still needs Windows ACL/atomic-replacement
-evidence. Host/session lifecycle, actual cross-process renewal,
+on one machine; the [store candidate](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result)
+also passed its generated-record Windows ACL/replacement exercise. Host/session
+lifecycle, actual cross-process renewal,
 revocation and Obsidian lifecycle still need evidence. No production gate is
 promoted. Windows user-profile DPAPI is not a substitute for keeping files out of
 sync or for protecting a compromised Windows account.
