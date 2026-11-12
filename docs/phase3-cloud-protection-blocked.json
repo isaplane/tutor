@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase3.windows-protection-diagnostic",
+  "observedAt": "2026-11-12T18:22:52.511Z",
+  "platform": "linux",
+  "node": "v24.19.0",
+  "backend": "windows-dpapi-current-user",
+  "realCredentialsAccessed": false,
+  "authenticationAttempted": false,
+  "openAiRequests": 0,
+  "modelRequests": 0,
+  "liveReadiness": "blocked",
+  "evidence": "Generated data only; not OAuth, credential-store ACL/renewal or Obsidian acceptance",
+  "passed": false,
+  "failure": "windows_protection_required",
+  "toolVersion": "0.3.2"
+}

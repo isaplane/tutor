@@ -1,23 +1,23 @@
-# Proposed primary ChatGPT subscription route revision
+# Approved primary ChatGPT subscription route revision
 
-November 12, 2026 (America/New_York). **Proposed, awaiting owner decision.**
-This is a concrete continuation option within bounded Phase 3, not an adopted
-transport, implemented authentication feature or cleared live gate.
+November 12, 2026 (America/New_York). **Approved for gated implementation.**
+The owner replied “sure lets try the alternative.” This adopts the architecture
+revision within bounded Phase 3; it does not verify implementation or clear any
+connection/inference, storage, eligibility, usage or authentication gate.
 
-## Decision requested and reason
+## Accepted decision and reason
 
-Approve revising the primary GPT transport from Codex-managed app-server login
+Revise the primary GPT transport from Codex-managed app-server login
 to OpenAI's documented app-specific **Sign in with ChatGPT plan OAuth**, with
 direct Responses requests. Tutor would manage its own fresh, protected local
 credential lifecycle. This is subscription OAuth; no API key, paid API fallback,
-copied Codex credentials or optional provider is proposed.
+copied Codex credentials or optional provider is authorized.
 
 The [authorized plan](PHASE3_PLAN.md#deliverables) explicitly says
 “Official-client authentication owns credentials” and specifies local app-server.
-The proposed ownership/transport change therefore needs an explicit design
-revision; the existing authorization does not silently amend that contract.
+The owner's new instruction explicitly revises that ownership/transport contract.
 Other product requirements and the prohibition on automatic billing/provider
-fallback remain in force. Approval would authorize implementation behind gates,
+fallback remain in force. Approval authorizes implementation behind gates,
 not live enablement or acceptance of unverified storage/usage behavior.
 
 The [owner's Windows report](phase3-windows-installation-passed.json) passed native
@@ -28,7 +28,7 @@ No supported CLI control has been established that prevents these reads while
 preserving the current shared-client contract. The successful utility test does
 not resolve this boundary, and asking for another live smoke test would not.
 
-## Proposed implementation boundary
+## Implementation boundary
 
 | Area | Concrete change |
 | --- | --- |
@@ -88,7 +88,7 @@ streams as drafts without automatic inference retry.
 Actual code inspection found `src/core/lesson-state.ts` hardcodes v2 provider
 `codex`/CLI 0.162.1 and `src/core/tutor-context.ts` hardcodes its manifest/version,
 system-role payload and request hash. Do not silently relabel or translate those
-saved bytes. Proposed implementation: a new v3 lesson variant and v2 context
+saved bytes. Planned implementation: a new v3 lesson variant and v2 context
 manifest with the new subscription transport identity and exact wire-request
 hash alongside source/context provenance. Preserve strict v1 mock/v2 Codex
 readers and hashes. Old uncertain attempts remain paused; validated insertion
@@ -113,7 +113,7 @@ codes/request identity without raw credentials or learner text, stop affected
 requests, and never switch billing paths. Real failure evidence stays unverified
 until safely observed; deliberate exhaustion is not required.
 
-## Work after approval and next local test
+## Authorized work and next local test
 
 1. Resolve the included-only contract and protected Windows credential backend
    before claiming this route can support live tutoring. Report an exact blocker
@@ -130,6 +130,8 @@ until safely observed; deliberate exhaustion is not required.
    isolation, authentication and durable compatibility gates permit it. Limits
    stay provisional; no grading, threading, optional provider, merge or later phase.
 
-If the owner keeps Codex-managed login, retain the current production blocker
-until a supported pre-start/turn isolation boundary and route eligibility are
-established. Another utility pass or post-start config echo cannot supply them.
+Codex-managed login remains blocked in the preserved adapter until a supported
+pre-start/turn isolation boundary and route eligibility are established. This
+does not mean the owner's separate official Codex application is broken or that
+OpenAI has prohibited the route. Another utility pass or post-start config echo
+cannot supply the missing evidence for this plugin.

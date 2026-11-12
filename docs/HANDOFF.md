@@ -38,15 +38,20 @@ and `cc04cd7` is 0.3.0. Inspect actual HEAD/upstream for the current milestone.
   or second-machine repeat is requested. The earlier sibling/global CLI lookups
   were absent; a dedicated pinned local package setup was supplied. The report
   deliberately does not attest its absolute install/vault path or both machines.
-- A [concrete route revision](PHASE3_ROUTE_PROPOSAL.md) is **proposed, awaiting
-  owner decision**. Use official app-specific ChatGPT plan OAuth with direct
-  Responses instead of the inherited-config agent runtime. This changes the
-  plan's explicit official-client credential ownership and needs an explicit
-  revision. The proposal covers protected per-machine auth, new v3 lessons/v2
-  request manifests (existing v2 hardcodes Codex), and preserved old recovery.
-  No transport switch, registration, new credential access or live request ran.
-  Protected storage and authoritative per-turn included-only usage remain
-  unresolved; permission scopes/catalog success alone cannot close those gates.
+- The owner approved [the alternative primary route](PHASE3_ROUTE_PROPOSAL.md):
+  “sure lets try the alternative.” This explicitly revises Codex-owned login for
+  new work: fresh official app-specific ChatGPT consent/credentials and direct
+  Responses. Preserve the old adapter/records and all live gates; no automatic
+  transport migration, API key/paid fallback or credential copying.
+- A [Windows DPAPI primitive and generated-data probe](PHASE3_LOCAL_PROTECTION.md)
+  are implemented. Fixed system PowerShell/.NET code uses bounded private pipes,
+  no profiles/module autoload/policy bypass or arbitrary model tools. It creates
+  only an owned local encrypted dummy file, checks roundtrip/tamper/wrong entropy,
+  removes it and compares Learning bytes. No finished token store, OAuth/login,
+  native new-route controls or v3/v2 durable variants are wired. Plugin version
+  and deployed bundle/manifest remain byte-identical at 0.3.2.
+  The short Windows protection test is ready on the existing local marked vault;
+  no Codex path/reinstall, new vault, login, Source-mode or clipboard is needed.
 - Native installation Check and pending connections have owned cancellation.
   Disconnect and provider/path changes stop pending version/schema utilities,
   wait for process exit and then remove owned scratch. Unload initiates abort and
@@ -72,7 +77,7 @@ nested threading, grading/mastery or later phase was added.
 
 ## Actual validation and separate disposable vault
 
-Linux Node v24.19.0: **`npm run check` passed lint, strict typecheck, 137 tests,
+Linux Node v24.19.0: **`npm run check` passed lint, strict typecheck, 144 tests,
 zero failures/skips, and build.** New coverage includes cancellation before work,
 during version/schema utilities and pending native connection; plugin Disconnect/
 unload/path changes, duplicate refusal, late initialization/account responses,
@@ -82,7 +87,7 @@ Windows package resolution fixtures do not execute the official Windows client.
 Repository-relative Markdown links, report JSON, package/manifest version
 agreement and whitespace checks passed.
 
-Four new tests cover byte-preserving diagnostic reports, added/changed/missing
+The earlier four utility tests cover byte-preserving reports, added/changed/missing
 file refusal, invalid marker/unsafe-root refusal before utilities, and combined
 native utility/preservation results, including independent utility failure.
 The [real v2 utility/preservation report](phase3-cloud-installation-preservation.json)
@@ -118,7 +123,24 @@ No settings/history/authentication were copied, no primary vault was used and
 Obsidian was not opened. Source/lifecycle fixtures do not certify desktop or
 teaching quality. See [testing guidance](TESTING.md) for checks and limits.
 
+The latest seven tests exercise the protected-pipe/path/probe boundary, using an
+explicit fixture cipher on Linux, not Windows DPAPI. The new real wrapper
+[refuses Linux](phase3-cloud-protection-blocked.json) with
+`windows_protection_required`, after exact-marker validation and before crypto or
+probe allocation. No real credentials or OpenAI calls occurred. Public Obsidian
+SecretStorage guidance describes local storage; it is not selected for OAuth.
+No complete credential backend is claimed. Full lint/typecheck/144 tests/build
+passed; current main/manifest hashes match the deployed 0.3.2 bytes.
+
 ## Precise remaining gates and next action
+
+For the approved direct route, **protected storage, authoritative included-only
+permission, actual eligibility/auth lifecycle and direct request/durable
+compatibility remain unverified**. No documented pre-turn allowance equivalent
+was established in the reviewed direct-route guides. Scopes/model catalogs or
+credit preferences do not replace that guard. Production stays disabled.
+
+The preserved Codex route still has these separate blockers:
 
 1. **Startup isolation: unverified.** In addition to inherited instruction,
    compact-prompt and catalog reads, the pinned agent-role loader reads each
@@ -145,22 +167,19 @@ teaching quality. See [testing guidance](TESTING.md) for checks and limits.
    changes, login cancellation, owned native cleanup and plugin-only Disconnect
    preserving the separate client's login need real evidence after startup is safe.
 
-Authoritative `ordinaryUsageAllowed === true` and stable opaque account identity
-remain per-turn requirements. Percentages, credits/reset times and missing data
+On the preserved Codex route, `ordinaryUsageAllowed === true` and stable opaque
+account identity remain per-turn requirements. Percentages, reset times and missing data
 cannot grant permission. Real subscription failures remain unverified and are not
 an exhaustion prerequisite; never deliberately exhaust, purchase/reset, opt into
 reserve credits or use paid API/provider fallback.
 
-The requested Windows utility check is complete; retain the raw report and do
-not ask for a rerun. Next obtain the owner's decision on the
-[prepared primary-route revision](PHASE3_ROUTE_PROPOSAL.md). The authorized plan
-currently says “Official-client authentication owns credentials” and specifies
-app-server. The alternative needs Tutor-owned fresh OAuth consent/credentials;
-this is a material contract change, not a missing local test or a settings flag.
-If approved, first resolve protected Windows storage and included-only usage,
-then implement fixtures/new durable records behind gates. No new local action
-is ready now. If the current route is retained, source-backed startup/turn
-isolation and eligibility remain the precise enabling blockers.
+The Windows utility check is complete; retain its raw report and do not repeat
+it. Next request the [new generated-data protection check](PHASE3_LOCAL_PROTECTION.md)
+on the same machine/vault. It can establish the Windows primitive/path/cleanup
+only; do not promote full storage or live gates from it. Continue protected-store,
+OAuth/renewal and exact-request fixtures while usage semantics are investigated.
+If that permission contract cannot be established, report the precise blocker
+rather than requesting credits, reading private endpoints or enabling inference.
 
 Preserve the two Windows machines' shared OneDrive source/plugin files and separate
 local marked disposable vaults/settings/writer IDs/authentication. One reported

@@ -1,13 +1,36 @@
 # Phase 3 provider readiness
 
 Reviewed November 12, 2026 (America/New_York). Execution is restored: 0.3.2 passed
-137 tests/lint/typecheck/build and a zero-auth/model utility diagnostic. The
+144 tests/lint/typecheck/build and a zero-auth/model utility diagnostic. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
 owner's explicit continuation instruction. This supersedes earlier authorization
 status, not the outstanding evidence gates. **Live GPT remains blocked.**
 
+## Approved new primary route — implementation gated
+
+The owner approved [app-specific ChatGPT plan OAuth/direct Responses](PHASE3_ROUTE_PROPOSAL.md)
+on November 12, 2026 (America/New_York). This revises the prior Codex-owned login
+contract for new primary-route work. The shipped 0.3.2 Connect flow still invokes
+only the gated legacy Codex adapter; no OAuth registration or inference is wired.
+
+| New-route gate | Current status |
+| --- | --- |
+| Protected Windows storage | **Unverified.** A fixed DPAPI primitive and [generated-data diagnostic](PHASE3_LOCAL_PROTECTION.md) are implemented. Windows execution is pending; token-store ACLs/atomic storage/renewal and Obsidian lifecycle remain unimplemented/unverified |
+| Included-only usage | **Unverified; blocks all inference.** Reviewed direct-route docs do not establish an authoritative pre-turn permission check. Scopes/catalog access or successful inference are insufficient; do not silently use credits |
+| Eligibility/auth lifecycle | **Unverified.** Official route guidance is positive evidence, not this app/account's registration/consent, refresh, revocation or account/workspace-switch acceptance |
+| Request isolation/compatibility | **Unverified.** The design removes the agent runtime; direct serialization/streaming, v3 lessons/v2 manifests and old-record regression evidence still need implementation |
+
+The primitive accesses no real OAuth credentials. Linux fixtures passed;
+[the cloud wrapper](phase3-cloud-protection-blocked.json) refused with
+`windows_protection_required` before Windows crypto/probe allocation. The
+[short Windows generated-data check](PHASE3_LOCAL_PROTECTION.md#short-local-check)
+is ready. A pass supplies primitive evidence only, not a complete storage/live gate.
+
 ## Gate ledger
+
+This ledger retains the preserved Codex path's evidence and blockers.
+
 
 | Gate | Evidence and current status | What remains |
 | --- | --- | --- |
@@ -74,8 +97,8 @@ refresh/account-switch/login-cancel/disconnect evidence remains unverified.
 
 | Route | Authentication owner | Remaining work |
 | --- | --- | --- |
-| Chosen pinned Codex-managed login | Official Codex manages shared cached login/refresh; plugin stores no credentials | Establish applicability of documented embedding/terms to this tutor; prove startup/turn isolation and real shared-client lifecycle |
-| Documented dedicated ChatGPT plan OAuth | Tutor would own app-specific registration, consent and token renewal | Explicitly revise the primary authentication contract, implement browser PKCE/state/nonce/ID-token validation, secure local storage and per-machine host IDs, verify allowance/failure semantics and compatibility; no existing tokens may be copied |
+| Preserved blocked Codex-managed login | Official Codex manages shared cached login/refresh; plugin stores no credentials | Establish applicability of documented embedding/terms to this tutor; prove startup/turn isolation and real shared-client lifecycle |
+| Approved new primary ChatGPT plan OAuth | Tutor owns fresh app-specific registration, consent and protected local token renewal | Implement browser PKCE/state/nonce/ID-token validation, secure local storage and per-machine host IDs, verify allowance/failure semantics and compatibility; no existing tokens may be copied |
 
 The dedicated route is an official subscription route, **not inherently a paid
 API fallback** merely because it uses `/v1/responses`. Its
@@ -85,15 +108,13 @@ Registration does not require a support message for this documented OSS flow.
 Its app-server catalog may be bundled rather than authenticated entitlement,
 unlike assumptions in the selected adapter. Switching requires a deliberate
 implementation/design revision and new gates, not an endpoint/env-key patch or
-reuse of the owner's Codex credentials. No route switch or registration ran.
+reuse of the owner's Codex credentials. The design revision is approved; no
+production factory switch or registration ran.
 
-The [concrete primary-route revision](PHASE3_ROUTE_PROPOSAL.md) is now prepared
-for the owner's decision. It proposes app-owned fresh consent/credentials and
-direct subscription OAuth, new durable request records and preserved old readers.
-Protected Windows storage and authoritative per-turn included-only permission
-remain unresolved on that route. This is not an adopted replacement or an
-inference-gate relaxation. The plan's explicit credential-owner contract is why
-the material change needs a decision; another installation test is not needed.
+The [primary-route revision](PHASE3_ROUTE_PROPOSAL.md) is approved for gated
+implementation. Protected Windows storage and authoritative included-only
+permission remain unresolved. The [new diagnostic](PHASE3_LOCAL_PROTECTION.md)
+tests generated data only; another Codex installation/smoke test is not needed.
 
 Documentation redirects to `learn.chatgpt.com` were followed by the read-only web
 tool. This does not prove shell egress to those domains or alter network policy.
@@ -133,9 +154,9 @@ still loads managed startup config. This does not supply the missing boundary;
 no upgrade, new-release execution or auth route change ran. See the
 [dated source follow-up](PHASE3_STARTUP_AUDIT.md#current-release-follow-up).
 
-The next enabling work is preventing the identified inherited config-file reads
-before startup while resolving eligibility. The gated launcher exists; prove its
-supported startup/turn boundary, then validate real Windows authentication.
+For the preserved Codex path, enabling work still requires preventing inherited
+config-file reads before startup and resolving eligibility. New primary work
+follows the storage/usage/auth/compatibility gates above instead.
 The [November source audit](PHASE3_STARTUP_AUDIT.md) distinguishes actual gaps,
 positive feature guards and debug-only controls. Current official guidance was
 rechecked. The separate

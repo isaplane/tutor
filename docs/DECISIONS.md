@@ -22,19 +22,22 @@ not establish current product-use suitability or production isolation.
 No project license was selected. No competing-plugin implementation was copied.
 AGPL native engine reuse requires a separate distribution/integration review.
 
-## Proposed Phase 3 primary-route revision — not accepted
+## ADR-015: approved Phase 3 primary-route revision
 
 The owner-returned [Windows native utility check](phase3-windows-installation-passed.json)
 passed version/schema, cleanup and one-file preservation with zero auth/model
 requests. Source review still finds pre-start inherited config reads in the
 selected Codex runtime and reviewed newer release. A
-[concrete direct subscription-OAuth proposal](PHASE3_ROUTE_PROPOSAL.md) would give
+[direct subscription-OAuth design](PHASE3_ROUTE_PROPOSAL.md) gives
 Tutor its own official browser consent and protected per-machine credentials,
 new durable request variants and explicit preservation of old Codex records.
-This revises the plan's official-client credential ownership; the owner has not
-approved that change. ADR-007/current transport and production gates remain in
-force. Secure storage and authoritative included-only usage on the proposed
-route remain unverified; the proposal does not grant permission to enable it.
+On November 12, 2026 (America/New_York), the owner replied “sure lets try the
+alternative.” This revises ADR-007's initial transport and the plan's Codex-owned
+credential contract for new primary-route work. Preserve Codex code/records and
+all production gates. Approval authorizes gated implementation, not live use.
+The first candidate is a Windows DPAPI protection primitive with a
+[generated-data local check](PHASE3_LOCAL_PROTECTION.md); no token store/login is
+wired. Secure storage and authoritative included-only usage remain unverified.
 
 ## Phase 1 implementation choices
 

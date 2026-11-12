@@ -18,7 +18,8 @@
     "acceptance:test-vault": "node tools/phase1/acceptance.mjs",
     "acceptance:phase2": "node tools/phase2/acceptance.mjs",
     "acceptance:phase3": "node tools/phase3/acceptance.mjs",
-    "diagnose:phase3": "node tools/phase3/diagnose.mjs"
+    "diagnose:phase3": "node tools/phase3/diagnose.mjs",
+    "diagnose:phase3-protection": "node tools/phase3/protection.mjs"
   },
   "dependencies": {
     "yaml": "2.9.1",

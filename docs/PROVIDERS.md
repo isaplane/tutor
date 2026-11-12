@@ -40,20 +40,20 @@ not a claim of current authentication or production readiness.
 ## ChatGPT subscription access
 
 The specification's “Sign in with ChatGPT” alone is not inference entitlement.
-The selected route is **Codex CLI / SDK / app-server**, authenticated by Codex.
-Current docs also describe a dedicated app-owned ChatGPT plan OAuth route for
-eligible Responses requests in open-source/local apps, with separate consent.
-That route is official subscription access, not automatically a paid API fallback,
-but it has not replaced the selected authentication contract. See the
-[explicit route comparison](PHASE3_READINESS.md#route-decision-remains-explicit).
-The [prepared route revision](PHASE3_ROUTE_PROPOSAL.md) proposes direct app-specific
-subscription OAuth and protected local credential ownership; it awaits the
-owner's decision and unresolved storage/included-use gates. The selected route
-has not changed and no existing attempt is automatically moved to another transport.
+The approved new primary route is **app-specific ChatGPT plan OAuth with direct
+Responses**. The owner accepted the [route revision](PHASE3_ROUTE_PROPOSAL.md),
+including fresh protected per-machine credentials. This is official subscription
+access, not a paid API-key fallback. OAuth login/inference is not enabled yet.
+The shipped Codex adapter/old records are preserved and remain gated. See the
+[route comparison](PHASE3_READINESS.md#route-decision-remains-explicit).
+The first independent component is a
+[Windows generated-data DPAPI check](PHASE3_LOCAL_PROTECTION.md). Token storage,
+included-only usage and authentication evidence remain open; no existing attempt
+is automatically moved to another transport.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 
-Candidate design for the primary path: a desktop-only adapter communicates with an installed
+Preserved earlier implementation: a desktop-only adapter communicates with an installed
 official Codex app-server over stdio. Codex owns login and refresh, using its
 supported managed login rather than extracting browser credentials or directly
 calling undocumented ChatGPT endpoints. The TypeScript SDK is another official
@@ -160,3 +160,8 @@ Windows effective isolation remain unverified. The newly documented separately
 registered ChatGPT plan-usage route was investigated but not adopted. See
 [the dated source ledger](PHASE3_READINESS.md) for links, interpretation and closure
 requirements. No API keys, external tokens, credentials or inference were used.
+
+That review predates the owner's November 12 approval of
+[app-specific OAuth](PHASE3_ROUTE_PROPOSAL.md). The architecture revision is now
+accepted; production login/inference remain disabled and the first new
+[protection check](PHASE3_LOCAL_PROTECTION.md) uses generated data only.

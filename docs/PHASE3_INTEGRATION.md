@@ -4,6 +4,13 @@ Plugin 0.3.2, November 12, 2026 (America/New_York). Phase 3 is authorized and in
 progress. **Independent implementation is delivered; primary live integration is
 not complete.** [Readiness](PHASE3_READINESS.md) owns the enabling blockers.
 
+The owner approved [app-specific subscription OAuth/direct Responses](PHASE3_ROUTE_PROPOSAL.md)
+for new primary work. The contract below describes the preserved 0.3.2 Codex
+implementation, not an OAuth feature. The first new component is a
+[Windows protection primitive/diagnostic](PHASE3_LOCAL_PROTECTION.md); no real
+credentials or login are wired. Planned v3 lessons/v2 manifests are not yet
+implemented; current v1/v2 data and production gates remain unchanged.
+
 ## Provider boundary and native controls
 
 Native settings offer Mock/GPT selection, Connect, Sign in, Disconnect, explicit

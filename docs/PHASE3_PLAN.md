@@ -1,5 +1,13 @@
 # Authorized bounded Phase 3: GPT subscription tutoring
 
+November 12, 2026 (America/New_York) revision: the owner approved the
+[app-specific ChatGPT plan OAuth/direct Responses design](PHASE3_ROUTE_PROPOSAL.md).
+For new primary-route work this supersedes the app-server/official-client-owned
+credential requirements in deliverables 2–3 below. Use fresh official browser
+consent and protected per-machine credentials; preserve Codex readers/adapter
+and all connection/inference gates. No automatic provider/billing fallback or
+movement of old attempts is authorized. Historical plan text remains below.
+
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation
 instruction, superseding earlier documents' authorization status. No merge is
 authorized. Independent 0.3.1 implementation is described in
@@ -23,8 +31,9 @@ earlier failed reports remain archived. No further Phase 2 Windows checks or
 audit reruns are requested. Latest application checks passed 61 tests, lint,
 strict typecheck and build. See [the handoff](HANDOFF.md) for evidence boundaries.
 
-The official Codex app-server over stdio is the accepted primary transport
-direction. The Windows CLI 0.162.1 smoke test already passed all nine checks with
+The initial primary transport was official Codex app-server over stdio; the
+approved revision above supersedes it for new work. The Windows CLI 0.162.1
+smoke test already passed all nine checks with
 `gpt-6.1-sol`; do not repeat it. Current non-coding/product-use eligibility,
 shared authentication lifecycle, production tool/hook/vault-read isolation and
 real subscription-failure behavior remain unverified. The cloud managed-home

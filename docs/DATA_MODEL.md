@@ -6,6 +6,13 @@ Status: approved direction through checklist A–H. The Phase 1 runtime contract
 ownership, limits and replay. [proposed-data-model.ts](proposed-data-model.ts) is a
 historical design reference, including later-phase fields.
 
+The owner approved [a new primary subscription transport](PHASE3_ROUTE_PROPOSAL.md)
+on November 12, 2026 (America/New_York). Planned v3 lessons/v2 request manifests
+must identify and hash the actual direct-route request without relabeling old
+Codex v2 bytes. These variants are not implemented yet; current v1/v2 schemas,
+hashes and uncertain-delivery recovery remain unchanged. Credential records are
+separate protected machine-local state, never learning records or synced plugin data.
+
 ## Entities
 
 | Entity | Purpose | Authoritative representation |

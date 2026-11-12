@@ -41,6 +41,13 @@ must not depend on the model remembering earlier sessions.
 - Supported authentication and explicit integration controls are required. Exact
   transport selection remains a feasibility/architecture decision.
 
+On November 12, 2026 (America/New_York), the owner approved the
+[app-specific ChatGPT subscription OAuth revision](PHASE3_ROUTE_PROPOSAL.md).
+Tutor may own fresh, protected per-machine credentials for direct Responses;
+all eligibility, included-use, isolation and authentication gates remain. This
+supersedes the earlier Codex credential-ownership direction for new work without
+permitting paid/provider fallback or rewriting existing attempts.
+
 ## Learning and data requirements
 
 - Separate concepts, observable competencies, goals, sessions, assessments and

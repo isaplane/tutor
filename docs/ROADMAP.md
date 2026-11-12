@@ -170,9 +170,12 @@ auth/model requests. Diagnostic v2 adds selected-root preservation; the
 [passed on one machine](phase3-windows-installation-passed.json): native x64
 0.162.1, schema matching Linux, confirmed cleanup and 1 unchanged synthetic file,
 with zero auth/model requests. No rerun is requested. It does not attest
-app-server isolation/authentication. A [primary-route revision](PHASE3_ROUTE_PROPOSAL.md)
-is prepared for the owner's decision; the approved credential contract and live
-gates remain unchanged. Source-only
+app-server isolation/authentication. The owner approved the
+[primary-route revision](PHASE3_ROUTE_PROPOSAL.md) for gated implementation:
+fresh app-specific OAuth, direct Responses and protected local credentials.
+A [Windows generated-data protection check](PHASE3_LOCAL_PROTECTION.md) is ready;
+144 automated tests passed. OAuth login/inference, the token store and new durable
+variants are not enabled; live gates remain. Source-only
 review of current Codex 0.167.2 found the inherited role/instruction reads still
 present; the installed pin remains 0.162.1. Authoritative included-use permission remains a per-turn gate.
 Synthetic subscription failures do not close real failure evidence; deliberate

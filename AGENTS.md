@@ -23,9 +23,12 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   cleanup. The [Windows utility report](docs/phase3-windows-installation-passed.json)
   passed version/schemas, cleanup and one-file preservation with zero auth/model
   requests. Do not repeat it; Obsidian controls, startup/turn isolation and auth
-  lifecycle remain unverified. A [primary-route revision](docs/PHASE3_ROUTE_PROPOSAL.md)
-  is proposed, awaiting the owner's decision on app-owned ChatGPT plan OAuth;
-  the accepted Codex credential contract and production gates are unchanged.
+  lifecycle remain unverified. The owner approved the
+  [primary-route revision](docs/PHASE3_ROUTE_PROPOSAL.md): official app-specific
+  ChatGPT plan OAuth and direct Responses, with protected per-machine credentials.
+  Implement behind gates; this replaces the earlier Codex credential contract
+  for new primary-route work, not the live readiness requirements. Preserve old
+  Codex records/adapter and never automatically move an uncertain attempt.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.
