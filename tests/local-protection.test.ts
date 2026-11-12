@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import { mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createWindowsProtector, DPAPI_SCRIPT, LocalProtectionFailure, PROTECTION_LIMITS, runPrivateProcess } from '../src/providers/local-protection';
 import type { LocalDataProtector } from '../src/providers/local-protection';
+import { fixtureProtector } from './support/local-protection';
 import { createProtectionProbeDirectory, exerciseProtectionProbe } from '../tools/phase3/protection-probe';
 
 test('Windows protector refuses unsupported platforms, unsafe roots and private input bounds before any process', async () => {
@@ -67,24 +67,6 @@ test('private subprocess transport preserves bytes, drains private stderr and bo
   controller.abort(); await assert.rejects(pending, /cancelled/);
   await assert.rejects(runPrivateProcess('node', [], value), /start_failed/);
 });
-
-// Deliberately a fixture cipher, not DPAPI or a Windows success claim.
-function fixtureProtector(): LocalDataProtector {
-  const key = randomBytes(32);
-  return {
-    async protect(data, entropy) {
-      const iv = randomBytes(12), cipher = createCipheriv('aes-256-gcm', key, iv); cipher.setAAD(entropy);
-      const ciphertext = Buffer.concat([cipher.update(data), cipher.final()]);
-      return Buffer.concat([iv, ciphertext, cipher.getAuthTag()]);
-    },
-    async unprotect(data, entropy) {
-      try {
-        const cipher = createDecipheriv('aes-256-gcm', key, data.subarray(0, 12)); cipher.setAAD(entropy); cipher.setAuthTag(data.subarray(-16));
-        return Buffer.concat([cipher.update(data.subarray(12, -16)), cipher.final()]);
-      } catch { throw new LocalProtectionFailure('local_protection_failed'); }
-    },
-  };
-}
 
 test('owned generated-data probe preserves existing files and removes only its encrypted scratch', async () => {
   const local = await mkdtemp(join(tmpdir(), 'tutor-protection-'));

@@ -1,10 +1,17 @@
-# Windows local protection check — generated data only
+# Windows local protection check — passed on one machine
 
 November 12, 2026 (America/New_York). The owner approved app-specific ChatGPT
 subscription OAuth in [the route revision](PHASE3_ROUTE_PROPOSAL.md). The
 preserved Codex-managed adapter remains blocked for this plugin; the successful
 [Windows version/schema check](phase3-windows-installation-passed.json) is complete
 and is not repeated here. The owner's separate Codex application is unaffected.
+
+The [owner-returned Windows report](phase3-windows-protection-passed.json) passed
+at `2026-11-12T18:39:18.839Z`, Node 24.20.0/tool 0.3.2: roundtrip, tamper and
+wrong-entropy rejection, ciphertext-only scratch and cleanup. The exact marker
+and 1 unchanged Learning file were checked; auth/OpenAI/model requests were zero.
+No rerun is requested. The procedure below is retained for reference. The next
+independent component is the [encrypted store candidate](PHASE3_CREDENTIAL_STORE.md).
 
 ## Implemented boundary and remaining gates
 
@@ -29,8 +36,9 @@ excludes browser storage for OAuth tokens. We therefore have not selected
 Obsidian SecretStorage as this route's OAuth backend.
 
 This milestone is a protection **primitive and diagnostic**, not a finished token
-store, browser sign-in or connection. Actual Windows DPAPI execution, credential
-file ACLs/atomic replacement, host/session identities, cross-process renewal,
+store, browser sign-in or connection. Windows primitive execution is now verified
+on one machine; the new store candidate still needs Windows ACL/atomic-replacement
+evidence. Host/session lifecycle, actual cross-process renewal,
 revocation and Obsidian lifecycle still need evidence. No production gate is
 promoted. Windows user-profile DPAPI is not a substitute for keeping files out of
 sync or for protecting a compromised Windows account.

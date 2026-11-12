@@ -50,8 +50,20 @@ and `cc04cd7` is 0.3.0. Inspect actual HEAD/upstream for the current milestone.
   removes it and compares Learning bytes. No finished token store, OAuth/login,
   native new-route controls or v3/v2 durable variants are wired. Plugin version
   and deployed bundle/manifest remain byte-identical at 0.3.2.
-  The short Windows protection test is ready on the existing local marked vault;
-  no Codex path/reinstall, new vault, login, Source-mode or clipboard is needed.
+  The [owner-returned Windows protection report](phase3-windows-protection-passed.json)
+  passed at `2026-11-12T18:39:18.839Z`: roundtrip, tamper/wrong-entropy refusal,
+  ciphertext-only scratch and cleanup; exact marker and 1 unchanged Learning file
+  (0 added/changed/missing). No real credentials/auth/OpenAI/model requests occurred.
+  This closes the primitive check on one machine; do not repeat it or infer full
+  credential storage, renewal, OAuth or Obsidian lifecycle acceptance.
+- The [encrypted store candidate](PHASE3_CREDENTIAL_STORE.md) is implemented,
+  still unwired to OAuth/plugin controls. It verifies owner-only Windows ACLs,
+  binds DPAPI ciphertext to host/scope/record/revision, and holds an exclusive
+  lease across read/callback/CAS replacement. Flushed temporary files plus rename
+  preserve prior state before replacement and report uncertain commit afterward;
+  no callback replay or automatic stale-lock deletion. Paths/records are bounded.
+  Nine new tests pass; a new generated-record Windows test is ready on the same
+  existing vault. No Codex path/install, new vault, login or clipboard is needed.
 - Native installation Check and pending connections have owned cancellation.
   Disconnect and provider/path changes stop pending version/schema utilities,
   wait for process exit and then remove owned scratch. Unload initiates abort and
@@ -77,7 +89,7 @@ nested threading, grading/mastery or later phase was added.
 
 ## Actual validation and separate disposable vault
 
-Linux Node v24.19.0: **`npm run check` passed lint, strict typecheck, 144 tests,
+Linux Node v24.19.0: **`npm run check` passed lint, strict typecheck, 153 tests,
 zero failures/skips, and build.** New coverage includes cancellation before work,
 during version/schema utilities and pending native connection; plugin Disconnect/
 unload/path changes, duplicate refusal, late initialization/account responses,
@@ -123,14 +135,15 @@ No settings/history/authentication were copied, no primary vault was used and
 Obsidian was not opened. Source/lifecycle fixtures do not certify desktop or
 teaching quality. See [testing guidance](TESTING.md) for checks and limits.
 
-The latest seven tests exercise the protected-pipe/path/probe boundary, using an
+The earlier seven primitive tests exercise the protected-pipe/path/probe boundary, using an
 explicit fixture cipher on Linux, not Windows DPAPI. The new real wrapper
 [refuses Linux](phase3-cloud-protection-blocked.json) with
 `windows_protection_required`, after exact-marker validation and before crypto or
 probe allocation. No real credentials or OpenAI calls occurred. Public Obsidian
 SecretStorage guidance describes local storage; it is not selected for OAuth.
-No complete credential backend is claimed. Full lint/typecheck/144 tests/build
-passed; current main/manifest hashes match the deployed 0.3.2 bytes.
+No complete credential backend was claimed in that milestone. Its 144-test
+result remains historical; the current full suite passes 153 tests, and current
+main/manifest hashes still match the deployed 0.3.2 bytes.
 
 ## Precise remaining gates and next action
 
@@ -173,13 +186,19 @@ cannot grant permission. Real subscription failures remain unverified and are no
 an exhaustion prerequisite; never deliberately exhaust, purchase/reset, opt into
 reserve credits or use paid API/provider fallback.
 
-The Windows utility check is complete; retain its raw report and do not repeat
-it. Next request the [new generated-data protection check](PHASE3_LOCAL_PROTECTION.md)
-on the same machine/vault. It can establish the Windows primitive/path/cleanup
-only; do not promote full storage or live gates from it. Continue protected-store,
-OAuth/renewal and exact-request fixtures while usage semantics are investigated.
-If that permission contract cannot be established, report the precise blocker
-rather than requesting credits, reading private endpoints or enabling inference.
+Both requested Windows checks are complete: version/schema utilities and the
+DPAPI primitive. Keep their raw reports and do not repeat them. Next obtain the
+[new generated-record store report](PHASE3_CREDENTIAL_STORE.md) on the same
+machine/vault, reusing `$vault`. Git updates source code; it does not update or
+move the vault. The test writes only its own new local probe directory and reads
+Learning for before/after preservation. Windows ACL/replacement and actual
+OAuth/token renewal still need evidence. No real credentials or API requests run.
+
+The real cloud store wrapper returned expected `windows_protection_required`
+after exact-marker validation, before Windows crypto/store allocation. Full
+lint/typecheck/153 tests/build passed. Existing lesson schemas, source gates,
+package version and plugin bundle remain unchanged at 0.3.2. Reports/links and
+raw Windows bytes were validated; unknown live gates remain unverified.
 
 Preserve the two Windows machines' shared OneDrive source/plugin files and separate
 local marked disposable vaults/settings/writer IDs/authentication. One reported

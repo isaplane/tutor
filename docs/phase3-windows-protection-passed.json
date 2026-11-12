@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase3.windows-protection-diagnostic",
+  "observedAt": "2026-11-12T18:39:18.839Z",
+  "platform": "win32",
+  "node": "v24.20.0",
+  "backend": "windows-dpapi-current-user",
+  "realCredentialsAccessed": false,
+  "authenticationAttempted": false,
+  "openAiRequests": 0,
+  "modelRequests": 0,
+  "liveReadiness": "blocked",
+  "evidence": "Generated data only; not OAuth, credential-store ACL/renewal or Obsidian acceptance",
+  "passed": true,
+  "failure": null,
+  "result": {
+    "roundtrip": true,
+    "tamperRejected": true,
+    "wrongEntropyRejected": true,
+    "ciphertextOnly": true,
+    "fileCleanup": true
+  },
+  "preservation": {
+    "passed": true,
+    "originalFiles": 1,
+    "unchanged": 1,
+    "changed": 0,
+    "missing": 0,
+    "added": 0,
+    "capturedAt": "2026-11-12T18:39:18.842Z",
+    "evidence": "Bounded selected-root byte comparison before/after installation utilities; no added, changed or missing files allowed. Other vault paths and desktop actions are not attested.",
+    "root": "Learning",
+    "exactMarkerVerified": true
+  },
+  "toolVersion": "0.3.2"
+}

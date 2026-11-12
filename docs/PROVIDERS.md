@@ -50,6 +50,9 @@ The first independent component is a
 [Windows generated-data DPAPI check](PHASE3_LOCAL_PROTECTION.md). Token storage,
 included-only usage and authentication evidence remain open; no existing attempt
 is automatically moved to another transport.
+The Windows primitive now passed. The next
+[encrypted-store candidate/check](PHASE3_CREDENTIAL_STORE.md) adds owner-only
+file permissions, replacement and lease/CAS; its Windows acceptance is pending.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 

@@ -174,8 +174,10 @@ app-server isolation/authentication. The owner approved the
 [primary-route revision](PHASE3_ROUTE_PROPOSAL.md) for gated implementation:
 fresh app-specific OAuth, direct Responses and protected local credentials.
 A [Windows generated-data protection check](PHASE3_LOCAL_PROTECTION.md) is ready;
-144 automated tests passed. OAuth login/inference, the token store and new durable
-variants are not enabled; live gates remain. Source-only
+153 automated tests passed. The Windows primitive check passed; the
+[encrypted-store candidate](PHASE3_CREDENTIAL_STORE.md) now has a separate
+generated-record check ready. OAuth login/inference and new durable variants
+are not enabled; full storage/live gates remain. Source-only
 review of current Codex 0.167.2 found the inherited role/instruction reads still
 present; the installed pin remains 0.162.1. Authoritative included-use permission remains a per-turn gate.
 Synthetic subscription failures do not close real failure evidence; deliberate

@@ -3,7 +3,7 @@
 ## Phase 3 independent checks — live remains gated
 
 Plugin 0.3.2, November 12, 2026 (America/New_York), Linux Node v24.19.0:
-**`npm run check` passed lint, strict typecheck, 144 tests, zero failures/skips,
+**`npm run check` passed lint, strict typecheck, 153 tests, zero failures/skips,
 and build.** The reattached executor first restored the older checkout; Phase 3
 was fetched in place without discarding work. The earlier 120-test 0.3.1 result
 and source-only review remain dated evidence, not substitutes for this run.
@@ -131,6 +131,25 @@ Windows protection/probe-directory creation. No real credentials or OpenAI/model
 requests occurred. Current plugin main/manifest hashes are unchanged from 0.3.2.
 The Windows generated-data result is pending; token-store ACLs, atomic replacement,
 renewal/identity, OAuth, direct inference, new records and desktop remain unverified.
+
+## Encrypted store candidate and accepted Windows primitive
+
+The [owner's Windows primitive report](phase3-windows-protection-passed.json)
+passes roundtrip, tamper/wrong-entropy refusal, ciphertext-only storage and
+cleanup, preserving 1 Learning file at `2026-11-12T18:39:18.839Z`. It accessed no
+real credentials and sent no authentication/OpenAI/model requests. Its SHA-256 is
+`87c7d0ba365df4fb22b047e04e29dd0a581c38f947d0c7f3787fd2b299b5b787`.
+No primitive or earlier Windows acceptance rerun is requested.
+
+The [new store candidate/check](PHASE3_CREDENTIAL_STORE.md) adds nine tests,
+bringing the full suite to 153 passed, zero failed/skipped, plus lint/typecheck/build.
+They exercise encrypted bytes/reopen, context binding, private ACL transport,
+lease-held callbacks, stale CAS/locks, replacement faults, plaintext/alias/size
+refusal and captured-root immutability. Fixtures do not attest Windows ACLs or
+real token renewal. [The cloud wrapper](phase3-cloud-store-blocked.json) refuses
+Linux before allocation; the new Windows generated-record report is pending.
+A generic preservation-report label now says diagnostic operation instead of
+installation utilities; historical raw report strings/bytes remain untouched.
 
 ## Phase 2 checks
 

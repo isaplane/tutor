@@ -86,7 +86,9 @@ Official API definitions and developer guides provide:
   its documented local-storage behavior conflicts with the direct route's
   exclusion of browser storage. Following the owner's approved route revision,
   assess a [Windows DPAPI local backend](PHASE3_LOCAL_PROTECTION.md). The current
-  primitive has no finished token store or login. Never put tokens in notes,
+  primitive now passed its one-machine Windows check. A separate
+  [encrypted-store candidate](PHASE3_CREDENTIAL_STORE.md) has fixture coverage,
+  but no Windows store or OAuth acceptance yet. Never put tokens in notes,
   shared files, plugin `data.json` or reports; preserve legacy Codex authentication.
 
 The active note must be read from the editor to capture unsaved edits. Use editor

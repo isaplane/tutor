@@ -8,5 +8,5 @@ export async function withDiagnosticPreservation<T>(vault: string, root: string,
   const comparison = compareBaseline(before, await captureBaseline(vault, root));
   return { result, preservation: { ...comparison, passed: comparison.passed && comparison.added === 0,
     root, exactMarkerVerified: true,
-    evidence: 'Bounded selected-root byte comparison before/after installation utilities; no added, changed or missing files allowed. Other vault paths and desktop actions are not attested.' } };
+    evidence: 'Bounded selected-root byte comparison before/after the diagnostic operation; no added, changed or missing files allowed. Other vault paths and desktop actions are not attested.' } };
 }

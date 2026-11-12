@@ -1,7 +1,7 @@
 # Phase 3 provider readiness
 
 Reviewed November 12, 2026 (America/New_York). Execution is restored: 0.3.2 passed
-144 tests/lint/typecheck/build and a zero-auth/model utility diagnostic. The
+153 tests/lint/typecheck/build and a zero-auth/model utility diagnostic. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
 owner's explicit continuation instruction. This supersedes earlier authorization
@@ -16,16 +16,17 @@ only the gated legacy Codex adapter; no OAuth registration or inference is wired
 
 | New-route gate | Current status |
 | --- | --- |
-| Protected Windows storage | **Unverified.** A fixed DPAPI primitive and [generated-data diagnostic](PHASE3_LOCAL_PROTECTION.md) are implemented. Windows execution is pending; token-store ACLs/atomic storage/renewal and Obsidian lifecycle remain unimplemented/unverified |
+| Protected Windows storage | **Partial evidence only.** The [Windows primitive report](phase3-windows-protection-passed.json) passed encryption/tamper/cleanup and 1-file preservation. An [encrypted store candidate](PHASE3_CREDENTIAL_STORE.md) implements owner-only ACL checks, atomic replacement and lease/CAS; its Windows result, actual renewal and Obsidian lifecycle remain unverified |
 | Included-only usage | **Unverified; blocks all inference.** Reviewed direct-route docs do not establish an authoritative pre-turn permission check. Scopes/catalog access or successful inference are insufficient; do not silently use credits |
 | Eligibility/auth lifecycle | **Unverified.** Official route guidance is positive evidence, not this app/account's registration/consent, refresh, revocation or account/workspace-switch acceptance |
 | Request isolation/compatibility | **Unverified.** The design removes the agent runtime; direct serialization/streaming, v3 lessons/v2 manifests and old-record regression evidence still need implementation |
 
-The primitive accesses no real OAuth credentials. Linux fixtures passed;
-[the cloud wrapper](phase3-cloud-protection-blocked.json) refused with
-`windows_protection_required` before Windows crypto/probe allocation. The
-[short Windows generated-data check](PHASE3_LOCAL_PROTECTION.md#short-local-check)
-is ready. A pass supplies primitive evidence only, not a complete storage/live gate.
+The primitive report accessed no real OAuth credentials; no rerun is needed.
+The [new generated-record store check](PHASE3_CREDENTIAL_STORE.md#short-new-windows-check)
+is ready on the same machine/vault. A pass would establish only that store
+exercise, not OAuth, included-use, multi-process refresh or desktop acceptance.
+[The real cloud store wrapper](phase3-cloud-store-blocked.json) refuses Linux
+before allocation. Production login/inference remain disabled.
 
 ## Gate ledger
 

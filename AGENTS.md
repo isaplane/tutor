@@ -29,6 +29,12 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   Implement behind gates; this replaces the earlier Codex credential contract
   for new primary-route work, not the live readiness requirements. Preserve old
   Codex records/adapter and never automatically move an uncertain attempt.
+  The [Windows DPAPI primitive report](docs/phase3-windows-protection-passed.json)
+  passed roundtrip, tamper/entropy refusal, cleanup and one-file preservation.
+  Do not repeat it; full credential-store ACL/atomicity/renewal and OAuth remain
+  unverified. Only generated data was used and no real credentials were accessed.
+  The [encrypted-store candidate](docs/PHASE3_CREDENTIAL_STORE.md) and a separate
+  generated-record Windows test are ready; OAuth/live factories remain disabled.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.
