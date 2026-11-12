@@ -1,15 +1,16 @@
 # Phase 3 bounded implementation contract
 
-Plugin 0.3.2, November 12, 2026 (America/New_York). Phase 3 is authorized and in
+Preserved Codex contract (0.3.2), November 12, 2026 (America/New_York). Phase 3 is authorized and in
 progress. **Independent implementation is delivered; primary live integration is
 not complete.** [Readiness](PHASE3_READINESS.md) owns the enabling blockers.
 
 The owner approved [app-specific subscription OAuth/direct Responses](PHASE3_ROUTE_PROPOSAL.md)
 for new primary work. The contract below describes the preserved 0.3.2 Codex
-implementation, not an OAuth feature. The first new component is a
-[Windows protection primitive/diagnostic](PHASE3_LOCAL_PROTECTION.md); no real
-credentials or login are wired. Planned v3 lessons/v2 manifests are not yet
-implemented; current v1/v2 data and production gates remain unchanged.
+implementation. Current plugin 0.3.3 adds separate [native OAuth controls](PHASE3_NATIVE_AUTH.md)
+and internal protected-session/direct-request binding. The new zero-inference
+desktop check is ready and pending. Planned v3 lessons/v2 manifests are not yet
+implemented; v1/v2 data and legacy Codex gates remain unchanged. Native OAuth
+authentication does not enable inference or use this older credential contract.
 
 ## Provider boundary and native controls
 

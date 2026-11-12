@@ -1,10 +1,11 @@
 # Direct subscription request and streaming boundary
 
 November 12, 2026 (America/New_York). The approved direct OAuth route now has a
-standalone, fixture-tested request/transport component. **It is not wired into
-the plugin, credential sessions or lesson engine.** Its default policy refuses
-before HTTP. Plugin version 0.3.2, old adapters/records and dependencies remain
-unchanged; no live request was sent.
+fixture-tested request/transport component and an internal protected-session seam.
+**It is not wired into the lesson engine or native inference controls.** Its default
+policy refuses before HTTP. Plugin 0.3.3 adds separate native authentication
+controls; old adapters/records and dependencies remain unchanged. No live request
+was sent. See the [new desktop authentication check](PHASE3_NATIVE_AUTH.md).
 
 ## Request bytes
 
@@ -62,7 +63,9 @@ bounds are not a provider billing cap. See [included-use controls](PHASE3_INCLUD
 | HTTP error body | 32 KiB |
 | Raw tutor output / output items | 8 KiB / 8; one assistant text message |
 
-Full Linux Node 26.13.1/npm 12.2.2 checks: **199 tests**, lint/typecheck/build pass.
+Transport milestone: **199 tests**, lint/typecheck/build passed. Current 0.3.3
+Linux Node 26.13.1/npm 12.2.2 checks pass **209 tests** including session/native
+authentication binding and report fixtures.
 Twelve new cases use generated bearer strings and fixture HTTP only. They cover
 exact serialization/restoration, default blocking, UTF-8/chunk/line endings,
 reasoning exclusion, completion/identity/order checks, quota/admission errors,
@@ -72,12 +75,18 @@ No Windows diagnostic, GPT smoke, performance or earlier acceptance was rerun.
 
 ## Remaining integration
 
-Bind the transport to the protected selected session and its authenticated model
-catalog; credentials must remain internal to that boundary. Add an explicit v3
+`SubscriptionSessions.respond` now requires the active registration, a model in
+its authenticated catalog (at most five minutes old) and the exact protected
+revision under one lease. It checks expiry without implicit renewal, never exports
+a bearer, and retains private drafts across failures/lease cleanup uncertainty.
+The native auth controller exposes no method that invokes this seam.
+
+Add an explicit v3
 lesson/v2 context manifest carrying the wire hash and selected transport identity,
 with durable intent/snapshot checkpoints before HTTP and recoverable partials.
-Do not silently translate or resend existing/uncertain Codex attempts. Wire native
-controls and account-specific usage confirmation before enabling a new plugin test.
+Do not silently translate or resend existing/uncertain Codex attempts. Bind future
+inference controls to the reviewed personal registration before enabling a tutoring
+test. The current new native authentication check sends no model requests.
 Real refresh, cancellation, desktop behavior and direct inference remain unverified.
 
 ## Official sources reviewed

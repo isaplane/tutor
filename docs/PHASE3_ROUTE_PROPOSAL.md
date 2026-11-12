@@ -97,8 +97,10 @@ can recover locally, and any new network attempt requires explicit submission.
 The [direct request/stream component](PHASE3_RESPONSES.md) now prepares and hashes
 the supported wire body, validates bounded terminal output and retains private
 drafts on failure without retry. It is deliberately not a conversion of saved
-Codex context. Protected-session binding and v3 lesson/v2 manifest integration
-remain to be implemented; the default transport policy refuses before HTTP.
+Codex context. Protected-session/catalog/revision binding is now implemented under
+one lease; v3 lesson/v2 manifest integration remains unfinished. The default
+transport policy refuses before HTTP. The separate [native authentication check](PHASE3_NATIVE_AUTH.md)
+is ready with zero inference; its Windows result is pending.
 
 ## Gates retained and included-use investigation
 
@@ -130,16 +132,16 @@ until safely observed; deliberate exhaustion is not required.
    partial/terminal failures, old record byte preservation and no hidden resend.
    The [authentication boundary](PHASE3_OAUTH.md) is now implemented and tested,
    including HTTP/JWKS validation, owned loopback and checkpointed protected rotation.
-   The request/stream component is also fixture-tested; session/durable integration
-   and actual direct inference evidence remain unfinished.
+   The request/stream and protected-session binding are fixture-tested; durable
+   lesson/inference integration and actual direct inference evidence remain unfinished.
 3. The [v2 Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md) passed
    ID-token/grant validation, protected read-back, eight visible models,
    Disconnect preservation and sign-out/revocation, with **zero inference** and
    one unchanged Learning file. Its 655,729-byte catalog fits the separate bounded
    budget; the earlier failure remains archived. No rerun is requested. Do not
    repeat utility/protection/store, Phase 1/2 or GPT smoke tests; keep both machines'
-   local state separate. Prepare a new plugin check only for genuinely new behavior
-   once its required boundaries permit it.
+   local state separate. The new [native auth check](PHASE3_NATIVE_AUTH.md) now tests
+   genuine desktop behavior, with zero inference. It is ready and unrun.
 4. Enable a live plugin lesson only after route eligibility, included-use,
    isolation, authentication and durable compatibility gates permit it. Limits
    stay provisional; no grading, threading, optional provider, merge or later phase.

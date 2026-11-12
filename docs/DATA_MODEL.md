@@ -215,6 +215,13 @@ contain only paths/lengths/hashes and a hashed canonical vault identity.
 Version 0.3.2 changes only owned process/check lifecycle; persisted schemas and
 local settings are unchanged. Cancellation never creates or rewrites lesson data.
 
+Version 0.3.3 adds `subscription` as a selectable local setting for future new
+lessons, which currently refuse before any lesson write. Native sign-in/model
+choices remain in memory, never in shared settings. Protected credentials stay
+outside the vault. No v3 lessons/v2 manifests are yet persisted. Native auth
+diagnostics contain random instance IDs and a hashed vault binding only; they
+remain test evidence outside the learning ledger. See [the check](PHASE3_NATIVE_AUTH.md).
+
 New GPT lessons use version 2 `tutor.lesson`, retaining the bounded content-addressed
 Intent/State chain. Provider/model/CLI identity and explicit context selection are
 immutable for the lesson. Each submission saves exact messages and a hash-linked

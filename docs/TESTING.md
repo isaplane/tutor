@@ -194,7 +194,23 @@ run for the new offline OAuth source below. No completed Windows test is rerun.
 Two store instances in one process do not certify actual multi-process token
 rotation, OAuth, crash/power-loss recovery or Obsidian lifecycle. None is claimed.
 
-## Direct subscription requests and included-use review — current milestone
+## Native authentication and protected request binding — current milestone
+
+Plugin 0.3.3: Linux Node **26.13.1/npm 12.2.2**, lint/strict typecheck/**209 tests**/
+build pass, zero failures/skips. Ten new cases cover protected catalog/revision/
+lease binding without credential exposure, private cancelled drafts, native HTTPS
+TLS/destination/header/body/late-result handling, explicit session/model selection,
+no implicit restore, pending consent/late factories, real fixture loopback cleanup
+on plugin unload, and strict redacted-report/clipboard/byte-preservation handling.
+No actual credential/OpenAI access or existing vault write occurred. The report
+helper's Windows/Electron metadata is explicitly synthetic fixture input.
+
+The [new Windows native auth check](PHASE3_NATIVE_AUTH.md) is ready and unrun:
+zero-inference cancellation, sign-in/catalog/model choice, Disconnect, reload and
+explicit restore/Connect/sign-out. It does not rerun any accepted standalone test.
+V3 lesson/v2 context integration and live inference remain gated.
+
+## Direct subscription requests and included-use review — prior milestone
 
 Full Linux x64 Node **26.13.1 / npm 12.2.2**: `npm run check` passed lint, strict
 typecheck, **199 tests with zero failures/skips**, and build. Twelve new tests cover
@@ -212,7 +228,7 @@ documented provider behavior from the owner's reported configuration. The owner
 confirmed personal Go/Plus/Pro, Tutor limit 100%, app credit use off. No settings
 were changed, credentials read, or account exhaustion test requested. This
 supersedes the earlier missing-contract claim for that configuration; it does
-not verify unfinished protected-session/durable/native integration. Existing
+not verify real desktop behavior or unfinished durable/inference integration. Existing
 accepted report bytes remain unchanged and all passed diagnostics stay closed.
 
 ## Subscription OAuth authentication boundary — prior application baseline

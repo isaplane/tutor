@@ -46,7 +46,9 @@ the outstanding catalog diagnostic without removing the original evidence.
 
 ## Remaining boundaries
 
-No additional owner command is requested. Preserve Node 26.13.1/npm 12.2.2,
+No additional standalone consent command is requested. The separate
+[new native authentication check](PHASE3_NATIVE_AUTH.md) now covers Obsidian's
+controls with zero inference. Preserve Node 26.13.1/npm 12.2.2,
 OneDrive-shared source/plugin files and separate local marked disposable vaults
 and authentication on each machine. Do not repeat this check, accepted utility/
 DPAPI/store checks, Phase 1/2 acceptance, waived performance or the GPT smoke test.
@@ -59,5 +61,5 @@ Learning-file comparison does not attest other vault paths or desktop actions.
 Catalog access and eight visible models do not establish billing controls. The
 later [included-use investigation](PHASE3_INCLUDED_USAGE.md) records the documented
 path and owner-confirmed configuration separately. Live tutoring remains blocked
-by unfinished session/lesson/plugin integration. A new local plugin check should
-exercise new behavior only when its required boundaries permit it.
+by unfinished durable lesson/inference integration and outstanding evidence.
+The new native authentication check is ready; its Windows result is pending.

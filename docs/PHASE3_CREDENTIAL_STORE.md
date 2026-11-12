@@ -9,9 +9,10 @@ and the older version/schema check are complete; do not repeat them.
 ## Implemented, behind gates
 
 `LocalCredentialStore` stores bounded opaque byte records under a validated local
-AppData/Tutor directory, outside vault/source/sync roots. It is not connected to
-the plugin. The [new OAuth controller](PHASE3_OAUTH.md) now uses this backend in
-an explicit standalone consent check; storage grants no inference permission.
+AppData/Tutor directory, outside vault/source/sync roots. The [OAuth controller](PHASE3_OAUTH.md)
+uses it for owned registrations. Plugin 0.3.3 now opens it only through explicit
+[native auth actions](PHASE3_NATIVE_AUTH.md); no credential read occurs on plugin
+load. Storage grants no inference permission.
 
 - Windows system PowerShell/.NET sets an owner-only protected directory DACL on
   an empty new directory, then verifies current-user ownership/access for the
@@ -34,8 +35,9 @@ an explicit standalone consent check; storage grants no inference permission.
 
 Operational bounds remain provisional. Generated-record Windows storage passed;
 actual OAuth renewal and crash/power-loss recovery remain unverified. No real
-tokens are created, imported, copied or read by its diagnostic. Existing v1/v2 lessons and the shipped
-0.3.2 plugin bundle remain unchanged. See the later [OAuth evidence](PHASE3_OAUTH.md)
+tokens are created, imported, copied or read by its diagnostic. Existing v1/v2 lessons
+remain unchanged; the store milestone preserved the then-shipped 0.3.2 bundle.
+See the later [OAuth evidence](PHASE3_OAUTH.md)
 and [included-use investigation](PHASE3_INCLUDED_USAGE.md). Obsidian lifecycle and
 new request/durable integration remain gated.
 

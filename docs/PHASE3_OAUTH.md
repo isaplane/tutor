@@ -3,7 +3,8 @@
 November 12, 2026 (America/New_York). The approved
 [app-specific route](PHASE3_ROUTE_PROPOSAL.md) now has an independently tested
 HTTP/listener/session implementation and a [Windows consent check](PHASE3_WINDOWS_CONSENT_CHECK.md).
-It is **not wired into plugin controls or live tutoring**. The 0.3.2 plugin,
+Plugin 0.3.3 now wires explicit [native authentication controls](PHASE3_NATIVE_AUTH.md)
+for a new zero-inference Windows check. **Live tutoring remains disabled**; the
 gated Codex adapter and v1/v2 learning records remain unchanged.
 
 ## Implemented boundaries
@@ -141,9 +142,11 @@ The subsequent [included-use investigation](PHASE3_INCLUDED_USAGE.md) establishe
 a documented personal-control path for the owner-confirmed configuration; it
 supersedes the earlier missing-contract conclusion. The [direct request/stream
 component](PHASE3_RESPONSES.md) now passes fixtures. Live tutoring stays blocked
-while protected-session binding, v3 lessons/v2 manifests and native OAuth controls
-remain unfinished. Current full checks pass 199 tests; the 187-test authentication
-baseline above retains its original scope.
+while v3 lessons/v2 manifests and inference-control integration remain unfinished.
+Current full checks pass 209 tests; the 187-test authentication baseline above
+retains its original scope. Plugin 0.3.3 now adds an internal selected-session/model
+request seam and explicit native authentication controls with pinned Node HTTPS;
+the [new zero-inference desktop check](PHASE3_NATIVE_AUTH.md) is ready and pending.
 
 ## Official sources checked November 12
 

@@ -43,7 +43,8 @@ The specification's “Sign in with ChatGPT” alone is not inference entitlemen
 The approved new primary route is **app-specific ChatGPT plan OAuth with direct
 Responses**. The owner accepted the [route revision](PHASE3_ROUTE_PROPOSAL.md),
 including fresh protected per-machine credentials. This is official subscription
-access, not a paid API-key fallback. OAuth login/inference is not enabled yet.
+access, not a paid API-key fallback. Explicit native OAuth login is now available
+for a zero-inference desktop check; inference remains disabled.
 The shipped Codex adapter/old records are preserved and remain gated. See the
 [route comparison](PHASE3_READINESS.md#route-decision-remains-explicit).
 The first independent component is a
@@ -63,9 +64,11 @@ preservation and sign-out/revocation with zero inference and one unchanged
 Learning file. The catalog returned 655,729 decoded bytes within its 2 MiB cap.
 Do not repeat the accepted check. The [included-use investigation](PHASE3_INCLUDED_USAGE.md)
 now documents the personal-control path and owner-confirmed configuration. The
-[direct request/stream boundary](PHASE3_RESPONSES.md) is fixture-tested with no
-production/session/lesson wiring. Full checks pass 199 tests; actual renewal and
-desktop integration remain unverified and plugin controls stay gated.
+[direct request/stream boundary](PHASE3_RESPONSES.md) now has fixture-tested internal
+protected-session/model binding. Plugin 0.3.3 wires [native auth controls](PHASE3_NATIVE_AUTH.md)
+and native HTTPS for a new zero-inference Windows check. Full checks pass 209
+tests; actual renewal/desktop evidence and new durable lesson integration remain
+open. No native inference control invokes the transport.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 

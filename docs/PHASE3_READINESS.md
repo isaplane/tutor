@@ -1,7 +1,7 @@
 # Phase 3 provider readiness
 
-Reviewed November 12, 2026 (America/New_York). Execution is restored: 0.3.2 passed
-199 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
+Reviewed November 12, 2026 (America/New_York). Execution is restored: 0.3.3 passed
+209 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
 also passed. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
@@ -12,15 +12,18 @@ status, not the outstanding evidence gates. **Live GPT remains blocked.**
 
 The owner approved [app-specific ChatGPT plan OAuth/direct Responses](PHASE3_ROUTE_PROPOSAL.md)
 on November 12, 2026 (America/New_York). This revises the prior Codex-owned login
-contract for new primary-route work. The shipped 0.3.2 Connect flow still invokes
-only the gated legacy Codex adapter; no OAuth registration or inference is wired.
+contract for new primary-route work. Plugin 0.3.3 now wires explicit native OAuth
+controls for the [new zero-inference Windows check](PHASE3_NATIVE_AUTH.md).
+Authentication is available only through explicit actions in a marked local vault;
+load/reload do no credential/network work. Direct inference remains blocked and
+the preserved legacy Codex adapter retains its own gates.
 
 | New-route gate | Current status |
 | --- | --- |
 | Protected Windows storage | **Generated-record store exercise verified on one machine.** The [Windows store report](phase3-windows-store-passed.json) passed all 15 checks on Node 26.13.1, including owner-only ACLs, encrypted save/reopen, lease/CAS refusal, injected replacement failures, tamper/context refusal and cleanup; exact marker and 1 Learning file preserved. Actual multi-process OAuth renewal, crash/power-loss recovery and Obsidian lifecycle remain unverified |
 | Included-only usage | **Documented personal-control path; owner configuration confirmed.** See [investigation and conditions](PHASE3_INCLUDED_USAGE.md). This supersedes the blanket missing-contract claim. Future live integration must bind the selected registration to that configuration and re-review changes; a catalog alone is not evidence of the controls |
 | Eligibility/auth lifecycle | **Consent/catalog check verified on one Windows run.** The [v2 report](phase3-windows-consent-catalog-passed.json) passed ID-token/grant validation, protected read-back, catalog access (8 visible models), Disconnect preservation, local sign-out, confirmed revocation and cleanup, with zero inference and 1 unchanged Learning file. Full eligibility, renewal, account/workspace switching, real cancellation and desktop lifecycle remain unverified |
-| Request isolation/compatibility | **Transport fixtures passed; integration unfinished.** [Exact wire serialization/bounded SSE](PHASE3_RESPONSES.md) is implemented with a default blocked policy. Protected-session/model binding, v3 lessons/v2 manifests, native controls and actual Windows behavior remain open |
+| Request isolation/compatibility | **Transport fixtures passed; integration unfinished.** [Exact wire serialization/bounded SSE](PHASE3_RESPONSES.md) is implemented with a default blocked policy. Protected-session/model/revision binding is fixture-tested; native auth controls are wired for a zero-inference check. V3 lessons/v2 manifests and actual Windows/inference behavior remain open |
 
 The primitive and [store reports](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result)
 accessed no real OAuth credentials. Both passed; no rerun is needed. The store
@@ -30,7 +33,7 @@ acceptance.
 The [OAuth authentication boundary](PHASE3_OAUTH.md) now implements official
 bounded HTTP/discovery/JWKS, maintained ID-token validation, owned loopback,
 protected per-machine sessions, checkpointed lease-held refresh, cancellation and
-sign-out. Full checks pass 199 tests, including real loopback sockets and a
+sign-out. Full checks pass 209 tests, including real loopback sockets and a
 separate synthetic contender process. The [v2 Windows check](PHASE3_WINDOWS_CONSENT_CHECK.md)
 passed on Node 26.13.1/tool 0.3.2 at `2026-11-12T20:50:36.172Z`. Its HTTP 200
 catalog contained 655,729 decoded bytes: larger than the old 256 KiB cap, within
@@ -39,7 +42,8 @@ needed for the observed retry; the archived first failure has no size/status
 detail, so its exact trigger is not retroactively asserted. No rerun is needed.
 [Its Linux wrapper](phase3-cloud-consent-blocked.json) refuses before credentials/
 browser/OpenAI access and preserves the exact marker/absent Learning root.
-Production plugin login/inference remain disabled. Synthetic evidence does not
+Explicit native OAuth login is ready for its new desktop check; inference remains
+disabled. Synthetic evidence does not
 verify actual renewal, multi-process Windows or desktop behavior; the supplied
 report attests only the consent/catalog/Disconnect/sign-out checks it executed.
 
@@ -47,7 +51,9 @@ The current request/stream milestone sent only fixture HTTP with generated beare
 strings. The owner clarified the personal-account usage configuration in chat;
 it was not read from credentials or inferred from the consent report. No settings
 were changed and no inference/exhaustion test is required to establish the
-documented control contract. Live plugin factories are still disabled.
+documented control contract. Native authentication now has a pinned Node HTTPS
+transport for Electron; only its new desktop check is requested. Live tutoring
+factories are still disabled.
 
 ## Gate ledger
 

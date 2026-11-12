@@ -10,6 +10,9 @@ import { assertAuthActive, authFailure, authTime, sameSubscriptionIdentity, subs
 import type { SubscriptionCatalogHttp } from './subscription-http';
 import { bindSubscriptionLoopback } from './subscription-loopback';
 import type { OAuthLoopback } from './subscription-loopback';
+import { validateSubscriptionRequest } from '../core/subscription-request';
+import type { PreparedSubscriptionRequest } from '../core/subscription-request';
+import { SubscriptionResponseClient, SubscriptionResponseFailure } from './subscription-responses';
 
 const statusSchema = z.enum(['exchange_pending', 'ready', 'refresh_pending', 'revocation_pending', 'signed_out', 'reauthorization_required']);
 const recordSchema = z.strictObject({ version: z.literal(1), kind: z.literal('tutor.subscription-session'),
@@ -27,6 +30,7 @@ type SessionRecord = z.infer<typeof recordSchema>;
 export interface SubscriptionRegistration {
   id: string; revision: number; status: z.infer<typeof statusSchema>;
   remoteRevocation: SessionRecord['remoteRevocation'];
+  accessReady: boolean; refreshDue: boolean;
 }
 export type OpenSubscriptionBrowser = (url: string, signal: AbortSignal) => Promise<void>;
 export type BindSubscriptionLoopback = (signal: AbortSignal) => Promise<OAuthLoopback>;
@@ -40,7 +44,7 @@ function encode(record: SessionRecord): Buffer {
   return Buffer.from(JSON.stringify(record));
 }
 export function subscriptionFailureCode(error: unknown): string {
-  return error instanceof SubscriptionAuthFailure || error instanceof CredentialStoreFailure || error instanceof LocalProtectionFailure
+  return error instanceof SubscriptionAuthFailure || error instanceof CredentialStoreFailure || error instanceof LocalProtectionFailure || error instanceof SubscriptionResponseFailure
     ? error.code : 'oauth_operation_failed';
 }
 
@@ -56,10 +60,12 @@ export class SubscriptionSessions {
   #active: string | undefined;
   #lastSignInRegistration: string | undefined;
   #catalogHttp: SubscriptionCatalogHttp | undefined;
+  #catalog: { id: string; revision: number; at: number; models: string[] } | undefined;
+  #responses: SubscriptionResponseClient;
   #cleanupFailed = false;
   constructor(store: LocalCredentialStore, http = new SubscriptionHttpClient(), clock: () => number = Date.now,
-    bind: BindSubscriptionLoopback = bindSubscriptionLoopback) {
-    this.#store = store; this.#http = http; this.#clock = clock; this.#bind = bind;
+    bind: BindSubscriptionLoopback = bindSubscriptionLoopback, responses = new SubscriptionResponseClient()) {
+    this.#store = store; this.#http = http; this.#clock = clock; this.#bind = bind; this.#responses = responses;
   }
   get connected(): boolean { return this.#active !== undefined; }
   // Only set after this attempt successfully writes its owned checkpoint. Never
@@ -75,7 +81,10 @@ export class SubscriptionSessions {
     } catch (error) { if (error instanceof SubscriptionAuthFailure) throw error; authFailure('oauth_session_refused'); }
   }
   private summary(id: string, revision: number, record: SessionRecord): SubscriptionRegistration {
-    return { id, revision, status: record.status, remoteRevocation: record.remoteRevocation };
+    const now = authTime(this.#clock), tokens = record.status === 'ready' ? record.tokens : undefined;
+    return { id, revision, status: record.status, remoteRevocation: record.remoteRevocation,
+      accessReady: !!tokens && now >= tokens.receivedAt && now < tokens.expiresAt - 5000,
+      refreshDue: !!tokens && now >= tokens.receivedAt && now >= tokens.refreshAfter && now >= tokens.expiresAt - 60_000 };
   }
   private async read(id: string): Promise<{ record: SessionRecord; revision: number }> {
     const saved = await this.#store.read(id);
@@ -103,19 +112,22 @@ export class SubscriptionSessions {
       }
     });
   }
-  private async run<T>(operation: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  private async run<T>(operation: (signal: AbortSignal) => Promise<T>, external?: AbortSignal): Promise<T> {
     if (this.#cleanupFailed) authFailure('oauth_cleanup_failed');
     if (this.#running) authFailure('oauth_operation_in_progress');
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), OAUTH_LIMITS.attemptMs);
+    const cancel = () => controller.abort();
+    external?.addEventListener('abort', cancel, { once: true }); if (external?.aborted) cancel();
     const promise = Promise.resolve().then(() => { assertAuthActive(controller.signal); return operation(controller.signal); });
     const running = this.#running = { controller, promise };
     try { return await promise; }
     catch (error) {
-      this.#active = undefined;
+      this.#active = undefined; this.#catalog = undefined;
       const code = subscriptionFailureCode(error);
       if (code.endsWith('cleanup_failed')) this.#cleanupFailed = true;
+      if (error instanceof SubscriptionResponseFailure) throw error;
       throw new SubscriptionAuthFailure(code);
-    } finally { clearTimeout(timer); if (this.#running === running) this.#running = undefined; }
+    } finally { clearTimeout(timer); external?.removeEventListener('abort', cancel); if (this.#running === running) this.#running = undefined; }
   }
   async registrations(): Promise<SubscriptionRegistration[]> {
     return this.run(async signal => {
@@ -129,6 +141,7 @@ export class SubscriptionSessions {
   }
   async signIn(openBrowser: OpenSubscriptionBrowser, selectedId?: string): Promise<SubscriptionRegistration> {
     return this.run(async signal => {
+      this.#catalog = undefined; this.#active = undefined;
       this.#lastSignInRegistration = undefined;
       const selected = selectedId ? await this.read(selectedId) : undefined;
       // Discovery/protected-store access and the bound listener precede browser launch.
@@ -175,6 +188,7 @@ export class SubscriptionSessions {
   }
   async refresh(id: string): Promise<SubscriptionRegistration> {
     return this.run(async signal => {
+      this.#catalog = undefined; this.#active = undefined;
       const saved = await this.read(id);
       return this.transaction(id, saved.revision, async tx => {
         assertAuthActive(signal); const record = this.decode(tx.value, id), tokens = record.tokens;
@@ -217,8 +231,45 @@ export class SubscriptionSessions {
           const models = await this.#http.models(tokens.accessToken, signal); assertAuthActive(signal); return models;
         } finally { this.#catalogHttp = this.#http.lastCatalogHttp; }
       });
-      assertAuthActive(signal); this.#active = id; return result;
+      assertAuthActive(signal); this.#active = id;
+      this.#catalog = { id, revision: saved.revision, at: authTime(this.#clock), models: result.map(model => model.slug) };
+      return result;
     });
+  }
+  /** Internal request seam: never returns a credential. The selected registration,
+   * fresh authenticated catalog and unchanged protected revision must agree under
+   * one lease. No implicit renewal, account change or resend is performed. */
+  async respond(id: string, supplied: PreparedSubscriptionRequest, signal: AbortSignal,
+    onDelta?: (text: string, signal: AbortSignal) => void | Promise<void>) {
+    this.#responses.assertReady();
+    const request = validateSubscriptionRequest(supplied);
+    return this.run(async owned => {
+      const catalog = this.#catalog, now = authTime(this.#clock);
+      if (this.#active !== id || !catalog || catalog.id !== id || !catalog.models.includes(request.model) ||
+        now < catalog.at || now - catalog.at > 5 * 60_000) authFailure('oauth_selected_model_required');
+      let result: Awaited<ReturnType<SubscriptionResponseClient['respond']>> | undefined;
+      let failure: SubscriptionResponseFailure | undefined;
+      try {
+        await this.transaction(id, catalog.revision, async tx => {
+          assertAuthActive(owned); const record = this.decode(tx.value, id);
+          if (!this.summary(id, tx.revision, record).accessReady || !record.tokens) authFailure('oauth_access_expired');
+          try { result = await this.#responses.respond(request, record.tokens.accessToken, owned, onDelta); }
+          catch (error) {
+            if (error instanceof SubscriptionResponseFailure) failure = error;
+            else authFailure('oauth_response_failed');
+          }
+        });
+      } catch (error) {
+        // A lease-cleanup failure overrides success, but still retains the draft
+        // privately. Never replay the provider operation to repair local state.
+        if (result || failure) throw new SubscriptionResponseFailure(subscriptionFailureCode(error),
+          result?.diagnostic ?? failure!.diagnostic, result?.text ?? failure!.draft);
+        throw error;
+      }
+      if (failure) throw failure;
+      if (owned.aborted && result) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text);
+      assertAuthActive(owned); return result!;
+    }, signal);
   }
   async signOut(id: string): Promise<SubscriptionRegistration> {
     // Stop owned work first. This never signs out a shared Codex client.
@@ -246,7 +297,7 @@ export class SubscriptionSessions {
     });
   }
   async disconnect(): Promise<void> {
-    this.#active = undefined;
+    this.#active = undefined; this.#catalog = undefined;
     const running = this.#running; running?.controller.abort();
     try { await running?.promise; }
     catch (error) { if (subscriptionFailureCode(error).endsWith('cleanup_failed')) this.#cleanupFailed = true; }

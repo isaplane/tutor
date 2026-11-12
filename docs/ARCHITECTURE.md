@@ -10,7 +10,7 @@ Bounded Phase 2 is complete with documented deferrals.
 The owner explicitly authorized bounded [Phase 3](PHASE3_PLAN.md). Its independent
 [implementation](PHASE3_INTEGRATION.md) adds a context builder, strict output
 validation, version-2 lesson integration and a gated Codex adapter/native launcher.
-The production factory refuses before process creation while startup isolation
+The legacy Codex factory refuses before process creation while startup isolation
 is unverified; additional [gates](PHASE3_READINESS.md) block inference. Public
 version/schema utilities run independently without app-server/auth startup. See
 [the launcher boundary](PHASE3_LAUNCHER.md). Phase 3 is incomplete; only the mock
@@ -19,15 +19,18 @@ See [the implementation contract](PHASE1_FOUNDATION.md).
 
 GPT through supported ChatGPT subscription integration is the primary path.
 Claude Code subscription integration and Ollama are optional. The Windows GPT
-transport smoke test passed; the approved direction is the official Codex interface.
+transport smoke test passed; the approved new direction is app-specific OAuth/direct
+Responses, with the earlier Codex path preserved.
 Production controls and usage suitability remain unverified. See [PROVIDERS.md](PROVIDERS.md).
 
 The approved [app-specific route revision](PHASE3_ROUTE_PROPOSAL.md) governs new
 primary work. Its [direct request/stream boundary](PHASE3_RESPONSES.md) now uses a
 strict canonical wire request and bounded SSE/terminal validation with no tool
 executor or fallback. It is separate from auth metadata HTTP and remains default
-blocked and unwired. Session/model binding, new durable variants and native
-controls are still required. [Included-use controls](PHASE3_INCLUDED_USAGE.md)
+blocked for inference. Its internal session seam binds the catalog/registration/
+protected revision under a lease. Plugin 0.3.3 adds [native authentication controls](PHASE3_NATIVE_AUTH.md)
+and pinned Node HTTPS for Electron; new durable variants and inference controls
+are still required. [Included-use controls](PHASE3_INCLUDED_USAGE.md)
 have a documented personal-account path; that result does not finish integration.
 
 ## Boundaries

@@ -4,9 +4,10 @@ A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
 **Status: bounded Phase 3 authorized and in progress; live GPT blocked.**
-Plugin 0.3.2 retains native provider controls, bounded inspectable context, strict
+Plugin 0.3.3 adds explicit native OAuth controls for a [zero-inference Windows
+check](docs/PHASE3_NATIVE_AUTH.md). It retains bounded inspectable context, strict
 reply validation and version-2 lesson/recovery integration tested with synthetic
-GPT sessions. The production factory refuses before launch while
+GPT sessions. The legacy Codex factory refuses before launch while
 [eligibility, isolation and authentication gates](docs/PHASE3_READINESS.md) remain
 unverified. See [the implementation contract](docs/PHASE3_INTEGRATION.md).
 Phase 1/2 remain complete with documented deferrals; their Windows acceptance and
@@ -27,7 +28,9 @@ passed authentication, protected read-back, eight visible models, Disconnect
 preservation and sign-out/revocation, with zero inference. No rerun is requested.
 The [included-use controls](docs/PHASE3_INCLUDED_USAGE.md) are documented for the
 owner-confirmed configuration. The [direct request/stream boundary](docs/PHASE3_RESPONSES.md)
-is fixture-tested; session/lesson/plugin integration and real renewal remain open.
+is fixture-tested and bound internally to protected session/model selection. New
+durable lesson integration, direct inference and actual renewal remain open; the
+new native authentication check is ready, with its Windows result pending.
 
 ## Picking up development
 

@@ -1,4 +1,5 @@
 import { hostname } from 'node:os';
+import { resolve } from 'node:path';
 import { FileSystemAdapter, Modal, Notice, Plugin, PluginSettingTab, Setting, TFile } from 'obsidian';
 import type { App, TAbstractFile } from 'obsidian';
 import { z } from 'zod';
@@ -22,19 +23,28 @@ import { buildTutorContext, contextSelectionSchema } from './core/tutor-context'
 import { readLesson } from './core/lesson-note';
 import { snapshotHash, snapshotSchema } from './core/schemas';
 import { MarkdownView } from 'obsidian';
+import { SubscriptionControls } from './providers/subscription-controls';
+import type { SubscriptionControlAction } from './providers/subscription-controls';
+import { SubscriptionSessions } from './providers/subscription-session';
+import { SubscriptionHttpClient, assertAuthActive } from './providers/subscription-http';
+import { openWindowsSubscriptionBrowser, openWindowsSubscriptionStore } from './providers/subscription-windows';
+import { subscriptionNativeFetch } from './providers/subscription-native-http';
 
 const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema,
-  provider: z.enum(['mock', 'codex']).default('mock'), modelId: z.string().max(101).default(''),
+  provider: z.enum(['mock', 'codex', 'subscription']).default('mock'), modelId: z.string().max(101).default(''),
   codexEntry: z.string().max(4096).default(''),
   contextSelection: contextSelectionSchema.default({ definitionIds: [], excerpts: [] }),
 });
 type Settings = z.infer<typeof settingsSchema>;
 
 class TextModal extends Modal {
-  constructor(app: App, private title: string, private text: string, private closed: () => void) { super(app); }
+  constructor(app: App, private title: string, private text: string, private closed: () => void, private copy = false) { super(app); }
   onOpen(): void {
     this.contentEl.createEl('h2', { text: this.title });
     this.contentEl.createEl('pre', { text: this.text });
+    if (this.copy) new Setting(this.contentEl).addButton(button => button.setButtonText('Copy report').onClick(() => {
+      void navigator.clipboard.writeText(this.text).then(() => new Notice('Report copied.')).catch(() => new Notice('Copy unavailable; select the report text.'));
+    }));
   }
   onClose(): void { this.contentEl.empty(); this.closed(); }
 }
@@ -56,6 +66,11 @@ export default class FoundationPlugin extends Plugin {
   notes!: CatalogRepository;
   lessons!: LessonService;
   readonly gpt = new CodexProvider(productionCodexFactory(() => this.settings?.codexEntry ?? '', () => this.vaultPath()));
+  readonly subscription = new SubscriptionControls(async signal => {
+    assertAuthActive(signal); await requireDisposable(this.ledger.io); assertAuthActive(signal);
+    const store = await openWindowsSubscriptionStore([this.vaultPath()]); assertAuthActive(signal);
+    return new SubscriptionSessions(store, new SubscriptionHttpClient(subscriptionNativeFetch()));
+  }, openWindowsSubscriptionBrowser);
   private draftNotice: Notice | undefined;
   private lessonSubmissions = new Set<string>();
   private lessonTasks = new Set<Promise<unknown>>();
@@ -132,7 +147,23 @@ export default class FoundationPlugin extends Plugin {
       this.command('start-mock-language', 'Start a language mock lesson', () => this.startLesson('language'));
       this.command('start-statistics', 'Start a statistics lesson with selected provider', () => this.startSelectedLesson('statistics'));
       this.command('start-language', 'Start a language lesson with selected provider', () => this.startSelectedLesson('language'));
-      this.command('provider-status', 'Inspect GPT readiness and connection', async () => this.show('GPT readiness', { gates: PROVIDER_GATES, status: this.gpt.status() }));
+      this.command('provider-status', 'Inspect legacy Codex readiness and connection', async () => this.show('Legacy Codex readiness', { gates: PROVIDER_GATES, status: this.gpt.status() }));
+      this.command('subscription-status', 'Copy ChatGPT authentication report (no inference)', async () => {
+        const report = { schemaVersion: 1, kind: 'phase3.native-subscription-auth', observedAt: new Date().toISOString(),
+          toolVersion: this.manifest.version, platform: process.platform, nodeVersion: process.version,
+          electronVersion: process.versions.electron ?? null, chromeVersion: process.versions.chrome ?? null,
+          vaultIdentity: hash(resolve(this.vaultPath())), learningRoot: this.settings.learningRoot,
+          exactMarkerVerified: true, ...this.subscription.diagnostic() };
+        const modal = new TextModal(this.app, 'ChatGPT authentication report', JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
+        this.modals.add(modal); modal.open();
+      });
+      // These run outside the ordinary command queue so Disconnect can interrupt
+      // a pending browser consent. They are still tracked for unload/settled.
+      for (const [action, name] of [['load', 'Load local ChatGPT sign-ins'], ['sign_in', 'Sign in to ChatGPT'],
+        ['connect', 'Connect selected ChatGPT sign-in'], ['disconnect', 'Disconnect ChatGPT'], ['sign_out', 'Sign out selected ChatGPT sign-in']] as const)
+        this.addCommand({ id: `subscription-${action}`, name, callback: () => {
+          void this.subscriptionControl(action).catch(error => { if (this.running) new Notice(error instanceof Error ? error.message : 'ChatGPT action failed'); });
+        } });
       this.command('provider-preflight', 'Check installed GPT CLI (no authentication or model request)', () => this.checkProviderInstallation());
       this.addCommand({ id: 'preview-context', name: 'Preview bounded lesson context (local; sends nothing)', callback: () => {
         const source = this.app.workspace.getActiveViewOfType(MarkdownView)?.editor.getValue();
@@ -208,7 +239,7 @@ export default class FoundationPlugin extends Plugin {
   onunload(): void {
     this.running = false; this.ready = false;
     this.lessons?.stop(); this.draftNotice?.hide(); this.draftNotice = undefined;
-    const cleanup = this.stopProviderTasks().catch(() => { new Notice('GPT cleanup could not be confirmed. Check the owned Codex process before reconnecting.', 10000); });
+    const cleanup = this.stopProviderTasks().catch(() => { new Notice('GPT cleanup could not be confirmed. Retain local authentication records and report the status before reconnecting.', 10000); });
     this.lessonTasks.add(cleanup); void cleanup.finally(() => this.lessonTasks.delete(cleanup));
     for (const modal of this.modals) modal.close(); this.modals.clear();
     this.changedFiles.clear(); this.refreshQueued = false;
@@ -241,6 +272,7 @@ export default class FoundationPlugin extends Plugin {
   }
   private async startSelectedLesson(pack: 'statistics' | 'language'): Promise<void> {
     if (this.settings.provider === 'mock') return this.startLesson(pack);
+    if (this.settings.provider === 'subscription') throw new Error('ChatGPT tutoring is blocked while lesson integration and desktop checks are unfinished. Authentication controls send no model requests.');
     this.gpt.assertReady(this.settings.modelId);
     await this.initializeExamples();
     const session = { ...exampleSession(pack), name: `${pack} lesson`, mode: 'guided' as const };
@@ -257,7 +289,7 @@ export default class FoundationPlugin extends Plugin {
     if (this.running) this.show('GPT installation', { ...result, gates: PROVIDER_GATES });
   }
   private async stopProviderTasks(): Promise<void> {
-    const results = await Promise.allSettled([this.installationCheck.cancel(), this.gpt.disconnect()]);
+    const results = await Promise.allSettled([this.installationCheck.cancel(), this.gpt.disconnect(), this.subscription.disconnect()]);
     for (const result of results) if (result.status === 'rejected') throw result.reason;
   }
   async updateProviderSettings(changes: Partial<Pick<Settings, 'provider' | 'modelId' | 'codexEntry' | 'contextSelection'>>): Promise<void> {
@@ -276,6 +308,18 @@ export default class FoundationPlugin extends Plugin {
     else if (action === 'connect') await this.gpt.connect();
     else await this.gpt.signIn(url => { window.open(url); });
     if (!this.running) await this.gpt.disconnect();
+  }
+  async subscriptionControl(action: SubscriptionControlAction | 'disconnect' | 'select' | 'model', value = ''): Promise<void> {
+    const task = (async () => {
+      if (action === 'disconnect') { await this.subscription.disconnect(); return; }
+      await requireDisposable(this.ledger.io); if (!this.running) return;
+      if (action === 'select') await this.subscription.select(value);
+      else if (action === 'model') this.subscription.selectModel(value);
+      else await this.subscription.act(action);
+      if (!this.running) await this.subscription.disconnect();
+    })();
+    this.lessonTasks.add(task);
+    try { await task; } finally { this.lessonTasks.delete(task); }
   }
   private async previewContext(source?: string): Promise<void> {
     if (source === undefined) throw new Error('Open a lesson in an editable Markdown view');
@@ -415,28 +459,56 @@ class FoundationSettings extends PluginSettingTab {
         void this.plugin.changeRoot(value).catch(error => new Notice(error instanceof Error ? error.message : String(error)));
       }));
     const run = (operation: () => Promise<void>) => { void operation().then(() => this.display()).catch(error => new Notice(error instanceof Error ? error.message : 'Provider action failed')); };
-    const status = this.plugin.gpt.status();
-    let codexEntry = this.plugin.settings.codexEntry;
-    new Setting(this.containerEl).setName('Codex').setDesc('Absolute path to the official 0.162.1 package bin/codex.js on this machine. Check runs version and schema utilities only. Save locally in this disposable vault; do not sync settings.')
-      .addText(text => text.setValue(codexEntry).onChange(value => { codexEntry = value; }))
-      .addButton(button => button.setButtonText('Save').onClick(() => run(() => this.plugin.updateProviderSettings({ codexEntry }))))
-      .addButton(button => button.setButtonText('Check').onClick(() => run(() => this.plugin.checkProviderInstallation())));
-    new Setting(this.containerEl).setName('Tutor').setDesc('Selection applies to new lessons. Saved lessons retain their provider and model.')
-      .addDropdown(dropdown => dropdown.addOption('mock', 'Mock').addOption('codex', 'GPT (blocked)')
-        .setValue(this.plugin.settings.provider).onChange(provider => run(() => this.plugin.updateProviderSettings({ provider: provider as 'mock' | 'codex' }))));
-    this.containerEl.createEl('p', { text: liveBlocker() });
-    this.containerEl.createEl('p', { text: connectionBlocker() });
-    new Setting(this.containerEl).setName('ChatGPT').setDesc(`Connection: ${status.connection}. Authentication: ${status.authentication}. Plan: ${status.plan}. Included usage: ${status.ordinaryUsageAllowed === null ? 'unavailable' : status.ordinaryUsageAllowed ? 'allowed' : 'unavailable'}.`)
-      .addButton(button => button.setButtonText('Connect').onClick(() => run(() => this.plugin.providerControl('connect'))))
-      .addButton(button => button.setButtonText('Sign in').setDisabled(status.connection !== 'signed_out').onClick(() => run(() => this.plugin.providerControl('sign_in'))))
-      .addButton(button => button.setButtonText('Disconnect').onClick(() => run(() => this.plugin.providerControl('disconnect'))));
-    new Setting(this.containerEl).setName('Model').setDesc('Choose from the connected account catalog. No automatic model or billing fallback.')
+    new Setting(this.containerEl).setName('Tutor').setDesc('New lessons use this choice. Saved lessons keep their original provider.')
+      .addDropdown(dropdown => dropdown.addOption('mock', 'Mock').addOption('subscription', 'ChatGPT (authentication check)')
+        .addOption('codex', 'Legacy Codex (blocked)').setValue(this.plugin.settings.provider)
+        .onChange(provider => run(() => this.plugin.updateProviderSettings({ provider: provider as Settings['provider'] }))));
+    const subscription = this.plugin.subscription.status(), busy = subscription.busy !== null;
+    const selected = subscription.registrations.find(row => row.id === subscription.selected);
+    this.containerEl.createEl('p', { text: 'ChatGPT authentication is ready for a desktop check. Tutoring remains blocked; these controls send no model requests.' });
+    new Setting(this.containerEl).setName('ChatGPT').setDesc(`${subscription.busy ?? (subscription.connected ? 'Connected' : 'Disconnected')}${subscription.error ? ` · ${subscription.error}` : ''}`)
+      .addButton(button => button.setButtonText('Load saved sign-ins').setDisabled(busy).onClick(() => run(() => this.plugin.subscriptionControl('load'))))
+      .addButton(button => button.setButtonText('Disconnect').onClick(() => run(() => this.plugin.subscriptionControl('disconnect'))));
+    new Setting(this.containerEl).setName('Sign-in').setDesc('Choose a saved sign-in explicitly, or create one with browser consent. This choice stays on this machine and clears on reload.')
       .addDropdown(dropdown => {
-        dropdown.addOption('', 'Connect to select');
-        for (const model of status.models) dropdown.addOption(model, model);
-        dropdown.setValue(status.model).onChange(modelId => run(() => this.plugin.updateProviderSettings({ modelId })));
+        dropdown.addOption('', 'New sign-in');
+        subscription.registrations.forEach((row, i) => dropdown.addOption(row.id, `Saved ${i + 1} · ${row.status}`));
+        dropdown.setValue(subscription.selected).setDisabled(busy).onChange(value => run(() => this.plugin.subscriptionControl('select', value)));
+      })
+      .addButton(button => button.setButtonText('Sign in').setDisabled(busy).onClick(() => run(() => this.plugin.subscriptionControl('sign_in'))))
+      .addButton(button => button.setButtonText('Connect').setDisabled(busy || !subscription.selected).onClick(() => run(() => this.plugin.subscriptionControl('connect'))))
+      .addButton(button => button.setButtonText('Sign out').setDisabled(busy || !subscription.selected).onClick(() => run(() => this.plugin.subscriptionControl('sign_out'))));
+    new Setting(this.containerEl).setName('ChatGPT model').setDesc('Choose from this sign-in’s visible models. Disconnect clears this choice; it never changes automatically.')
+      .addDropdown(dropdown => {
+        dropdown.addOption('', 'Choose model');
+        for (const model of subscription.models) dropdown.addOption(model.slug, model.displayName);
+        dropdown.setValue(subscription.model).setDisabled(busy || !subscription.connected)
+          .onChange(value => run(() => this.plugin.subscriptionControl('model', value)));
       });
-    this.containerEl.createEl('p', { text: `Reported usage: ${status.usage.primaryPercent === null ? 'primary unavailable' : `primary ${status.usage.primaryPercent}%`}; ${status.usage.secondaryPercent === null ? 'secondary unavailable' : `secondary ${status.usage.secondaryPercent}%`}. Reset times, when supplied, are available in Inspect GPT readiness. Percentages never grant permission to send.` });
+    new Setting(this.containerEl).setName('Session').setDesc(`${selected?.status ?? 'No saved sign-in selected'}. Sign out clears this app’s selected tokens. Disconnect keeps them. Renewal only runs when due.`)
+      .addButton(button => button.setButtonText('Renew if due').setDisabled(busy || !selected?.refreshDue).onClick(() => run(() => this.plugin.subscriptionControl('renew'))));
+    this.containerEl.createEl('p', { text: 'Remaining allowance is unavailable here. Personal included-only use depends on app credit use staying off in ChatGPT Settings → Usage. No credit setting is changed by this plugin.' });
+    if (this.plugin.settings.provider === 'codex') {
+      const status = this.plugin.gpt.status();
+      let codexEntry = this.plugin.settings.codexEntry;
+      new Setting(this.containerEl).setName('Codex').setDesc('Absolute path to the official 0.162.1 package bin/codex.js on this machine. Check runs version and schema utilities only. Save locally in this disposable vault; do not sync settings.')
+        .addText(text => text.setValue(codexEntry).onChange(value => { codexEntry = value; }))
+        .addButton(button => button.setButtonText('Save').onClick(() => run(() => this.plugin.updateProviderSettings({ codexEntry }))))
+        .addButton(button => button.setButtonText('Check').onClick(() => run(() => this.plugin.checkProviderInstallation())));
+      this.containerEl.createEl('p', { text: liveBlocker() });
+      this.containerEl.createEl('p', { text: connectionBlocker() });
+      new Setting(this.containerEl).setName('ChatGPT').setDesc(`Connection: ${status.connection}. Authentication: ${status.authentication}. Plan: ${status.plan}. Included usage: ${status.ordinaryUsageAllowed === null ? 'unavailable' : status.ordinaryUsageAllowed ? 'allowed' : 'unavailable'}.`)
+        .addButton(button => button.setButtonText('Connect').onClick(() => run(() => this.plugin.providerControl('connect'))))
+        .addButton(button => button.setButtonText('Sign in').setDisabled(status.connection !== 'signed_out').onClick(() => run(() => this.plugin.providerControl('sign_in'))))
+        .addButton(button => button.setButtonText('Disconnect').onClick(() => run(() => this.plugin.providerControl('disconnect'))));
+      new Setting(this.containerEl).setName('Model').setDesc('Choose from the connected account catalog. No automatic model or billing fallback.')
+        .addDropdown(dropdown => {
+          dropdown.addOption('', 'Connect to select');
+          for (const model of status.models) dropdown.addOption(model, model);
+          dropdown.setValue(status.model).onChange(modelId => run(() => this.plugin.updateProviderSettings({ modelId })));
+        });
+      this.containerEl.createEl('p', { text: `Reported usage: ${status.usage.primaryPercent === null ? 'primary unavailable' : `primary ${status.usage.primaryPercent}%`}; ${status.usage.secondaryPercent === null ? 'secondary unavailable' : `secondary ${status.usage.secondaryPercent}%`}. Reset times, when supplied, are available in Inspect GPT readiness. Percentages never grant permission to send.` });
+    }
     let definitionId = '';
     new Setting(this.containerEl).setName('Context').setDesc('Optional definitions for new GPT lessons. Only selected IDs are included; at most four.')
       .addDropdown(dropdown => {

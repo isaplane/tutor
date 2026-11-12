@@ -17,6 +17,12 @@ desktop integration are ready. The old Codex allowance field remains specific to
 that preserved adapter. [Direct request/stream handling](PHASE3_RESPONSES.md) is
 now fixture-tested with a default blocked policy.
 
+The subsequent 0.3.3 milestone binds the internal request seam to the protected
+session/catalog/revision and exposes native authentication controls. A
+[new zero-inference Windows desktop check](PHASE3_NATIVE_AUTH.md) is ready and
+pending. It does not enable tutoring or repeat standalone acceptance; v3 lessons/
+v2 manifests and live inference controls remain unfinished.
+
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation
 instruction, superseding earlier documents' authorization status. No merge is
 authorized. Independent 0.3.1 implementation is described in

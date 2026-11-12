@@ -36,11 +36,11 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   The [generated-record Windows store report](docs/phase3-windows-store-passed.json)
   passed all 15 checks on Node 26.13.1, including permissions/replacement/cleanup
   and 1 unchanged Learning file. Do not repeat it; actual multi-process refresh
-  and desktop lifecycle remain unverified. OAuth/live factories stay disabled.
+  and desktop lifecycle remain unverified. Direct inference stays disabled; explicit native authentication is now testable.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 199 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 209 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -49,7 +49,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   repeat this check. The [earlier failure](docs/phase3-windows-consent-catalog-blocked.json)
   stays archived; its response size/status/reason were not recorded. Refresh,
   account switching and real cancellation/desktop evidence remain unverified;
-  plugin factories stay disabled. Never replay an uncertain exchange/refresh.
+  inference stays disabled. Never replay an uncertain exchange/refresh.
 - The [included-use investigation](docs/PHASE3_INCLUDED_USAGE.md) found documented
   personal-plan controls. The owner confirmed a personal account, Tutor limit
   100%, and app credit use off. This supersedes the earlier blanket documentation
@@ -58,9 +58,13 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   The [direct request/stream component](docs/PHASE3_RESPONSES.md) now implements
   exact bounded wire bytes, strict SSE completion/output checks, cancellation and
   private draft recovery, with no retry. Its default policy refuses before HTTP;
-  it is not wired into protected sessions, lessons or plugin controls. Next bind
-  it to the selected session/model and new v3 lessons/v2 context manifests.
-  No new Windows test is currently requested; keep passed diagnostics closed.
+  its internal session seam now checks the selected registration/catalog and
+  protected revision under one lease. New v3 lessons/v2 context manifests remain
+  unfinished. Plugin 0.3.3 exposes explicit native OAuth controls with inference
+  blocked; no credential read/network on load. The [new Windows desktop auth
+  check](docs/PHASE3_NATIVE_AUTH.md) is ready and pending. It tests cancellation,
+  selection, reload/Connect and sign-out with zero inference; keep passed
+  standalone diagnostics closed. Never force early renewal or clear unknown locks.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

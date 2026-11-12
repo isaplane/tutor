@@ -14,8 +14,15 @@ import { AUTH_HTTP_LIMITS } from '../src/providers/subscription-http';
 import { exerciseSubscriptionConsent } from '../tools/phase3/oauth-check';
 import { fixtureProtector, FIXTURE_FILE_ACCESS } from './support/local-protection';
 import { jsonResponse, testAuthHttp, testTokens, TEST_AUTH_NOW } from './support/subscription-auth';
+import { SubscriptionResponseClient, SubscriptionResponseFailure } from '../src/providers/subscription-responses';
+import { prepareSubscriptionRequest } from '../src/core/subscription-request';
+import { SubscriptionControls } from '../src/providers/subscription-controls';
+import { responseEvents, responseSse, FIXTURE_SUBSCRIPTION_POLICY, streamResponse, RESPONSE_TEXT } from './support/subscription-responses';
+import FoundationPlugin from '../src/main';
+import { AppStub, Plugin as PluginStub } from './support/obsidian';
+import { VAULT_MARKER, VAULT_MARKER_TEXT } from '../src/obsidian/disposable';
 
-async function fixture(options: { fault?: CredentialStoreFault; realListener?: boolean } = {}) {
+async function fixture(options: { fault?: CredentialStoreFault; realListener?: boolean; responses?: SubscriptionResponseClient } = {}) {
   const local = await mkdtemp(join(tmpdir(), 'tutor-oauth-')), root = join(local, 'Tutor/SubscriptionAuth');
   await mkdir(root, { recursive: true });
   const protector = fixtureProtector(), context = { root, localAppData: local, scope: 'c'.repeat(64), excludedRoots: [] };
@@ -37,7 +44,7 @@ async function fixture(options: { fault?: CredentialStoreFault; realListener?: b
   }, () => now);
   const bind = options.realListener ? bindSubscriptionLoopback : async () => ({ redirectUri: 'http://127.0.0.1:54321/auth/callback',
     callback: new Promise<string>(resolve => { callback = resolve; }), async close() { closed++; } });
-  const sessions = new SubscriptionSessions(store, http.client, () => now, bind);
+  const sessions = new SubscriptionSessions(store, http.client, () => now, bind, options.responses);
   const browser = async (raw: string) => {
     browserCalls++;
     const url = new URL(raw); nonce = url.searchParams.get('nonce')!;
@@ -321,4 +328,132 @@ test('consent helper retains catalog failure diagnostics across sign-out and can
     assert.equal(f.counts().refreshCalls, 0); assert.equal(f.counts().browserCalls, 2);
     for (const secret of ['generated-', 'subject-A', 'oaiapp_', 'nonce', f.store.hostIdentifier]) assert.ok(!JSON.stringify(report).includes(secret));
   } finally { await f.remove(); }
+});
+
+test('bound direct requests require the selected protected revision and authenticated model; bearer never leaves the session seam', async () => {
+  let sends = 0, leased = false;
+  const responses = new SubscriptionResponseClient(async (_url, init) => {
+    sends++; assert.equal(new Headers(init?.headers).get('authorization'), 'Bearer generated-access-token');
+    await assert.rejects(f.store.read(registration.id), /credential_store_busy/); leased = true;
+    return streamResponse();
+  }, FIXTURE_SUBSCRIPTION_POLICY);
+  const f = await fixture({ responses }), request = prepareSubscriptionRequest('fixture-model', 'exact question/answer');
+  const registration = await f.sessions.signIn(f.browser);
+  try {
+    await assert.rejects(f.sessions.respond(registration.id, request, new AbortController().signal), /selected_model_required/);
+    await f.sessions.models(registration.id);
+    const result = await f.sessions.respond(registration.id, request, new AbortController().signal);
+    assert.equal(result.text, RESPONSE_TEXT); assert.equal(result.requestHash, request.requestHash); assert.equal(leased, true); assert.equal(sends, 1);
+    assert.ok(!JSON.stringify(result).includes('generated-access-token'));
+    await assert.rejects(f.sessions.respond(registration.id, prepareSubscriptionRequest('foreign-model', 'x'), new AbortController().signal), /selected_model_required/);
+    assert.equal(sends, 1);
+    await f.sessions.models(registration.id);
+    f.setNow(TEST_AUTH_NOW + 5 * 60_000 + 1);
+    await assert.rejects(f.sessions.respond(registration.id, request, new AbortController().signal), /selected_model_required/);
+    await f.sessions.models(registration.id);
+    const other = await f.reopen();
+    await other.signOut(registration.id);
+    await assert.rejects(f.sessions.respond(registration.id, request, new AbortController().signal), /revision_changed/);
+    assert.equal(sends, 1); assert.equal(f.counts().refreshCalls, 0);
+  } finally { await f.sessions.disconnect(); await f.remove(); }
+});
+
+test('bound inference defaults to blocked and cancelled streams release the lease while retaining only an explicit private draft', async () => {
+  const blocked = await fixture(), request = prepareSubscriptionRequest('fixture-model', 'untrusted input');
+  try {
+    const before = blocked.http.calls.length;
+    await assert.rejects(blocked.sessions.respond('not-an-id', request, new AbortController().signal), /subscription_inference_blocked/);
+    assert.equal(blocked.http.calls.length, before);
+  } finally { await blocked.remove(); }
+  const partial = responseSse(responseEvents().slice(0, 5));
+  let cancelled = false;
+  const responses = new SubscriptionResponseClient(async () => new Response(new ReadableStream<Uint8Array>({
+    start(controller) { controller.enqueue(new TextEncoder().encode(partial)); }, cancel() { cancelled = true; },
+  }), { headers: { 'content-type': 'text/event-stream' } }), FIXTURE_SUBSCRIPTION_POLICY);
+  const f = await fixture({ responses });
+  try {
+    const registration = await f.sessions.signIn(f.browser); await f.sessions.models(registration.id);
+    const controller = new AbortController();
+    await assert.rejects(f.sessions.respond(registration.id, request, controller.signal, () => controller.abort()), (error: unknown) => {
+      assert.ok(error instanceof SubscriptionResponseFailure); assert.equal(error.code, 'subscription_cancelled');
+      assert.equal(error.draft, RESPONSE_TEXT.slice(0, 9)); assert.ok(!JSON.stringify(error).includes(error.draft)); return true;
+    });
+    assert.equal(cancelled, true); assert.equal(f.sessions.connected, false);
+    assert.equal((await f.sessions.registrations())[0]!.status, 'ready');
+  } finally { await f.sessions.disconnect(); await f.remove(); }
+});
+
+test('native controls require explicit local selection, never infer accounts/models on reload and expose no credentials or inference', async () => {
+  const f = await fixture(); let opens = 0;
+  const controls = new SubscriptionControls(async () => { opens++; return f.sessions; }, f.browser);
+  try {
+    assert.equal(opens, 0); assert.equal(controls.status().selected, ''); assert.equal(controls.diagnostic().modelRequests, 0);
+    await controls.act('load'); assert.equal(opens, 1); assert.equal(f.http.calls.length, 0);
+    await controls.act('sign_in'); const selected = controls.status().selected;
+    assert.ok(selected); assert.equal(controls.status().connected, true); assert.equal(controls.status().model, '');
+    controls.selectModel('fixture-model'); assert.equal(controls.status().model, 'fixture-model');
+    assert.throws(() => controls.selectModel('foreign-model'), /selected_model_required/);
+    const before = f.http.calls.length;
+    await controls.disconnect(); assert.equal(f.http.calls.length, before); assert.equal(controls.status().model, '');
+    const restored = new SubscriptionControls(f.reopen, f.browser);
+    assert.equal(f.http.calls.length, before); await restored.act('load'); assert.equal(f.http.calls.length, before);
+    assert.equal(restored.status().selected, ''); await assert.rejects(restored.act('connect'), /registration_required/);
+    await restored.select(selected); await restored.act('connect'); assert.equal(restored.status().connected, true);
+    assert.equal(restored.status().model, ''); assert.equal(restored.status().registrations[0]!.refreshDue, false);
+    await assert.rejects(restored.act('renew'), /refresh_not_due/); assert.equal(f.counts().refreshCalls, 0);
+    await restored.act('sign_out'); assert.equal(restored.status().registrations[0]!.status, 'signed_out');
+    assert.equal(restored.diagnostic().remoteRevocation, 'confirmed');
+    for (const value of [JSON.stringify(controls), JSON.stringify(restored.status()), JSON.stringify(restored.diagnostic())])
+      for (const secret of ['subject-A', 'oaiapp_test', 'generated-access', 'generated-rotation', 'id_token']) assert.ok(!value.includes(secret));
+    assert.ok(!JSON.stringify(restored.diagnostic()).includes(selected));
+  } finally { await controls.disconnect(); await f.remove(); }
+});
+
+test('native Disconnect cancels pending consent and late factory arrivals without activation or implicit work', async () => {
+  const f = await fixture({ realListener: true });
+  let entered!: () => void;
+  const started = new Promise<void>(resolve => { entered = resolve; });
+  const controls = new SubscriptionControls(async () => f.sessions, async (_url, signal) => {
+    entered(); await new Promise<void>((_resolve, reject) => signal.addEventListener('abort', () => reject(new Error('discard private browser failure')), { once: true }));
+  });
+  try {
+    const pending = controls.act('sign_in'), rejected = assert.rejects(pending, /oauth_operation_failed|oauth_cancelled/);
+    await started; await assert.rejects(controls.act('load'), /operation_in_progress/);
+    await controls.disconnect(); await rejected;
+    assert.equal(controls.status().connected, false); assert.equal(f.counts().tokenCalls, 0); assert.equal(f.sessions.connected, false);
+    assert.ok(!JSON.stringify(controls.diagnostic()).includes('private browser'));
+    let release!: (sessions: SubscriptionSessions) => void;
+    const late = new SubscriptionControls(async () => new Promise(resolve => { release = resolve; }), f.browser);
+    const before = f.http.calls.length, pendingLate = late.act('sign_in'), rejectLate = assert.rejects(pendingLate, /oauth_cancelled/);
+    await Promise.resolve(); const closing = late.disconnect(); release(f.sessions); await closing; await rejectLate;
+    assert.equal(late.status().connected, false); assert.equal(f.http.calls.length, before);
+  } finally { await controls.disconnect(); await f.remove(); }
+});
+
+test('plugin native auth starts only on explicit action, keeps GPT lessons blocked and unload awaits cancelled consent', async () => {
+  const f = await fixture({ realListener: true }), app = new AppStub();
+  app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT);
+  const plugin = new FoundationPlugin(app.asApp(), { id: 'adaptive-learning-foundation', name: 'Tutor', version: '0.3.3',
+    minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true });
+  let opened = 0, entered!: () => void;
+  const started = new Promise<void>(resolve => { entered = resolve; });
+  const controls = new SubscriptionControls(async () => { opened++; return f.sessions; }, async (_url, signal) => {
+    entered(); await new Promise<void>((_resolve, reject) => signal.addEventListener('abort', () => reject(new Error('private')), { once: true }));
+  });
+  Object.defineProperty(plugin, 'subscription', { value: controls });
+  try {
+    await plugin.onload(); const stub = plugin as unknown as PluginStub;
+    assert.equal(opened, 0); assert.equal(f.http.calls.length, 0);
+    for (const id of ['subscription-load', 'subscription-sign_in', 'subscription-disconnect', 'subscription-sign_out', 'subscription-status'])
+      assert.ok(stub.commands.some(command => command.id === id));
+    await plugin.updateProviderSettings({ provider: 'subscription' }); const before = new Map(app.io.files);
+    stub.commands.find(command => command.id === 'start-statistics')!.callback!(); await plugin.settled();
+    assert.deepEqual(app.io.files, before); assert.equal(f.http.calls.length, 0);
+    const pending = plugin.subscriptionControl('sign_in'), rejected = assert.rejects(pending, /oauth_cancelled/);
+    await started; stub.unload(); await plugin.settled(); await rejected;
+    assert.equal(controls.status().connected, false); assert.equal(controls.status().busy, null);
+    assert.equal(f.counts().tokenCalls, 0); assert.equal(app.vault.listenerCount(), 0); assert.deepEqual(app.io.files, before);
+    assert.ok(!JSON.stringify(app.saved).includes('subscription-session'));
+    assert.equal(controls.diagnostic().observations.find(row => row.action === 'sign_in')!.outcome, 'cancelled');
+  } finally { (plugin as unknown as PluginStub).unload(); await plugin.settled(); await f.remove(); }
 });

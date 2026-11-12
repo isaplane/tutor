@@ -1,6 +1,6 @@
 {
   "name": "adaptive-learning-foundation",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "type": "module",
   "engines": {
@@ -21,7 +21,8 @@
     "diagnose:phase3": "node tools/phase3/diagnose.mjs",
     "diagnose:phase3-protection": "node tools/phase3/protection.mjs",
     "diagnose:phase3-store": "node tools/phase3/credential-store.mjs",
-    "check:phase3-consent": "node tools/phase3/oauth-check.mjs"
+    "check:phase3-consent": "node tools/phase3/oauth-check.mjs",
+    "check:phase3-native-auth": "node tools/phase3/native-auth.mjs"
   },
   "dependencies": {
     "jose": "6.2.17",
