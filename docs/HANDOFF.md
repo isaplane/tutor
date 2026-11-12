@@ -39,6 +39,13 @@ and `cc04cd7` is 0.3.0. Inspect actual HEAD/upstream for the current milestone.
   This is a documentation change, not a fresh Windows/cloud execution result.
   Marker-literal (43 bytes), local-link and whitespace checks passed; PowerShell
   is unavailable here, so the new setup commands were not executed on Windows.
+  The owner then reported `Resolve-Path` cannot find the assumed sibling CLI
+  beside `D:\OneDrive\Software\obsidian_plugins\tutor`. The historical CLI path
+  was relative to the extracted probe, not proof of its location beside this
+  checkout. Actual Windows installation location is now pending. The guide asks
+  for `npm.cmd root -g` and `Get-Command codex -All` location metadata; keep the
+  fresh vault unchanged. No CLI/auth/launcher result follows from this lookup
+  failure, and no reinstall, login or earlier acceptance rerun is requested.
 - Native installation Check and pending connections have owned cancellation.
   Disconnect and provider/path changes stop pending version/schema utilities,
   wait for process exit and then remove owned scratch. Unload initiates abort and

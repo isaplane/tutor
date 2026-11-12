@@ -61,18 +61,40 @@ the new vault or copy `.obsidian`, plugin `data.json`, writer IDs or credentials
 
 ## Run the check
 
-Use the existing sibling official CLI installation from the passed smoke test:
+Use the existing official 0.162.1 CLI installation from the passed smoke test.
+Its `tutor-gpt-probe-tools` location was relative to the original extracted probe
+folder, **not necessarily this shared repository**. The owner reported that the
+previous sibling-path example does not exist beside the actual OneDrive checkout.
+That is a path lookup failure; it does not establish an authentication failure or
+that the CLI is absent from the machine.
+
+If its location is unknown, run these metadata-only commands and return their
+output before proceeding. They locate npm's global package directory and any
+existing `codex` command wrappers without launching Codex or touching the vault:
 
 ```powershell
-$cli = (Resolve-Path '..\tutor-gpt-probe-tools\node_modules\@openai\codex\bin\codex.js' -ErrorAction Stop).Path
+npm.cmd root -g
+Get-Command codex -All -ErrorAction SilentlyContinue | Select-Object Name, Source
+```
+
+A probe-only installation might not be global or on PATH. If these commands do
+not locate it, identify the original probe extraction folder; do not infer it
+was installed globally or reinstall/log in to repair a guessed path. Do not
+recursively scan drives, primary vaults, authentication files or shell history.
+
+Once its actual absolute `bin\codex.js` path is known, run:
+
+```powershell
+$cli = Read-Host 'Absolute path to the existing official 0.162.1 bin\codex.js'
+$cli = (Resolve-Path -LiteralPath $cli -ErrorAction Stop).Path
 npm run diagnose:phase3 -- "$vault" "$cli" --root Learning
 ```
 
 The fresh setup already set `$vault` and uses `Learning`. If using an older marked
 disposable vault instead, first run `$vault = Read-Host 'Local marked disposable vault'`
 and use its configured learning folder in place of `Learning`
-if it differs. If the CLI was installed at another location, set `$cli` to that existing
-absolute `bin\codex.js` path. Do not install/update it or log in again. The helper
+if it differs. Keep the already created test vault and its current `$vault` value.
+Do not install/update the CLI or log in again for a location lookup. The helper
 checks the package version, alias and contained native `codex.exe`; incompatible
 installations refuse. No PATH/shell executable lookup occurs inside the helper.
 
