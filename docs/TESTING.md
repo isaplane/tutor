@@ -194,7 +194,7 @@ run for the new offline OAuth source below. No completed Windows test is rerun.
 Two store instances in one process do not certify actual multi-process token
 rotation, OAuth, crash/power-loss recovery or Obsidian lifecycle. None is claimed.
 
-## Subscription OAuth authentication boundary — current milestone
+## Subscription OAuth authentication boundary — application baseline
 
 Full Linux x64 Node **26.13.1 / npm 12.2.2**: `npm run check` passes lint,
 strict typecheck, **187 tests, zero failures/skips**, and build. The original 23
@@ -218,7 +218,33 @@ The [real Linux wrapper](phase3-cloud-consent-blocked.json) refuses
 marker and absent Learning root (0 files) are preserved. No completed Windows
 diagnostic/acceptance, performance work or GPT smoke test was repeated.
 
-## Returned Windows consent report and focused v2 retry
+## Accepted Windows consent/catalog report — current evidence milestone
+
+The [schema-2 report](phase3-windows-consent-catalog-passed.json) passes, observed
+`2026-11-12T20:50:36.172Z` on Windows Node 26.13.1/tool 0.3.2. The exact uploaded
+1,437 bytes are archived unchanged; SHA-256:
+`784c4107b2448abb1b0bee350a573b790da718ea5d02ab544f4b27cc170fd3a9`.
+Consent/ID-token/grant validation, protected read-back, authenticated catalog,
+Disconnect preservation, local sign-out, confirmed revocation and cleanup all
+passed. The catalog has 8 visible models and returned HTTP 200 with 655,729 decoded
+bytes, no Content-Length and no size refusal. It is larger than the old 256 KiB
+limit and within the separate 2 MiB cap. All failure fields are null.
+
+Exact marker and one Learning file were preserved, with 0 added/changed/missing.
+Inference is zero and readiness remains blocked. The helper signed out its
+selected registration. Its redacted report does not attest identity continuity
+between runs, restart recovery, real renewal, multiple Windows processes,
+account/workspace switching, actual login cancellation or Obsidian controls.
+
+The [consent/catalog check is accepted](PHASE3_WINDOWS_CONSENT_CHECK.md); no rerun
+or additional owner action is requested. This milestone changes only documentation
+and archived evidence: uploaded schema/fixed fields and status/count relationships,
+exact bytes/SHA-256, Markdown targets, JSON reports, package metadata and unchanged
+earlier report bytes were checked. The unchanged 187-test application baseline
+above was not rerun. No real credentials, OpenAI requests or vault writes ran in
+cloud. Catalog success cannot clear included-only usage enforcement.
+
+### Retained earlier failure
 
 The [raw schema-1 report](phase3-windows-consent-catalog-blocked.json) is archived
 unchanged (1,245 bytes), observed `2026-11-12T20:31:40.835Z`, Windows Node 26.13.1,
@@ -235,15 +261,11 @@ actual response size/status. Its zero visible-model count means the catalog was
 not read; Disconnect preservation was not reached. These are not failed model
 eligibility or session-preservation assertions.
 
-The [v2 retry guide](PHASE3_WINDOWS_CONSENT_CHECK.md) reuses that machine's saved
-signed-out registration, with fresh browser consent because its tokens were
-cleared. It checks Disconnect before the catalog, uses a separate provisional
-2 MiB catalog cap (auth stays 256 KiB) and reports only fixed HTTP status/stage/
-byte counts/size-refusal enums. Unread model count is null; original and cleanup
-failures are separate. It performs no inference, forced refresh or vault writes
-and signs out afterward. **V2 is ready but unrun.** Actual catalog/Disconnect,
-renewal, multiple Windows processes, account switching and Obsidian remain open;
-this partial pass cannot clear included-only usage enforcement.
+The successful retry establishes its observed catalog size; it cannot reconstruct
+the exact body/status/failing guard in the first run. V2 checks Disconnect before
+the catalog and retains fixed HTTP stage/size diagnostics. Auth stays bounded to
+256 KiB, catalog to a provisional 2 MiB. Unread model count is null; original and
+cleanup failures are separate. Neither run performs inference or forced refresh.
 
 Commands used the isolated npm-12 bin directory before the isolated Node-26 bin
 directory in PATH, so nested `npm run` scripts also used npm 12.2.2. A first

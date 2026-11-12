@@ -41,17 +41,17 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
   Current checks: 187 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
-  The [first Windows consent report](docs/phase3-windows-consent-catalog-blocked.json)
-  passed consent/ID-token/grant validation, protected read-back, local sign-out,
-  confirmed revocation and cleanup, with 1 unchanged Learning file and zero
-  inference. Catalog access failed a response-bounds guard; its size/status/reason
-  were not recorded and Disconnect preservation was not reached. Preserve this
-  partial evidence. The [focused v2 retry](docs/PHASE3_WINDOWS_CONSENT_CHECK.md)
-  is ready but unrun: separate bounded catalog budget, safe HTTP size/stage
-  diagnostics, same saved registration with fresh browser sign-in. This is the
-  only owner test requested. Refresh/desktop evidence and included-only enforcement
-  remain unverified; plugin factories stay disabled. Never replay an uncertain
-  exchange/refresh.
+  The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
+  passed consent/ID-token/grant validation, protected read-back, catalog access
+  (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
+  Disconnect preservation, local sign-out, confirmed revocation and cleanup.
+  Exact marker and 1 Learning file were preserved; inference was zero. Do not
+  repeat this check. The [earlier failure](docs/phase3-windows-consent-catalog-blocked.json)
+  stays archived; its response size/status/reason were not recorded. Refresh,
+  account switching, real cancellation/desktop evidence and included-only
+  enforcement remain unverified; plugin factories stay disabled. Never replay an
+  uncertain exchange/refresh. Direct request/durable integration is the next
+  independent implementation work; no new Windows test is currently requested.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

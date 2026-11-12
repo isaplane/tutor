@@ -189,10 +189,9 @@ standalone GPT smoke test, optional provider, later phase or merge is included.
 The [OAuth authentication boundary](PHASE3_OAUTH.md) now implements bounded
 HTTP/discovery/JWKS, jose ID-token validation, owned loopback, protected machine
 registrations and checkpointed refresh/cancellation/sign-out. Full checks pass
-187 tests on Linux Node 26.13.1/npm 12.2.2. The first Windows consent report passed
-validation, protected read-back and sign-out/revocation with zero inference and
-one unchanged Learning file. Catalog access failed a response-bounds guard;
-a [focused v2 retry](PHASE3_WINDOWS_CONSENT_CHECK.md) with a separate bounded
-catalog budget and safe stage/size diagnostics is ready but unrun. Actual catalog/
-Disconnect, renewal/desktop, included-only enforcement and direct request/durable
-compatibility remain open.
+187 tests on Linux Node 26.13.1/npm 12.2.2. The [v2 Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md)
+passed validation, protected read-back, eight visible models, Disconnect
+preservation and sign-out/revocation with zero inference and one unchanged
+Learning file. The 655,729-byte catalog fits the separate 2 MiB bound; the prior
+failure remains archived. No rerun is requested. Actual renewal/desktop,
+included-only enforcement and direct request/durable compatibility remain open.

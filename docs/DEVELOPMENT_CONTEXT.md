@@ -93,16 +93,15 @@ the tutor's instructions or be sent with every lesson.
 
 ## Current Phase 3 pickup
 
-The current [copyable continuation prompt](PHASE3_NEXT_CHAT_PROMPT.md) focuses on
-finishing the approved app-specific OAuth authentication boundary. The Windows
-utility, DPAPI primitive and generated-record store checks passed and must not
-be repeated. The authentication boundary is now implemented and fixture-tested;
-the first Windows consent check passed validation, protected read-back and
-sign-out/revocation while catalog access failed a response-bounds guard. The only
-new owner action is the [focused v2 retry](PHASE3_WINDOWS_CONSENT_CHECK.md), ready
-but unrun, with a separate catalog limit and safe HTTP stage/size diagnostics.
-It reuses the saved registration with fresh sign-in and sends zero inference.
-Actual catalog/Disconnect, renewal/desktop and included-only gates remain open.
+The current [copyable continuation prompt](PHASE3_NEXT_CHAT_PROMPT.md) records the
+completed app-specific authentication implementation/consent diagnostic milestone
+and the next independent direct request/durable integration work. The Windows
+utility, DPAPI primitive, generated-record store and [v2 consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md)
+passed and must not be repeated. V2 validates consent, protected read-back, eight
+visible models, Disconnect preservation and sign-out/revocation, with zero
+inference and one unchanged Learning file. The earlier catalog failure remains
+archived. No new owner test is requested. Actual renewal/desktop and included-only
+gates remain open; the diagnostic pass does not enable tutoring.
 
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
 owner explicitly authorized bounded Phase 3; prior planning-only status is

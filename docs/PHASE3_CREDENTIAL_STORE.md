@@ -53,9 +53,10 @@ uncertainty never replays HTTP. A separate synthetic process was refused at the
 lease before refresh/decryption. Full Node 26.13.1/npm 12.2.2 checks pass 187 tests,
 lint/typecheck/build. Real Windows OAuth rotation and power-loss behavior remain
 unverified. The earlier Windows generated-record report below is not rerun.
-The [subsequent consent report](phase3-windows-consent-catalog-blocked.json) passed
-protected read-back of a fresh real OAuth session and local token clearing on one
-machine; its catalog failure does not erase that evidence or prove renewal.
+The [subsequent v2 consent report](phase3-windows-consent-catalog-passed.json)
+passed protected read-back of a fresh real OAuth session, Disconnect preservation
+and local token clearing, along with catalog access and revocation. This is
+accepted one-run evidence, not proof of actual renewal or desktop behavior.
 
 ## Accepted Windows result
 

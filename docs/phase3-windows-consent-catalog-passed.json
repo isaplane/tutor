@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "kind": "phase3.windows-subscription-consent",
+  "observedAt": "2026-11-12T20:50:36.172Z",
+  "platform": "win32",
+  "node": "v26.13.1",
+  "modelRequests": 0,
+  "liveReadiness": "blocked",
+  "evidence": "Fresh app-owned OAuth and model metadata only; not included-use, refresh or Obsidian acceptance",
+  "passed": true,
+  "failure": null,
+  "result": {
+    "consentValidated": true,
+    "protectedReadBack": true,
+    "modelCatalogRead": true,
+    "visibleModelCount": 8,
+    "disconnectPreservedSession": true,
+    "localSignOut": true,
+    "remoteRevocation": "confirmed",
+    "ownedCleanup": true,
+    "catalogHttp": {
+      "stage": "complete",
+      "status": 200,
+      "byteLimit": 2097152,
+      "declaredBytes": null,
+      "receivedBytes": 655729,
+      "sizeRefusal": null
+    },
+    "failureStage": null,
+    "cleanupFailure": null,
+    "modelRequests": 0,
+    "liveReadiness": "blocked",
+    "passed": true,
+    "failure": null
+  },
+  "preservation": {
+    "passed": true,
+    "originalFiles": 1,
+    "unchanged": 1,
+    "changed": 0,
+    "missing": 0,
+    "added": 0,
+    "capturedAt": "2026-11-12T20:50:36.173Z",
+    "evidence": "Bounded selected-root byte comparison before/after the diagnostic operation; no added, changed or missing files allowed. Other vault paths and desktop actions are not attested.",
+    "root": "Learning",
+    "exactMarkerVerified": true
+  },
+  "toolVersion": "0.3.2"
+}

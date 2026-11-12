@@ -119,13 +119,23 @@ establish actual response size/status. `visibleModelCount: 0` and
 `disconnectPreservedSession: false` were unrun checks, not negative model/session
 findings. The original 256 KiB bound was shared with authentication responses.
 
-The [focused v2 retry](PHASE3_WINDOWS_CONSENT_CHECK.md) is ready but unrun. It
-checks Disconnect before the catalog, distinguishes the size-refusal reason,
-uses null for an unread model count and preserves primary versus cleanup failures.
-Fresh browser sign-in is necessary because the first run cleared its tokens;
-reuse the saved registration. Actual catalog/disconnect evidence, renewal,
-multi-process Windows refresh, account switching and Obsidian lifecycle remain
-unverified. This partial pass does not establish full route eligibility.
+The [v2 Windows report](phase3-windows-consent-catalog-passed.json) passed at
+`2026-11-12T20:50:36.172Z`, Node 26.13.1/tool 0.3.2: consent, protected read-back,
+catalog access (8 visible models), Disconnect preservation, local sign-out,
+confirmed revocation and cleanup. HTTP 200 returned 655,729 decoded bytes, with
+no Content-Length: above the old 256 KiB cap and within the new 2 MiB budget.
+This measures the retry response, not the earlier failure. Exact marker and one
+Learning file were preserved; inference was zero. The raw 1,437-byte report is
+archived unchanged; SHA-256:
+`784c4107b2448abb1b0bee350a573b790da718ea5d02ab544f4b27cc170fd3a9`.
+
+The [consent/catalog check is accepted](PHASE3_WINDOWS_CONSENT_CHECK.md); do not
+repeat it. V2 checks Disconnect before catalog access and preserves primary
+versus cleanup failures; all failure fields are null in this run. This is not
+renewal, multi-process Windows refresh, account switching, real cancellation,
+restart/power-loss or Obsidian acceptance. Its redacted report does not expose
+identities or attest identity continuity between separate reports. Full route
+eligibility and included-only permission remain separate gates.
 
 No reviewed official contract establishes authoritative **included-only permission
 before each turn**. Scopes, catalog access, preferences and successful inference

@@ -19,7 +19,7 @@ only the gated legacy Codex adapter; no OAuth registration or inference is wired
 | --- | --- |
 | Protected Windows storage | **Generated-record store exercise verified on one machine.** The [Windows store report](phase3-windows-store-passed.json) passed all 15 checks on Node 26.13.1, including owner-only ACLs, encrypted save/reopen, lease/CAS refusal, injected replacement failures, tamper/context refusal and cleanup; exact marker and 1 Learning file preserved. Actual multi-process OAuth renewal, crash/power-loss recovery and Obsidian lifecycle remain unverified |
 | Included-only usage | **Unverified; blocks all inference.** Reviewed direct-route docs do not establish an authoritative pre-turn permission check. Scopes/catalog access or successful inference are insufficient; do not silently use credits |
-| Eligibility/auth lifecycle | **Partial one-machine evidence.** The [Windows consent report](phase3-windows-consent-catalog-blocked.json) passed ID-token/grant validation, protected read-back, local sign-out, confirmed revocation and cleanup. Catalog access failed a response-bounds guard; Disconnect preservation was not reached. Full eligibility, renewal, account/workspace switching, cancellation and desktop lifecycle remain unverified |
+| Eligibility/auth lifecycle | **Consent/catalog check verified on one Windows run.** The [v2 report](phase3-windows-consent-catalog-passed.json) passed ID-token/grant validation, protected read-back, catalog access (8 visible models), Disconnect preservation, local sign-out, confirmed revocation and cleanup, with zero inference and 1 unchanged Learning file. Full eligibility, renewal, account/workspace switching, real cancellation and desktop lifecycle remain unverified |
 | Request isolation/compatibility | **Unverified.** The design removes the agent runtime; direct serialization/streaming, v3 lessons/v2 manifests and old-record regression evidence still need implementation |
 
 The primitive and [store reports](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result)
@@ -31,17 +31,17 @@ The [OAuth authentication boundary](PHASE3_OAUTH.md) now implements official
 bounded HTTP/discovery/JWKS, maintained ID-token validation, owned loopback,
 protected per-machine sessions, checkpointed lease-held refresh, cancellation and
 sign-out. Full checks pass 187 tests, including real loopback sockets and a
-separate synthetic contender process. The first Windows consent check made zero
-inference requests, preserved its one Learning file and signed out successfully.
-The original response-bounds failure has no size/status detail, so its precise
-cause remains unverified. The [focused v2 retry](PHASE3_WINDOWS_CONSENT_CHECK.md)
-is ready but unrun: separate 2 MiB catalog budget (auth remains 256 KiB), fixed
-HTTP stage/size diagnostics and saved-registration reauthorization.
+separate synthetic contender process. The [v2 Windows check](PHASE3_WINDOWS_CONSENT_CHECK.md)
+passed on Node 26.13.1/tool 0.3.2 at `2026-11-12T20:50:36.172Z`. Its HTTP 200
+catalog contained 655,729 decoded bytes: larger than the old 256 KiB cap, within
+the new 2 MiB bound. No Content-Length was supplied. This establishes the budget
+needed for the observed retry; the archived first failure has no size/status
+detail, so its exact trigger is not retroactively asserted. No rerun is needed.
 [Its Linux wrapper](phase3-cloud-consent-blocked.json) refuses before credentials/
 browser/OpenAI access and preserves the exact marker/absent Learning root.
 Production plugin login/inference remain disabled. Synthetic evidence does not
 verify actual renewal, multi-process Windows or desktop behavior; the supplied
-report attests only the one-machine consent/sign-out checks it actually executed.
+report attests only the consent/catalog/Disconnect/sign-out checks it executed.
 
 ## Gate ledger
 
