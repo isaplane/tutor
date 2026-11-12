@@ -56,9 +56,12 @@ flowchart TD
 - Desktop Obsidian on Windows initially; Linux is deferred. Proposed minimum app version: **1.11.4**,
   because public `SecretStorage` is available there. Confirm on Windows desktop
   before release; a type-level API check is not runtime certification.
-- Node 24 for development, strict TypeScript, esbuild with `obsidian` external,
+- Node 24/26 for development (owner now uses 26.13.1/npm 12.2.2), strict
+  TypeScript, esbuild with `obsidian` external,
   and a committed npm lockfile once Phase 1 initializes the project. The Obsidian
-  Electron runtime is distinct from the development Node runtime.
+  Electron runtime is distinct from the development Node runtime. Keep the
+  Node 24 type/helper compilation baseline and ES2022 plugin target; supporting
+  Node 26 does not require new-runtime-only APIs or change the Obsidian host.
 - Runtime schemas use pinned Zod; YAML operations use a parsed document plus
   a replacement of only the owned subtree. TypeScript interfaces alone do not
   validate persisted JSON. Exact dependencies are in package.json/package-lock.json.

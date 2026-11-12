@@ -38,6 +38,11 @@ imported, copied or read by its diagnostic. Existing v1/v2 lessons and the shipp
 0.3.2 plugin bundle remain unchanged. Direct-route included-only usage, OAuth,
 Obsidian lifecycle and new request/durable variants remain gated.
 
+The owner now reports Node 26.13.1/npm 12.2.2 after security updates. Keep that
+installation. The project engine range admits Node 24/26; the command below is
+unchanged and reports the actual Node version. This is not a request to repeat
+the passed version/schema or DPAPI primitive checks.
+
 ## Short new Windows check
 
 Use the same machine and existing local marked test vault, kept closed in

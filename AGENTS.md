@@ -38,6 +38,9 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.
+- The owner upgraded local tooling to Node 26.13.1/npm 12.2.2 for security
+  patches. Preserve that upgrade; project engines admit Node 24/26. Historical
+  Node 24 reports keep their actual versions; no completed Windows rerun is needed.
 - Windows is initial. Preserve shared OneDrive source/plugin files and separate
   local marked disposable vaults/settings/writer IDs on both machines. Inspect the
   actual cloud vault path and exact marker before writes; never use a primary vault.

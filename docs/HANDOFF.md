@@ -24,6 +24,21 @@ fetch mapping was added; no reset, stash, new worktree, main/review merge or for
 push. `0f4986d` is the source-audit documentation milestone; `a0d609f` is 0.3.1
 and `cc04cd7` is 0.3.0. Inspect actual HEAD/upstream for the current milestone.
 
+## Current local toolchain update
+
+The owner reports upgrading Windows to **Node v26.13.1 / npm 12.2.2** for recent
+security patches. Preserve the upgrade; do not ask for Node 24 or another completed
+Windows acceptance run. Package/root lock engine metadata now admits majors
+24 and 26 without changing the pinned dependency graph. The current cloud default
+remains Node 24.19.0/npm 11.9.0. Isolated Linux x64 copies of Node v26.13.1 and
+npm 12.2.2 passed lint, strict typecheck, **153 tests (0 failures/skips)** and build;
+see [testing](TESTING.md#node-26-and-npm-12-compatibility). Official archive hashes
+were verified before extraction, and the built plugin bytes remain unchanged.
+Helper compilation/types keep their Node 24 baseline; the plugin target is still
+ES2022 and Obsidian's Electron runtime is separate. Existing raw Windows reports
+remain accurate Node 24 history. The pending store check will report its actual
+new Node runtime automatically; it is not yet a verified Windows store result.
+
 ## Current milestone — plugin 0.3.2
 
 - The [owner-supplied Windows utility report](phase3-windows-installation-passed.json)

@@ -1,11 +1,19 @@
 # Local development with Codex in PowerShell
 
-Current status: bounded Phases 1 and 2 are complete with documented deferrals.
-Use the existing `phase2/mock-lessons` checkout and [current handoff](HANDOFF.md).
-The [Phase 3 plan and next-chat prompt](PHASE3_PLAN.md#copyable-next-chat-prompt)
-prepare the next authorization. Do not repeat completed Windows acceptance,
-waived performance work or the passed GPT smoke test. CLI setup below is optional;
-it is not a request to reinstall tools or repeat authentication.
+Current toolchain update (November 12, 2026, America/New_York): the owner uses
+Node 26.13.1 and npm 12.2.2. Keep that updated installation; the project now admits
+Node 24/26. See [toolchain evidence](TESTING.md#node-26-and-npm-12-compatibility).
+The older setup/phase directions below are historical; use the current
+[handoff](HANDOFF.md) and Phase 3 working branch. No completed Windows test is
+requested again because of this upgrade.
+
+Current status: bounded Phase 3 is authorized on `phase3/gpt-subscription`;
+Phases 1 and 2 are complete with documented deferrals. Follow the
+[current handoff](HANDOFF.md). Do not repeat completed Windows acceptance,
+waived performance work or the passed GPT smoke test. CLI setup below is historical
+and optional; it is not a request to reinstall tools or repeat authentication.
+
+## Historical local CLI workflow
 
 Use an ordinary Windows checkout outside any Obsidian vault. Your successful
 probe already established Node v24.20.0, Codex CLI 0.162.1 and ChatGPT login.

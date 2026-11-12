@@ -1,5 +1,25 @@
 # Validation and test boundaries
 
+## Node 26 and npm 12 compatibility
+
+On November 12, 2026 (America/New_York), the owner reported upgrading Windows to
+**Node v26.13.1 / npm 12.2.2** for security patches. Keep that upgrade. Isolated
+copies of those exact versions passed **`npm run check` on Linux x64: lint,
+strict typecheck, 153 tests, zero failures/skips, and build**. The managed cloud's
+default Node v24.19.0/npm 11.9.0 installation was not replaced.
+
+The isolated tools came from the official [Node release](https://nodejs.org/dist/v26.13.1/)
+and [npm package metadata](https://registry.npmjs.org/npm/12.2.2). The Node archive
+was checked against the release SHA-256 list and npm against its published SHA-512
+integrity before extraction. Only package/root lock engine metadata changes to
+`>=24 <25 || >=26 <27`; the pinned dependency graph and plugin bundle are unchanged.
+Node 24 remains the helper/type compilation baseline; Obsidian's Electron runtime
+is separate. This checks compatibility, not vulnerability remediation or Windows
+acceptance. Historical Windows reports keep their actual Node 24 versions.
+The pending [generated-record store test](PHASE3_CREDENTIAL_STORE.md#short-new-windows-check)
+will report the new Windows runtime; no completed acceptance, utility, DPAPI
+primitive or GPT smoke test is requested again. Provider gates remain unverified.
+
 ## Phase 3 independent checks — live remains gated
 
 Plugin 0.3.2, November 12, 2026 (America/New_York), Linux Node v24.19.0:

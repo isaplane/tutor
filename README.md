@@ -41,7 +41,9 @@ npm run deploy:test-vault
 npm run acceptance:test-vault
 ```
 
-Use Node 24. Helpers default to the existing marked `/workspace/tutor-dev-vault-phase0`;
+Use an updated Node 24 or Node 26 release; the owner currently uses Node 26.13.1
+and npm 12.2.2. See [toolchain evidence](docs/TESTING.md#node-26-and-npm-12-compatibility).
+Helpers default to the existing marked `/workspace/tutor-dev-vault-phase0`;
 pass an explicit marked path on Windows. They preserve existing notes and do not
 enable the plugin automatically. [The runtime contract](docs/PHASE1_FOUNDATION.md)
 documents provisional bounds and cloud scale results;
