@@ -24,6 +24,13 @@ uncertain delivery; signed-out records retain mapping/host but no tokens. These
 records and the stable host marker remain outside OneDrive, vaults and plugin data.
 No v1 mock/v2 Codex record or request hash is changed or automatically migrated.
 
+The [direct wire request](PHASE3_RESPONSES.md) now has an independent
+`subscription.responses.v1` descriptor: selected model, exact canonical JSON body,
+UTF-8 byte count and SHA-256 of those bytes. This is not yet a persisted lesson or
+context-manifest variant. Future v3 lessons/v2 manifests must bind that descriptor
+to the explicit snapshot/provenance before HTTP. Existing saved bytes remain
+unchanged; there is no implicit Codex conversion or replay path.
+
 ## Entities
 
 | Entity | Purpose | Authoritative representation |

@@ -1,4 +1,4 @@
-# Phase 3 Windows consent/catalog check accepted; live tutoring gated
+# Phase 3 included-use path established; direct request/stream boundary implemented
 
 Updated November 12, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 [the authorized plan](PHASE3_PLAN.md), [OAuth contract](PHASE3_OAUTH.md),
@@ -13,11 +13,11 @@ No merges, resets, force pushes, new worktrees, optional providers or later phas
 Phase 1/2 are complete with documented deferrals. Do not repeat their acceptance,
 waived performance work or the passed nine-check GPT smoke test.
 
-This report-acceptance milestone started at clean tracked `88ffcc2` in
-`/workspace/tutor`. Authentication was implemented at `c2883f2`; `88ffcc2` added
-the separate catalog budget and v2 diagnostics. Inspect HEAD/upstream for the
-current evidence commit. No application/helper/test source, dependencies, package
-version, factory gate or credentials change in this milestone.
+This milestone started at clean tracked `ffd6540` in `/workspace/tutor`.
+Authentication was implemented at `c2883f2`; `88ffcc2` added the separate catalog
+budget and `ffd6540` accepted the passing Windows report. Inspect HEAD/upstream
+for the current implementation commit. Dependencies, package version, plugin
+wiring, credential records and the accepted reports remain unchanged.
 
 The approved primary route is official app-specific ChatGPT subscription OAuth/
 direct Responses with fresh protected per-machine credentials. It supersedes
@@ -26,6 +26,34 @@ and v1 mock/v2 Codex records. No automatic movement of old/uncertain attempts,
 credential copying, private endpoints, model tools/vault reads or paid/provider
 fallback. Minimal labels/heading-localized follow-ups remain future UI guidance;
 no threading, assessment/mastery or old-note rewrite is included.
+
+## Current milestone: usage controls and direct request transport
+
+The [included-use investigation](PHASE3_INCLUDED_USAGE.md) found a documented
+personal-control path, superseding the broad missing-contract blocker. The owner
+confirmed a personal Go/Plus/Pro account, Tutor app limit **100%**, and app credit
+use **off**. This is owner-reported configuration; no setting was changed or read
+from credentials. The documented path applies while that condition holds. Do not
+ask the same questions again unless account/settings change. No separate
+allowance-preflight endpoint is inherently necessary; do not import the old Codex
+field or guess remaining quota. The server's admission/errors enforce limits.
+
+The [new direct request/stream boundary](PHASE3_RESPONSES.md) implements:
+
+- Strict `subscription.responses.v1` canonical wire bytes, UTF-8 budget and hash;
+  immutable selected model/context, fixed tutor instructions, no legacy conversion.
+- One pinned POST with a default blocked policy; no cookies, redirects, retries,
+  remote conversation, tool execution, file access or provider/billing fallback.
+- Bounded UTF-8 SSE with event/item/model/order/text matching and existing safe
+  tutor output validation. Success requires a matching `response.completed`.
+- Fixed status/error diagnostics and an explicit private draft accessor for
+  failures; header/idle/overall deadlines, cancellation and late-result refusal.
+
+It uses fixture HTTP only. **Protected-session/model binding, v3 lessons/v2 context
+manifests, native controls and actual direct inference are still unfinished.**
+No production credential/inference path or Windows test is enabled. The request
+component does not own durable lesson writes; its future caller must commit exact
+intent before send and honor the abort signal while checkpointing partial drafts.
 
 ## Accepted consent/catalog milestone
 
@@ -65,25 +93,25 @@ refresh; uncertain commits never replay HTTP. Cancellation refuses late activati
 Disconnect preserves records; explicit sign-out clears selected tokens and reports
 confirmed versus unconfirmed revocation. Unknown stale locks are never broken.
 
-Native OAuth controls, direct request serialization/streaming and v3 lesson/v2
-manifest compatibility remain unfinished. Plugin login/live factories stay gated;
-the standalone diagnostic does not enable them.
+Native OAuth controls, protected-session binding and v3 lesson/v2 manifest
+compatibility remain unfinished. The new standalone request/stream component
+does not enable the plugin factories or upgrade the accepted diagnostic scope.
 
 ## Actual validation
 
-This milestone validated the uploaded schema/keys/status relationships against
-the v2 helper, HTTP bounds and preservation counts; compared archived bytes and
-SHA-256; checked documentation links, JSON reports and package metadata; and
-verified earlier accepted report bytes remain unchanged. No real credentials,
-browser, OpenAI requests, plugin deployment or vault writes occurred in cloud.
+**Linux x64 Node 26.13.1/npm 12.2.2: `npm run check` passed lint, strict typecheck,
+199 tests, zero failures/skips, and build.** Twelve new tests cover exact wire
+identity and default blocking, split UTF-8/SSE line endings, terminal validation,
+quota/admission failures and private drafts, unknown tools/unsafe output, byte/
+event limits, header/idle/overall deadlines including progressing keepalives,
+late arrivals, cancellation and draft-write/concurrency failures. No actual
+provider request was sent. Earlier auth tests retain their narrower fixture scope.
 
-The unchanged application baseline from `88ffcc2` passed **187 tests**, lint,
-strict typecheck and build on Linux x64 **Node 26.13.1 / npm 12.2.2**. Those checks
-were not repeated for documentation/evidence-only edits. Generated RSA/HTTP/crypto
-fixtures, real loopback sockets and a separate synthetic lease contender cover
-protocol/lifecycle refusals; they do not certify actual Windows renewal or desktop
-behavior. Preserve the owner's Node/npm upgrade; helper/type targets remain Node
-24 and plugin target ES2022.
+Documentation links, JSON reports, package metadata and accepted report bytes
+were checked separately. No dependencies were added, no Windows diagnostic or
+completed acceptance was repeated, and no vault or credential files were written.
+Preserve the owner's Node/npm upgrade, Node 24 helper/type target and ES2022
+plugin target. The actual Obsidian runtime remains separate evidence.
 
 The [Linux wrapper refusal](phase3-cloud-consent-blocked.json) remains historical
 `windows_protection_required` evidence before credentials/browser/OpenAI access,
@@ -107,20 +135,20 @@ within their documented limits. Raw reports retain their original runtime versio
 
 ## Precise blockers and next implementation
 
-1. **Included-only enforcement remains unresolved.** Reviewed official guides,
-   discovery, devkit and plan/credit guidance do not establish an authoritative
-   permission check before each direct-route turn. Scopes, catalogs, preferences
-   and successful inference cannot clear this gate. Do not infer entitlement from
-   the eight visible models or enable tutoring.
-2. Actual renewal/rotation, Windows multi-process refresh, account/workspace
-   switching, real cancellation and Obsidian lifecycle remain unverified. Consent/
-   catalog/Disconnect/sign-out now have the accepted standalone Windows evidence;
-   do not repeat those just to increase confidence or force early renewal.
-3. Next independent implementation: supported direct request serialization and
-   bounded streaming/cancellation behind disabled factories, followed by explicit
-   v3 lessons/v2 context manifests and native controls. Retain exact-submit,
-   old-record compatibility and no hidden resend. Prepare a small new Windows
-   plugin check only after its required boundaries permit it.
+1. Preserve the [documented included-use conditions](PHASE3_INCLUDED_USAGE.md) for
+   the selected personal registration. The documentary billing question is resolved
+   for the owner's reported configuration; account/settings changes need review.
+   No credit purchases, setting changes, exhaustion tests or repeated sign-ins are
+   required to prove the contract. This is not a global claim about every account.
+2. Next implementation: bind the request transport to protected session/model
+   selection; add explicit v3 lessons/v2 manifests with durable exact intent before
+   HTTP and partial-draft recovery; wire native OAuth/usage controls. Do not
+   silently convert old/uncertain requests. Keep plugin/live factories disabled
+   until the implementation and required acceptance boundaries permit them.
+3. Real renewal/rotation, Windows multi-process refresh, account/workspace
+   switching, real cancellation and Obsidian lifecycle remain unverified. Do not
+   repeat accepted consent/catalog/Disconnect/sign-out diagnostics or force early
+   renewal. Prepare a short new plugin check only for genuinely new behavior.
 4. Legacy Codex startup/turn isolation and eligibility remain blocked/unverified;
    see [readiness](PHASE3_READINESS.md) and [startup audit](PHASE3_STARTUP_AUDIT.md).
    The cloud managed-home restriction was not repaired/re-probed or bypassed.

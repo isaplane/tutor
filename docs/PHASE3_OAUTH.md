@@ -137,10 +137,13 @@ restart/power-loss or Obsidian acceptance. Its redacted report does not expose
 identities or attest identity continuity between separate reports. Full route
 eligibility and included-only permission remain separate gates.
 
-No reviewed official contract establishes authoritative **included-only permission
-before each turn**. Scopes, catalog access, preferences and successful inference
-are insufficient. Live tutoring stays blocked. Direct serialization/streaming,
-v3 lessons/v2 manifests and native OAuth controls also remain unfinished.
+The subsequent [included-use investigation](PHASE3_INCLUDED_USAGE.md) establishes
+a documented personal-control path for the owner-confirmed configuration; it
+supersedes the earlier missing-contract conclusion. The [direct request/stream
+component](PHASE3_RESPONSES.md) now passes fixtures. Live tutoring stays blocked
+while protected-session binding, v3 lessons/v2 manifests and native OAuth controls
+remain unfinished. Current full checks pass 199 tests; the 187-test authentication
+baseline above retains its original scope.
 
 ## Official sources checked November 12
 

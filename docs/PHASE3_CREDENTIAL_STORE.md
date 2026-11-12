@@ -35,8 +35,9 @@ an explicit standalone consent check; storage grants no inference permission.
 Operational bounds remain provisional. Generated-record Windows storage passed;
 actual OAuth renewal and crash/power-loss recovery remain unverified. No real
 tokens are created, imported, copied or read by its diagnostic. Existing v1/v2 lessons and the shipped
-0.3.2 plugin bundle remain unchanged. Direct-route included-only usage, OAuth,
-Obsidian lifecycle and new request/durable variants remain gated.
+0.3.2 plugin bundle remain unchanged. See the later [OAuth evidence](PHASE3_OAUTH.md)
+and [included-use investigation](PHASE3_INCLUDED_USAGE.md). Obsidian lifecycle and
+new request/durable integration remain gated.
 
 The owner now reports Node 26.13.1/npm 12.2.2 after security updates. Keep that
 installation. The project engine range admits Node 24/26; the command below is
@@ -50,8 +51,9 @@ and multiple atomic checkpoints under one exclusive lease. The OAuth controller
 commits pending state before token exchange/rotation and checks cancellation again
 before final rename. Failed replacements invalidate that transaction; post-rename
 uncertainty never replays HTTP. A separate synthetic process was refused at the
-lease before refresh/decryption. Full Node 26.13.1/npm 12.2.2 checks pass 187 tests,
-lint/typecheck/build. Real Windows OAuth rotation and power-loss behavior remain
+lease before refresh/decryption. That milestone's Node 26.13.1/npm 12.2.2 checks
+passed 187 tests, lint/typecheck/build; [current validation](HANDOFF.md) includes
+the later request/stream component. Real Windows OAuth rotation and power-loss behavior remain
 unverified. The earlier Windows generated-record report below is not rerun.
 The [subsequent v2 consent report](phase3-windows-consent-catalog-passed.json)
 passed protected read-back of a fresh real OAuth session, Disconnect preservation
@@ -66,7 +68,7 @@ are true, including native permissions/replacement and cleanup. The exact marker
 was verified and the 1 Learning file was unchanged (0 added/changed/missing).
 No real credentials/authentication/OpenAI/model requests occurred. SHA-256:
 `ed1d9da939b2b3bbbe284c4e63f3e387d2f58a7be5d288ae8ac095e71e940c94`.
-Do not repeat this check. Actual multi-process refresh, OAuth, crash/power-loss
+Do not repeat this check. Actual multi-process refresh, OAuth renewal, crash/power-loss
 recovery and Obsidian lifecycle remain unverified; live readiness stays blocked.
 
 The owner's initial usage error came from an empty `$vault` variable in a new

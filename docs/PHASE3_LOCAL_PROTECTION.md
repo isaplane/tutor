@@ -44,11 +44,11 @@ revocation and Obsidian lifecycle still need evidence. No production gate is
 promoted. Windows user-profile DPAPI is not a substitute for keeping files out of
 sync or for protecting a compromised Windows account.
 
-The direct-route included-only usage contract also remains unresolved. The
-reviewed official OAuth/catalog/inference guides do not establish an authoritative
-pre-turn equivalent of Codex's `ordinaryUsageAllowed`. No model request may use
-missing permission as unlimited allowance; account/credit preferences are not a
-silent paid fallback. Real subscription failures remain unverified.
+The later [included-use investigation](PHASE3_INCLUDED_USAGE.md) established
+documented personal-plan controls for the owner's confirmed configuration. It
+supersedes this milestone's earlier missing-contract conclusion; no separate
+Codex-style allowance field is required. Session/lesson/plugin integration and
+real subscription failures remain unverified; live inference stays gated.
 
 ## Short local check
 

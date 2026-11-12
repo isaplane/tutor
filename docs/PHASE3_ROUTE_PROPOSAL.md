@@ -94,17 +94,22 @@ hash alongside source/context provenance. Preserve strict v1 mock/v2 Codex
 readers and hashes. Old uncertain attempts remain paused; validated insertion
 can recover locally, and any new network attempt requires explicit submission.
 
-## Gates retained, including an unresolved usage blocker
+The [direct request/stream component](PHASE3_RESPONSES.md) now prepares and hashes
+the supported wire body, validates bounded terminal output and retains private
+drafts on failure without retry. It is deliberately not a conversion of saved
+Codex context. Protected-session binding and v3 lesson/v2 manifest integration
+remain to be implemented; the default transport policy refuses before HTTP.
 
-OAuth plan permission and a model catalog do **not** prove included-only usage
-before each turn. The [Help Center](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites)
-describes personal credit opt-in and separate Business credit/admin rules. A
-successful request can use allowed credits. Do not copy the Codex
-`ordinaryUsageAllowed` assumption into this route or treat plan scopes as its
-equivalent. The reviewed direct-route guides do not establish an authoritative
-per-turn included-only check for this implementation. Establish a supported
-enforcement contract first; otherwise inference remains blocked. Do not ask the
-owner to buy/enable credits, exhaust usage or accept weaker protection.
+## Gates retained and included-use investigation
+
+OAuth permission/catalog access alone do not establish billing controls. The
+[focused investigation](PHASE3_INCLUDED_USAGE.md) supersedes the earlier blanket
+claim that no documented path was established: personal controls support the
+owner-confirmed configuration. Preserve that condition for the selected
+registration and re-review changes; do not infer it from scopes or import the
+Codex `ordinaryUsageAllowed` field. A separate preflight endpoint is not required
+when documented provider controls enforce the requirement. Plugin integration
+remains gated. Do not buy/enable credits, exhaust usage or weaken protection.
 
 [Documented failures](https://developers.openai.com/siwc/token-sharing-open-source/errors-and-recovery)
 include ineligible users, unavailable allowance and exhausted app/plan limits,
@@ -115,16 +120,18 @@ until safely observed; deliberate exhaustion is not required.
 
 ## Authorized work and next local test
 
-1. Resolve the included-only contract and protected Windows credential backend
-   before claiming this route can support live tutoring. Report an exact blocker
-   if either cannot be established; preserve the disabled production factory.
+1. Preserve the documented [included-only controls](PHASE3_INCLUDED_USAGE.md) and
+   accepted Windows protection evidence. Bind future live use to the explicitly
+   selected registration/configuration; preserve the disabled production factory
+   until the remaining integration is ready.
 2. Implement offline OAuth/renewal/cancellation fixtures, supported request
    serialization and new durable variants. Cover wrong state/nonce/client,
    same-email/different-registration identity, refresh races, late callbacks,
    partial/terminal failures, old record byte preservation and no hidden resend.
    The [authentication boundary](PHASE3_OAUTH.md) is now implemented and tested,
    including HTTP/JWKS validation, owned loopback and checkpointed protected rotation.
-   Request/durable variants and actual provider evidence remain unfinished.
+   The request/stream component is also fixture-tested; session/durable integration
+   and actual direct inference evidence remain unfinished.
 3. The [v2 Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md) passed
    ID-token/grant validation, protected read-back, eight visible models,
    Disconnect preservation and sign-out/revocation, with **zero inference** and

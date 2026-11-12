@@ -47,8 +47,8 @@ access, not a paid API-key fallback. OAuth login/inference is not enabled yet.
 The shipped Codex adapter/old records are preserved and remain gated. See the
 [route comparison](PHASE3_READINESS.md#route-decision-remains-explicit).
 The first independent component is a
-[Windows generated-data DPAPI check](PHASE3_LOCAL_PROTECTION.md). Token storage,
-included-only usage and authentication evidence remain open; no existing attempt
+[Windows generated-data DPAPI check](PHASE3_LOCAL_PROTECTION.md). Subsequent
+storage/authentication milestones below add bounded evidence; no existing attempt
 is automatically moved to another transport.
 The Windows primitive now passed. The next
 [encrypted-store candidate/check](PHASE3_CREDENTIAL_STORE.md) adds owner-only
@@ -61,9 +61,11 @@ refresh/sign-out lifecycle. The [v2 Windows consent/catalog check](PHASE3_WINDOW
 passed validation, protected read-back, eight visible models, Disconnect
 preservation and sign-out/revocation with zero inference and one unchanged
 Learning file. The catalog returned 655,729 decoded bytes within its 2 MiB cap.
-Do not repeat the accepted check. Plugin controls remain gated; authenticated
-metadata cannot grant included-only permission. Full checks pass 187 tests;
-actual renewal and desktop integration remain unverified.
+Do not repeat the accepted check. The [included-use investigation](PHASE3_INCLUDED_USAGE.md)
+now documents the personal-control path and owner-confirmed configuration. The
+[direct request/stream boundary](PHASE3_RESPONSES.md) is fixture-tested with no
+production/session/lesson wiring. Full checks pass 199 tests; actual renewal and
+desktop integration remain unverified and plugin controls stay gated.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 

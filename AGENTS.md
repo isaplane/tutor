@@ -40,7 +40,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 187 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 199 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -48,10 +48,19 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   Exact marker and 1 Learning file were preserved; inference was zero. Do not
   repeat this check. The [earlier failure](docs/phase3-windows-consent-catalog-blocked.json)
   stays archived; its response size/status/reason were not recorded. Refresh,
-  account switching, real cancellation/desktop evidence and included-only
-  enforcement remain unverified; plugin factories stay disabled. Never replay an
-  uncertain exchange/refresh. Direct request/durable integration is the next
-  independent implementation work; no new Windows test is currently requested.
+  account switching and real cancellation/desktop evidence remain unverified;
+  plugin factories stay disabled. Never replay an uncertain exchange/refresh.
+- The [included-use investigation](docs/PHASE3_INCLUDED_USAGE.md) found documented
+  personal-plan controls. The owner confirmed a personal account, Tutor limit
+  100%, and app credit use off. This supersedes the earlier blanket documentation
+  blocker for that configuration; no separate per-request allowance endpoint is
+  inherently required. Do not infer the setting for other accounts or change it.
+  The [direct request/stream component](docs/PHASE3_RESPONSES.md) now implements
+  exact bounded wire bytes, strict SSE completion/output checks, cancellation and
+  private draft recovery, with no retry. Its default policy refuses before HTTP;
+  it is not wired into protected sessions, lessons or plugin controls. Next bind
+  it to the selected session/model and new v3 lessons/v2 context manifests.
+  No new Windows test is currently requested; keep passed diagnostics closed.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

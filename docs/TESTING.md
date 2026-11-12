@@ -194,7 +194,28 @@ run for the new offline OAuth source below. No completed Windows test is rerun.
 Two store instances in one process do not certify actual multi-process token
 rotation, OAuth, crash/power-loss recovery or Obsidian lifecycle. None is claimed.
 
-## Subscription OAuth authentication boundary — application baseline
+## Direct subscription requests and included-use review — current milestone
+
+Full Linux x64 Node **26.13.1 / npm 12.2.2**: `npm run check` passed lint, strict
+typecheck, **199 tests with zero failures/skips**, and build. Twelve new tests cover
+the [direct request/stream boundary](PHASE3_RESPONSES.md): exact supported wire
+bytes/hash/restoration and no legacy conversion; default gate refusal before HTTP;
+UTF-8/chunk and LF/CRLF/CR decoding; strict completion/item/model/text agreement;
+reasoning exclusion; quota/admission errors and private partial drafts; unexpected
+tools/unsafe output; byte/event limits; header/idle/overall deadlines, including
+continued keepalives; late arrivals, cancellation, draft-write failure and
+concurrent-request refusal. All bearer strings/HTTP responses were generated
+fixtures. No real inference, auth renewal or Windows/plugin acceptance ran.
+
+The [billing-control investigation](PHASE3_INCLUDED_USAGE.md) distinguishes
+documented provider behavior from the owner's reported configuration. The owner
+confirmed personal Go/Plus/Pro, Tutor limit 100%, app credit use off. No settings
+were changed, credentials read, or account exhaustion test requested. This
+supersedes the earlier missing-contract claim for that configuration; it does
+not verify unfinished protected-session/durable/native integration. Existing
+accepted report bytes remain unchanged and all passed diagnostics stay closed.
+
+## Subscription OAuth authentication boundary — prior application baseline
 
 Full Linux x64 Node **26.13.1 / npm 12.2.2**: `npm run check` passes lint,
 strict typecheck, **187 tests, zero failures/skips**, and build. The original 23
@@ -218,7 +239,7 @@ The [real Linux wrapper](phase3-cloud-consent-blocked.json) refuses
 marker and absent Learning root (0 files) are preserved. No completed Windows
 diagnostic/acceptance, performance work or GPT smoke test was repeated.
 
-## Accepted Windows consent/catalog report — current evidence milestone
+## Accepted Windows consent/catalog report — prior evidence milestone
 
 The [schema-2 report](phase3-windows-consent-catalog-passed.json) passes, observed
 `2026-11-12T20:50:36.172Z` on Windows Node 26.13.1/tool 0.3.2. The exact uploaded

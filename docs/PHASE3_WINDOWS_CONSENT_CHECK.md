@@ -56,7 +56,8 @@ multiple Windows processes, account/workspace switching, cancellation during
 actual login, restart/power-loss and Obsidian controls remain unverified. The one
 Learning-file comparison does not attest other vault paths or desktop actions.
 
-Catalog access and eight visible models do not establish authoritative included-only
-permission before a turn. Live tutoring remains blocked by that unresolved contract
-and unfinished direct request/durable integration. A new local plugin check should
+Catalog access and eight visible models do not establish billing controls. The
+later [included-use investigation](PHASE3_INCLUDED_USAGE.md) records the documented
+path and owner-confirmed configuration separately. Live tutoring remains blocked
+by unfinished session/lesson/plugin integration. A new local plugin check should
 exercise new behavior only when its required boundaries permit it.

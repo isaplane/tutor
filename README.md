@@ -25,7 +25,9 @@ The [app-specific OAuth boundary](docs/PHASE3_OAUTH.md) is implemented behind
 live gates. The [Windows consent/catalog check](docs/PHASE3_WINDOWS_CONSENT_CHECK.md)
 passed authentication, protected read-back, eight visible models, Disconnect
 preservation and sign-out/revocation, with zero inference. No rerun is requested.
-Included-only usage enforcement and renewal/desktop integration remain unresolved.
+The [included-use controls](docs/PHASE3_INCLUDED_USAGE.md) are documented for the
+owner-confirmed configuration. The [direct request/stream boundary](docs/PHASE3_RESPONSES.md)
+is fixture-tested; session/lesson/plugin integration and real renewal remain open.
 
 ## Picking up development
 

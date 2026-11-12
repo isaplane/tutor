@@ -1,10 +1,11 @@
-# Next chat: continue Phase 3 direct request integration behind gates
+# Next chat: bind Phase 3 direct requests to protected sessions and lessons
 
 Prepared November 12, 2026 (America/New_York). Inspect current Git state; do not
 reset to an earlier implementation revision. The authentication boundary is
 implemented; the Windows v2 consent/catalog check passed. No diagnostic rerun or
-new owner test is currently requested. Direct request/durable integration is the
-next independent implementation objective.
+new owner test is currently requested. The direct request/stream component is
+implemented; protected-session/durable/native integration is next. The included-use
+investigation found a documented path for the owner-confirmed configuration.
 
 ```text
 Continue isaplane/tutor in the existing checkout on phase3/gpt-subscription.
@@ -12,7 +13,8 @@ Bounded Phase 3 and standing milestone check/commit/push authorization remain
 active. Read AGENTS.md, docs/HANDOFF.md, docs/PRD.md, docs/ROADMAP.md and
 docs/PHASE3_PLAN.md first, then docs/PHASE3_OAUTH.md,
 docs/PHASE3_WINDOWS_CONSENT_CHECK.md, docs/PHASE3_CREDENTIAL_STORE.md,
-docs/PHASE3_READINESS.md and relevant provider/architecture/data/test guidance.
+docs/PHASE3_INCLUDED_USAGE.md, docs/PHASE3_RESPONSES.md, docs/PHASE3_READINESS.md
+and relevant provider/architecture/data/test guidance.
 
 Inspect actual Git/files/runtime and preserve existing work. No merges, resets,
 force pushes or new worktrees. The approved primary route is official app-specific
@@ -29,12 +31,16 @@ request-free restoration and explicit revocation/local-only sign-out status.
 Pending records never automatically retry an exchange/rotating token. Unknown
 stale locks are retained. Plugin OAuth/live factories remain disabled.
 
-Unchanged application baseline 88ffcc2 passed Linux Node 26.13.1/npm 12.2.2
-lint/typecheck/187 tests/build. The subsequent report-acceptance milestone changed
-only documentation/evidence; it validated report fields/bytes/hashes and docs,
-without repeating application checks or Windows diagnostics.
-New tests use generated tokens/fixture HTTP/crypto plus real loopback sockets and
-a separate synthetic contender process, not real OAuth or Windows refresh.
+Current Linux Node 26.13.1/npm 12.2.2 check passed lint/typecheck/199 tests/build.
+The new independent subscription.responses.v1 component freezes/hashes exact
+bounded wire JSON; only supported text input with fixed instructions, no tools,
+no storage/remote continuation. Pinned HTTP/SSE has byte/event/time limits,
+terminal/model/item/text checks, safe output validation and private partial-draft
+recovery. Quota/errors/cancellation never retry. Default policy refuses before
+HTTP; it has no production/session/lesson wiring. See PHASE3_RESPONSES.md.
+New tests use fixture HTTP/generated bearer strings; earlier auth fixtures use
+generated RSA/crypto, real loopback and a separate lease contender. They do not
+certify real direct inference, Windows renewal or Obsidian behavior.
 The new Linux wrapper refused windows_protection_required before auth/browser/
 OpenAI access, preserving the exact marker and absent Learning root (0 files).
 Keep the owner's Node 26.13.1/npm 12.2.2 security upgrade; preserve Node 24 helper/
@@ -68,21 +74,31 @@ Phase 1/2 acceptance, waived performance work or the passed GPT smoke test.
 Never request tokens, callback URLs, response/header contents, account screenshots
 or credential files.
 
-Included-only usage remains unresolved: current official docs/source establish
-no authoritative pre-turn direct-route enforcement contract. Scopes, catalogs,
-preferences and successful inference cannot clear it. The standalone consent/
-catalog/Disconnect/sign-out check is accepted; full eligibility, renewal/rotation,
-multi-process Windows, account switching, actual cancellation and Obsidian
-integration remain unverified. Keep tutoring gated.
+The owner asked whether included-only enforcement was an investigation question
+or established blocker. The focused review found documented personal controls;
+the owner then confirmed a personal Go/Plus/Pro account, Tutor app limit 100%,
+and app credit use OFF. Record this as owner-reported configuration, not an OAuth
+field or automatic observation. Do not ask those same questions again unless the
+account/settings change. No change to their settings is needed. The documented
+path supports included-only operation while the condition holds; it supersedes
+the blanket missing-contract claim. A separate pre-turn allowance endpoint is
+not inherently required, and old Codex ordinaryUsageAllowed is not this route's
+contract. See PHASE3_INCLUDED_USAGE.md for sources, conditions and remaining work.
 
-Next implement supported direct request serialization and bounded streaming/
-cancellation with fixture HTTP behind disabled factories; then explicit new v3
-lessons/v2 context manifests and native OAuth controls. Retain exact-submit,
-old-record compatibility, incomplete drafts and no hidden resend. Do not send
-real inference or force early renewal. Prepare a small new Windows plugin check
-only when its required boundaries permit it; a catalog pass cannot enable live
-use. No optional providers, threading, automatic grading/mastery, later phases
-or merges.
+The standalone consent/catalog/Disconnect/sign-out check is accepted; real
+renewal/rotation, multi-process Windows, account switching, actual cancellation
+and Obsidian integration remain unverified. Keep tutoring gated until the
+implementation and required acceptance boundaries permit it.
+
+Next bind the request transport to the selected protected session and authenticated
+model catalog without exposing credentials; implement explicit new v3 lessons/v2
+context manifests and native OAuth controls. Commit the exact immutable intent/
+snapshot/wire hash before HTTP, honor the owned abort signal in draft writes,
+and preserve old-record compatibility, partial drafts and no hidden resend.
+Never silently convert a saved Codex request to the new transport. Do not send
+real inference or force early renewal during implementation. Prepare a small new
+Windows plugin check only when its required boundaries permit it. No optional
+providers, threading, automatic grading/mastery, later phases or merges.
 
 Preserve the two PCs' OneDrive-shared source/plugin files and separate local marked
 disposable vaults/settings/writers/authentication. Any future Windows instructions

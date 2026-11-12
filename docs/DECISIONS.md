@@ -48,9 +48,18 @@ budget preserves 256 KiB auth/discovery/JWKS limits; v2 diagnostics expose only
 fixed stages/status/counts/refusal reasons. The [v2 Windows report](phase3-windows-consent-catalog-passed.json)
 passed validation, protected read-back, eight visible models (655,729 decoded
 bytes), Disconnect preservation and sign-out/revocation, with zero inference.
-Do not repeat this accepted diagnostic. Actual renewal/desktop lifecycle and
-authoritative included-only usage remain unverified; no plugin factory or
-inference gate is enabled.
+Do not repeat this accepted diagnostic. Actual renewal/desktop lifecycle remains
+unverified; no plugin factory or inference gate is enabled.
+
+The owner's follow-up asked whether included-only usage was an investigation
+question or an established blocker. The [focused review](PHASE3_INCLUDED_USAGE.md)
+found documented personal controls and the owner confirmed the relevant current
+configuration. This supersedes the blanket missing-contract statement; a
+separate allowance API is not inherently required. Preserve the controls for the
+selected registration and re-review changes, with no weakening of the included-only
+requirement. [Direct request/streaming](PHASE3_RESPONSES.md) now has an exact new
+wire format and bounded completion/error handling. It remains unwired/default
+blocked; existing lesson/context formats and Codex behavior are unchanged.
 
 ## Phase 1 implementation choices
 

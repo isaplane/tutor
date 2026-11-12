@@ -1,0 +1,156 @@
+import { validateSubscriptionRequest } from '../core/subscription-request';
+import type { PreparedSubscriptionRequest } from '../core/subscription-request';
+import { SubscriptionResponseStream, SubscriptionSseDecoder, SubscriptionStreamFailure,
+  SUBSCRIPTION_RESPONSE_LIMITS, responseRemoteCode } from './subscription-response-stream';
+
+export const SUBSCRIPTION_RESPONSES_ENDPOINT = 'https://api.openai.com/v1/responses';
+export interface SubscriptionInferencePolicy { assertReady(): void }
+/** No production/session/plugin wiring exists yet. Fixture policies do not
+ * attest account controls, durable submission or desktop readiness. */
+export const BLOCKED_SUBSCRIPTION_INFERENCE: SubscriptionInferencePolicy = Object.freeze({
+  assertReady(): never { throw new SubscriptionStreamFailure('subscription_inference_blocked'); },
+});
+export interface SubscriptionResponseDiagnostic {
+  httpStatus: number | null;
+  requestId: string | null;
+  responseId: string | null;
+  receivedBytes: number;
+  bodyShape: 'stream' | 'error' | 'detail' | 'other' | 'non_json' | null;
+}
+export class SubscriptionResponseFailure extends Error {
+  #draft: string;
+  readonly diagnostic: Readonly<SubscriptionResponseDiagnostic>;
+  constructor(readonly code: string, diagnostic: SubscriptionResponseDiagnostic, draft: string, readonly remoteCode: string | null = null) {
+    super(code); this.#draft = draft; this.diagnostic = Object.freeze({ ...diagnostic });
+  }
+  /** Explicit local draft recovery only; JSON/error logging never includes it. */
+  get draft(): string { return this.#draft; }
+}
+interface Timeouts { headerMs: number; idleMs: number; totalMs: number }
+const emptyDiagnostic = (): SubscriptionResponseDiagnostic => ({ httpStatus: null, requestId: null, responseId: null, receivedBytes: 0, bodyShape: null });
+
+/** One explicit request to the pinned OAuth Responses endpoint, with no retry,
+ * redirect, API-key fallback, remote continuation, tool dispatcher or file access. */
+export class SubscriptionResponseClient {
+  #fetch: typeof fetch;
+  #policy: SubscriptionInferencePolicy;
+  #timeouts: Timeouts;
+  #busy = false;
+  constructor(fetcher: typeof fetch = fetch, policy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE,
+    timeouts: Timeouts = SUBSCRIPTION_RESPONSE_LIMITS) {
+    for (const name of ['headerMs', 'idleMs', 'totalMs'] as const) {
+      if (!Number.isInteger(timeouts[name]) || timeouts[name] < 1 || timeouts[name] > SUBSCRIPTION_RESPONSE_LIMITS[name]) throw new Error('subscription_http_options_refused');
+    }
+    this.#fetch = fetcher; this.#policy = policy; this.#timeouts = { ...timeouts };
+  }
+  assertReady(): void {
+    try { this.#policy.assertReady(); }
+    catch { throw new SubscriptionResponseFailure('subscription_inference_blocked', emptyDiagnostic(), ''); }
+  }
+  async respond(prepared: PreparedSubscriptionRequest, accessToken: string, signal: AbortSignal,
+    onDelta: (text: string, signal: AbortSignal) => void | Promise<void> = () => {}) {
+    this.assertReady();
+    const diagnostic = emptyDiagnostic();
+    let request: PreparedSubscriptionRequest;
+    try { request = validateSubscriptionRequest(prepared); }
+    catch { throw new SubscriptionResponseFailure('subscription_request_refused', diagnostic, ''); }
+    if (this.#busy) throw new SubscriptionResponseFailure('subscription_request_in_progress', diagnostic, '');
+    if (process.env.NODE_TLS_REJECT_UNAUTHORIZED === '0') throw new SubscriptionResponseFailure('subscription_tls_required', diagnostic, '');
+    if (typeof accessToken !== 'string' || !/^[^\s\x00-\x1f\x7f]{1,32768}$/.test(accessToken)) throw new SubscriptionResponseFailure('subscription_credential_refused', diagnostic, '');
+    if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', diagnostic, '');
+    this.#busy = true;
+    const controller = new AbortController(), stream = new SubscriptionResponseStream(request.model), decoder = new SubscriptionSseDecoder();
+    let failure = 'subscription_cancelled', reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+    let responseBody: ReadableStream<Uint8Array> | null | undefined;
+    const stop = (code: string) => { if (!controller.signal.aborted) { failure = code; controller.abort(); } };
+    const cancel = () => stop('subscription_cancelled');
+    const stopped = new Promise<never>((_, reject) => {
+      controller.signal.addEventListener('abort', () => reject(new SubscriptionStreamFailure(failure)), { once: true });
+    });
+    // A timeout can also occur between awaited operations (e.g. a draft writer).
+    void stopped.catch(() => {});
+    signal.addEventListener('abort', cancel, { once: true });
+    const overall = setTimeout(() => stop('subscription_http_timeout'), this.#timeouts.totalMs);
+    let idle = setTimeout(() => stop('subscription_http_timeout'), this.#timeouts.headerMs);
+    const active = () => { if (controller.signal.aborted) throw new SubscriptionStreamFailure(failure); };
+    const resetIdle = () => { clearTimeout(idle); idle = setTimeout(() => stop('subscription_http_timeout'), this.#timeouts.idleMs); };
+    const read = async () => {
+      const part = await Promise.race([reader!.read(), stopped]); active();
+      if (!part.done) { diagnostic.receivedBytes += part.value.byteLength; resetIdle(); }
+      return part;
+    };
+    const accept = async (event: unknown) => {
+      active(); const delta = stream.accept(event); diagnostic.responseId = stream.responseId ?? null;
+      if (delta !== undefined) {
+        try { await Promise.race([Promise.resolve().then(() => { active(); return onDelta(delta, controller.signal); }), stopped]); }
+        catch { active(); throw new SubscriptionStreamFailure('subscription_draft_write_failed'); }
+      }
+      active();
+    };
+    try {
+      if (signal.aborted) cancel(); active();
+      // Recheck the policy at the actual send boundary. It never supplies a
+      // different account, model or billing route if the current one refuses.
+      this.assertReady();
+      const response = await Promise.race([this.#fetch(SUBSCRIPTION_RESPONSES_ENDPOINT, {
+        method: 'POST', headers: { authorization: `Bearer ${accessToken}`, 'content-type': 'application/json', accept: 'text/event-stream' },
+        body: request.body, signal: controller.signal, redirect: 'error', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+      }).then(value => { if (controller.signal.aborted) void value.body?.cancel().catch(() => {}); return value; }), stopped]);
+      responseBody = response.body; active(); diagnostic.httpStatus = response.status;
+      const requestId = response.headers.get('x-request-id');
+      diagnostic.requestId = requestId && /^[A-Za-z0-9_-]{1,128}$/.test(requestId) ? requestId : null;
+      if (response.redirected || (response.url && response.url !== SUBSCRIPTION_RESPONSES_ENDPOINT)) throw new SubscriptionStreamFailure('subscription_http_redirect_refused');
+      const cap = response.status === 200 ? SUBSCRIPTION_RESPONSE_LIMITS.streamBytes : SUBSCRIPTION_RESPONSE_LIMITS.errorBytes;
+      const declared = response.headers.get('content-length');
+      if (declared !== null && (!/^\d+$/.test(declared) || !Number.isSafeInteger(Number(declared)) || Number(declared) > cap))
+        throw new SubscriptionStreamFailure('subscription_http_response_bounds');
+      if (response.status === 200 && !/^text\/event-stream(?:\s*;|$)/i.test(response.headers.get('content-type') ?? ''))
+        throw new SubscriptionStreamFailure('subscription_http_content_refused');
+      reader = response.body?.getReader(); resetIdle();
+      if (!reader) throw new SubscriptionStreamFailure('subscription_http_empty');
+      if (response.status !== 200) {
+        const chunks: Uint8Array[] = [];
+        try {
+          while (true) {
+            const part = await read(); if (part.done) break;
+            if (diagnostic.receivedBytes > cap) { part.value.fill(0); throw new SubscriptionStreamFailure('subscription_http_response_bounds'); }
+            chunks.push(part.value);
+          }
+          const data = Buffer.concat(chunks);
+          try {
+            let raw: unknown;
+            try { raw = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data)); }
+            catch { diagnostic.bodyShape = 'non_json'; }
+            const object = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : undefined;
+            if (diagnostic.bodyShape !== 'non_json') diagnostic.bodyShape = object && 'error' in object ? 'error' : object && 'detail' in object ? 'detail' : 'other';
+            throw new SubscriptionStreamFailure('subscription_http_rejected', responseRemoteCode(object?.error));
+          } finally { data.fill(0); }
+        } finally { for (const chunk of chunks) chunk.fill(0); }
+      }
+      diagnostic.bodyShape = 'stream';
+      while (!stream.complete) {
+        const part = await read();
+        if (diagnostic.receivedBytes > cap) { if (!part.done) part.value.fill(0); throw new SubscriptionStreamFailure('subscription_http_response_bounds'); }
+        if (part.done) {
+          for (const event of decoder.push(new Uint8Array(), true)) { await accept(event); if (stream.complete) break; }
+          if (!stream.complete) throw new SubscriptionStreamFailure('subscription_stream_interrupted');
+        } else {
+          try { for (const event of decoder.push(part.value)) { await accept(event); if (stream.complete) break; } }
+          finally { part.value.fill(0); }
+        }
+      }
+      active();
+      return { requestHash: request.requestHash, text: stream.draft, output: stream.output!, diagnostic: Object.freeze({ ...diagnostic }) };
+    } catch (error) {
+      const code = controller.signal.aborted ? failure : error instanceof SubscriptionStreamFailure || error instanceof SubscriptionResponseFailure ? error.code : 'subscription_http_failed';
+      const remoteCode = error instanceof SubscriptionStreamFailure ? error.remoteCode : null;
+      diagnostic.responseId = stream.responseId ?? null;
+      throw new SubscriptionResponseFailure(code, diagnostic, stream.draft, remoteCode);
+    } finally {
+      clearTimeout(overall); clearTimeout(idle); signal.removeEventListener('abort', cancel); controller.abort();
+      if (reader) void reader.cancel().catch(() => {});
+      else void responseBody?.cancel().catch(() => {});
+      this.#busy = false;
+    }
+  }
+}

@@ -22,6 +22,14 @@ Claude Code subscription integration and Ollama are optional. The Windows GPT
 transport smoke test passed; the approved direction is the official Codex interface.
 Production controls and usage suitability remain unverified. See [PROVIDERS.md](PROVIDERS.md).
 
+The approved [app-specific route revision](PHASE3_ROUTE_PROPOSAL.md) governs new
+primary work. Its [direct request/stream boundary](PHASE3_RESPONSES.md) now uses a
+strict canonical wire request and bounded SSE/terminal validation with no tool
+executor or fallback. It is separate from auth metadata HTTP and remains default
+blocked and unwired. Session/model binding, new durable variants and native
+controls are still required. [Included-use controls](PHASE3_INCLUDED_USAGE.md)
+have a documented personal-account path; that result does not finish integration.
+
 ## Boundaries
 
 | Component | Responsibility | Must not own |

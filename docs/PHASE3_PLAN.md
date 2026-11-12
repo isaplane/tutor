@@ -8,6 +8,15 @@ consent and protected per-machine credentials; preserve Codex readers/adapter
 and all connection/inference gates. No automatic provider/billing fallback or
 movement of old attempts is authorized. Historical plan text remains below.
 
+November 12 implementation clarification: the [included-use investigation](PHASE3_INCLUDED_USAGE.md)
+establishes a documented personal-control path for the owner's confirmed
+configuration. Provider-enforced controls can apply to every request without a
+separate allowance-preflight endpoint. This preserves the included-only/no-fallback
+requirement; it does not authorize live use before session, durable request and
+desktop integration are ready. The old Codex allowance field remains specific to
+that preserved adapter. [Direct request/stream handling](PHASE3_RESPONSES.md) is
+now fixture-tested with a default blocked policy.
+
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation
 instruction, superseding earlier documents' authorization status. No merge is
 authorized. Independent 0.3.1 implementation is described in

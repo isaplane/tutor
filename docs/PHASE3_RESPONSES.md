@@ -1,0 +1,89 @@
+# Direct subscription request and streaming boundary
+
+November 12, 2026 (America/New_York). The approved direct OAuth route now has a
+standalone, fixture-tested request/transport component. **It is not wired into
+the plugin, credential sessions or lesson engine.** Its default policy refuses
+before HTTP. Plugin version 0.3.2, old adapters/records and dependencies remain
+unchanged; no live request was sent.
+
+## Request bytes
+
+`src/core/subscription-request.ts` prepares the new
+`subscription.responses.v1` wire format. It freezes the selected model and exact
+selected learner-context string under the existing fixed tutor instructions,
+records SHA-256 of the canonical wire JSON and its UTF-8 size, and revalidates a
+restored copy immediately before send. It performs no retrieval or conversion of
+old Codex bundles. Excess input refuses without truncating the submission.
+
+The strict body permits only model, instructions, one user text item, `store:
+false`, `stream: true`, empty tools, `tool_choice: none` and disabled parallel tool
+calls. No remote conversation/response IDs, uploads, service-tier changes,
+background requests, hidden capabilities or unsupported output-token parameter
+are added. The request hash covers exactly the bytes sent, not an approximate
+messages representation. A future v2 context manifest must bind this body to its
+snapshot/provenance; existing v1 manifests and v1/v2 lessons are untouched.
+
+## HTTP, streams and failure ownership
+
+`subscription-responses.ts` sends one explicit POST to the pinned official
+Responses endpoint using a supplied internal bearer credential. Cookies, redirects,
+unexpected response URLs, disabled TLS verification, invalid credentials and
+changed request bytes refuse. Readiness is checked before setup and at send;
+concurrent requests on a client refuse. There is no retry or provider/billing
+fallback. This low-level component does not expose a user-facing credential field.
+
+`subscription-response-stream.ts` decodes bounded UTF-8 SSE across chunk and
+LF/CRLF/CR boundaries. It checks event order, response/model/item identity,
+assistant text and final output agreement. Reasoning items are bounded and
+discarded; tools, annotations, refusal and unsupported event types cannot become
+completed tutor output. Only a matching `response.completed` plus the existing
+safe Markdown/JSON tutor validator succeeds. Text/done events and EOF alone do not.
+
+HTTP errors retain status, sanitized request ID, body category and an allowlisted
+provider error code. Remote error descriptions and unknown codes are never logged.
+Interrupted/failed/cancelled output is available through an explicit private draft
+accessor; normal error serialization excludes it. A draft observer receives the
+owned abort signal and is awaited under the deadline. Observer failure stops the
+operation. Future durable writers must also honor that signal before committing;
+no lesson/Obsidian write is performed by this component.
+
+Timeout/cancellation abort the request and cancel owned readers/unread bodies;
+late fetch completion is discarded. Receipt cancellation cannot prove that remote
+generation or allowance consumption stopped at the same instant. Local byte/time
+bounds are not a provider billing cap. See [included-use controls](PHASE3_INCLUDED_USAGE.md).
+
+## Provisional limits and evidence
+
+| Boundary | Limit |
+| --- | --- |
+| Complete wire request | 16 KiB UTF-8 |
+| Response header / idle / overall deadline | 15 / 30 / 120 seconds |
+| SSE event / total received stream / event count | 64 KiB / 512 KiB / 4096 |
+| HTTP error body | 32 KiB |
+| Raw tutor output / output items | 8 KiB / 8; one assistant text message |
+
+Full Linux Node 26.13.1/npm 12.2.2 checks: **199 tests**, lint/typecheck/build pass.
+Twelve new cases use generated bearer strings and fixture HTTP only. They cover
+exact serialization/restoration, default blocking, UTF-8/chunk/line endings,
+reasoning exclusion, completion/identity/order checks, quota/admission errors,
+draft privacy, unknown tools, malformed/oversized data, header/body/overall
+deadlines, late arrivals, cancellation and draft-writer/concurrency failure.
+No Windows diagnostic, GPT smoke, performance or earlier acceptance was rerun.
+
+## Remaining integration
+
+Bind the transport to the protected selected session and its authenticated model
+catalog; credentials must remain internal to that boundary. Add an explicit v3
+lesson/v2 context manifest carrying the wire hash and selected transport identity,
+with durable intent/snapshot checkpoints before HTTP and recoverable partials.
+Do not silently translate or resend existing/uncertain Codex attempts. Wire native
+controls and account-specific usage confirmation before enabling a new plugin test.
+Real refresh, cancellation, desktop behavior and direct inference remain unverified.
+
+## Official sources reviewed
+
+- [Direct request and completion](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference)
+- [Supported preview shape](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations)
+- [Admission/stream errors](https://developers.openai.com/siwc/token-sharing-open-source/errors-and-recovery)
+- [Responses event fields](https://developers.openai.com/api/reference/resources/responses/streaming-events)
+- [Personal included-use controls](PHASE3_INCLUDED_USAGE.md)
