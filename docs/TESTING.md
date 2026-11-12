@@ -31,9 +31,23 @@ The [real v2 Linux utility report](phase3-cloud-installation-preservation.json)
 passed pinned 0.162.1, the same generated experimental schema and confirmed cleanup,
 preserving all 65 files in the fresh restored-runtime fixture root. No new fixture
 or vault writes were needed for this run. A
-[short Windows installation-only check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is now
-ready for one machine first. It cannot establish Windows cancellation, Obsidian
+[short Windows installation-only check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) now
+[passed on one owner-reported machine](phase3-windows-installation-passed.json).
+At `2026-11-12T17:54:39.202Z`, Windows x64/Node 24.20.0/tool 0.3.2 ran official
+native CLI/package 0.162.1. Its generated schema hash and required method list
+match the saved Linux report. Cleanup was confirmed, the exact marker checked,
+and the 1 synthetic Learning file stayed unchanged (0 added/changed/missing).
+No app-server connection/authentication/refresh/model request occurred. This
+result is accepted without a rerun; it cannot establish Windows cancellation, Obsidian
 controls, app-server startup/turn isolation or actual authentication lifecycle.
+
+The uploaded JSON was validated against its fixed diagnostic fields and compared
+with the saved Linux schema/method evidence, then archived byte-for-byte. Its
+SHA-256 is `80b07ee6867c969707a1cf085ca4972507d39fc865164bd2778a0dc782c19f3a`.
+No application source changed and no runtime test was rerun to accept this report.
+The existing 137-test result above retains its date/scope; report/link/JSON checks
+are the new validation. A [route revision](PHASE3_ROUTE_PROPOSAL.md) is proposed,
+not a new authenticated provider result.
 
 Existing coverage remains: default gate refusal; account/model/ordinary-usage and
 candidate-config refusal; CLI/API/custom-route mismatches; bounded RPC parsing,
@@ -97,8 +111,8 @@ No completed Windows Phase 1/2 acceptance, waived performance routine, benchmark
 command or standalone GPT smoke test was rerun. Actual subscription failures remain
 unverified; never deliberately exhaust an account. The
 [short future Windows plugin check](PHASE3_WINDOWS_ACCEPTANCE.md) is prepared but
-unrun. The new installation-only Windows diagnostic is requested independently;
-no repeated Windows acceptance or new live interaction is requested while startup is blocked.
+unrun. The installation-only Windows diagnostic passed independently;
+no repeated Windows utility/acceptance or new live interaction is requested while startup is blocked.
 Historical checks below retain their original evidence boundaries.
 
 ## Phase 2 checks

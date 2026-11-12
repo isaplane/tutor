@@ -20,10 +20,12 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   a zero-auth/model installation diagnostic and pre-flow byte baselines. Follow
   `docs/PHASE3_LAUNCHER.md`; a schema/config echo does not attest startup isolation.
   Pending checks/connections now cancel on Disconnect/unload and await owned
-  cleanup. Native Windows execution, eligibility and auth lifecycle remain unverified.
-  A new [zero-inference Windows launcher check](docs/PHASE3_WINDOWS_LAUNCHER_CHECK.md)
-  is ready: diagnostic v2 also checks bounded learning-file preservation. Request
-  one machine first; this does not permit app-server connection or live tutoring.
+  cleanup. The [Windows utility report](docs/phase3-windows-installation-passed.json)
+  passed version/schemas, cleanup and one-file preservation with zero auth/model
+  requests. Do not repeat it; Obsidian controls, startup/turn isolation and auth
+  lifecycle remain unverified. A [primary-route revision](docs/PHASE3_ROUTE_PROPOSAL.md)
+  is proposed, awaiting the owner's decision on app-owned ChatGPT plan OAuth;
+  the accepted Codex credential contract and production gates are unchanged.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

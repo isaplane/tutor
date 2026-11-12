@@ -1,4 +1,12 @@
-# Windows native launcher check — ready, zero inference
+# Windows native launcher check — passed on one machine
+
+The [owner-returned report](phase3-windows-installation-passed.json) passed at
+`2026-11-12T17:54:39.202Z` (November 12, 2026, America/New_York): native Windows x64
+CLI/package 0.162.1, Node 24.20.0, schema matching Linux, confirmed cleanup and
+1 unchanged synthetic Learning file. Authentication/refresh/model requests were
+zero; app-server was not started. **No rerun or second-machine repeat is requested.**
+The instructions below remain the reproducible procedure, not new required steps.
+Live readiness and actual Obsidian/authentication/cancellation remain separate.
 
 Prepared November 12, 2026 (America/New_York). This is a new Phase 3 installation
 check, independent of the accepted Phase 1/2 Windows checks and GPT smoke test.
@@ -107,7 +115,7 @@ does not relocate official authentication homes or copy credentials. The helper
 still validates package/native version and containment before its fixed public
 utilities. It does not request login, refresh or inference. A separate old CLI,
 if present elsewhere, remains untouched. Return the report or installation error;
-no successful Windows installation/execution is claimed before that evidence.
+the returned report now supplies successful native utility evidence on one machine.
 
 ### When an existing absolute CLI path is known
 

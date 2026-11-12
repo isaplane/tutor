@@ -12,7 +12,7 @@ status, not the outstanding evidence gates. **Live GPT remains blocked.**
 | Gate | Evidence and current status | What remains |
 | --- | --- | --- |
 | Primary transport smoke | **Previously verified**, Windows official CLI 0.162.1, nine checks; [saved report](gpt-subscription-windows-live-passed.json) | Do not repeat this test |
-| Official embedding interface | **Verified documentary evidence**: app-server stdio, official account/model/turn interfaces; version pinned to 0.162.1 / `7a078f6bb4ce0dc2a81408b334ce52979d92c603`. Actual installed Linux binary passed version/generated experimental schema checks | Launcher checks actual version/schema before each connection; Windows execution remains unverified |
+| Official embedding interface | **Verified documentary evidence**: app-server stdio, official account/model/turn interfaces; version pinned to 0.162.1 / `7a078f6bb4ce0dc2a81408b334ce52979d92c603`. Actual Linux and Windows x64 native utilities passed version/generated experimental schema checks | Actual app-server startup and Windows Obsidian controls remain unverified; utilities do not attest isolation |
 | Current non-coding eligibility/terms | **Unverified for this product and pinned Codex-managed login route**; current official pages were retrieved successfully in this review | Establish applicable permission/eligibility for this non-coding embedded tutor on this route; no inference from smoke success or general plan availability |
 | Startup isolation | **Unverified; blocks connection/sign-in and live enablement** | Pre-RPC instruction/compact/catalog reads and per-layer agent-role discovery remain active. Later CLI overrides/disabled multi-agent do not prevent role-file reads. Establish a supported pre-start boundary preserving auth locations; reviewed plugin warmups have a Plugins feature guard |
 | Production turn isolation | **Unverified; blocks inference** | Establish effective Windows suppression of tools, hooks, MCP/plugins, inherited instructions and autonomous file reads; a candidate launcher is implemented but does not attest these controls |
@@ -21,7 +21,7 @@ status, not the outstanding evidence gates. **Live GPT remains blocked.**
 | Subscription failures | **Synthetic refusal verified; real failures unverified** | Preserve this distinction until an actual failure is safely observed. Never deliberately exhaust an account. Actual exhaustion is not a prerequisite to enablement |
 | Cloud runtime | Earlier managed-home write restriction **not repaired or re-probed** | No home relocation, credential copy or live cloud attempt; cloud success is not required for initial Windows acceptance |
 | Windows plugin acceptance | **Unrun** | A small new plugin interaction only after required gates permit it; no Phase 1/2 or standalone GPT reruns |
-| Windows native installation utilities | **Unrun; short local test ready** | [One-machine installation/preservation diagnostic](PHASE3_WINDOWS_LAUNCHER_CHECK.md), no app-server/auth/model request; does not clear live gates |
+| Windows native installation utilities | **Verified on one owner-reported Windows x64 machine**, Node 24.20.0, tool 0.3.2, CLI/package 0.162.1; [raw report](phase3-windows-installation-passed.json) at `2026-11-12T17:54:39.202Z` | Version/generated schemas, confirmed cleanup and 1 unchanged Learning file; no auth/model request. No rerun requested; cancellation, desktop controls and second-machine behavior remain unverified |
 
 `src/providers/readiness.ts` owns separate connection and inference policies.
 Settings cannot mark a gate verified. The production factory rejects before
@@ -87,6 +87,14 @@ unlike assumptions in the selected adapter. Switching requires a deliberate
 implementation/design revision and new gates, not an endpoint/env-key patch or
 reuse of the owner's Codex credentials. No route switch or registration ran.
 
+The [concrete primary-route revision](PHASE3_ROUTE_PROPOSAL.md) is now prepared
+for the owner's decision. It proposes app-owned fresh consent/credentials and
+direct subscription OAuth, new durable request records and preserved old readers.
+Protected Windows storage and authoritative per-turn included-only permission
+remain unresolved on that route. This is not an adopted replacement or an
+inference-gate relaxation. The plan's explicit credential-owner contract is why
+the material change needs a decision; another installation test is not needed.
+
 Documentation redirects to `learn.chatgpt.com` were followed by the read-only web
 tool. This does not prove shell egress to those domains or alter network policy.
 No support message, enrollment, login or model request was sent.
@@ -130,8 +138,10 @@ before startup while resolving eligibility. The gated launcher exists; prove its
 supported startup/turn boundary, then validate real Windows authentication.
 The [November source audit](PHASE3_STARTUP_AUDIT.md) distinguishes actual gaps,
 positive feature guards and debug-only controls. Current official guidance was
-rechecked, but no gate was promoted. A separate
-[Windows installation-only check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is now ready;
+rechecked. The separate
+[Windows installation-only check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) now
+[passed on one machine](phase3-windows-installation-passed.json), closing only
+that utility evidence item. No connection/inference gate was promoted;
 the [real Linux v2 report](phase3-cloud-installation-preservation.json) preserves
 65 current synthetic fixture files with zero auth/model requests. Do not toggle a settings flag, replace credentials, launch
 against a vault or reinterpret synthetic evidence to skip these gates.

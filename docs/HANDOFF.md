@@ -26,34 +26,27 @@ and `cc04cd7` is 0.3.0. Inspect actual HEAD/upstream for the current milestone.
 
 ## Current milestone — plugin 0.3.2
 
-- The new [Windows launcher check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is ready for
-  one machine first. Diagnostic schema v2 checks the exact marker and selected
-  learning folder before/after version/schema utilities. Added/changed/missing
-  files fail; reports contain counts, not filenames/bytes. Output stays outside
-  the vault; no app-server/auth/refresh/model request or deployment is needed.
-  This is tooling only: plugin version/bundle remain 0.3.2 and byte-identical.
-  The owner requested instructions for a brand-new local test vault. The linked
-  flow now offers a unique local-AppData folder, exact UTF-8/no-BOM/LF marker and
-  one synthetic learning note (expect 1 unchanged file). Keep it unopened for the
-  utility check; no plugin install, old-vault/settings/history or credential copy.
-  This is a documentation change, not a fresh Windows/cloud execution result.
-  Marker-literal (43 bytes), local-link and whitespace checks passed; PowerShell
-  is unavailable here, so the new setup commands were not executed on Windows.
-  The owner then reported `Resolve-Path` cannot find the assumed sibling CLI
-  beside `D:\OneDrive\Software\obsidian_plugins\tutor`. The historical CLI path
-  was relative to the extracted probe, not proof of its location beside this
-  checkout. Follow-up returned npm's global root, no `codex` command on PATH and
-  no CLI entry at the checked global package path. An older portable install may
-  still exist elsewhere; no broad filesystem/auth/history scan was requested.
-  The guide now offers a separate exact public `@openai/codex@0.162.1` install at
-  `%LOCALAPPDATA%\Tutor\Tools\codex-0.162.1`, outside OneDrive and the vault, with
-  lifecycle scripts disabled and no global install/CLI upgrade. Keep the fresh
-  vault/current `$vault`; then run only the utility diagnostic. Authentication
-  homes and older installations remain in place. This setup is pending user
-  execution, not a claimed Windows installation/auth/launcher pass. No login or
-  earlier acceptance rerun is requested.
-  Latest docs-only checks passed: local links, whitespace, setup flags and the
-  installed public package's pinned Windows native aliases. No setup ran here.
+- The [owner-supplied Windows utility report](phase3-windows-installation-passed.json)
+  **passed** at `2026-11-12T17:54:39.202Z` (November 12, America/New_York): Windows
+  x64, Node 24.20.0, tool 0.3.2 and native CLI/package 0.162.1. Generated experimental
+  schema hash/methods match Linux. Cleanup is confirmed; the exact marker and
+  one synthetic Learning file are preserved (0 added/changed/missing). No account
+  refresh/authentication, app-server connection or model request occurred.
+  This closes the requested successful Windows utility check on one machine,
+  not Obsidian controls, cancellation, startup/turn isolation or authentication.
+  Preserve the new local vault and shared OneDrive source/plugin layout; no rerun
+  or second-machine repeat is requested. The earlier sibling/global CLI lookups
+  were absent; a dedicated pinned local package setup was supplied. The report
+  deliberately does not attest its absolute install/vault path or both machines.
+- A [concrete route revision](PHASE3_ROUTE_PROPOSAL.md) is **proposed, awaiting
+  owner decision**. Use official app-specific ChatGPT plan OAuth with direct
+  Responses instead of the inherited-config agent runtime. This changes the
+  plan's explicit official-client credential ownership and needs an explicit
+  revision. The proposal covers protected per-machine auth, new v3 lessons/v2
+  request manifests (existing v2 hardcodes Codex), and preserved old recovery.
+  No transport switch, registration, new credential access or live request ran.
+  Protected storage and authoritative per-turn included-only usage remain
+  unresolved; permission scopes/catalog success alone cannot close those gates.
 - Native installation Check and pending connections have owned cancellation.
   Disconnect and provider/path changes stop pending version/schema utilities,
   wait for process exit and then remove owned scratch. Unload initiates abort and
@@ -158,20 +151,16 @@ cannot grant permission. Real subscription failures remain unverified and are no
 an exhaustion prerequisite; never deliberately exhaust, purchase/reset, opt into
 reserve credits or use paid API/provider fallback.
 
-Next obtain the [short installation-only Windows report](PHASE3_WINDOWS_LAUNCHER_CHECK.md)
-from one machine; close its disposable Obsidian vault for the file comparison.
-This checks native version/schema execution and successful utility cleanup, not
-startup isolation or cancellation. No Source-mode/clipboard or live action is
-needed. The checked sibling/global CLI paths were absent; the guide provides a
-dedicated local pinned-package setup instead of further guessing. If that install
-or the diagnostic fails, return the error/report; do not force-update source or
-alter credentials. Preserve the second machine's layout.
-
-In parallel, identify a supported pre-start boundary for per-layer discovery or
-document a deliberate primary integration design revision. The newer release
-review did not remove that blocker. Only after startup is established request
-metadata/authentication lifecycle checks; only after all live gates permit it run
-the [small plugin flow](PHASE3_WINDOWS_ACCEPTANCE.md) with a pre-flow baseline.
+The requested Windows utility check is complete; retain the raw report and do
+not ask for a rerun. Next obtain the owner's decision on the
+[prepared primary-route revision](PHASE3_ROUTE_PROPOSAL.md). The authorized plan
+currently says “Official-client authentication owns credentials” and specifies
+app-server. The alternative needs Tutor-owned fresh OAuth consent/credentials;
+this is a material contract change, not a missing local test or a settings flag.
+If approved, first resolve protected Windows storage and included-only usage,
+then implement fixtures/new durable records behind gates. No new local action
+is ready now. If the current route is retained, source-backed startup/turn
+isolation and eligibility remain the precise enabling blockers.
 
 Preserve the two Windows machines' shared OneDrive source/plugin files and separate
 local marked disposable vaults/settings/writer IDs/authentication. One reported

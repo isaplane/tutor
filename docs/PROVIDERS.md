@@ -17,7 +17,10 @@ launcher, native controls and context/recovery integration are implemented and
 tested with synthetic sessions. Pending checks/connections cancel on Disconnect/
 unload and await owned cleanup. **The production factory refuses before launch.**
 Public installation/version/schema checks work without auth/model requests; they
-do not attest startup isolation. [The launcher contract](PHASE3_LAUNCHER.md) owns
+do not attest startup isolation. The
+[Windows x64 utility report](phase3-windows-installation-passed.json) now passes
+version/schema, cleanup and one-file preservation; it is not an auth/live pass.
+[The launcher contract](PHASE3_LAUNCHER.md) owns
 that boundary. [PHASE3_READINESS.md](PHASE3_READINESS.md) owns the dated
 official-source review, precise eligibility/isolation/authentication blockers and
 the separate unverified real subscription-failure evidence. The
@@ -43,6 +46,10 @@ eligible Responses requests in open-source/local apps, with separate consent.
 That route is official subscription access, not automatically a paid API fallback,
 but it has not replaced the selected authentication contract. See the
 [explicit route comparison](PHASE3_READINESS.md#route-decision-remains-explicit).
+The [prepared route revision](PHASE3_ROUTE_PROPOSAL.md) proposes direct app-specific
+subscription OAuth and protected local credential ownership; it awaits the
+owner's decision and unresolved storage/included-use gates. The selected route
+has not changed and no existing attempt is automatically moved to another transport.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 

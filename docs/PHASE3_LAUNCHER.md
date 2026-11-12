@@ -10,7 +10,8 @@ Native settings save the absolute official npm package `bin/codex.js` path in
 this machine's disposable-vault settings. The resolver checks `@openai/codex`
 0.162.1 and its exact npm platform alias, then resolves the contained native
 executable. Windows x64/arm64 and Linux x64/arm64 package layouts are supported;
-Windows native execution is unverified. The plugin launches that native binary
+Windows native version/schema utilities passed; Obsidian controls, cancellation
+and actual app-server startup remain unverified. The plugin launches that native binary
 directly, without a shell, PATH search or package installation. Obsidian's
 `process.execPath` is Electron, so it cannot substitute for the Node CLI launcher.
 Public package metadata is checked; this is not cryptographic package attestation.
@@ -23,7 +24,7 @@ browser, inference or arbitrary command is exposed by this diagnostic. The
 actual generated request/allowance schemas must contain the adapter's required
 methods, experimental isolation fields and authoritative allowance/account fields.
 Incompatible versions/schemas fail before connection. These checks do not certify
-tool isolation, entitlement, authentication or Windows behavior.
+tool isolation, entitlement, authentication or other Windows runtime behavior.
 
 Scratch is an owned system-temp directory, checked to be outside the selected
 vault. HOME/CODEX_HOME, proxies and runtime guard environment remain unchanged.
@@ -89,9 +90,11 @@ control. No real app-server startup ran in this milestone.
 
 ## Small Windows diagnostic, when needed
 
-The [focused one-machine Windows check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is now
-ready. It includes safe shared-checkout update commands and uses the existing
-sibling CLI installation; no reinstall, deployment or login is needed.
+The [focused one-machine Windows check](PHASE3_WINDOWS_LAUNCHER_CHECK.md) now
+[passed](phase3-windows-installation-passed.json). No rerun is requested. The
+retained instructions cover an actual absolute package path or a dedicated local
+pinned installation after the old sibling/global paths were not found; no plugin
+deployment or login is needed.
 
 Keep OneDrive source/plugin files shared and each marked local vault/settings/
 writer/authentication separate. From the shared checkout, without concurrent
@@ -142,9 +145,11 @@ The new [v2 utility/preservation report](phase3-cloud-installation-preservation.
 also passed on the official Linux CLI, preserving all 65 files in the current
 isolated fixture root without auth/model requests. Lint/typecheck/build and 137
 tests passed. The plugin bundle/version remain unchanged at 0.3.2. Its
-[focused Windows counterpart](PHASE3_WINDOWS_LAUNCHER_CHECK.md) is ready; a pass
-would establish successful native utility execution/cleanup, not app-server
-isolation, cancellation or authentication lifecycle.
+[focused Windows counterpart](PHASE3_WINDOWS_LAUNCHER_CHECK.md) now
+[passed](phase3-windows-installation-passed.json) with native x64 0.162.1, matching
+schema hash/methods, confirmed cleanup and 1 unchanged synthetic Learning file.
+It sent no auth/refresh/model requests. App-server isolation, cancellation,
+Obsidian controls and authentication lifecycle remain unverified.
 
 The [November 12 source audit](PHASE3_STARTUP_AUDIT.md) narrows the next work:
 prevent inherited instruction/compact-prompt/catalog file reads before config
