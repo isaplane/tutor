@@ -32,6 +32,13 @@ and `cc04cd7` is 0.3.0. Inspect actual HEAD/upstream for the current milestone.
   files fail; reports contain counts, not filenames/bytes. Output stays outside
   the vault; no app-server/auth/refresh/model request or deployment is needed.
   This is tooling only: plugin version/bundle remain 0.3.2 and byte-identical.
+  The owner requested instructions for a brand-new local test vault. The linked
+  flow now offers a unique local-AppData folder, exact UTF-8/no-BOM/LF marker and
+  one synthetic learning note (expect 1 unchanged file). Keep it unopened for the
+  utility check; no plugin install, old-vault/settings/history or credential copy.
+  This is a documentation change, not a fresh Windows/cloud execution result.
+  Marker-literal (43 bytes), local-link and whitespace checks passed; PowerShell
+  is unavailable here, so the new setup commands were not executed on Windows.
 - Native installation Check and pending connections have owned cancellation.
   Disconnect and provider/path changes stop pending version/schema utilities,
   wait for process exit and then remove owned scratch. Unload initiates abort and
