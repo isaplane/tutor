@@ -103,9 +103,13 @@ official Windows client's startup isolation. Windows resolution is tested with a
 synthetic package, not by running `codex.exe` on Linux. POSIX executable/symlink
 tests are explicitly skipped on Windows; actual Windows lifecycle stays unverified.
 
-Next establish supported suppression of startup plugin/watch/hook/MCP/environment
-effects while preserving official auth locations, then verify it on Windows with
-zero inference. If no supported control can establish that boundary, keep the
+The [November 12 source audit](PHASE3_STARTUP_AUDIT.md) narrows the next work:
+prevent inherited instruction/compact-prompt/catalog file reads before config
+materialization. Reviewed plugin warmups are guarded by the existing Plugins
+feature; a constructed watcher is not itself proof of a scan. The debug-only skip
+switch is not a production fix, and the pinned app-server rejects CLI profiles.
+Establish supported controls while preserving official auth locations, then
+verify them on Windows with zero inference. If no supported control can establish that boundary, keep the
 precise blocker; do not run arbitrary inherited hooks as a test. Resolve the
 chosen login route's documented product eligibility in parallel. Only then test
 authentication lifecycle, clear its gate on actual evidence, and use the small

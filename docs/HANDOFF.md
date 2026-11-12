@@ -1,9 +1,36 @@
 # Phase 3 in progress; startup and live GPT remain gated
 
-Updated October 18, 2026 UTC. Read `AGENTS.md`, `PRD.md`,
+Updated November 12, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 [the authorized plan](PHASE3_PLAN.md), [readiness](PHASE3_READINESS.md),
 [the implementation contract](PHASE3_INTEGRATION.md) and
 [the launcher boundary](PHASE3_LAUNCHER.md). Inspect actual Git/files.
+
+## Latest continuation — source audit; execution unavailable
+
+No local Windows test is needed yet. The [new startup audit](PHASE3_STARTUP_AUDIT.md)
+identifies inherited model-instruction, compact-prompt and catalog file reads
+during pre-RPC configuration loading that the 0.3.1 startup overrides do not
+neutralize. It also confirms positive Plugins feature guards around reviewed
+warmups; their mere construction is not evidence of execution. The release CLI
+cannot use the debug skip hook or an app-server profile as an isolation shortcut.
+
+GitHub confirmed `phase3/gpt-subscription` at `a0d609f` before this documentation
+milestone. The attached environment failed executor capability discovery; shell
+commands were unavailable even though status separately reported running. No
+local checkout, vault, CLI or process state was inspected, and no source/runtime
+changes or new application checks were possible. The 120-test/build/deployment evidence below
+is from October 18. Do not present it as a new test run or infer a current clean
+local checkout. This follow-up updates documents on the same remote branch under
+standing authorization using a normal, leased fast-forward; it preserves the
+existing tree/history and cannot inspect or change local uncommitted work.
+
+Current official config/auth/plan guidance was rechecked; selected-route
+eligibility and all runtime gates stay unverified. Resume implementation in the
+existing checkout once execution is available: inspect Git/local work first,
+reconcile the documentation commit without discarding work, then implement and
+test prevention of inherited config-file reads before requesting the small
+metadata-only Windows check. No environment settings or credential workarounds,
+local test reruns, new worktrees, route switch or merges are requested.
 
 ## Authorization and checkout
 
@@ -141,9 +168,10 @@ local marked disposable vaults/settings/writer IDs/authentication. One reported
 local path is `D:\tutor\test_vaults\phase1`; it is not universal. Deploy only
 bundle/manifest. Do not synchronize settings, history, host IDs or credentials.
 
-Next resolve supported startup suppression using the pinned official source/
-interfaces and effective Windows evidence, while clarifying selected-route
-eligibility. The installation-only diagnostic can run independently and needs
+Next prevent the specific inherited config-file reads identified by the
+[startup audit](PHASE3_STARTUP_AUDIT.md), using supported pre-start controls, while
+clarifying selected-route eligibility. Execution must first be available to
+inspect the existing checkout and validate implementation. The installation-only diagnostic can run independently and needs
 no browser/clipboard. After startup is proved, use metadata/native authentication
 checks with zero inference; only after live gates are verified run the small
 [Windows plugin flow](PHASE3_WINDOWS_ACCEPTANCE.md), at most two requested turns

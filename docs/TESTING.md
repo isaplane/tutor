@@ -2,6 +2,12 @@
 
 ## Phase 3 independent checks — live remains gated
 
+November 12 continuation: a [pinned startup source audit](PHASE3_STARTUP_AUDIT.md)
+was completed through GitHub while the executor was unavailable. No source change
+or new lint/typecheck/test/build/desktop/provider result is claimed. The 120-test
+and deployment results below remain October 18 evidence. New local testing is
+not requested until supported startup controls are implemented and checked.
+
 Plugin 0.3.1 on Linux Node v24.19.0: `npm run check` passed lint, strict typecheck,
 **120 tests, zero failures/skips**, and build. Coverage includes default-factory
 refusal before launch; synthetic account/model/ordinary-usage and configuration

@@ -188,3 +188,15 @@ turns. Installation checks passed on Linux without authentication/model requests
 Windows lifecycle stays unverified. The new file baseline is captured before a
 future manual flow and compared afterward; the older read-only audit alone cannot
 prove cross-flow preservation. See [the launcher contract](PHASE3_LAUNCHER.md).
+
+## Startup source follow-up (November 12, 2026, America/New_York)
+
+Continue Phase 3 without requesting redundant owner tests. The
+[pinned source audit](PHASE3_STARTUP_AUDIT.md) distinguishes the concrete inherited
+config-file read gap from supported plugin warmup guards and a watcher merely
+being constructed. Empty placeholder files, app-server profiles, later prompt
+overrides and debug-only startup switches are not validated fixes. Preserve
+all gates while implementing a supported pre-start policy. The executor was
+unavailable, so this milestone changes documentation only; previous runtime
+checks are historical evidence, not new validation. No primary vault, credentials,
+shared config, optional provider, phase scope or authentication route was changed.
