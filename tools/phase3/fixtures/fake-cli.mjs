@@ -1,11 +1,17 @@
 #!/usr/bin/env node
 // Synthetic native-launch target. No official CLI, authentication, vault reads,
 // network, tools or model requests. Tests supply an isolated fake npm package.
-import { readSync, writeSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readSync, writeSync, readFileSync, writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const folder = dirname(fileURLToPath(import.meta.url));
 const scenario = JSON.parse(readFileSync(join(folder, 'scenario.json'), 'utf8'));
+const stage = process.argv.includes('--version') ? 'version' : process.argv.includes('generate-json-schema') ? 'schema' : 'server';
+if (scenario.logUtilities && stage !== 'server') appendFileSync(join(folder, 'utilities.jsonl'), JSON.stringify({ stage, pid: process.pid, cwd: process.cwd() }) + '\n');
+if (scenario.stallStage === stage) {
+  setInterval(() => {}, 1000);
+  await new Promise(() => {});
+}
 if (process.argv.includes('--version')) {
   if (scenario.stall) setInterval(() => {}, 1000);
   else if (scenario.overflow) writeSync(1, 'x'.repeat(9000));

@@ -2,32 +2,38 @@
 
 ## Phase 3 independent checks — live remains gated
 
-November 12 continuation: a [pinned startup source audit](PHASE3_STARTUP_AUDIT.md)
-was completed through GitHub while the executor was unavailable. No source change
-or new lint/typecheck/test/build/desktop/provider result is claimed. The 120-test
-and deployment results below remain October 18 evidence. New local testing is
-not requested until supported startup controls are implemented and checked.
+Plugin 0.3.2, November 12, 2026 (America/New_York), Linux Node v24.19.0:
+**`npm run check` passed lint, strict typecheck, 133 tests, zero failures/skips,
+and build.** The reattached executor first restored the older checkout; Phase 3
+was fetched in place without discarding work. The earlier 120-test 0.3.1 result
+and source-only review remain dated evidence, not substitutes for this run.
 
-Plugin 0.3.1 on Linux Node v24.19.0: `npm run check` passed lint, strict typecheck,
-**120 tests, zero failures/skips**, and build. Coverage includes default-factory
-refusal before launch; synthetic account/model/ordinary-usage and configuration
-refusal; unsupported CLI/API/custom routes; unknown tools, malformed/mismatched
-protocol; cancellation/partial drafts; real synthetic subprocess UTF-8, unterminated
-buffer overflow, server/tool requests, malformed replies, deadlines, EOF and signal
-cleanup; context selection/hash/budget/omissions; output/markup/heading validation;
-v2 immutable metadata; exact submissions; explicit retries and recovery without
-resending. The prior mock and foundation regression suite remains passing.
+New ownership/cancellation cases cover cancelled-before-start, cancellation during
+synthetic version and schema utilities, pending native connection cleanup, native
+settings Disconnect/unload/path changes, duplicate refusal, late initialize/account
+replies and blocked reuse after unconfirmed cleanup. They assert dead owned PIDs,
+removed scratch after confirmed exit, no next utility/app-server stage, no vault
+mutation and no late modal. No shared-client logout or credential copy is added.
+POSIX executable/symlink cases are explicitly skipped on Windows; synthetic Windows
+package resolution does not establish official Windows execution/lifecycle.
+Standalone terminal interruption remains separate from native-control coverage.
 
-The launcher milestone adds separate connection/inference policy tests, an
-independent metadata-only RPC allowlist, direct native package resolution with
-version/alias/containment checks, actual generated-schema compatibility, scratch
-outside-vault refusal, utility deadlines/overflow, EOF exit and cleanup through
-a synthetic installed CLI. It tests same-email account/workspace changes, nullable
-email, unavailable opaque account identity and login URL/browser failures. Baseline
-tests compare raw bytes, allow additions, detect changes/removals and refuse
-wrong vaults/roots/duplicate paths/symlinks. POSIX executable/symlink cases are
-explicitly skipped on Windows; a synthetic Windows package-resolution pass is
-not execution of the official Windows client.
+Existing coverage remains: default gate refusal; account/model/ordinary-usage and
+candidate-config refusal; CLI/API/custom-route mismatches; bounded RPC parsing,
+unknown tools, cancellation/partial drafts, EOF/signal cleanup; exact context
+selection/hashes/budget/omissions; output validation; immutable v2 records; explicit
+attempts and recovery without resending; byte baselines with addition/change/
+removal/wrong-vault/symlink cases; and mock/foundation regressions.
+
+The [fresh official utility diagnostic](phase3-cloud-preflight-0.3.2.json) passed
+pinned version/experimental schema and cleanup without app-server/auth/refresh or
+model requests. The [fresh disposable fixture run](phase3-cloud-fixtures-0.3.2.json)
+passed three synthetic turns with 16 seeded prior v1 files preserved. On restore,
+outer Learning and all prior Phase 3 fixture/plugin directories were absent;
+October's 65-file checks remain historical. The new helper allocated
+`GptIntegrationFixtures/e3247a40-7476-4cbe-9ac6-1bd75f93fc16`; outer preservation
+covers 0 files. Only bundle/manifest were deployed and byte/hash compared after
+exact-marker/real-path validation. No Obsidian desktop was opened.
 
 The Phase 3 helper is independent of completed Windows acceptance:
 

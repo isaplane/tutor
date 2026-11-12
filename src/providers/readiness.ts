@@ -2,7 +2,7 @@
  * promote these to verified. See docs/PHASE3_READINESS.md for sources and closure. */
 export const CODEX_VERSION = '0.162.1';
 export const PROVIDER_GATES = Object.freeze([
-  { id: 'startup_isolation', status: 'unverified', requiredForConnection: true, requiredForLive: true, detail: 'Official-client startup isolation and metadata-only behavior have not been established on Windows.' },
+  { id: 'startup_isolation', status: 'unverified', requiredForConnection: true, requiredForLive: true, detail: 'The pinned client reads inherited config and agent-role files before RPC; supported startup isolation and Windows behavior are not established.' },
   { id: 'eligibility', status: 'unverified', requiredForLive: true, detail: 'Current terms/eligibility for this non-coding tutor on the pinned Codex login route are not established.' },
   { id: 'isolation', status: 'unverified', requiredForLive: true, detail: 'Effective Windows tool/hook/MCP/plugin/instruction and autonomous file-read isolation has not been demonstrated.' },
   { id: 'authentication', status: 'unverified', requiredForLive: true, detail: 'Shared-cache refresh, external account changes and plugin disconnect have not been exercised on Windows.' },

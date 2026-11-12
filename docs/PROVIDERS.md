@@ -12,9 +12,10 @@ path.** Optional Claude Code subscription integration is a second subscription
 route. Ollama is an optional local provider. A deterministic mock supports tests
 and early development. No automatic provider or paid API fallback is allowed.
 
-Bounded Phase 3 is now explicitly authorized. The 0.3.1 Codex adapter, gated native
+Bounded Phase 3 is now explicitly authorized. The 0.3.2 Codex adapter, gated native
 launcher, native controls and context/recovery integration are implemented and
-tested with synthetic sessions. **The production factory refuses before launch.**
+tested with synthetic sessions. Pending checks/connections cancel on Disconnect/
+unload and await owned cleanup. **The production factory refuses before launch.**
 Public installation/version/schema checks work without auth/model requests; they
 do not attest startup isolation. [The launcher contract](PHASE3_LAUNCHER.md) owns
 that boundary. [PHASE3_READINESS.md](PHASE3_READINESS.md) owns the dated

@@ -1,8 +1,9 @@
 # Phase 3 provider readiness
 
-Reviewed November 12, 2026 (America/New_York). Runtime evidence remains dated
-October 18; the [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings,
-not new runtime acceptance. Bounded Phase 3 is authorized by the
+Reviewed November 12, 2026 (America/New_York). Execution is restored: 0.3.2 passed
+133 tests/lint/typecheck/build and a zero-auth/model utility diagnostic. The
+[startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
+synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
 owner's explicit continuation instruction. This supersedes earlier authorization
 status, not the outstanding evidence gates. **Live GPT remains blocked.**
 
@@ -13,7 +14,7 @@ status, not the outstanding evidence gates. **Live GPT remains blocked.**
 | Primary transport smoke | **Previously verified**, Windows official CLI 0.162.1, nine checks; [saved report](gpt-subscription-windows-live-passed.json) | Do not repeat this test |
 | Official embedding interface | **Verified documentary evidence**: app-server stdio, official account/model/turn interfaces; version pinned to 0.162.1 / `7a078f6bb4ce0dc2a81408b334ce52979d92c603`. Actual installed Linux binary passed version/generated experimental schema checks | Launcher checks actual version/schema before each connection; Windows execution remains unverified |
 | Current non-coding eligibility/terms | **Unverified for this product and pinned Codex-managed login route**; current official pages were retrieved successfully in this review | Establish applicable permission/eligibility for this non-coding embedded tutor on this route; no inference from smoke success or general plan availability |
-| Startup isolation | **Unverified; blocks connection/sign-in and live enablement** | The current launcher leaves inherited instruction/compact-prompt/catalog file selectors active during pre-RPC config loading. Establish supported prevention before startup; reviewed plugin warmups do have a Plugins feature guard. See the source audit |
+| Startup isolation | **Unverified; blocks connection/sign-in and live enablement** | Pre-RPC instruction/compact/catalog reads and per-layer agent-role discovery remain active. Later CLI overrides/disabled multi-agent do not prevent role-file reads. Establish a supported pre-start boundary preserving auth locations; reviewed plugin warmups have a Plugins feature guard |
 | Production turn isolation | **Unverified; blocks inference** | Establish effective Windows suppression of tools, hooks, MCP/plugins, inherited instructions and autonomous file reads; a candidate launcher is implemented but does not attest these controls |
 | Authentication lifecycle | **Documented semantics; real plugin lifecycle unverified** | Safely exercise official-client refresh, external account change, cancellation during login, owned launcher/native-child cleanup and plugin-only disconnect on Windows after startup isolation is established |
 | Included-use permission | **Per-turn runtime gate**, not a permanent pass | Require authoritative `ordinaryUsageAllowed === true` for the active account immediately before each turn; null/missing/false refuses |
@@ -24,12 +25,15 @@ status, not the outstanding evidence gates. **Live GPT remains blocked.**
 `src/providers/readiness.ts` owns separate connection and inference policies.
 Settings cannot mark a gate verified. The production factory rejects before
 launching a child, opening a browser, authenticating or sending input. Plugin
-0.3.1 implements a [gated native launcher](PHASE3_LAUNCHER.md) and a separate
+0.3.2 supplies a [gated native launcher](PHASE3_LAUNCHER.md) and a separate
 installation-only utility check. That check generates public schemas without
 starting app-server/auth. An authentication gate does not prevent a later safe
 metadata connection once startup isolation is verified; it still prevents turns.
 Synthetic factories must inject an explicit test policy, and cannot certify
 provider isolation. The diagnostic has a separate metadata-only RPC allowlist.
+Owned pending checks/connections now cancel and await process cleanup. Late
+metadata and cleanup failures are covered by synthetic fixtures; real Windows
+refresh/account-switch/login-cancel/disconnect evidence remains unverified.
 
 ## Current official sources and interpretation
 

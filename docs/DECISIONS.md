@@ -200,3 +200,17 @@ all gates while implementing a supported pre-start policy. The executor was
 unavailable, so this milestone changes documentation only; previous runtime
 checks are historical evidence, not new validation. No primary vault, credentials,
 shared config, optional provider, phase scope or authentication route was changed.
+
+## Owned pending checks and connections (0.3.2)
+
+After execution was restored on November 12, continue bounded Phase 3 with owned
+cancellation of native installation checks and pending connections. Disconnect,
+provider/path changes and unload abort and await cleanup; late metadata cannot
+revive a disconnected state. Never claim clean cancellation or remove scratch
+when utility exit is unconfirmed; refuse reuse and surface a fixed cleanup error.
+This adds no persistent schema, retry, logout, credential storage or gate bypass.
+
+Source inventory confirms per-layer agent-role reads precede role merging even
+with multi-agent disabled. An empty merged table or final CLI override does not
+prevent those earlier reads. Do not substitute three file-path overrides for a
+complete startup policy. See [the source audit](PHASE3_STARTUP_AUDIT.md).

@@ -1,179 +1,136 @@
-# Phase 3 in progress; startup and live GPT remain gated
+# Phase 3 in progress; live GPT remains gated
 
 Updated November 12, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 [the authorized plan](PHASE3_PLAN.md), [readiness](PHASE3_READINESS.md),
-[the implementation contract](PHASE3_INTEGRATION.md) and
-[the launcher boundary](PHASE3_LAUNCHER.md). Inspect actual Git/files.
+[the implementation contract](PHASE3_INTEGRATION.md),
+[launcher ownership](PHASE3_LAUNCHER.md) and [startup audit](PHASE3_STARTUP_AUDIT.md).
+Inspect actual Git/files; historical reports do not establish current runtime state.
 
-## Latest continuation — source audit; execution unavailable
+## Scope, checkout and restored execution
 
-No local Windows test is needed yet. The [new startup audit](PHASE3_STARTUP_AUDIT.md)
-identifies inherited model-instruction, compact-prompt and catalog file reads
-during pre-RPC configuration loading that the 0.3.1 startup overrides do not
-neutralize. It also confirms positive Plugins feature guards around reviewed
-warmups; their mere construction is not evidence of execution. The release CLI
-cannot use the debug skip hook or an app-server profile as an isolation shortcut.
-
-GitHub confirmed `phase3/gpt-subscription` at `a0d609f` before this documentation
-milestone. The attached environment failed executor capability discovery; shell
-commands were unavailable even though status separately reported running. No
-local checkout, vault, CLI or process state was inspected, and no source/runtime
-changes or new application checks were possible. The 120-test/build/deployment evidence below
-is from October 18. Do not present it as a new test run or infer a current clean
-local checkout. This follow-up updates documents on the same remote branch under
-standing authorization using a normal, leased fast-forward; it preserves the
-existing tree/history and cannot inspect or change local uncommitted work.
-
-Current official config/auth/plan guidance was rechecked; selected-route
-eligibility and all runtime gates stay unverified. Resume implementation in the
-existing checkout once execution is available: inspect Git/local work first,
-reconcile the documentation commit without discarding work, then implement and
-test prevention of inherited config-file reads before requesting the small
-metadata-only Windows check. No environment settings or credential workarounds,
-local test reruns, new worktrees, route switch or merges are requested.
-
-## Authorization and checkout
-
-The owner explicitly authorized bounded Phase 3 and then instructed continued
-autonomous progress. This supersedes earlier planning-only authorization status:
-supported GPT/ChatGPT subscription tutoring, native provider controls, bounded
-inspectable context and exact explicit-submit/durable recovery integration.
-Phase 1/2 are complete with documented deferrals. No optional provider, automatic
-grading/mastery, full nested threading, later phase or merge is authorized.
-
-Existing checkout `/workspace/tutor`, working branch `phase3/gpt-subscription`,
-created from completed `phase2/mock-lessons` tip `ad3d1ae`. The previous independent
-milestone is `cc04cd7` (0.3.0), already pushed. Inspect actual HEAD/upstream for the
-new milestone identity. Local foundation/work/review branches and completed
-Phase 2 are preserved. No reset, stash, new worktree, merge or force push.
+The owner explicitly authorized bounded Phase 3 and continued autonomous progress:
+supported GPT/ChatGPT subscription tutoring, native controls, bounded inspectable
+context and exact explicit-submit/durable recovery. Older planning-only status is
+superseded. Phase 1/2 are complete with documented deferrals. No optional provider,
+grading/mastery, full nested threading, later phase, primary vault or merge.
 Standing authorization covers checks, owning docs, milestone commits and normal
-working-branch pushes; no routine approval is needed.
+working-branch pushes; do not request routine approval again.
 
-## Current independent milestone — plugin 0.3.1
+The cloud executor is now usable. The restored `/workspace/tutor` checkout was a
+clean, older `work` snapshot at `bee802c`. Fetched the exact remote Phase 3 branch
+and created local `phase3/gpt-subscription` at `0f4986d`, preserving old branches
+and all remote history. Completed Phase 2 `ad3d1ae` is an ancestor. A narrow Phase 3
+fetch mapping was added; no reset, stash, new worktree, main/review merge or force
+push. `0f4986d` is the source-audit documentation milestone; `a0d609f` is 0.3.1
+and `cc04cd7` is 0.3.0. Inspect actual HEAD/upstream for the current milestone.
 
-- Separate source-owned **connection** and **inference** policies remove the
-  circular authentication-acceptance prerequisite. Startup isolation blocks
-  app-server connection/sign-in. Eligibility, effective turn isolation and real
-  authentication lifecycle additionally block inference. No settings bypass.
-- Gated native launcher resolves official npm 0.162.1/platform-alias metadata and
-  contained native executable, avoiding Electron-as-Node and shell/PATH lookup.
-  It preserves HOME/CODEX_HOME/proxies/runtime guards, excludes API/custom routing
-  selectors and Node injection, uses owned scratch outside the selected vault,
-  candidate strict startup controls and confirmed exit-before-scratch cleanup.
-  Candidate flags/metadata are not isolation or package authenticity attestation.
-- Installation Check command/settings and `npm run diagnose:phase3 -- VAULT CLI`
-  run only version and experimental schema-generation utilities, with bounds and
-  cleanup. No app-server, authentication, model requests or arbitrary commands.
-  The optional metadata `--connect` remains startup-gated; its independent RPC
-  allowlist cannot send login/logout, threads, turns, tools or billing methods.
-- Account parsing accepts nullable email and checks opaque account identity to
-  detect same-email workspace changes. Missing identity refuses inference. No
-  raw account IDs/emails/tokens enter status/reports. Rejected login URLs/browser
-  failures cancel the owned login attempt; unload cleanup failure is surfaced.
-- `--baseline ROOT` saves immutable raw-byte fingerprints outside the vault;
-  `--compare ROOT BASELINE_FILE` checks the pre-flow hashes afterward, allowing
-  additions and refusing changed/missing prior files or wrong vault/root reports.
-  This fills the earlier audit's cross-flow preservation gap. Disable the plugin
-  before capture and reload afterward to start a new event segment; use a new
-  lesson and leave old notes untouched. See the short Windows guidance.
+## Current milestone — plugin 0.3.2
 
-The 0.3.0 context/output/v2 recovery implementation is retained: exact bounded
-context and manifest precede inference, strict reply/next-question validation,
-app-owned insertion, v1 mock compatibility, incomplete raw drafts and no automatic
-resend of uncertain GPT delivery. Validated insertion can recover without a
-provider; only an explicit new attempt sends again. No assessment is generated.
+- Native installation Check and pending connections have owned cancellation.
+  Disconnect and provider/path changes stop pending version/schema utilities,
+  wait for process exit and then remove owned scratch. Unload initiates abort and
+  tracks asynchronous cleanup; its synchronous hook cannot hold host exit open. Duplicate
+  checks and overlapping connections refuse; cancelling version cannot start
+  schema generation or app-server. Production startup remains gated.
+- Late initialize/account replies cannot revive a disconnected connection or
+  advance metadata requests. Cleanup failure surfaces a fixed code, retains
+  uncertain scratch ownership and blocks reuse rather than starting another
+  process. No account/logout, credential copy/read or shared-config write.
+- This closes independent lifecycle gaps; it does not prove official Windows
+  startup/refresh/login cancellation/disconnect. Utility cancellation fixtures
+  use synthetic installed executables; standalone terminal interruption is a
+  separate boundary. Limits remain provisional.
+- Existing exact context/manifests, strict reply/next-question validation, v2
+  immutable records, v1 mock compatibility and uncertain-delivery recovery remain
+  unchanged. Only explicit new attempts can send uncertain GPT requests again;
+  validated insertion can recover without a provider. No assessment is generated.
 
-Minimal labels and future heading-localized follow-ups returning to a parent
-lesson remain recorded preferences. Compatible existing labels stay; no old-note
-relabeling, nested threading, grading/mastery or later phase was added.
+The owner prefers minimal labels and future heading-localized follow-ups that
+return to the parent lesson. Existing compatible labels stay; no old-note rewrite,
+nested threading, grading/mastery or later phase was added.
 
-## Actual validation and cloud layout
+## Actual validation and separate disposable vault
 
-Linux Node v24.19.0: **`npm run check` passed lint, strict typecheck, 120 tests,
-zero failures/skips, and build.** Final helper lint/type checks, 192 local Markdown
-links, JSON/version validation, whitespace and deployed byte comparisons passed.
-Synthetic native-package/process tests exercise
-schema mismatch, deadlines/overflow, direct launch, EOF exit and owned cleanup;
-Windows resolution uses a synthetic package. POSIX executable/symlink tests are
-explicitly skipped when run on Windows; they do not certify official Windows
-startup/lifecycle. Core suite execution does not reopen waived performance work.
+Linux Node v24.19.0: **`npm run check` passed lint, strict typecheck, 133 tests,
+zero failures/skips, and build.** New coverage includes cancellation before work,
+during version/schema utilities and pending native connection; plugin Disconnect/
+unload/path changes, duplicate refusal, late initialization/account responses,
+confirmed PID exit/scratch removal and refusal after unconfirmed cleanup.
+POSIX synthetic-executable/symlink cases are explicitly skipped on Windows;
+Windows package resolution fixtures do not execute the official Windows client.
+Document validation passed 201 repository-relative Markdown links, report JSON,
+package/manifest version agreement and whitespace checks.
 
-The real installed official native CLI reported 0.162.1 and generated compatible
-experimental schemas. [Installation report](phase3-cloud-preflight.json): no auth
-or model requests, scratch cleanup confirmed. [Gated connection report](phase3-cloud-connection-blocked.json):
-expected exit 1, `startup_isolation_unverified`, before app-server/auth/refresh,
-zero model requests. No new official app-server connection, browser login,
-credential read/copy, cloud-home repair or standalone GPT smoke test ran.
+[The real installed CLI utility diagnostic](phase3-cloud-preflight-0.3.2.json)
+passed 0.162.1/generated experimental schemas and cleanup, with zero authentication,
+refresh or model requests. It did not start app-server. The managed-home live
+restriction was not repaired or re-probed. No credentials were inspected/copied,
+HOME/CODEX_HOME moved, browser login or standalone GPT smoke test repeated.
+Locked dependencies installed with `npm ci --ignore-scripts --no-audit --no-fund
+--cache /workspace/.cache/npm`; sandboxed Git/npm could not reach the inherited
+proxy, and approved outer commands used the same proxy/policy. No network settings
+or secrets were changed. Pinned public source was downloaded only for inspection
+under ignored `work/phase3/`.
 
-The actual separate cloud vault remains `/workspace/tutor-dev-vault-phase0`.
-Its real path and exact `.tutor-phase0-test-vault` contents were checked before
-writes: `Disposable Adaptive Learning Phase 0 vault` plus LF (43 bytes).
-Only 0.3.1 bundle/manifest were deployed and independently byte/SHA-256 compared
-with `dist`. No settings/history/authentication were copied. No Obsidian desktop
-was opened and no primary vault was used.
+The actual separate vault is still `/workspace/tutor-dev-vault-phase0`; its real
+path and exact `.tutor-phase0-test-vault` contents were revalidated before writes:
+`Disposable Adaptive Learning Phase 0 vault` plus LF (43 bytes). On restoration,
+`Learning`, `GptIntegrationFixtures` and the plugin directory were absent. Do not
+claim that October's disposable fixture files were present/preserved this time.
+Historical raw reports are retained unchanged as their own dated evidence.
 
-The new [baseline CLI roundtrip](phase3-cloud-baseline-compare.json) preserved all
-65 files in existing `GptIntegrationFixtures/351eca7d-caa2-4d0b-ad53-a9b73e8a3e39`
-(0 added; no manual flow). Tests independently detect byte changes/removals and
-allow additions. Previous [0.3.0 fixture](phase3-cloud-fixtures.json),
-[audit](phase3-cloud-audit.json) and [source](phase3-cloud-source.json) evidence is
-unchanged: three synthetic turns, 16 prior files preserved within the isolated
-root, 65 files in the read-only audit, outer `Learning` absent (0 files).
-Synthetic source came from saved bytes, not a Windows clipboard/unsaved editor.
+A [fresh isolated fixture run](phase3-cloud-fixtures-0.3.2.json) passed with zero
+model requests, three synthetic turns and 16 seeded prior v1 files preserved in
+`GptIntegrationFixtures/e3247a40-7476-4cbe-9ac6-1bd75f93fc16`. Outer `Learning`
+remained absent (0 files). It checks exact snapshots/contexts, duplicate reuse,
+invalid-output retention, explicit retry/completion and restart refusal to resend.
+Only 0.3.2 bundle/manifest were deployed and byte/SHA-256 compared with `dist`.
+No settings/history/authentication were copied, no primary vault was used and
+Obsidian was not opened. Source/lifecycle fixtures do not certify desktop or
+teaching quality. See [testing guidance](TESTING.md) for checks and limits.
 
-## Precise remaining gates
+## Precise remaining gates and next action
 
-1. **Startup isolation: unverified.** Pinned source loads config/auth/cloud-config/
-   environment components before RPC, so later `config/read` is not a prevention
-   proof. Environment discovery is lazy and stdio does not request remote control,
-   but inherited plugin/watcher/hook/MCP effects and Windows behavior have not been
-   fully established. Debug-only test overrides/internal switches are not used.
-2. **Turn isolation: unverified.** Empty environments and candidate flags are not
-   a complete no-tools/no-autonomous-reads proof; rejecting an observed tool can
-   occur after execution begins. Read-only sandbox alone permits file reads.
-3. **Selected-route eligibility: unverified, not declared prohibited.** Official
-   embedding docs and the newer Help Center plan-sharing article provide positive
-   support for integrations, but app-specific plan authorization on this pinned
-   Codex-managed shared-login route remains unresolved for this tutor.
-4. **Real Windows authentication lifecycle: unverified.** Safely verify refresh,
-   external account/workspace changes, login cancellation, owned native cleanup
-   and plugin-only Disconnect preserving the separate official client's login
-   after startup isolation permits it. Never send account/logout.
+1. **Startup isolation: unverified.** In addition to inherited instruction,
+   compact-prompt and catalog reads, the pinned agent-role loader reads each
+   active config layer's declared files and discovers its `agents` directory
+   before role merging. Disabling multi-agent or overriding the final map does
+   not prevent those reads. No supported release CLI entrypoint has been
+   established to suppress this while preserving shared auth locations. Reviewed
+   plugin warmups do have a Plugins feature guard; a constructed watcher is not
+   itself evidence of a recursive scan. Do not use debug hooks, later config
+   echoes, empty placeholder files/maps or profiles as an isolation workaround.
+2. **Turn isolation: unverified.** Empty environments and disabled candidate
+   features do not prove a completely tool-free runtime. Read-only sandboxing
+   permits reads; rejecting an observed tool can happen after execution begins.
+3. **Selected-route eligibility: unverified, not prohibited.** Official embedding
+   and plan-sharing docs provide positive integration evidence, but specific
+   applicability to this pinned Codex-managed shared-login tutor remains open.
+   The dedicated app-owned plan OAuth route has distinct consent/host/token and
+   catalog/entitlement semantics; it has not been silently adopted as a fallback.
+4. **Real Windows auth lifecycle: unverified.** Refresh, external account/workspace
+   changes, login cancellation, owned native cleanup and plugin-only Disconnect
+   preserving the separate client's login need real evidence after startup is safe.
 
-The dedicated app-owned ChatGPT plan OAuth route is officially documented for
-open-source/local apps. It is not inherently a paid API fallback; dynamic
-registration does not require a partner secret/support message. It has different
-app-owned consent/token/host lifecycle and catalog/entitlement semantics. The
-[explicit comparison](PHASE3_READINESS.md#route-decision-remains-explicit) records
-what adopting it would require; no route switch, registration, copied token or
-support message occurred. Do not silently patch endpoints to change auth routes.
+Authoritative `ordinaryUsageAllowed === true` and stable opaque account identity
+remain per-turn requirements. Percentages, credits/reset times and missing data
+cannot grant permission. Real subscription failures remain unverified and are not
+an exhaustion prerequisite; never deliberately exhaust, purchase/reset, opt into
+reserve credits or use paid API/provider fallback.
 
-Authoritative `ordinaryUsageAllowed === true` remains required per requested
-turn; percentages/reset times/credits/missing metadata cannot grant permission.
-Real subscription failure is **unverified**, and not an exhaustion prerequisite.
-Never exhaust an account, opt into reserve credits, purchase/reset or fall back.
-The managed cloud home restriction was not repaired or re-probed with app-server.
+Next identify a supported pre-start boundary for the pinned per-layer discovery,
+or explicitly document a supported primary integration design revision if the
+pin cannot provide it. Continue safe independent work; keep gates unverified.
+Only once startup is established request a short zero-inference Windows metadata
+check, then authentication lifecycle checks; only after all live gates permit it
+run the [small plugin flow](PHASE3_WINDOWS_ACCEPTANCE.md) with a pre-flow baseline.
+No local Windows test is requested now.
 
-## Preserved Windows acceptance and next concrete work
-
-The corrected Phase 2 [Windows v2 report](phase2-windows-dialog-passed.json),
-observed `2026-10-18T01:56:08.375Z`, passed four completed sessions, a two-turn
-dialog, legacy history and preservation of 215 files. Prior failed tooling
-reports, Phase 1 acceptance and the [all-nine-check GPT smoke pass](gpt-subscription-windows-live-passed.json)
-remain unchanged. Do not repeat them or waived performance work. Limits stay
-provisional; sync/locks, Linux desktop and unmeasured performance stay unverified.
-
-The two Windows machines share source/plugin files through OneDrive, with separate
+Preserve the two Windows machines' shared OneDrive source/plugin files and separate
 local marked disposable vaults/settings/writer IDs/authentication. One reported
-local path is `D:\tutor\test_vaults\phase1`; it is not universal. Deploy only
-bundle/manifest. Do not synchronize settings, history, host IDs or credentials.
-
-Next prevent the specific inherited config-file reads identified by the
-[startup audit](PHASE3_STARTUP_AUDIT.md), using supported pre-start controls, while
-clarifying selected-route eligibility. Execution must first be available to
-inspect the existing checkout and validate implementation. The installation-only diagnostic can run independently and needs
-no browser/clipboard. After startup is proved, use metadata/native authentication
-checks with zero inference; only after live gates are verified run the small
-[Windows plugin flow](PHASE3_WINDOWS_ACCEPTANCE.md), at most two requested turns
-with the pre-flow baseline. No live Windows action is requested in this blocked
-build. Phase 3 remains incomplete and no merge is authorized.
+path is `D:\tutor\test_vaults\phase1`, not a universal path. Deploy only bundle/
+manifest. The corrected Phase 2 [v2 report](phase2-windows-dialog-passed.json),
+Phase 1 acceptance and the [nine-check GPT smoke pass](gpt-subscription-windows-live-passed.json)
+remain accepted with their boundaries; do not repeat them or waived performance
+work. Sync/locks, Linux desktop and unmeasured performance remain unverified.
+Phase 3 remains incomplete; no merge is authorized.

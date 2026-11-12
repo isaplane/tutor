@@ -1,6 +1,6 @@
 # Phase 3 bounded implementation contract
 
-Plugin 0.3.1, October 18, 2026 UTC. Phase 3 is authorized and in
+Plugin 0.3.2, November 12, 2026 (America/New_York). Phase 3 is authorized and in
 progress. **Independent implementation is delivered; primary live integration is
 not complete.** [Readiness](PHASE3_READINESS.md) owns the enabling blockers.
 
@@ -23,6 +23,14 @@ an owned child; real synthetic subprocess fixtures exercise it. The
 schema checks, scratch/environment ownership, separate metadata/inference gates
 and the unverified Windows/isolation boundary. Tests must explicitly inject a
 fixture readiness policy; supplying a factory alone cannot bypass production gates.
+
+Pending connections and native installation checks receive an owned cancellation
+signal through version/schema utilities and launcher creation. Disconnect waits
+for cleanup; unload initiates abort and tracks cleanup asynchronously. A cancelled
+stage cannot silently start the next one. Late
+metadata cannot revive a disconnected connection. Overlapping checks/connections
+refuse, and unconfirmed cleanup prevents reuse. No persisted lesson/context/event
+schema changes accompany this lifecycle fix. See the launcher contract for bounds.
 
 Disconnect closes only the owned connection/process and aborts its active turn;
 there is no logout method or credential storage in the plugin. Every synthetic

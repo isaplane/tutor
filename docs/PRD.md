@@ -76,8 +76,8 @@ The owner finds the revised mock satisfactory. The
 and preservation checks, closing the historical-attempt audit discrepancy.
 No further Phase 2 acceptance is requested. The owner explicitly authorized the
 bounded [Phase 3 plan](PHASE3_PLAN.md): GPT subscription controls, inspectable
-context and exact-submit/recovery integration. Independent 0.3.1 pieces include
-the gated native launcher and zero-auth/model installation diagnostic. Separate
+context and exact-submit/recovery integration. Independent 0.3.2 pieces include
+the gated native launcher, cancellable owned checks/connections and zero-auth/model installation diagnostic. Separate
 [connection/inference gates](PHASE3_READINESS.md) remain open, so the shipped
 factory cannot launch app-server. This authorizes neither automatic grading/mastery,
 later phases, optional providers nor a merge.

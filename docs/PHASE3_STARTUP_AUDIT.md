@@ -86,7 +86,7 @@ in [readiness](PHASE3_READINESS.md) is historical, not a new current legal findi
    gates are supported by evidence. Preserve real subscription failures as
    unverified until safely observed; never deliberately exhaust an account.
 
-## This review's execution boundary
+## Earlier source-only review's execution boundary
 
 The attached executor failed capability discovery and shell commands returned
 `No usable execution environment is available`. The status service separately
@@ -105,3 +105,27 @@ Document validation for this milestone: 64 repository-relative links across the 
 changed Markdown files resolved against the fetched tree; whitespace/final-newline
 checks and eight source-text assertions passed in the orchestration runtime. These
 checks do not execute TypeScript, Rust, the CLI, Obsidian or application tests.
+
+## After execution was restored
+
+The follow-up pinned source inventory confirms an additional startup path:
+[the agent-role loader](https://github.com/openai/codex/blob/7a078f6bb4ce0dc2a81408b334ce52979d92c603/codex-rs/agent-roles/src/loader.rs#L23)
+walks every active config layer, reads declared role files and discovers each
+layer's `agents` directory before merging roles. Its API receives no multi-agent
+feature switch. [File reads](https://github.com/openai/codex/blob/7a078f6bb4ce0dc2a81408b334ce52979d92c603/codex-rs/agent-roles/src/loader.rs#L219)
+use no sandbox. CLI overrides are another layer, so replacing a later role value
+cannot prevent reads from earlier layers. The
+[TOML merge](https://github.com/openai/codex/blob/7a078f6bb4ce0dc2a81408b334ce52979d92c603/codex-rs/config/src/merge.rs#L90)
+merges maps recursively; an empty map is not a clearing operation. Neutralizing
+only the three file selectors would therefore be incomplete. No supported
+release CLI control has been established to skip these paths while preserving
+the shared authentication home. The startup gate remains unverified/blocked.
+
+Independent 0.3.2 work now owns cancellation of pending utilities/connections and
+waits for cleanup on Disconnect/unload/path changes. Linux lint/typecheck/build
+and 133 tests passed; the
+[real utility diagnostic](phase3-cloud-preflight-0.3.2.json) passed without
+app-server/auth/model requests. These results close lifecycle implementation
+gaps, not the startup boundary above or real Windows authentication. The existing
+checkout, actual separate vault and exact marker were inspected after restoration;
+[the current handoff](HANDOFF.md) records their changed state and fresh evidence.

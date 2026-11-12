@@ -9,6 +9,7 @@ import type { ReadinessPolicy } from './readiness';
 import { verifyCandidateConfig } from './codex-controls';
 import { launchCodex } from './codex-process';
 import { MetadataRpc } from './metadata-rpc';
+import { OwnedOperation } from './owned-operation';
 
 const accountResponse = z.object({ account: z.union([z.object({ type: z.literal('chatgpt'), email: z.string().nullable(), planType: z.string() }).passthrough(), z.null()]) });
 const modelResponse = z.object({ data: z.array(z.object({ model: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,100}$/), hidden: z.boolean().optional() })).max(100), nextCursor: z.string().nullable().optional() });
@@ -22,10 +23,10 @@ export interface CodexStatus {
   usage: { primaryPercent: number | null; secondaryPercent: number | null; primaryResetsAt: number | null; secondaryResetsAt: number | null };
   accountIdentity: 'available' | 'unavailable';
 }
-export type RpcFactory = () => Promise<{ rpc: RpcSession; cliVersion: string; scratch: string }>;
+export type RpcFactory = (signal: AbortSignal) => Promise<{ rpc: RpcSession; cliVersion: string; scratch: string }>;
 export function productionCodexFactory(entry: () => string, outside?: () => string): RpcFactory {
-  return async () => {
-    const started = await launchCodex(entry(), PRODUCTION_READINESS, outside?.());
+  return async signal => {
+    const started = await launchCodex(entry(), PRODUCTION_READINESS, outside?.(), signal);
     return { ...started, rpc: new MetadataRpc(started.rpc, true, PRODUCTION_READINESS) };
   };
 }
@@ -46,6 +47,9 @@ export class CodexProvider implements ModelProvider {
   private generation = 0;
   private active: AbortController | undefined;
   private busy = false;
+  private connectionTask = new OwnedOperation('connection_in_progress');
+  private shutdown: Promise<void> | undefined;
+  private cleanupFailed = false;
   constructor(private factory: RpcFactory = liveFactory,
     private policy: ReadinessPolicy = PRODUCTION_READINESS) {}
   status(): CodexStatus { return structuredClone(this.current); }
@@ -56,19 +60,25 @@ export class CodexProvider implements ModelProvider {
   }
   async connect(): Promise<void> {
     this.policy.connection();
-    if (this.rpc || this.current.connection === 'connecting') throw new ProviderFailure('already_connected');
+    if (this.cleanupFailed) throw new ProviderFailure('cleanup_failed');
+    if (this.shutdown || this.connectionTask.running || this.rpc || this.current.connection === 'connecting') throw new ProviderFailure('already_connected');
     const generation = ++this.generation;
     this.current = { ...emptyStatus(), connection: 'connecting' };
     try {
-      const started = await this.factory();
-      if (generation !== this.generation) { await started.rpc.stop(); throw new ProviderFailure('disconnected'); }
-      this.rpc = started.rpc;
-      if (started.cliVersion !== CODEX_VERSION) throw new ProviderFailure('unsupported_cli_version');
-      this.scratch = started.scratch;
-      await this.rpc.request('initialize', { clientInfo: { name: 'adaptive_learning_tutor', title: 'Adaptive Learning', version: '0.3.1' }, capabilities: { experimentalApi: true, requestAttestation: false } });
-      this.rpc.notify('initialized');
-      verifyCandidateConfig(await this.rpc.request('config/read', { includeLayers: false, cwd: this.scratch }));
-      await this.refresh(true);
+      await this.connectionTask.run(async signal => {
+        const started = await this.factory(signal);
+        if (signal.aborted || generation !== this.generation) { await started.rpc.stop(); throw new ProviderFailure('disconnected'); }
+        const rpc = this.rpc = started.rpc;
+        const requireCurrent = () => { if (signal.aborted || generation !== this.generation || this.rpc !== rpc) throw new ProviderFailure('disconnected'); };
+        if (started.cliVersion !== CODEX_VERSION) throw new ProviderFailure('unsupported_cli_version');
+        this.scratch = started.scratch;
+        await rpc.request('initialize', { clientInfo: { name: 'adaptive_learning_tutor', title: 'Adaptive Learning', version: '0.3.2' }, capabilities: { experimentalApi: true, requestAttestation: false } });
+        requireCurrent(); rpc.notify('initialized');
+        verifyCandidateConfig(await rpc.request('config/read', { includeLayers: false, cwd: this.scratch }));
+        requireCurrent();
+        await this.refresh(true);
+        requireCurrent();
+      });
     } catch (error) {
       if (generation === this.generation) await this.disconnect();
       throw error instanceof ProviderFailure ? error : new ProviderFailure('connection_refused');
@@ -80,6 +90,7 @@ export class CodexProvider implements ModelProvider {
     let account: z.infer<typeof accountResponse>;
     try { account = accountResponse.parse(await rpc.request('account/read', { refreshToken: true })); }
     catch { throw new ProviderFailure('subscription_authentication_required'); }
+    if (rpc !== this.rpc) throw new ProviderFailure('disconnected');
     if (!account.account) {
       this.current = { ...emptyStatus(), connection: 'signed_out', authentication: 'signed_out' }; this.accountHash = undefined;
       if (!acceptAccount) throw new ProviderFailure('authentication_changed');
@@ -133,14 +144,22 @@ export class CodexProvider implements ModelProvider {
     } finally { clearTimeout(timer); this.loginId = undefined; }
   }
   async disconnect(): Promise<void> {
+    if (this.shutdown) return this.shutdown;
     ++this.generation; this.active?.abort('disconnected');
     const rpc = this.rpc, loginId = this.loginId; this.rpc = undefined; this.accountHash = undefined;
     this.current = emptyStatus(); this.scratch = ''; this.loginId = undefined;
-    // No account/logout, token reads, credential copies or shared-config writes.
-    if (rpc) {
-      if (loginId) void rpc.request('account/login/cancel', { loginId }).catch(() => {});
-      await rpc.stop();
-    }
+    const shutdown = this.shutdown = (async () => {
+      // Both start before waiting: closing RPC unblocks a pending initialize or
+      // account request; cancellation stops native preflight before the RPC exists.
+      const cancel = this.connectionTask.cancel();
+      // No account/logout, token reads, credential copies or shared-config writes.
+      if (rpc && loginId) void rpc.request('account/login/cancel', { loginId }).catch(() => {});
+      const results = await Promise.allSettled([cancel, rpc?.stop()]);
+      const failed = results.find(result => result.status === 'rejected');
+      if (failed?.status === 'rejected') { this.cleanupFailed = true; throw new ProviderFailure('cleanup_failed'); }
+    })();
+    try { await shutdown; }
+    finally { if (this.shutdown === shutdown) this.shutdown = undefined; }
   }
   async *stream(request: TutorRequest, signal: AbortSignal): AsyncIterable<TutorStreamEvent> {
     this.assertReady(request.modelId);

@@ -12,6 +12,11 @@ import { readGeneratedProtocol } from './codex-protocol';
 import { CODEX_VERSION, PRODUCTION_READINESS } from './readiness';
 import type { ReadinessPolicy } from './readiness';
 import { DISABLED_FEATURES } from './codex-controls';
+import { cleanupFailure } from './owned-operation';
+
+function requireNotCancelled(signal?: AbortSignal): void {
+  if (signal?.aborted) throw new ProviderFailure('cancelled');
+}
 
 /** Authentication locations, runtime guard headers and proxies are preserved.
  * Only API/custom-route and Node code-injection selectors are excluded. */
@@ -46,24 +51,42 @@ export async function createCodexScratch(outside?: string): Promise<{ path: stri
 /** Fixed utility calls only: --version and schema generation do not start the
  * app-server/auth manager. Never forward untrusted arguments through a shell. */
 export async function runCodexUtility(executable: string, args: readonly string[], cwd: string,
-  options: { timeoutMs?: number; outputBytes?: number; env?: NodeJS.ProcessEnv } = {}): Promise<string> {
+  options: { timeoutMs?: number; outputBytes?: number; env?: NodeJS.ProcessEnv; signal?: AbortSignal | undefined } = {}): Promise<string> {
+  requireNotCancelled(options.signal);
   return new Promise((resolve, reject) => {
-    let output = '', failure: string | undefined;
+    let output = '', failure: string | undefined, finished = false;
+    let deadline: ReturnType<typeof setTimeout> | undefined;
     const child = spawn(executable, [...args], { cwd, env: codexEnvironment(options.env ?? process.env), shell: false,
       windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
-    const timer = setTimeout(() => { failure = 'cli_utility_timeout'; child.kill('SIGKILL'); }, options.timeoutMs ?? 20_000);
-    const deadline = setTimeout(() => reject(new ProviderFailure('cleanup_failed')), (options.timeoutMs ?? 20_000) + 2500);
+    const cleanup = () => { clearTimeout(timer); clearTimeout(deadline); options.signal?.removeEventListener('abort', abort); };
+    const stop = (code: string) => {
+      if (finished) return;
+      failure ??= code;
+      if (deadline) return;
+      clearTimeout(timer);
+      deadline = setTimeout(() => { finished = true; cleanup(); reject(new ProviderFailure('cleanup_failed')); }, 2500);
+      try { child.kill('SIGKILL'); } catch { /* The exit deadline reports unconfirmed cleanup. */ }
+    };
+    const abort = () => stop('cancelled');
+    const timer = setTimeout(() => stop('cli_utility_timeout'), options.timeoutMs ?? 20_000);
+    options.signal?.addEventListener('abort', abort, { once: true });
     child.stdout.on('data', (chunk: Buffer) => {
-      if (failure) return;
-      if (bytes(output) + chunk.length > (options.outputBytes ?? 8192)) { failure = 'cli_utility_overflow'; child.kill('SIGKILL'); return; }
+      if (failure || finished) return;
+      if (bytes(output) + chunk.length > (options.outputBytes ?? 8192)) { stop('cli_utility_overflow'); return; }
       output += chunk.toString('utf8');
     });
     child.stderr.on('data', () => { /* Drain; do not expose private process diagnostics. */ });
-    child.on('error', () => { clearTimeout(timer); clearTimeout(deadline); reject(new ProviderFailure('cli_utility_start_failed')); });
+    child.on('error', () => {
+      if (finished) return;
+      if (child.pid === undefined) { finished = true; cleanup(); reject(new ProviderFailure('cli_utility_start_failed')); }
+      else stop('cli_utility_failed');
+    });
     child.on('close', code => {
-      clearTimeout(timer); clearTimeout(deadline);
+      if (finished) return;
+      finished = true; cleanup();
       if (failure || code !== 0) reject(new ProviderFailure(failure ?? 'cli_utility_failed')); else resolve(output);
     });
+    if (options.signal?.aborted) abort();
   });
 }
 async function boundGeneratedFiles(folder: string): Promise<void> {
@@ -79,27 +102,42 @@ export interface CodexPreflight {
   cliVersion: string; packageVersion: string; target: string; schemaHash: string; methods: string[];
   authenticationAttempted: false; modelRequests: 0; scratchCleaned: true;
 }
-export async function preflightCodex(entry: string, outside?: string): Promise<CodexPreflight> {
-  const installation = await resolveCodexInstallation(entry), scratch = await createCodexScratch(outside);
+export async function preflightCodex(entry: string, outside?: string, signal?: AbortSignal): Promise<CodexPreflight> {
+  requireNotCancelled(signal);
+  const installation = await resolveCodexInstallation(entry);
+  requireNotCancelled(signal);
+  const scratch = await createCodexScratch(outside);
+  let mayRemove = true;
   try {
-    const output = (await runCodexUtility(installation.executable, ['--version'], scratch.path)).trim();
+    const output = (await runCodexUtility(installation.executable, ['--version'], scratch.path, { signal })).trim();
     if (output !== `codex-cli ${CODEX_VERSION}`) throw new ProviderFailure('unsupported_cli_version');
     const schemas = join(scratch.path, 'schemas');
-    await runCodexUtility(installation.executable, ['app-server', 'generate-json-schema', '--experimental', '--out', schemas], scratch.path);
+    await runCodexUtility(installation.executable, ['app-server', 'generate-json-schema', '--experimental', '--out', schemas], scratch.path, { signal });
     await boundGeneratedFiles(schemas);
     const protocol = await readGeneratedProtocol(schemas);
+    requireNotCancelled(signal);
     return { cliVersion: CODEX_VERSION, packageVersion: installation.packageVersion, target: installation.target, ...protocol,
       authenticationAttempted: false, modelRequests: 0, scratchCleaned: true };
-  } finally { await scratch.remove(); }
+  } catch (error) {
+    // A live/unknown process may still own this directory. Do not delete it or
+    // describe cancellation as clean when exit confirmation failed.
+    if (cleanupFailure(error)) mayRemove = false;
+    throw error;
+  } finally { if (mayRemove) await scratch.remove(); }
 }
 
 class OwnedCodexRpc implements RpcSession {
   private cleanup: Promise<void> | undefined;
-  constructor(private rpc: StdioRpc, private remove: () => Promise<void>) {}
+  private abort = () => { void this.stop().catch(() => {}); };
+  constructor(private rpc: StdioRpc, private remove: () => Promise<void>, private signal?: AbortSignal) {
+    signal?.addEventListener('abort', this.abort, { once: true });
+    if (signal?.aborted) this.abort();
+  }
   request(method: string, params?: unknown): Promise<unknown> { return this.rpc.request(method, params); }
   notify(method: string): void { this.rpc.notify(method); }
   next(signal?: AbortSignal) { return this.rpc.next(signal); }
   stop(): Promise<void> {
+    this.signal?.removeEventListener('abort', this.abort);
     this.cleanup ??= (async () => { await this.rpc.stop(); await this.remove(); })();
     return this.cleanup;
   }
@@ -107,14 +145,16 @@ class OwnedCodexRpc implements RpcSession {
 export interface LaunchedCodex { rpc: RpcSession; cliVersion: string; scratch: string; preflight: CodexPreflight }
 /** The policy check precedes utilities, scratch allocation and all official-client
  * startup. Tests inject an explicit fixture policy, never a settings override. */
-export async function launchCodex(entry: string, policy: ReadinessPolicy = PRODUCTION_READINESS, outside?: string): Promise<LaunchedCodex> {
+export async function launchCodex(entry: string, policy: ReadinessPolicy = PRODUCTION_READINESS, outside?: string, signal?: AbortSignal): Promise<LaunchedCodex> {
   policy.connection();
-  const preflight = await preflightCodex(entry, outside), installation: CodexInstallation = await resolveCodexInstallation(entry);
+  const preflight = await preflightCodex(entry, outside, signal), installation: CodexInstallation = await resolveCodexInstallation(entry);
+  requireNotCancelled(signal);
   const scratch = await createCodexScratch(outside);
   try {
+    requireNotCancelled(signal);
     const options: SpawnOptionsWithoutStdio = { cwd: scratch.path, env: codexEnvironment(process.env), shell: false, windowsHide: true };
     const child = spawn(installation.executable, codexStartupArgs(scratch.path), { ...options, stdio: ['pipe', 'pipe', 'pipe'] });
     const rpc = new StdioRpc(child);
-    return { rpc: new OwnedCodexRpc(rpc, () => scratch.remove()), cliVersion: preflight.cliVersion, scratch: scratch.path, preflight };
+    return { rpc: new OwnedCodexRpc(rpc, () => scratch.remove(), signal), cliVersion: preflight.cliVersion, scratch: scratch.path, preflight };
   } catch (error) { await scratch.remove(); throw error instanceof ProviderFailure ? error : new ProviderFailure('process_start_failed'); }
 }

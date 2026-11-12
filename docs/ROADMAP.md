@@ -155,9 +155,9 @@ Phase 1/GPT acceptance, performance review or provider gate is rerun by implicat
 
 The owner explicitly authorized [the bounded Phase 3 plan](PHASE3_PLAN.md),
 superseding the earlier planning-only status. `phase3/gpt-subscription` starts at
-the completed Phase 2 tip `ad3d1ae`. Plugin 0.3.1 delivers independent native
+the completed Phase 2 tip `ad3d1ae`. Plugin 0.3.2 delivers independent native
 controls, bounded context/manifests, output validation, Codex protocol/stdio,
-gated native launcher, public installation checks, pre-flow byte baselines and
+gated native launcher, cancellable owned installation/connection checks, pre-flow byte baselines and
 version-2 exact-submit/recovery integration. See
 [the contract](PHASE3_INTEGRATION.md) for ownership and provisional limits.
 

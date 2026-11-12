@@ -153,9 +153,30 @@ test('candidate isolation checks refuse custom routes, enabled MCP/hooks and mis
 });
 
 test('disconnect during a pending factory does not revive its process', async () => {
-  const rpc = new FixtureRpc(); let release!: () => void;
+  const rpc = new FixtureRpc(); let release!: () => void, started!: () => void, signal: AbortSignal | undefined;
   const gate = new Promise<void>(resolve => { release = resolve; });
-  const provider = new CodexProvider(async () => { await gate; return { rpc, cliVersion: '0.162.1', scratch: '/synthetic-only' }; }, FIXTURE_READINESS);
-  const connecting = provider.connect(); await provider.disconnect(); release();
-  await assert.rejects(connecting, /disconnected/); assert.equal(provider.status().connection, 'disconnected'); assert.ok(rpc.stopped);
+  const factoryStarted = new Promise<void>(resolve => { started = resolve; });
+  const provider = new CodexProvider(async cancellation => { signal = cancellation; started(); await gate; return { rpc, cliVersion: '0.162.1', scratch: '/synthetic-only' }; }, FIXTURE_READINESS);
+  const connecting = provider.connect(), rejected = assert.rejects(connecting, /disconnected/); await factoryStarted;
+  const disconnecting = provider.disconnect(); assert.ok(signal?.aborted);
+  await assert.rejects(provider.connect(), /already_connected/); release(); await disconnecting; await rejected;
+  assert.equal(provider.status().connection, 'disconnected'); assert.ok(rpc.stopped);
+});
+
+for (const stage of ['initialize', 'account/read']) test(`disconnect during ${stage} ignores late metadata and awaits the pending connection`, async () => {
+  const rpc = new FixtureRpc(); let entered!: () => void, release!: () => void;
+  const ready = new Promise<void>(resolve => { entered = resolve; }), blocked = new Promise<void>(resolve => { release = resolve; });
+  rpc.override = method => method === stage ? (async () => { entered(); await blocked; return stage === 'account/read' ? { account: null } : {}; })() : undefined;
+  const provider = new CodexProvider(async () => ({ rpc, cliVersion: '0.162.1', scratch: '/synthetic-only' }), FIXTURE_READINESS);
+  const connecting = provider.connect(), rejected = assert.rejects(connecting, /disconnected/); await ready;
+  const closing = provider.disconnect(); assert.ok(rpc.stopped); release(); await closing; await rejected;
+  assert.equal(provider.status().connection, 'disconnected');
+  if (stage === 'initialize') assert.ok(!rpc.calls.some(call => call.method === 'initialized' || call.method === 'config/read'));
+});
+
+test('unconfirmed RPC cleanup prevents reconnection rather than launching another process', async () => {
+  const { provider, rpc } = await fixtureProvider();
+  rpc.stop = async () => { throw new Error('private native process error'); };
+  await assert.rejects(provider.disconnect(), /^Error: cleanup_failed$/);
+  await assert.rejects(provider.connect(), /^Error: cleanup_failed$/);
 });

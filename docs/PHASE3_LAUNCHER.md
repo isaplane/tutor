@@ -1,6 +1,6 @@
 # Phase 3 launcher and zero-inference diagnostics
 
-Plugin 0.3.1, October 18, 2026 UTC. The launcher is implemented and **gated before
+Plugin 0.3.2, November 12, 2026 (America/New_York). The launcher is implemented and **gated before
 startup**. This is an independent milestone, not completed live integration.
 [Readiness](PHASE3_READINESS.md) owns the outstanding evidence.
 
@@ -42,6 +42,24 @@ its scratch; failure to confirm shutdown or cleanup surfaces a fixed error code.
 These operational limits remain provisional. No authentication directory is
 relocated, copied or repaired; scratch SQLite/logs alone cannot fix the cloud's
 earlier managed-home restriction.
+
+Version 0.3.2 makes native installation checks and pending connections owned,
+cancellable operations. Disconnect and provider/path changes abort the pending
+version/schema utility and await exit/cleanup. Unload initiates the same abort
+and tracks asynchronous cleanup. A cancelled version check
+cannot advance to schema generation or app-server startup. Duplicate checks and
+overlapping connection attempts refuse. Late initialize/account replies cannot
+restore a disconnected state or trigger the next metadata request.
+
+Utility cancellation/timeout/overflow signals only the owned native process and
+waits up to 2.5 seconds for close. Scratch removal follows confirmed close.
+If exit cannot be confirmed, the fixed `cleanup_failed` error retains scratch;
+the owner refuses reuse after unconfirmed cleanup. Unload surfaces failures from
+the tracked cleanup task. Its Obsidian hook is synchronous; it cannot guarantee
+that host application exit waits for that task. Tests await the task explicitly.
+These synthetic lifecycle checks do not prove the official Windows client or
+clear any readiness gate. Standalone terminal interruption is separate from the
+tested native settings/Disconnect/unload flows.
 
 ## Separate connection and inference gates
 
@@ -103,11 +121,23 @@ official Windows client's startup isolation. Windows resolution is tested with a
 synthetic package, not by running `codex.exe` on Linux. POSIX executable/symlink
 tests are explicitly skipped on Windows; actual Windows lifecycle stays unverified.
 
+The [0.3.2 real utility diagnostic](phase3-cloud-preflight-0.3.2.json) passed again
+after execution was restored: same pinned version/schema, confirmed scratch
+cleanup, zero authentication/model requests. Lint/typecheck/build and 133 tests
+passed. New native subprocess fixtures cancel separately during version and
+schema checks, verify dead PIDs/removed scratch, and exercise plugin Disconnect,
+unload and path changes without vault mutations. Real app-server startup was
+not run, and the earlier managed-home restriction was not re-probed.
+
 The [November 12 source audit](PHASE3_STARTUP_AUDIT.md) narrows the next work:
 prevent inherited instruction/compact-prompt/catalog file reads before config
 materialization. Reviewed plugin warmups are guarded by the existing Plugins
 feature; a constructed watcher is not itself proof of a scan. The debug-only skip
 switch is not a production fix, and the pinned app-server rejects CLI profiles.
+The follow-up inventory confirms agent-role discovery reads every active config
+layer before role merging; a later CLI override or disabled multi-agent feature
+does not prevent those reads. No supported release CLI control has been
+established for skipping this discovery while preserving shared auth locations.
 Establish supported controls while preserving official auth locations, then
 verify them on Windows with zero inference. If no supported control can establish that boundary, keep the
 precise blocker; do not run arbitrary inherited hooks as a test. Resolve the

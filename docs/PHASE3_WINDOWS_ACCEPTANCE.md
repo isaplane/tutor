@@ -1,7 +1,7 @@
 # Short Windows GPT integration check — gated
 
 **The live plugin flow below is still gated.** Live GPT is blocked by
-[readiness gates](PHASE3_READINESS.md); 0.3.1 refuses before app-server startup.
+[readiness gates](PHASE3_READINESS.md); 0.3.2 refuses before app-server startup.
 A separate [short installation diagnostic](PHASE3_LAUNCHER.md#small-windows-diagnostic-when-needed)
 is available without authentication/model requests. The completed
 Phase 1/2 acceptance and standalone GPT smoke test are not repeated. The flow

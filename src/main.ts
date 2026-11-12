@@ -17,6 +17,7 @@ import { MockProvider } from './providers/mock';
 import { CodexProvider, productionCodexFactory } from './providers/codex';
 import { liveBlocker, connectionBlocker, PROVIDER_GATES } from './providers/readiness';
 import { preflightCodex } from './providers/codex-process';
+import { OwnedOperation } from './providers/owned-operation';
 import { buildTutorContext, contextSelectionSchema } from './core/tutor-context';
 import { readLesson } from './core/lesson-note';
 import { snapshotHash, snapshotSchema } from './core/schemas';
@@ -64,6 +65,7 @@ export default class FoundationPlugin extends Plugin {
   private modals = new Set<Modal>();
   private changedFiles = new Map<string, { file: TAbstractFile; deleted: boolean }>();
   private refreshQueued = false;
+  private installationCheck = new OwnedOperation('installation_check_in_progress');
   async onload(): Promise<void> {
     this.running = true;
     const io = new ObsidianRecordIO(this.app.vault.adapter);
@@ -206,7 +208,7 @@ export default class FoundationPlugin extends Plugin {
   onunload(): void {
     this.running = false; this.ready = false;
     this.lessons?.stop(); this.draftNotice?.hide(); this.draftNotice = undefined;
-    const cleanup = this.gpt.disconnect().catch(() => { new Notice('GPT cleanup could not be confirmed. Check the owned Codex process before reconnecting.', 10000); });
+    const cleanup = this.stopProviderTasks().catch(() => { new Notice('GPT cleanup could not be confirmed. Check the owned Codex process before reconnecting.', 10000); });
     this.lessonTasks.add(cleanup); void cleanup.finally(() => this.lessonTasks.delete(cleanup));
     for (const modal of this.modals) modal.close(); this.modals.clear();
     this.changedFiles.clear(); this.refreshQueued = false;
@@ -251,22 +253,26 @@ export default class FoundationPlugin extends Plugin {
   async checkProviderInstallation(): Promise<void> {
     await requireDisposable(this.ledger.io);
     if (!this.running) return;
-    const result = await preflightCodex(this.settings.codexEntry, this.vaultPath());
+    const result = await this.installationCheck.run(signal => preflightCodex(this.settings.codexEntry, this.vaultPath(), signal));
     if (this.running) this.show('GPT installation', { ...result, gates: PROVIDER_GATES });
+  }
+  private async stopProviderTasks(): Promise<void> {
+    const results = await Promise.allSettled([this.installationCheck.cancel(), this.gpt.disconnect()]);
+    for (const result of results) if (result.status === 'rejected') throw result.reason;
   }
   async updateProviderSettings(changes: Partial<Pick<Settings, 'provider' | 'modelId' | 'codexEntry' | 'contextSelection'>>): Promise<void> {
     await requireDisposable(this.ledger.io);
     if (!this.running) return;
     const next = settingsSchema.parse({ ...this.settings, ...changes });
     if (changes.provider !== undefined && changes.provider !== this.settings.provider || changes.codexEntry !== undefined && changes.codexEntry !== this.settings.codexEntry)
-      await this.gpt.disconnect();
+      await this.stopProviderTasks();
     if (changes.modelId !== undefined) this.gpt.selectModel(changes.modelId);
     await this.saveData(next); this.settings = next;
   }
   async providerControl(action: 'connect' | 'sign_in' | 'disconnect'): Promise<void> {
     await requireDisposable(this.ledger.io);
     if (!this.running) return;
-    if (action === 'disconnect') await this.gpt.disconnect();
+    if (action === 'disconnect') await this.stopProviderTasks();
     else if (action === 'connect') await this.gpt.connect();
     else await this.gpt.signIn(url => { window.open(url); });
     if (!this.running) await this.gpt.disconnect();

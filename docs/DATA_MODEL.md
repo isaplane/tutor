@@ -187,6 +187,8 @@ an optional/default-empty `codexEntry` path; no credentials are stored there or
 copied across the two Windows machines. Diagnostics and pre-flow baselines live
 outside the vault under ignored `work/` and are not learning evidence. Baselines
 contain only paths/lengths/hashes and a hashed canonical vault identity.
+Version 0.3.2 changes only owned process/check lifecycle; persisted schemas and
+local settings are unchanged. Cancellation never creates or rewrites lesson data.
 
 New GPT lessons use version 2 `tutor.lesson`, retaining the bounded content-addressed
 Intent/State chain. Provider/model/CLI identity and explicit context selection are
