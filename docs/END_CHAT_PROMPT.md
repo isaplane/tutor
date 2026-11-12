@@ -26,3 +26,4 @@ Finish with a copyable prompt for the next chat.
 ```
 
 For the next chat's startup prompt, see [DEVELOPMENT_CONTEXT.md](DEVELOPMENT_CONTEXT.md).
+The current bounded Phase 3 continuation is [ready to copy](PHASE3_NEXT_CHAT_PROMPT.md).

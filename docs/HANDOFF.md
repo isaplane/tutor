@@ -6,6 +6,19 @@ Updated November 12, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 [launcher ownership](PHASE3_LAUNCHER.md) and [startup audit](PHASE3_STARTUP_AUDIT.md).
 Inspect actual Git/files; historical reports do not establish current runtime state.
 
+## Fresh-chat pickup
+
+Use the [copyable next-chat prompt](PHASE3_NEXT_CHAT_PROMPT.md). The next bounded
+objective is the new authentication boundary: owned listener/HTTP, maintained
+ID-token validation and protected session/rotation lifecycle, followed by a
+zero-inference Windows consent/metadata test only when its gates permit it.
+The implementation baseline `d8354d5` is pushed to `phase3/gpt-subscription`;
+the checkout matched upstream and was clean before this documentation closeout.
+No additional local test is ready or requested. This closeout changes docs only;
+the 159-test application result below retains its original evidence boundaries.
+Closeout validation checked 297 relative Markdown targets, report JSON parsing,
+prompt fences/exact marker text and whitespace; application tests were not rerun.
+
 ## Scope, checkout and restored execution
 
 The owner explicitly authorized bounded Phase 3 and continued autonomous progress:
@@ -174,7 +187,7 @@ explicit fixture cipher on Linux, not Windows DPAPI. The new real wrapper
 probe allocation. No real credentials or OpenAI calls occurred. Public Obsidian
 SecretStorage guidance describes local storage; it is not selected for OAuth.
 No complete credential backend was claimed in that milestone. Its 144-test
-result remains historical; the current full suite passes 153 tests, and current
+result remains historical; the current full suite passes 159 tests, and current
 main/manifest hashes still match the deployed 0.3.2 bytes.
 
 ## Precise remaining gates and next action

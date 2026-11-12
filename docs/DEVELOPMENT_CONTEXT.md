@@ -93,6 +93,12 @@ the tutor's instructions or be sent with every lesson.
 
 ## Current Phase 3 pickup
 
+The current [copyable continuation prompt](PHASE3_NEXT_CHAT_PROMPT.md) focuses on
+finishing the approved app-specific OAuth authentication boundary. The Windows
+utility, DPAPI primitive and generated-record store checks passed and must not
+be repeated. The offline OAuth core does not yet perform browser login, HTTP,
+ID-token validation or credential activation; live gates remain unresolved.
+
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
 owner explicitly authorized bounded Phase 3; prior planning-only status is
 superseded. The independent 0.3.2 pieces include a gated native launcher, public
@@ -100,6 +106,9 @@ cancellable CLI preflight/connection ownership and cross-flow file baselines. Th
 app-server launch while startup isolation is unverified; inference has additional
 [live gates](PHASE3_READINESS.md). A mock/synthetic pass cannot close them. Follow the
 [implementation contract](PHASE3_INTEGRATION.md) and keep scopes separate.
+That legacy Codex contract is preserved for old code/records; the owner's
+[approved direct subscription-OAuth revision](PHASE3_ROUTE_PROPOSAL.md) governs
+new primary-route work and permits fresh protected per-machine credentials.
 
 Phase 1/2 are complete with documented deferrals. Preserve all raw evidence,
 including corrected Windows v2 acceptance and prior failed tooling reports. No
