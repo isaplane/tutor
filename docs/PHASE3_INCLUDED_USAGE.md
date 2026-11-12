@@ -51,6 +51,6 @@ partial output as completion. No hidden resend or repeated login to bypass limit
 This resolves the documentary billing question for the stated configuration;
 it does not certify the unfinished plugin. The [request/stream implementation](PHASE3_RESPONSES.md)
 is fixture-tested with a default blocked policy and protected-session/model binding.
-Native authentication controls are now ready for a [zero-inference desktop check](PHASE3_NATIVE_AUTH.md).
+Native authentication controls passed their [zero-inference desktop check](PHASE3_NATIVE_AUTH.md).
 Durable lesson integration and direct inference remain unfinished; real renewal,
-cancellation and desktop evidence remain open until observed. The accepted consent/catalog and older diagnostics are not repeated.
+inference cancellation, pending-work unload and tutoring evidence remain open. The accepted consent/catalog and older diagnostics are not repeated.

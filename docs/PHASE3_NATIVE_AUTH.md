@@ -1,10 +1,42 @@
-# Native ChatGPT authentication: new Windows check
+# Accepted Windows native ChatGPT authentication check
 
-Plugin **0.3.3**, November 12, 2026 (America/New_York). The next local test is
-**zero inference in Obsidian**. The accepted standalone consent/catalog,
-utility, DPAPI, store and older acceptance checks stay closed. This check exercises
-the newly wired desktop controls and Electron HTTPS path; no lesson is submitted.
-Live tutoring remains blocked.
+Plugin **0.3.3**, November 12, 2026 (America/New_York). The owner completed the
+**zero-inference Obsidian check**, and the [returned report](phase3-windows-native-auth-passed.json)
+passes all ten recomputed checks. This check and the earlier standalone consent/
+catalog, utility, DPAPI, store and older acceptance checks are closed; no rerun is
+requested. Live tutoring remains blocked.
+
+## Accepted result
+
+Observed `2026-11-12T23:42:21.591Z` (6:42 p.m. America/New_York), helper Node
+**26.13.1**, plugin **0.3.3**, Windows. Obsidian reported its separate embedded
+runtime: Node **20.18.2**, Electron **34.2.0**, Chrome **132.0.6834.196**. This does
+not change the owner's Node 26.13.1/npm 12.2.2 tooling upgrade.
+
+- Pending sign-in cancelled with `oauth_cancelled`; owned work settled.
+- Native sign-in/catalog and explicit model choice succeeded; Disconnect retained
+  the ready session and cleared the model choice.
+- A different plugin instance in the same marked vault/root explicitly loaded,
+  selected and connected, chose a model, then signed out. The final session is
+  `signed_out`, access is not ready and remote revocation is `confirmed`.
+- Both reports have no active work, cleanup failure, last failure or dropped
+  observations. Inference requests are **0** and live readiness remains **blocked**.
+- The original **1 Learning file is unchanged**, with **0 changed/missing** and
+  **1 added**. The report does not identify the added file; its origin is not inferred.
+
+Original **5,528 bytes**, archived without reformatting; SHA-256:
+`1e84e1101d21d8c6353a2707cfb3038bdc1e6f063d2f8edbd80f4c6ed5df3242`.
+The reports' final visible-model counts are zero because Disconnect/Sign out clear
+the catalogs; the successful model-choice observations establish the tested steps,
+not the number or names of models. Actual refresh/rotation was not exercised
+(`refreshDue: false`). Account identity continuity, Windows multi-process behavior,
+crash recovery, pending-work unload and direct inference remain separate evidence.
+
+The first checkpoint command returned `native_auth_check_refused`. The owner
+confirmed copying the shell command after copying the report, replacing the JSON
+on the clipboard. The owner then completed the test successfully. This is a
+report-transfer issue, not evidence of failed OAuth. The historical instructions
+below now prompt for copying the report **after** the command has started.
 
 ## Implemented boundary
 
@@ -37,7 +69,7 @@ their original behavior/gates. [Included-use controls](PHASE3_INCLUDED_USAGE.md)
 are documented for the owner's confirmed personal/100%/credits-off configuration;
 this test does not change or ask to reconfirm those settings.
 
-## Prepare on one Windows machine
+## Historical preparation — no rerun requested
 
 Keep the existing shared OneDrive source/plugin layout and this machine's own
 local marked test vault/settings/authentication. Let sync finish; avoid simultaneous
@@ -66,7 +98,7 @@ open so `$vault`, `$root` and `$baseline` remain defined. If a destination is re
 return the fixed error; do not move the vault, copy settings/authentication, weaken
 policy or run elevated.
 
-## Two brief desktop passes
+## Historical desktop passes — no rerun requested
 
 1. Open that vault in Obsidian and enable/reload **Adaptive Learning Foundation**.
    In its settings, click **Load saved sign-ins**. Select the signed-out registration
@@ -76,22 +108,30 @@ policy or run elevated.
    intentional cancellation check.
 2. Click **Sign in** again and complete official browser consent for the personal
    account. On return, choose one visible **ChatGPT model**, then **Disconnect**.
-   Run command **Copy ChatGPT authentication report (no inference)** and click
-   **Copy report**. In the same PowerShell terminal:
+   In the same PowerShell terminal, copy and run this entire block **first**. At
+   its waiting prompt, run **Copy ChatGPT authentication report (no inference)**
+   in Obsidian and click **Copy report**. Return to PowerShell and press Enter;
+   copy nothing else between the report and that Enter:
 
    ```powershell
-   Get-Clipboard | npm.cmd run check:phase3-native-auth -- "$vault" --checkpoint "$root" "$baseline"
-   if ($LASTEXITCODE -ne 0) { throw 'Checkpoint refused; retain files and return the fixed error.' }
+   & {
+       [void](Read-Host 'Now copy the report in Obsidian, return here and press Enter')
+       Get-Clipboard -Raw | npm.cmd run check:phase3-native-auth -- "$vault" --checkpoint "$root" "$baseline"
+       if ($LASTEXITCODE -ne 0) { throw 'Checkpoint refused; retain files and return the fixed error.' }
+   }
    ```
 
 3. Close/reopen Obsidian (or disable/re-enable this plugin). It must start
    disconnected, with no automatic browser, selected sign-in or model. Click
    **Load saved sign-ins**, explicitly choose the ready registration just used,
-   then **Connect**. Choose a model again and click **Sign out**. Run the same report
-   command and **Copy report**, then in PowerShell:
+   then **Connect**. Choose a model again and click **Sign out**. Copy and run the
+   next block first; copy the new Obsidian report only when its prompt is waiting:
 
    ```powershell
-   Get-Clipboard | npm.cmd run check:phase3-native-auth -- "$vault" --after "$root" "$baseline"
+   & {
+       [void](Read-Host 'Now copy the new report in Obsidian, return here and press Enter')
+       Get-Clipboard -Raw | npm.cmd run check:phase3-native-auth -- "$vault" --after "$root" "$baseline"
+   }
    ```
 
 Return the final `work/phase3-native-auth-<id>.json` report or the fixed error, plus
@@ -108,7 +148,9 @@ at the end; it does not sign out Codex or other registrations.
 
 ## Evidence limits and automated validation
 
-Current Linux Node 26.13.1/npm 12.2.2: **209 tests**, lint/typecheck/build pass.
+The unchanged application baseline on Linux Node 26.13.1/npm 12.2.2 is **209
+tests**, lint/typecheck/build passed. Report acceptance recomputed the ten checks,
+validated consistency/bytes and updated documentation; it did not rerun the suite.
 Ten additional cases cover protected revision/catalog binding, private failure
 recovery, lease release, native HTTP destination/TLS/header/body cancellation,
 explicit controls, late factories, actual fixture loopback cleanup on plugin
@@ -122,5 +164,6 @@ requires different plugin instances, the same marked vault/root, ordered reports
 and explicit control sequences; unknown/private fields refuse. It compares raw
 bytes of prior selected-root files. These observations do not prove account identity
 continuity, arbitrary other vault paths, Windows multi-process behavior, actual
-renewal, inference or instantaneous cancellation on the remote server. The new
-Windows result is **pending**; no Phase 3 completion or live-gate promotion is claimed.
+renewal, inference or instantaneous cancellation on the remote server. The Windows
+check is **accepted within that scope**; no Phase 3 completion or live-inference
+gate promotion is claimed.

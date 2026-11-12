@@ -2,8 +2,8 @@
 
 **The live plugin flow below is still gated.** Live GPT is blocked by
 [readiness gates](PHASE3_READINESS.md); 0.3.2 refuses before app-server startup.
-A separate [new native authentication check](PHASE3_NATIVE_AUTH.md) is now ready
-for 0.3.3 with zero inference. The standalone utility/DPAPI/store/consent diagnostics
+The separate [native authentication check](PHASE3_NATIVE_AUTH.md) passed on
+0.3.3 with zero inference and is accepted without a rerun. The standalone utility/DPAPI/store/consent diagnostics
 are accepted and must not be repeated. The completed
 Phase 1/2 acceptance and standalone GPT smoke test are not repeated. The flow
 below is prepared for a later gate-cleared build, not executed evidence.

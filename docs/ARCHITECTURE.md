@@ -102,11 +102,12 @@ Official API definitions and developer guides provide:
   assess a [Windows DPAPI local backend](PHASE3_LOCAL_PROTECTION.md). The current
   primitive now passed its one-machine Windows check. A separate
   [encrypted-store candidate](PHASE3_CREDENTIAL_STORE.md) passed its generated-record
-  Windows exercise on Node 26.13.1; actual multi-process renewal and OAuth/desktop
-  acceptance remain unverified. The [OAuth controller](PHASE3_OAUTH.md) now uses
+  Windows exercise on Node 26.13.1; actual multi-process renewal remains unverified.
+  The [OAuth controller](PHASE3_OAUTH.md) now uses
   this backend with a fixed machine-local host ID and per-registration records;
-  checkpoints precede rotating-token requests under a lease. A standalone consent
-  check is prepared; plugin factories remain gated. Never put tokens in notes,
+  checkpoints precede rotating-token requests under a lease. Standalone consent
+  and the [native desktop auth flow](PHASE3_NATIVE_AUTH.md) now passed their bounded
+  Windows checks. Live inference remains gated. Never put tokens in notes,
   shared files, plugin `data.json` or reports; preserve legacy Codex authentication.
 
 The active note must be read from the editor to capture unsaved edits. Use editor

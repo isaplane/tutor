@@ -86,8 +86,9 @@ lesson/v2 context manifest carrying the wire hash and selected transport identit
 with durable intent/snapshot checkpoints before HTTP and recoverable partials.
 Do not silently translate or resend existing/uncertain Codex attempts. Bind future
 inference controls to the reviewed personal registration before enabling a tutoring
-test. The current new native authentication check sends no model requests.
-Real refresh, cancellation, desktop behavior and direct inference remain unverified.
+test. The [native authentication check](PHASE3_NATIVE_AUTH.md) passed with no
+model requests; no rerun is requested. Real refresh, inference cancellation,
+pending-work unload and direct tutoring behavior remain unverified.
 
 ## Official sources reviewed
 

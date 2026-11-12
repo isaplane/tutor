@@ -62,4 +62,6 @@ Catalog access and eight visible models do not establish billing controls. The
 later [included-use investigation](PHASE3_INCLUDED_USAGE.md) records the documented
 path and owner-confirmed configuration separately. Live tutoring remains blocked
 by unfinished durable lesson/inference integration and outstanding evidence.
-The new native authentication check is ready; its Windows result is pending.
+The separate native authentication check now passed and is accepted without a
+rerun. Its scope covers cancellation/selection/restore/Connect/sign-out in Obsidian,
+not actual renewal or inference.

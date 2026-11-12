@@ -205,10 +205,22 @@ on plugin unload, and strict redacted-report/clipboard/byte-preservation handlin
 No actual credential/OpenAI access or existing vault write occurred. The report
 helper's Windows/Electron metadata is explicitly synthetic fixture input.
 
-The [new Windows native auth check](PHASE3_NATIVE_AUTH.md) is ready and unrun:
-zero-inference cancellation, sign-in/catalog/model choice, Disconnect, reload and
-explicit restore/Connect/sign-out. It does not rerun any accepted standalone test.
-V3 lesson/v2 context integration and live inference remain gated.
+The [Windows native auth report](phase3-windows-native-auth-passed.json) passed at
+`2026-11-12T23:42:21.591Z`, helper Node 26.13.1/plugin 0.3.3. Its ten checks
+recompute true: zero-inference pending consent cancellation, sign-in/catalog/model
+choice, Disconnect, separate-instance restore/Connect and sign-out with confirmed
+revocation. One original Learning file unchanged, none changed/missing, one added
+(identity omitted). No busy/cleanup/last-failure/dropped-observation indicators.
+Obsidian reported embedded Node 20.18.2/Electron 34.2.0/Chrome 132.0.6834.196;
+these are separate from the owner's installed toolchain. The raw 5,528 bytes have
+SHA-256 `1e84e1101d21d8c6353a2707cfb3038bdc1e6f063d2f8edbd80f4c6ed5df3242`.
+
+The [check is accepted](PHASE3_NATIVE_AUTH.md), with no rerun. The initial
+checkpoint clipboard overwrite was resolved by the owner; copy-order guidance is
+corrected. Acceptance validated schema/result/timestamps/counts/hash and updated
+docs only, preserving the prior 209-test application baseline without rerunning
+it. V3 lessons/v2 contexts, real renewal, account identity continuity, Windows
+multi-process/pending-unload behavior and direct inference remain unverified/gated.
 
 ## Direct subscription requests and included-use review — prior milestone
 

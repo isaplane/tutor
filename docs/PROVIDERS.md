@@ -43,8 +43,8 @@ The specification's “Sign in with ChatGPT” alone is not inference entitlemen
 The approved new primary route is **app-specific ChatGPT plan OAuth with direct
 Responses**. The owner accepted the [route revision](PHASE3_ROUTE_PROPOSAL.md),
 including fresh protected per-machine credentials. This is official subscription
-access, not a paid API-key fallback. Explicit native OAuth login is now available
-for a zero-inference desktop check; inference remains disabled.
+access, not a paid API-key fallback. Explicit native OAuth login passed its
+zero-inference desktop check; inference remains disabled.
 The shipped Codex adapter/old records are preserved and remain gated. See the
 [route comparison](PHASE3_READINESS.md#route-decision-remains-explicit).
 The first independent component is a
@@ -55,7 +55,8 @@ The Windows primitive now passed. The next
 [encrypted-store candidate/check](PHASE3_CREDENTIAL_STORE.md) adds owner-only
 file permissions, replacement and lease/CAS; its [Windows report](phase3-windows-store-passed.json)
 passed all 15 generated-record checks on Node 26.13.1. Actual multi-process OAuth
-renewal and desktop authentication remain unverified; no rerun is requested.
+renewal remains unverified; native desktop authentication now has the bounded
+passed check below. No store rerun is requested.
 The [OAuth boundary](PHASE3_OAUTH.md) now implements bounded official HTTP/JWKS,
 maintained ID-token verification, owned loopback and protected checkpointed session/
 refresh/sign-out lifecycle. The [v2 Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md)
@@ -66,9 +67,11 @@ Do not repeat the accepted check. The [included-use investigation](PHASE3_INCLUD
 now documents the personal-control path and owner-confirmed configuration. The
 [direct request/stream boundary](PHASE3_RESPONSES.md) now has fixture-tested internal
 protected-session/model binding. Plugin 0.3.3 wires [native auth controls](PHASE3_NATIVE_AUTH.md)
-and native HTTPS for a new zero-inference Windows check. Full checks pass 209
-tests; actual renewal/desktop evidence and new durable lesson integration remain
-open. No native inference control invokes the transport.
+and native HTTPS; the zero-inference Windows check passed and is accepted, with
+no rerun requested. All ten report checks recompute true, prior Learning bytes
+are preserved (one new file is counted), and sign-out/revocation completed.
+The unchanged automated baseline passes 209 tests. Actual renewal, inference
+behavior and new durable lesson integration remain open. No native inference control invokes the transport.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 

@@ -100,7 +100,7 @@ drafts on failure without retry. It is deliberately not a conversion of saved
 Codex context. Protected-session/catalog/revision binding is now implemented under
 one lease; v3 lesson/v2 manifest integration remains unfinished. The default
 transport policy refuses before HTTP. The separate [native authentication check](PHASE3_NATIVE_AUTH.md)
-is ready with zero inference; its Windows result is pending.
+passed on Windows with zero inference and is accepted without a rerun.
 
 ## Gates retained and included-use investigation
 
@@ -141,7 +141,8 @@ until safely observed; deliberate exhaustion is not required.
    budget; the earlier failure remains archived. No rerun is requested. Do not
    repeat utility/protection/store, Phase 1/2 or GPT smoke tests; keep both machines'
    local state separate. The new [native auth check](PHASE3_NATIVE_AUTH.md) now tests
-   genuine desktop behavior, with zero inference. It is ready and unrun.
+   genuine desktop behavior, with zero inference. Its returned report passes all
+   ten checks and is accepted; no rerun is requested.
 4. Enable a live plugin lesson only after route eligibility, included-use,
    isolation, authentication and durable compatibility gates permit it. Limits
    stay provisional; no grading, threading, optional provider, merge or later phase.

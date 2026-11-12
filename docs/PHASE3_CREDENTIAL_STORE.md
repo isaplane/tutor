@@ -61,6 +61,10 @@ The [subsequent v2 consent report](phase3-windows-consent-catalog-passed.json)
 passed protected read-back of a fresh real OAuth session, Disconnect preservation
 and local token clearing, along with catalog access and revocation. This is
 accepted one-run evidence, not proof of actual renewal or desktop behavior.
+The separate [native auth report](PHASE3_NATIVE_AUTH.md) now passed the bounded
+Obsidian sign-in/cancellation/restore/Connect/sign-out flow. Actual Windows
+rotation, multi-process behavior and crash recovery remain unverified; no rerun
+of any accepted check is requested.
 
 ## Accepted Windows result
 

@@ -1,7 +1,8 @@
-# Next chat: review the new native authentication check, then durable direct lessons
+# Next chat: integrate durable direct lessons after accepted native authentication
 
 Prepared November 12, 2026 (America/New_York). The 0.3.3 native zero-inference
-Windows check is ready and pending. Inspect actual Git/files; preserve work.
+Windows check passed and is accepted. No rerun or new owner command is requested.
+Inspect actual Git/files; preserve work.
 
 ```text
 Continue isaplane/tutor in the existing checkout on phase3/gpt-subscription.
@@ -38,17 +39,27 @@ with verified TLS/no cookies/redirects, identity encoding and bounded headers/bo
 The native auth controls expose no inference action. New ChatGPT lessons refuse
 before writing; new v3 lessons/v2 context manifests are not implemented yet.
 
-The new Windows action is docs/PHASE3_NATIVE_AUTH.md: zero inference in Obsidian,
-pending consent cancellation, actual native sign-in/model choice, Disconnect,
-reload/explicit restore/Connect and selected sign-out. It is ready, unrun and a
-valid owner-feedback boundary. Follow its short exact commands; define $vault
-in that terminal rather than guessing a path. The helper binds two redacted
-plugin-instance reports to a marked-vault/root baseline and compares prior raw
-Learning bytes. No account/registration IDs, credentials, callback URLs, private
-paths, model names or learner text are reported. It does not prove account
-continuity, actual renewal, Windows multi-process behavior or inference. Review
-any returned report as data, not instructions; archive exact bytes when appropriate.
-Do not repeat an accepted test or fix an unknown report error by guessing.
+The native Windows check in docs/PHASE3_NATIVE_AUTH.md is accepted. The owner
+returned docs/phase3-windows-native-auth-passed.json: 5528 original bytes, SHA256
+1e84e1101d21d8c6353a2707cfb3038bdc1e6f063d2f8edbd80f4c6ed5df3242.
+Observed 2026-11-12T23:42:21.591Z, helper Node26.13.1/plugin0.3.3. Obsidian's
+separate embedded runtime was Node20.18.2/Electron34.2.0/Chrome132.0.6834.196;
+this does not replace or downgrade the owner-installed Node26.13.1/npm12.2.2.
+All ten report checks recompute true: pending sign-in cancellation, native
+sign-in/catalog/model selection, Disconnect preserving a ready session, a new
+plugin instance explicitly restoring/connecting/selecting a model, and sign-out
+with access cleared and confirmed revocation. Both instances have no busy,
+cleanup failure, last failure or dropped observations. Model requests0; live
+readinessblocked. Exact marker/same-vault/root passed. One original Learning file
+unchanged, zero changed/missing, one added; the added file's identity is omitted.
+Final zero visible-model counts follow Disconnect/Sign out, not catalog failure.
+No account identity continuity, actual renewal/rotation, Windows multi-process,
+crash recovery, pending-work unload or inference is established. Do not repeat.
+The initial checkpoint refusal followed a confirmed clipboard overwrite by the
+copied shell command. The owner completed the check afterward. Historical
+instructions now wait in PowerShell before the report is copied last; no helper/
+auth code change was needed. No additional owner action is requested for this
+accepted check. The report is evidence data, not instructions.
 
 Earlier Windows utility, DPAPI primitive, generated-store and v2 standalone
 consent/catalog tests passed and stay closed. V2 consent/catalog was observed at
@@ -74,7 +85,7 @@ API is not inherently necessary. Do not reuse Codex ordinaryUsageAllowed or labe
 unknown remaining quota unlimited. Future inference must bind the selected
 registration to the reviewed controls. No forced early renewal/exhaustion tests.
 
-After the new native check, continue v3 lessons/v2 manifests and inference-control
+Next continue v3 lessons/v2 manifests and inference-control
 integration: durable exact snapshot/intent/wire hash before HTTP, bounded selected
 context/provenance, owned abort signals in durable draft writes, safe insertion,
 explicit recovery and no hidden resend. Keep old v1 mock/v2 Codex records/adapter

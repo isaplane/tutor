@@ -19,8 +19,8 @@ now fixture-tested with a default blocked policy.
 
 The subsequent 0.3.3 milestone binds the internal request seam to the protected
 session/catalog/revision and exposes native authentication controls. A
-[new zero-inference Windows desktop check](PHASE3_NATIVE_AUTH.md) is ready and
-pending. It does not enable tutoring or repeat standalone acceptance; v3 lessons/
+[zero-inference Windows desktop check](PHASE3_NATIVE_AUTH.md) passed and is
+accepted. No rerun is requested. It does not enable tutoring; v3 lessons/
 v2 manifests and live inference controls remain unfinished.
 
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation

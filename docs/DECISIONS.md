@@ -48,8 +48,9 @@ budget preserves 256 KiB auth/discovery/JWKS limits; v2 diagnostics expose only
 fixed stages/status/counts/refusal reasons. The [v2 Windows report](phase3-windows-consent-catalog-passed.json)
 passed validation, protected read-back, eight visible models (655,729 decoded
 bytes), Disconnect preservation and sign-out/revocation, with zero inference.
-Do not repeat this accepted diagnostic. Actual renewal/desktop lifecycle remains
-unverified; that diagnostic did not enable any inference gate.
+Do not repeat this accepted diagnostic. Actual renewal remains unverified; that
+diagnostic did not establish desktop lifecycle or enable any inference gate.
+The subsequent bounded native desktop flow is accepted below.
 
 The owner's follow-up asked whether included-only usage was an investigation
 question or an established blocker. The [focused review](PHASE3_INCLUDED_USAGE.md)
@@ -65,7 +66,13 @@ Plugin 0.3.3 exposes explicit native authentication and pinned Node HTTPS for a
 [new zero-inference Windows check](PHASE3_NATIVE_AUTH.md). This is an auth-only
 acceptance boundary within the approved scope, with no automatic credential
 restore/network work on load and no model action. V3 lessons/v2 manifests and
-inference-control integration remain unfinished.
+inference-control integration remain unfinished. The owner-returned
+[native report](phase3-windows-native-auth-passed.json) now passes all ten checks:
+pending consent cancellation, sign-in/model selection, Disconnect, separate-instance
+restore/Connect and sign-out/revocation; zero inference and prior-file preservation.
+This closes that Windows check without promoting live inference. The embedded
+Node 20.18.2/Electron 34.2.0 runtime is distinct from the owner's Node 26.13.1 CLI.
+Actual renewal, account identity continuity and multi-process behavior remain open.
 
 ## Phase 1 implementation choices
 

@@ -4,7 +4,7 @@ November 12, 2026 (America/New_York). The approved
 [app-specific route](PHASE3_ROUTE_PROPOSAL.md) now has an independently tested
 HTTP/listener/session implementation and a [Windows consent check](PHASE3_WINDOWS_CONSENT_CHECK.md).
 Plugin 0.3.3 now wires explicit [native authentication controls](PHASE3_NATIVE_AUTH.md)
-for a new zero-inference Windows check. **Live tutoring remains disabled**; the
+whose zero-inference Windows check now passed and is accepted without a rerun. **Live tutoring remains disabled**; the
 gated Codex adapter and v1/v2 learning records remain unchanged.
 
 ## Implemented boundaries
@@ -146,7 +146,10 @@ while v3 lessons/v2 manifests and inference-control integration remain unfinishe
 Current full checks pass 209 tests; the 187-test authentication baseline above
 retains its original scope. Plugin 0.3.3 now adds an internal selected-session/model
 request seam and explicit native authentication controls with pinned Node HTTPS;
-the [new zero-inference desktop check](PHASE3_NATIVE_AUTH.md) is ready and pending.
+the [zero-inference desktop check](PHASE3_NATIVE_AUTH.md) now passed all ten
+checks. It establishes the tested native cancellation/sign-in/selection/restore/
+Connect/sign-out flow on one Windows machine, not actual renewal, identity
+continuity, pending-work unload, multiple processes or inference.
 
 ## Official sources checked November 12
 

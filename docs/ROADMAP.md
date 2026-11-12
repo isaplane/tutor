@@ -198,5 +198,8 @@ establishes the documented personal-control path for the owner-confirmed
 configuration. [Direct request/stream handling](PHASE3_RESPONSES.md) is now
 fixture-tested and default blocked, with internal protected-session/model/revision
 binding. Plugin 0.3.3 exposes native auth controls and pinned HTTPS for the
-[new zero-inference desktop check](PHASE3_NATIVE_AUTH.md), now ready and pending.
-New durable lessons, direct inference and actual renewal/desktop evidence remain open.
+[zero-inference desktop check](PHASE3_NATIVE_AUTH.md), now passed and accepted.
+The ten report checks pass with zero inference, one original Learning file
+unchanged and one added; selected sign-out/revocation completed. No rerun is
+requested. New durable lessons, direct inference, pending-work unload and actual
+renewal/multi-process evidence remain open.

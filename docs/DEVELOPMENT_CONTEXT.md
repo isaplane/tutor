@@ -100,13 +100,16 @@ utility, DPAPI primitive, generated-record store and [v2 consent/catalog check](
 passed and must not be repeated. V2 validates consent, protected read-back, eight
 visible models, Disconnect preservation and sign-out/revocation, with zero
 inference and one unchanged Learning file. The earlier catalog failure remains
-archived. The [new native auth check](PHASE3_NATIVE_AUTH.md) is ready and pending;
-it exercises Obsidian with zero inference, not the accepted standalone helper. The [included-use investigation](PHASE3_INCLUDED_USAGE.md)
+archived. The [native auth check](PHASE3_NATIVE_AUTH.md) now passed in Obsidian
+with zero inference and is also closed. The initial clipboard overwrite was
+resolved before the owner returned the passing report; historical instructions
+now wait for the report to be copied last. No rerun or new owner action is needed. The [included-use investigation](PHASE3_INCLUDED_USAGE.md)
 replaces the broad missing-contract blocker with a documented path and owner
 configuration. The [direct request/stream component](PHASE3_RESPONSES.md) is now
 fixture-tested with internal session/model/revision binding. Plugin 0.3.3 adds
-native auth controls and pinned Node HTTPS. Actual renewal/desktop evidence and
-new durable lesson/inference integration remain open; the diagnostic pass does
+native auth controls and pinned Node HTTPS. Their bounded Windows flow passed;
+actual renewal, pending-work unload and new durable lesson/inference integration
+remain open; the diagnostic pass does
 not enable tutoring.
 
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The

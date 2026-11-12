@@ -62,9 +62,13 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   protected revision under one lease. New v3 lessons/v2 context manifests remain
   unfinished. Plugin 0.3.3 exposes explicit native OAuth controls with inference
   blocked; no credential read/network on load. The [new Windows desktop auth
-  check](docs/PHASE3_NATIVE_AUTH.md) is ready and pending. It tests cancellation,
-  selection, reload/Connect and sign-out with zero inference; keep passed
-  standalone diagnostics closed. Never force early renewal or clear unknown locks.
+  check](docs/PHASE3_NATIVE_AUTH.md) now passed all ten checks: cancellation,
+  selection, reload/Connect and sign-out with confirmed revocation, zero inference,
+  one original Learning file unchanged and one added. Do not repeat it. The
+  embedded runtime was Node 20.18.2/Electron 34.2.0; the helper used Node 26.13.1.
+  This does not establish renewal, account identity continuity, pending-work unload
+  or real inference. Next implement v3 lessons/v2 manifests and durable direct
+  integration. Never force early renewal or clear unknown locks.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

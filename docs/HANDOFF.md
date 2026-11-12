@@ -1,4 +1,4 @@
-# Phase 3 native authentication check ready; live tutoring gated
+# Phase 3 native authentication check accepted; live tutoring gated
 
 Updated November 12, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 [the authorized plan](PHASE3_PLAN.md), [readiness](PHASE3_READINESS.md),
@@ -18,9 +18,11 @@ This continuation began at clean `ffd6540` in `/workspace/tutor`. Authentication
 was implemented at `c2883f2`; `88ffcc2` added the separate catalog budget;
 `ffd6540` accepted the passing Windows report. **`e3eb37d`** committed/pushed the
 included-use investigation and default-blocked request/SSE component (199 tests).
-The subsequent **0.3.3 native authentication milestone** described here is the
-current work; inspect HEAD/upstream for its commit. Existing accepted JSON reports
-and v1/v2 lesson/context records remain unchanged. Dependencies are unchanged.
+**`5bfa0a4`** committed/pushed the **0.3.3 native authentication milestone**.
+This report-acceptance milestone began at that clean revision. Application/helper
+source, package metadata/dependencies and existing reports remain unchanged; the
+new raw Windows report is archived exactly. Inspect HEAD/upstream for the
+acceptance commit. V1/v2 lesson/context records remain unchanged.
 
 ## Included-only question resolved for the confirmed configuration
 
@@ -66,41 +68,63 @@ headers, backpressure and owned cancellation, with existing body/deadline guards
 Legacy Codex controls remain separately gated. Choosing ChatGPT for a new lesson
 refuses before lesson writes; **no native inference action is enabled**.
 
-## Next owner action — a genuinely new Windows desktop check
+## Accepted native Windows authentication check — no rerun
 
-The [short native auth check](PHASE3_NATIVE_AUTH.md) is ready, **unrun**. It covers
-pending consent cancellation, native sign-in/model selection, Disconnect, reload,
-explicit local restore/Connect and selected sign-out, with **zero inference**.
-It does not repeat the accepted standalone diagnostic or force early renewal.
-Use its exact PowerShell commands in the existing shared checkout, set `$vault`
-in that terminal, and retain this machine's existing marked local vault/layout.
+The owner completed the [native auth check](PHASE3_NATIVE_AUTH.md). The
+[raw report](phase3-windows-native-auth-passed.json) passes all ten independently
+recomputed checks, observed `2026-11-12T23:42:21.591Z` (6:42 p.m. New York).
+Helper Node **26.13.1**, plugin **0.3.3**, Windows; Obsidian's embedded runtime
+reports Node **20.18.2**, Electron **34.2.0**, Chrome **132.0.6834.196**. Preserve
+the separate owner-installed Node 26.13.1/npm 12.2.2 upgrade.
 
-The helper combines two owner-copied redacted plugin reports with a bounded
-raw-byte Learning baseline/comparison. It validates separate plugin instances,
-same vault/root and ordered control outcomes. Reports contain host versions,
-fixed statuses/counts, a random instance ID and vault hash; no account/registration
-IDs, credentials, callback URLs, model names, private paths or learner text.
-The report does not establish account identity continuity or Windows renewal/
-multi-process behavior. No new Windows result is yet accepted. Return the final
-`work/phase3-native-auth-<id>.json` or fixed error plus unexpected desktop behavior.
+Pending consent cancellation, native sign-in/catalog/model selection, Disconnect
+preservation, different plugin-instance reload/explicit restore/Connect and
+selected sign-out passed. Final status is `signed_out`, access not ready, remote
+revocation confirmed, no busy/cleanup/last-failure/dropped-observation indicators.
+Both model choices succeeded before Disconnect/Sign out cleared their catalogs;
+the final zero visible-model counts are not catalog failures. Inference was **0**
+and live readiness remains **blocked**. The exact marker and same-vault/root
+binding passed. **1 original Learning file unchanged, 0 changed/missing, 1 added**;
+the report omits the added file's identity, so do not infer its origin.
+
+Original **5,528 bytes**, SHA-256
+`1e84e1101d21d8c6353a2707cfb3038bdc1e6f063d2f8edbd80f4c6ed5df3242`.
+The reports contain fixed statuses/counts, host versions, a random instance ID
+and vault hash, not account/registration IDs, credentials, callback URLs, private
+paths, selected model names or learner text. They do not establish account identity
+continuity, actual renewal/rotation (`refreshDue: false`), Windows multi-process
+behavior, crash recovery, pending-work unload or direct inference.
+
+The initial `--checkpoint` refusal was followed by the owner's confirmation that
+copying the shell command had replaced the report on the clipboard. The owner
+then completed the test and supplied this passing report. Corrected historical
+instructions start a waiting PowerShell block before copying the report last.
+No helper/auth code change or diagnostic rerun is needed. **No additional owner
+command is requested for this accepted check.**
 
 ## Actual validation
 
-**Linux x64 Node 26.13.1/npm 12.2.2: `npm run check` passed lint, strict typecheck,
-209 tests, zero failures/skips, and build.** Ten cases beyond the 199-test transport
-milestone cover protected session/catalog/revision/lease binding, private partials,
+**The unchanged application baseline at `5bfa0a4`: Linux x64 Node 26.13.1/npm
+12.2.2, `npm run check` passed lint, strict typecheck, 209 tests, zero failures/skips,
+and build.** No application suite rerun was needed for report/docs-only acceptance.
+Ten cases beyond the 199-test transport milestone cover protected session/catalog/
+revision/lease binding, private partials,
 native HTTPS controls and cancellation, explicit selection/restoration, late
 factory refusal, actual fixture loopback cleanup on plugin unload, and strict
 report/clipboard/preservation checks. Windows host metadata in report fixtures is
-explicitly synthetic. No actual credentials, OpenAI/model request, Windows check,
-Phase 1/2 acceptance, waived performance work or GPT smoke was run.
+explicitly synthetic. Those automated checks used fixture credentials/network;
+they did not execute the owner's Windows flow, now accepted separately. No prior
+acceptance, waived performance work or GPT smoke was repeated.
 
-Documentation links, JSON/report byte preservation, metadata/dependency changes
-and whitespace were checked separately. The version bump is 0.3.3; Node engine
-range, Node 24 helper/type target and ES2022 plugin target stay unchanged. Preserve
+For this acceptance, the report schema/result was recomputed with the checked-in
+evaluator; metadata, timestamps, preservation counts, original bytes/hash and
+blocked inference were checked. Documentation links, all JSON reports, unchanged
+prior report/package/source bytes and whitespace were validated. Version remains
+0.3.3; Node engine range, Node 24 helper/type target and ES2022 plugin target stay unchanged. Preserve
 the owner's Node/npm security upgrade. Obsidian's embedded runtime is reported
-separately by the new check. Only generated temporary fixture vaults were written;
-no existing cloud/Windows vault or authentication store was accessed.
+separately by the accepted check. Implementation tests used generated temporary
+fixture vaults; report acceptance wrote only repository evidence/documentation,
+without accessing an existing vault or authentication store.
 
 ## Accepted evidence — do not repeat
 
@@ -126,10 +150,10 @@ no existing cloud/Windows vault or authentication store was accessed.
 - [Linux wrapper refusal](phase3-cloud-consent-blocked.json) remains historical
   `windows_protection_required` evidence; no rerun or cloud credential workaround.
 
-## Remaining work after the new check
+## Next implementation after accepted authentication
 
-Review the native Windows report within its scope; retain failures without
-inferring private identities or lost observations. Real renewal/rotation,
+Keep the accepted native Windows check closed; do not infer private identities or
+missing observations from its redacted reports. Real renewal/rotation,
 Windows multi-process refresh, account/workspace changes and direct inference
 remain unverified. Do not force renewal or deliberately exhaust usage.
 
@@ -137,8 +161,9 @@ Next implement explicit **v3 lessons/v2 context manifests**, selected-registrati
 usage binding and native inference controls: immutable snapshot/intent/wire hash
 before HTTP, abort-aware durable draft checkpoints, exact output insertion and
 no automatic resend. Preserve all old/uncertain Codex attempts; never translate
-or switch them silently. The new auth check is a stopping point for owner feedback,
-not Phase 3 completion. Live tutoring stays gated until required implementation/
+or switch them silently. The native authentication result closes that local test,
+not Phase 3. No additional owner authentication action is currently requested.
+Live tutoring stays gated until required implementation/
 evidence boundaries permit a separate small tutoring test.
 
 The separate cloud vault was `/workspace/tutor-dev-vault-phase0`; inspect before

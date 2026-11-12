@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase3.native-auth-acceptance",
+  "observedAt": "2026-11-12T23:42:21.591Z",
+  "toolVersion": "0.3.3",
+  "nodeVersion": "v26.13.1",
+  "result": {
+    "before": {
+      "schemaVersion": 1,
+      "kind": "phase3.native-subscription-auth",
+      "observedAt": "2026-11-12T23:40:43.756Z",
+      "toolVersion": "0.3.3",
+      "platform": "win32",
+      "instanceId": "e1b186aa-3990-4fe1-a3b3-534eeb488426",
+      "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+      "learningRoot": "Learning",
+      "nodeVersion": "v20.18.2",
+      "electronVersion": "34.2.0",
+      "chromeVersion": "132.0.6834.196",
+      "exactMarkerVerified": true,
+      "connection": "disconnected",
+      "busy": null,
+      "registrationCount": 1,
+      "selectedStatus": "ready",
+      "accessReady": true,
+      "refreshDue": false,
+      "remoteRevocation": "not_attempted",
+      "visibleModelCount": 0,
+      "modelSelected": false,
+      "cleanupFailed": false,
+      "lastFailure": null,
+      "observations": [
+        {
+          "action": "load",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "load",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "load",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "load",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "load",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "disconnect",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "select",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "sign_in",
+          "outcome": "cancelled",
+          "code": "oauth_cancelled"
+        },
+        {
+          "action": "disconnect",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "sign_in",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "model",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "disconnect",
+          "outcome": "passed",
+          "code": null
+        }
+      ],
+      "droppedObservations": 0,
+      "modelRequests": 0,
+      "inference": "blocked",
+      "evidence": "Current plugin instance only. Explicit auth controls have no inference path. Counts/statuses do not attest prior reloads, renewal, account identity or remote cancellation."
+    },
+    "after": {
+      "schemaVersion": 1,
+      "kind": "phase3.native-subscription-auth",
+      "observedAt": "2026-11-12T23:42:10.338Z",
+      "toolVersion": "0.3.3",
+      "platform": "win32",
+      "instanceId": "c28e07f4-ad2a-4c07-a1b3-52bc561a2bcc",
+      "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+      "learningRoot": "Learning",
+      "nodeVersion": "v20.18.2",
+      "electronVersion": "34.2.0",
+      "chromeVersion": "132.0.6834.196",
+      "exactMarkerVerified": true,
+      "connection": "disconnected",
+      "busy": null,
+      "registrationCount": 1,
+      "selectedStatus": "signed_out",
+      "accessReady": false,
+      "refreshDue": false,
+      "remoteRevocation": "confirmed",
+      "visibleModelCount": 0,
+      "modelSelected": false,
+      "cleanupFailed": false,
+      "lastFailure": null,
+      "observations": [
+        {
+          "action": "load",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "disconnect",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "select",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "connect",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "model",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "sign_out",
+          "outcome": "passed",
+          "code": null
+        }
+      ],
+      "droppedObservations": 0,
+      "modelRequests": 0,
+      "inference": "blocked",
+      "evidence": "Current plugin instance only. Explicit auth controls have no inference path. Counts/statuses do not attest prior reloads, renewal, account identity or remote cancellation."
+    },
+    "checks": {
+      "nativeWindowsHost": true,
+      "orderedReports": true,
+      "separateInstancesSameVault": true,
+      "cancelledThenConnected": true,
+      "disconnectedReadySession": true,
+      "explicitRestoreConnectSignOut": true,
+      "selectedTokensCleared": true,
+      "revocationConfirmed": true,
+      "ownedWorkSettled": true,
+      "zeroInference": true
+    },
+    "passed": true,
+    "evidence": "Two owner-copied plugin-instance reports. Reload and selection of the same registration are owner-observed; redacted reports do not establish identity continuity, actual renewal, multiple processes or inference."
+  },
+  "preservation": {
+    "passed": true,
+    "originalFiles": 1,
+    "unchanged": 1,
+    "changed": 0,
+    "missing": 0,
+    "added": 1,
+    "capturedAt": "2026-11-12T23:30:44.525Z",
+    "evidence": "Original file-byte baseline comparison; new files allowed. Does not attest manual actions. Disable plugin before capture, then reload to start a fresh event segment."
+  },
+  "passed": true,
+  "modelRequests": 0,
+  "liveReadiness": "blocked"
+}
