@@ -42,10 +42,18 @@ and `cc04cd7` is 0.3.0. Inspect actual HEAD/upstream for the current milestone.
   The owner then reported `Resolve-Path` cannot find the assumed sibling CLI
   beside `D:\OneDrive\Software\obsidian_plugins\tutor`. The historical CLI path
   was relative to the extracted probe, not proof of its location beside this
-  checkout. Actual Windows installation location is now pending. The guide asks
-  for `npm.cmd root -g` and `Get-Command codex -All` location metadata; keep the
-  fresh vault unchanged. No CLI/auth/launcher result follows from this lookup
-  failure, and no reinstall, login or earlier acceptance rerun is requested.
+  checkout. Follow-up returned npm's global root, no `codex` command on PATH and
+  no CLI entry at the checked global package path. An older portable install may
+  still exist elsewhere; no broad filesystem/auth/history scan was requested.
+  The guide now offers a separate exact public `@openai/codex@0.162.1` install at
+  `%LOCALAPPDATA%\Tutor\Tools\codex-0.162.1`, outside OneDrive and the vault, with
+  lifecycle scripts disabled and no global install/CLI upgrade. Keep the fresh
+  vault/current `$vault`; then run only the utility diagnostic. Authentication
+  homes and older installations remain in place. This setup is pending user
+  execution, not a claimed Windows installation/auth/launcher pass. No login or
+  earlier acceptance rerun is requested.
+  Latest docs-only checks passed: local links, whitespace, setup flags and the
+  installed public package's pinned Windows native aliases. No setup ran here.
 - Native installation Check and pending connections have owned cancellation.
   Disconnect and provider/path changes stop pending version/schema utilities,
   wait for process exit and then remove owned scratch. Unload initiates abort and
@@ -154,8 +162,10 @@ Next obtain the [short installation-only Windows report](PHASE3_WINDOWS_LAUNCHER
 from one machine; close its disposable Obsidian vault for the file comparison.
 This checks native version/schema execution and successful utility cleanup, not
 startup isolation or cancellation. No Source-mode/clipboard or live action is
-needed. If source update/CLI resolution fails, stop and return that error; do not
-reinstall, force-update or alter credentials. Preserve the second machine's layout.
+needed. The checked sibling/global CLI paths were absent; the guide provides a
+dedicated local pinned-package setup instead of further guessing. If that install
+or the diagnostic fails, return the error/report; do not force-update source or
+alter credentials. Preserve the second machine's layout.
 
 In parallel, identify a supported pre-start boundary for per-layer discovery or
 document a deliberate primary integration design revision. The newer release

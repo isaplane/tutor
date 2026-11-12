@@ -13,7 +13,9 @@ brand-new-vault variant: use the fresh local setup below, or retain the existing
 marked disposable vault. Keep the selected vault closed in Obsidian during the
 check so normal activity cannot change its files. Shared source/plugin files,
 older vaults/settings/writer identities and official-client authentication stay
-in place. No plugin deployment, login or dependency reinstall is needed.
+in place. No plugin deployment or login is needed. If the earlier CLI cannot be
+located, the bounded setup below installs its exact public package in a separate
+per-machine tools directory, outside OneDrive and the vault.
 
 ## Update the existing shared checkout once
 
@@ -77,10 +79,37 @@ npm.cmd root -g
 Get-Command codex -All -ErrorAction SilentlyContinue | Select-Object Name, Source
 ```
 
-A probe-only installation might not be global or on PATH. If these commands do
-not locate it, identify the original probe extraction folder; do not infer it
-was installed globally or reinstall/log in to repair a guessed path. Do not
-recursively scan drives, primary vaults, authentication files or shell history.
+A probe-only installation might not be global or on PATH. The owner's follow-up
+found no `codex` command and no `@openai/codex/bin/codex.js` in the reported global
+npm directory. This rules out the checked paths, not every possible installation.
+Do not recursively scan drives, primary vaults, authentication files or shell
+history. If the old probe location is readily known, keep using its absolute
+`bin\codex.js`; otherwise use the dedicated local setup below.
+
+### When the earlier installation cannot be located
+
+Keep the current `$vault` value and newly created disposable vault. In the same
+PowerShell window, from the shared tutor repository, run this block:
+
+```powershell
+$codexTools = Join-Path $env:LOCALAPPDATA 'Tutor\Tools\codex-0.162.1'
+$cli = Join-Path $codexTools 'node_modules\@openai\codex\bin\codex.js'
+if (-not (Test-Path -LiteralPath $cli -PathType Leaf)) {
+    npm.cmd install --prefix "$codexTools" --no-save --package-lock=false --include=optional --ignore-scripts --no-audit --no-fund @openai/codex@0.162.1
+    if ($LASTEXITCODE -ne 0) { throw 'CLI installation failed; stop here.' }
+}
+npm.cmd run diagnose:phase3 -- "$vault" "$cli" --root Learning
+```
+
+This downloads the exact official pinned package with lifecycle scripts disabled.
+It installs no global command, changes no shared source/plugin dependencies and
+does not relocate official authentication homes or copy credentials. The helper
+still validates package/native version and containment before its fixed public
+utilities. It does not request login, refresh or inference. A separate old CLI,
+if present elsewhere, remains untouched. Return the report or installation error;
+no successful Windows installation/execution is claimed before that evidence.
+
+### When an existing absolute CLI path is known
 
 Once its actual absolute `bin\codex.js` path is known, run:
 
@@ -94,7 +123,9 @@ The fresh setup already set `$vault` and uses `Learning`. If using an older mark
 disposable vault instead, first run `$vault = Read-Host 'Local marked disposable vault'`
 and use its configured learning folder in place of `Learning`
 if it differs. Keep the already created test vault and its current `$vault` value.
-Do not install/update the CLI or log in again for a location lookup. The helper
+Location metadata alone does not justify changing an existing installation or
+logging in again. The dedicated setup above is a separate pinned package for this
+check, and does not upgrade a discovered CLI. The helper
 checks the package version, alias and contained native `codex.exe`; incompatible
 installations refuse. No PATH/shell executable lookup occurs inside the helper.
 
