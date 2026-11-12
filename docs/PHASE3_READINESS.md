@@ -1,7 +1,7 @@
 # Phase 3 provider readiness
 
 Reviewed November 12, 2026 (America/New_York). Execution is restored: 0.3.2 passed
-159 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
+182 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
 also passed. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
@@ -27,11 +27,16 @@ accessed no real OAuth credentials. Both passed; no rerun is needed. The store
 exercise does not establish OAuth, included-use, multi-process refresh or desktop
 acceptance.
 
-An [offline OAuth protocol core](PHASE3_OAUTH.md) now constructs/consumes bounded
-attempts and forms; its six new tests bring the suite to 159 passed. No browser,
-HTTP/JWT validation, credentials or account activation are wired by that module.
-[The real cloud store wrapper](phase3-cloud-store-blocked.json) refuses Linux
-before allocation. Production login/inference remain disabled.
+The [OAuth authentication boundary](PHASE3_OAUTH.md) now implements official
+bounded HTTP/discovery/JWKS, maintained ID-token validation, owned loopback,
+protected per-machine sessions, checkpointed lease-held refresh, cancellation and
+sign-out. Full checks pass 182 tests, including real loopback sockets and a
+separate synthetic contender process. The [new Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md)
+is ready but unrun; it makes zero inference requests and signs out afterward.
+[Its Linux wrapper](phase3-cloud-consent-blocked.json) refuses before credentials/
+browser/OpenAI access and preserves the exact marker/absent Learning root.
+Production plugin login/inference remain disabled. Synthetic evidence does not
+verify actual consent, refresh/revocation, multi-process Windows or desktop behavior.
 
 ## Gate ledger
 

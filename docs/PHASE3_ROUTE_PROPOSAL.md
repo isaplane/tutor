@@ -122,12 +122,14 @@ until safely observed; deliberate exhaustion is not required.
    serialization and new durable variants. Cover wrong state/nonce/client,
    same-email/different-registration identity, refresh races, late callbacks,
    partial/terminal failures, old record byte preservation and no hidden resend.
-   The [offline attempt/form core](PHASE3_OAUTH.md) is now implemented and tested;
-   listener/HTTP/JWT validation and protected rotation still need implementation.
-3. Only after the storage/connection boundary is established, prepare one short
-   Windows browser-consent/model-metadata check with **zero inference**, using the
-   existing local test vault. Do not request it now or repeat the passed utility,
-   Phase 1/2 or standalone GPT tests. Keep both machines' local state separate.
+   The [authentication boundary](PHASE3_OAUTH.md) is now implemented and tested,
+   including HTTP/JWKS validation, owned loopback and checkpointed protected rotation.
+   Request/durable variants and actual provider evidence remain unfinished.
+3. The storage/authentication boundary now permits the prepared
+   [Windows browser-consent/model-metadata check](PHASE3_WINDOWS_CONSENT_CHECK.md)
+   with **zero inference**, using the existing local marked vault. It is ready
+   but unrun. Do not repeat utility/protection/store, Phase 1/2 or GPT smoke tests;
+   keep both machines' local state separate.
 4. Enable a live plugin lesson only after route eligibility, included-use,
    isolation, authentication and durable compatibility gates permit it. Limits
    stay provisional; no grading, threading, optional provider, merge or later phase.

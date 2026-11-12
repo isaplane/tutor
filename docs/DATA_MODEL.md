@@ -13,6 +13,17 @@ Codex v2 bytes. These variants are not implemented yet; current v1/v2 schemas,
 hashes and uncertain-delivery recovery remain unchanged. Credential records are
 separate protected machine-local state, never learning records or synced plugin data.
 
+## Machine-local authentication records
+
+The [OAuth boundary](PHASE3_OAUTH.md) uses version-1 encrypted
+`tutor.subscription-session` records, separate from all learning schemas. Each
+issued client has its own host-bound issuer/subject mapping, validated token set,
+scopes and expiry. States distinguish ready, pending exchange/refresh/revocation,
+reauthorization required and signed out. Pending checkpoints prevent replay after
+uncertain delivery; signed-out records retain mapping/host but no tokens. These
+records and the stable host marker remain outside OneDrive, vaults and plugin data.
+No v1 mock/v2 Codex record or request hash is changed or automatically migrated.
+
 ## Entities
 
 | Entity | Purpose | Authoritative representation |

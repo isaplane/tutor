@@ -7,6 +7,7 @@ const entries = globSync('tests/*.test.ts');
 await build({
   entryPoints: entries, outdir: 'work/tests', outExtension: { '.js': '.cjs' },
   bundle: true, platform: 'node', format: 'cjs', target: 'node24',
+  external: ['esbuild'],
   alias: { obsidian: './tests/support/obsidian.ts' }, logLevel: 'warning',
 });
 const result = spawnSync(process.execPath, ['--test', '--test-isolation=none', ...compiledTestFiles(entries)], { stdio: 'inherit' });

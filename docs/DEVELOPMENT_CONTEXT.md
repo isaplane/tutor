@@ -96,8 +96,10 @@ the tutor's instructions or be sent with every lesson.
 The current [copyable continuation prompt](PHASE3_NEXT_CHAT_PROMPT.md) focuses on
 finishing the approved app-specific OAuth authentication boundary. The Windows
 utility, DPAPI primitive and generated-record store checks passed and must not
-be repeated. The offline OAuth core does not yet perform browser login, HTTP,
-ID-token validation or credential activation; live gates remain unresolved.
+be repeated. The authentication boundary is now implemented and fixture-tested;
+the only new owner action is the [Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md),
+ready but unrun. It makes no inference requests. Actual OAuth/renewal/desktop and
+included-only usage gates remain unresolved.
 
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
 owner explicitly authorized bounded Phase 3; prior planning-only status is

@@ -23,6 +23,9 @@ export interface OAuthAttemptOptions {
   redirectUri: string;
   // Must come from the selected, previously verified protected registration.
   registration?: SubscriptionIdentity & { idTokenHint?: string };
+  // An issued client retained after an interrupted first exchange. This is not
+  // a verified identity and cannot supply hints or activate a session.
+  pendingClientId?: string;
 }
 function fail(code: string): never { throw new SubscriptionAuthFailure(code); }
 function exactSecret(left: string, right: string): boolean {
@@ -37,7 +40,7 @@ function validRedirect(raw: string): void {
 }
 
 /** Offline protocol only: no listener, browser, HTTP, JWT verification, credential
- * persistence or account activation. The future controller must bind its local
+ * persistence or account activation. The session controller must bind its local
  * listener before constructing this attempt and opening authorizationUrl().
  * Private fields keep transaction secrets out of JSON/error diagnostics. */
 export class SubscriptionOAuthAttempt {
@@ -53,11 +56,16 @@ export class SubscriptionOAuthAttempt {
       validRedirect(options.redirectUri);
       if (!/^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(options.hostId)) fail('oauth_host_refused');
       const registration = options.registration;
+      if (options.pendingClientId !== undefined) {
+        issuedClient.parse(options.pendingClientId);
+        if (registration) fail('oauth_options_refused');
+      }
       if (registration) {
         identity.parse({ issuer: registration.issuer, clientId: registration.clientId, subject: registration.subject });
         if (registration.idTokenHint !== undefined) opaque.parse(registration.idTokenHint);
       }
       this.#options = { hostId: options.hostId, redirectUri: options.redirectUri,
+        ...(options.pendingClientId ? { pendingClientId: options.pendingClientId } : {}),
         ...(registration ? { registration: { ...registration } } : {}) };
       this.#clock = clock; const now = clock();
       if (!Number.isSafeInteger(now) || now < 0 || now > Number.MAX_SAFE_INTEGER - OAUTH_LIMITS.attemptMs) fail('oauth_clock_refused');
@@ -72,13 +80,13 @@ export class SubscriptionOAuthAttempt {
   }
   authorizationUrl(): string {
     this.active('waiting');
-    const { registration, hostId, redirectUri } = this.#options;
+    const { registration, pendingClientId, hostId, redirectUri } = this.#options;
     const url = new URL(SUBSCRIPTION_OAUTH.authorize);
-    url.search = new URLSearchParams({ client_id: registration?.clientId ?? 'dynamic_agent_client',
+    url.search = new URLSearchParams({ client_id: registration?.clientId ?? pendingClientId ?? 'dynamic_agent_client',
       ext_agent_host_id: hostId, redirect_uri: redirectUri, response_type: 'code', scope: SUBSCRIPTION_OAUTH.scopes,
       resource: SUBSCRIPTION_OAUTH.resource, state: this.#state, nonce: this.#nonce,
       code_challenge_method: 'S256', code_challenge: createHash('sha256').update(this.#verifier).digest('base64url'),
-      ...(!registration ? { agent_name_hint: 'Tutor' } : {}),
+      ...(!registration && !pendingClientId ? { agent_name_hint: 'Tutor' } : {}),
       ...(registration?.idTokenHint ? { id_token_hint: registration.idTokenHint } : {}) }).toString();
     return url.href;
   }
@@ -91,12 +99,14 @@ export class SubscriptionOAuthAttempt {
           url.hash || url.username || url.password) fail('oauth_callback_refused');
       for (const key of params.keys()) if (params.getAll(key).length !== 1) fail('oauth_callback_refused');
       if (!exactSecret(params.get('state') ?? '', this.#state)) fail('oauth_state_mismatch');
+      if (params.has('iss') && params.get('iss') !== SUBSCRIPTION_OAUTH.issuer) fail('oauth_issuer_mismatch');
       if (params.has('error')) fail(params.get('error') === 'access_denied' ? 'oauth_consent_declined' : 'oauth_authorization_failed');
       const code = opaque.safeParse(params.get('code'));
       if (!code.success) fail('oauth_code_missing');
       const expected = this.#options.registration, supplied = params.get('client_id');
-      if (expected && supplied !== null && supplied !== expected.clientId) fail('oauth_registration_mismatch');
-      const client = issuedClient.safeParse(expected?.clientId ?? supplied);
+      const retainedClient = expected?.clientId ?? this.#options.pendingClientId;
+      if (retainedClient && supplied !== null && supplied !== retainedClient) fail('oauth_registration_mismatch');
+      const client = issuedClient.safeParse(retainedClient ?? supplied);
       if (!client.success) fail('oauth_registration_incomplete');
       const body = new URLSearchParams({ grant_type: 'authorization_code', client_id: client.data, code: code.data,
         code_verifier: this.#verifier, redirect_uri: this.#options.redirectUri, resource: SUBSCRIPTION_OAUTH.resource });
@@ -107,7 +117,7 @@ export class SubscriptionOAuthAttempt {
       this.cancel(); if (error instanceof SubscriptionAuthFailure) throw error; fail('oauth_callback_refused');
     }
   }
-  // A future controller must recheck after awaited exchange/JWKS validation.
+  // The session controller rechecks after awaited exchange/JWKS validation.
   // This does not verify identity or authorize persisting/activating credentials.
   assertExchangeActive(): void { this.active('exchange'); }
   cancel(): void {

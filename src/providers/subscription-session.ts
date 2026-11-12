@@ -1,0 +1,249 @@
+import { createHash } from 'node:crypto';
+import { z } from 'zod';
+import { CredentialStoreFailure, LocalCredentialStore } from './credential-store';
+import type { CredentialTransaction } from './credential-store';
+import { LocalProtectionFailure } from './local-protection';
+import { SubscriptionOAuthAttempt, SubscriptionAuthFailure, OAUTH_LIMITS,
+  subscriptionRefreshForm, subscriptionRevocationForm } from './subscription-oauth';
+import { assertAuthActive, authFailure, authTime, sameSubscriptionIdentity, subscriptionIdentitySchema,
+  subscriptionTokensSchema, SubscriptionHttpClient, TERMINAL_REFRESH_CODES } from './subscription-http';
+import { bindSubscriptionLoopback } from './subscription-loopback';
+import type { OAuthLoopback } from './subscription-loopback';
+
+const statusSchema = z.enum(['exchange_pending', 'ready', 'refresh_pending', 'revocation_pending', 'signed_out', 'reauthorization_required']);
+const recordSchema = z.strictObject({ version: z.literal(1), kind: z.literal('tutor.subscription-session'),
+  hostId: z.string().uuid(), clientId: subscriptionIdentitySchema.shape.clientId,
+  identity: subscriptionIdentitySchema.optional(), tokens: subscriptionTokensSchema.optional(), status: statusSchema,
+  remoteRevocation: z.enum(['not_attempted', 'confirmed', 'unconfirmed']),
+}).superRefine((record, context) => {
+  if ((record.identity && record.identity.clientId !== record.clientId) ||
+    (record.tokens && (!record.identity || !sameSubscriptionIdentity(record.tokens.identity, record.identity))) ||
+    (record.status === 'ready' && !record.tokens) ||
+    (['signed_out', 'reauthorization_required'].includes(record.status) && record.tokens) ||
+    (record.tokens && record.tokens.expiresAt <= record.tokens.receivedAt)) context.addIssue({ code: 'custom', message: 'Invalid session binding' });
+});
+type SessionRecord = z.infer<typeof recordSchema>;
+export interface SubscriptionRegistration {
+  id: string; revision: number; status: z.infer<typeof statusSchema>;
+  remoteRevocation: SessionRecord['remoteRevocation'];
+}
+export type OpenSubscriptionBrowser = (url: string, signal: AbortSignal) => Promise<void>;
+export type BindSubscriptionLoopback = (signal: AbortSignal) => Promise<OAuthLoopback>;
+function recordId(clientId: string): string {
+  const bytes = createHash('sha256').update(`tutor.subscription-registration.v1\0${clientId}`).digest().subarray(0, 16);
+  bytes[6] = (bytes[6]! & 15) | 64; bytes[8] = (bytes[8]! & 63) | 128;
+  const hex = bytes.toString('hex'); return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+}
+function encode(record: SessionRecord): Buffer {
+  if (!recordSchema.safeParse(record).success) authFailure('oauth_session_refused');
+  return Buffer.from(JSON.stringify(record));
+}
+export function subscriptionFailureCode(error: unknown): string {
+  return error instanceof SubscriptionAuthFailure || error instanceof CredentialStoreFailure || error instanceof LocalProtectionFailure
+    ? error.code : 'oauth_operation_failed';
+}
+
+/** App-owned protected registrations only. Restoring/listing performs no network
+ * or token refresh. Explicit operations never retry an exchange or rotating token.
+ * No token, ID-token identity or authorization URL is exposed by status methods. */
+export class SubscriptionSessions {
+  #store: LocalCredentialStore;
+  #http: SubscriptionHttpClient;
+  #clock: () => number;
+  #bind: BindSubscriptionLoopback;
+  #running: { controller: AbortController; promise: Promise<unknown> } | undefined;
+  #active: string | undefined;
+  #lastSignInRegistration: string | undefined;
+  #cleanupFailed = false;
+  constructor(store: LocalCredentialStore, http = new SubscriptionHttpClient(), clock: () => number = Date.now,
+    bind: BindSubscriptionLoopback = bindSubscriptionLoopback) {
+    this.#store = store; this.#http = http; this.#clock = clock; this.#bind = bind;
+  }
+  get connected(): boolean { return this.#active !== undefined; }
+  // Only set after this attempt successfully writes its owned checkpoint. Never
+  // infer ownership from a directory diff or a colliding client ID.
+  get lastSignInRegistration(): string | undefined { return this.#lastSignInRegistration; }
+  private decode(value: Buffer | null, id: string): SessionRecord {
+    try {
+      if (!value) authFailure('oauth_session_missing');
+      const record = recordSchema.parse(JSON.parse(value.toString('utf8')));
+      if (`urn:uuid:${record.hostId}` !== this.#store.hostIdentifier || recordId(record.clientId) !== id) authFailure('oauth_session_binding_refused');
+      return record;
+    } catch (error) { if (error instanceof SubscriptionAuthFailure) throw error; authFailure('oauth_session_refused'); }
+  }
+  private summary(id: string, revision: number, record: SessionRecord): SubscriptionRegistration {
+    return { id, revision, status: record.status, remoteRevocation: record.remoteRevocation };
+  }
+  private async read(id: string): Promise<{ record: SessionRecord; revision: number }> {
+    const saved = await this.#store.read(id);
+    try { return { record: this.decode(saved.value, id), revision: saved.revision }; }
+    finally { saved.value.fill(0); }
+  }
+  private async replace(tx: CredentialTransaction, record: SessionRecord, guard?: () => void): Promise<void> {
+    const bytes = encode(record);
+    try {
+      await tx.replace(bytes, () => {
+        try { guard?.(); }
+        catch (error) {
+          if (error instanceof SubscriptionAuthFailure) throw new CredentialStoreFailure(error.code);
+          throw error;
+        }
+      });
+    } finally { bytes.fill(0); }
+  }
+  private transaction<T>(id: string, revision: number, operation: (tx: CredentialTransaction) => Promise<T>): Promise<T> {
+    return this.#store.transaction(id, revision, async tx => {
+      try { return await operation(tx); }
+      catch (error) {
+        if (error instanceof SubscriptionAuthFailure) throw new CredentialStoreFailure(error.code);
+        throw error;
+      }
+    });
+  }
+  private async run<T>(operation: (signal: AbortSignal) => Promise<T>): Promise<T> {
+    if (this.#cleanupFailed) authFailure('oauth_cleanup_failed');
+    if (this.#running) authFailure('oauth_operation_in_progress');
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), OAUTH_LIMITS.attemptMs);
+    const promise = Promise.resolve().then(() => { assertAuthActive(controller.signal); return operation(controller.signal); });
+    const running = this.#running = { controller, promise };
+    try { return await promise; }
+    catch (error) {
+      this.#active = undefined;
+      const code = subscriptionFailureCode(error);
+      if (code.endsWith('cleanup_failed')) this.#cleanupFailed = true;
+      throw new SubscriptionAuthFailure(code);
+    } finally { clearTimeout(timer); if (this.#running === running) this.#running = undefined; }
+  }
+  async registrations(): Promise<SubscriptionRegistration[]> {
+    return this.run(async signal => {
+      const result: SubscriptionRegistration[] = [];
+      for (const id of await this.#store.listIds()) {
+        assertAuthActive(signal);
+        const { record, revision } = await this.read(id); result.push(this.summary(id, revision, record));
+      }
+      assertAuthActive(signal); return result;
+    });
+  }
+  async signIn(openBrowser: OpenSubscriptionBrowser, selectedId?: string): Promise<SubscriptionRegistration> {
+    return this.run(async signal => {
+      this.#lastSignInRegistration = undefined;
+      const selected = selectedId ? await this.read(selectedId) : undefined;
+      // Discovery/protected-store access and the bound listener precede browser launch.
+      await this.#http.discover(signal); assertAuthActive(signal);
+      const listener = await this.#bind(signal);
+      let attempt: SubscriptionOAuthAttempt | undefined;
+      const cancelAttempt = () => attempt?.cancel();
+      signal.addEventListener('abort', cancelAttempt, { once: true });
+      try {
+        assertAuthActive(signal);
+        const record = selected?.record;
+        attempt = new SubscriptionOAuthAttempt({ hostId: this.#store.hostIdentifier, redirectUri: listener.redirectUri,
+          // Hints are optional. Omit ID-token hints so the system browser's own
+          // command-line/history behavior cannot expose a retained credential.
+          ...(record?.identity ? { registration: { ...record.identity } }
+            : record ? { pendingClientId: record.clientId } : {}) }, this.#clock);
+        await openBrowser(attempt.authorizationUrl(), signal); assertAuthActive(signal);
+        const exchange = attempt.consumeCallback(await listener.callback);
+        await listener.close();
+        const guard = () => { assertAuthActive(signal); attempt!.assertExchangeActive(); };
+        guard();
+        const id = selectedId ?? recordId(exchange.clientId);
+        const saved = await this.transaction(id, selected?.revision ?? 0, async tx => {
+          guard();
+          const prior = selected ? this.decode(tx.value, id) : undefined;
+          if (prior && prior.clientId !== exchange.clientId) authFailure('oauth_registration_mismatch');
+          const pending: SessionRecord = { version: 1, kind: 'tutor.subscription-session',
+            hostId: this.#store.hostIdentifier.slice(9), clientId: exchange.clientId,
+            ...(prior?.identity ? { identity: prior.identity } : {}),
+            ...(prior?.tokens ? { tokens: prior.tokens } : {}), status: 'exchange_pending', remoteRevocation: 'not_attempted' };
+          await this.replace(tx, pending, guard); this.#lastSignInRegistration = id; guard();
+          const tokens = await this.#http.exchange(exchange.body, { clientId: exchange.clientId, nonce: exchange.expectedNonce,
+            ...(exchange.expectedIdentity ? { identity: exchange.expectedIdentity } : {}) }, signal);
+          guard();
+          const ready: SessionRecord = { ...pending, identity: tokens.identity, tokens, status: 'ready' };
+          await this.replace(tx, ready, guard); guard();
+          return this.summary(id, tx.revision, ready);
+        });
+        guard(); this.#active = id; return saved;
+      } finally {
+        signal.removeEventListener('abort', cancelAttempt); attempt?.cancel(); await listener.close();
+      }
+    });
+  }
+  async refresh(id: string): Promise<SubscriptionRegistration> {
+    return this.run(async signal => {
+      const saved = await this.read(id);
+      return this.transaction(id, saved.revision, async tx => {
+        assertAuthActive(signal); const record = this.decode(tx.value, id), tokens = record.tokens;
+        if (record.status !== 'ready' || !tokens) authFailure('oauth_reauthorization_required');
+        const now = authTime(this.#clock);
+        if (now < tokens.receivedAt) authFailure('oauth_clock_refused');
+        if (now < tokens.refreshAfter || now < tokens.expiresAt - 60_000) authFailure('oauth_refresh_not_due');
+        // The lease spans both replacements and the single network exchange.
+        await this.replace(tx, { ...record, status: 'refresh_pending' }, () => assertAuthActive(signal));
+        assertAuthActive(signal);
+        try {
+          const renewed = await this.#http.exchange(subscriptionRefreshForm(record.clientId, tokens.refreshToken),
+            { clientId: record.clientId, identity: tokens.identity, nonce: tokens.nonce, refresh: true, previous: tokens }, signal);
+          assertAuthActive(signal);
+          if (renewed.refreshToken === tokens.refreshToken) authFailure('oauth_rotation_missing');
+          const ready: SessionRecord = { ...record, tokens: renewed, status: 'ready' };
+          await this.replace(tx, ready, () => assertAuthActive(signal)); assertAuthActive(signal);
+          return this.summary(id, tx.revision, ready);
+        } catch (error) {
+          const code = subscriptionFailureCode(error).replace(/^oauth_remote_/, '');
+          if (TERMINAL_REFRESH_CODES.has(code)) {
+            const invalid = { ...record, status: 'reauthorization_required' as const }; delete invalid.tokens;
+            await this.replace(tx, invalid);
+          }
+          // Otherwise the checkpoint remains. Never automatically reuse the old token.
+          throw error;
+        }
+      });
+    });
+  }
+  async models(id: string) {
+    return this.run(async signal => {
+      const saved = await this.read(id);
+      const result = await this.transaction(id, saved.revision, async tx => {
+        assertAuthActive(signal); const record = this.decode(tx.value, id), tokens = record.tokens, now = authTime(this.#clock);
+        if (record.status !== 'ready' || !tokens) authFailure('oauth_reauthorization_required');
+        if (now < tokens.receivedAt || now >= tokens.expiresAt - 5000) authFailure('oauth_access_expired');
+        const models = await this.#http.models(tokens.accessToken, signal); assertAuthActive(signal); return models;
+      });
+      assertAuthActive(signal); this.#active = id; return result;
+    });
+  }
+  async signOut(id: string): Promise<SubscriptionRegistration> {
+    // Stop owned work first. This never signs out a shared Codex client.
+    await this.disconnect();
+    return this.run(async signal => {
+      const saved = await this.read(id);
+      return this.transaction(id, saved.revision, async tx => {
+        const record = this.decode(tx.value, id);
+        if (record.status === 'signed_out') return this.summary(id, tx.revision, record);
+        await this.replace(tx, { ...record, status: 'revocation_pending' });
+        let remoteRevocation: SessionRecord['remoteRevocation'] = 'unconfirmed';
+        if (record.tokens) {
+          try {
+            await this.#http.revoke(subscriptionRevocationForm(record.clientId, record.tokens.refreshToken), signal);
+            // Empty 200 also covers an already-invalid token. After an uncertain
+            // exchange/rotation it cannot prove that an unseen replacement ended.
+            if (record.status === 'ready') remoteRevocation = 'confirmed';
+          } catch { /* Finish local sign-out; report that remote revocation was not confirmed. */ }
+        }
+        const cleared: SessionRecord = { ...record, status: 'signed_out', remoteRevocation }; delete cleared.tokens;
+        // Local clearing completes even if Disconnect cancelled the remote attempt.
+        await this.replace(tx, cleared);
+        return this.summary(id, tx.revision, cleared);
+      });
+    });
+  }
+  async disconnect(): Promise<void> {
+    this.#active = undefined;
+    const running = this.#running; running?.controller.abort();
+    try { await running?.promise; }
+    catch (error) { if (subscriptionFailureCode(error).endsWith('cleanup_failed')) this.#cleanupFailed = true; }
+    if (this.#cleanupFailed) authFailure('oauth_cleanup_failed');
+  }
+}

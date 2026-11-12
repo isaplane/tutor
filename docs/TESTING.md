@@ -194,7 +194,32 @@ run for the new offline OAuth source below. No completed Windows test is rerun.
 Two store instances in one process do not certify actual multi-process token
 rotation, OAuth, crash/power-loss recovery or Obsidian lifecycle. None is claimed.
 
-## Offline subscription OAuth protocol
+## Subscription OAuth authentication boundary — current milestone
+
+Full Linux x64 Node **26.13.1 / npm 12.2.2**: `npm run check` passes lint,
+strict typecheck, **182 tests, zero failures/skips**, and build. Twenty-three new
+cases cover signed JWT claims/keys/grants, bounded official HTTP/discovery/JWKS,
+loopback ownership, selected registrations, refresh rotation/checkpoints, late
+cancellation, local/remote sign-out and helper redaction/ownership. A real separate
+synthetic process refuses refresh while the lease is held. Fixture cryptography,
+HTTP and generated RSA tokens do not certify real OAuth or Windows concurrency.
+The test bundler keeps esbuild external for the contender build; Node 24 targets
+and ES2022 plugin output remain unchanged.
+
+The new [Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md) is ready
+but unrun. It performs no inference, forced refresh or vault writes and signs out
+afterward. The [real Linux wrapper](phase3-cloud-consent-blocked.json) refuses
+`windows_protection_required` before credential/browser/OpenAI access. Exact
+marker and absent Learning root (0 files) are preserved. No completed Windows
+diagnostic/acceptance, performance work or GPT smoke test was repeated.
+
+Commands used the isolated npm-12 bin directory before the isolated Node-26 bin
+directory in PATH, so nested `npm run` scripts also used npm 12.2.2. A first
+contender test exposed bundled-esbuild loading, fixed by the external declaration;
+the final suite above passes. Native OAuth, renewal, remote revocation and desktop
+evidence remain unverified. See [the contract](PHASE3_OAUTH.md) for all bounds.
+
+## Offline subscription OAuth protocol — prior milestone
 
 The [new module](PHASE3_OAUTH.md) adds six security-boundary tests: fresh
 PKCE/state/nonce and exact public-client forms; selected registration capture;

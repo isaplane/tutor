@@ -10,8 +10,8 @@ and the older version/schema check are complete; do not repeat them.
 
 `LocalCredentialStore` stores bounded opaque byte records under a validated local
 AppData/Tutor directory, outside vault/source/sync roots. It is not connected to
-the plugin or a browser login. OAuth identity/token validation remains a separate
-unimplemented controller; this storage module grants no inference permission.
+the plugin. The [new OAuth controller](PHASE3_OAUTH.md) now uses this backend in
+an explicit standalone consent check; storage grants no inference permission.
 
 - Windows system PowerShell/.NET sets an owner-only protected directory DACL on
   an empty new directory, then verifies current-user ownership/access for the
@@ -42,6 +42,17 @@ The owner now reports Node 26.13.1/npm 12.2.2 after security updates. Keep that
 installation. The project engine range admits Node 24/26; the command below is
 unchanged and reports the actual Node version. This is not a request to repeat
 the passed version/schema or DPAPI primitive checks.
+
+## OAuth integration milestone
+
+The store now exposes its persisted machine host ID, bounded owned-record listing
+and multiple atomic checkpoints under one exclusive lease. The OAuth controller
+commits pending state before token exchange/rotation and checks cancellation again
+before final rename. Failed replacements invalidate that transaction; post-rename
+uncertainty never replays HTTP. A separate synthetic process was refused at the
+lease before refresh/decryption. Full Node 26.13.1/npm 12.2.2 checks pass 182 tests,
+lint/typecheck/build. Real Windows OAuth rotation and power-loss behavior remain
+unverified. The earlier Windows generated-record report below is not rerun.
 
 ## Accepted Windows result
 

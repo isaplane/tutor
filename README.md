@@ -4,7 +4,7 @@ A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
 **Status: bounded Phase 3 authorized and in progress; live GPT blocked.**
-Plugin 0.3.0 adds native provider controls, bounded inspectable context, strict
+Plugin 0.3.2 retains native provider controls, bounded inspectable context, strict
 reply validation and version-2 lesson/recovery integration tested with synthetic
 GPT sessions. The production factory refuses before launch while
 [eligibility, isolation and authentication gates](docs/PHASE3_READINESS.md) remain
@@ -20,6 +20,10 @@ stores it in the vault, derives learning state, and selects candidate activities
 is the primary path. Claude Code subscription integration is optional. Ollama is
 an optional local provider. The Windows subscription smoke test passed; production provider gates remain open. An
 Ollama or mock success does not satisfy the primary-provider requirement.
+
+The [app-specific OAuth boundary](docs/PHASE3_OAUTH.md) is implemented behind
+live gates. The only new owner test is a [zero-inference Windows consent/catalog check](docs/PHASE3_WINDOWS_CONSENT_CHECK.md),
+ready but unrun. Included-only usage enforcement remains unresolved.
 
 ## Picking up development
 

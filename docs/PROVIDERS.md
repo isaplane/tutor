@@ -55,9 +55,11 @@ The Windows primitive now passed. The next
 file permissions, replacement and lease/CAS; its [Windows report](phase3-windows-store-passed.json)
 passed all 15 generated-record checks on Node 26.13.1. Actual multi-process OAuth
 renewal and desktop authentication remain unverified; no rerun is requested.
-The [offline OAuth core](PHASE3_OAUTH.md) supplies one-use PKCE/state/nonce attempts
-and request forms; listener/HTTP/JWT validation and protected rotation remain
-unfinished. This module cannot authenticate or grant inference permission.
+The [OAuth boundary](PHASE3_OAUTH.md) now implements bounded official HTTP/JWKS,
+maintained ID-token verification, owned loopback and protected checkpointed session/
+refresh/sign-out lifecycle. The standalone [Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md)
+is ready but unrun, with zero inference. Plugin controls remain gated; authenticated
+metadata cannot grant included-only permission. Full checks pass 182 tests.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 

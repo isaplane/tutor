@@ -186,7 +186,9 @@ exhaustion is not required or permitted. The short future Windows plugin check i
 prepared but unrun. No Phase 1/2 acceptance, waived performance routine, passed
 standalone GPT smoke test, optional provider, later phase or merge is included.
 
-The [offline OAuth core](PHASE3_OAUTH.md) adds one-use bounded PKCE/state/nonce
-attempts, callback/registration refusal and public-client forms. Full checks now
-pass 159 tests on Linux Node 26.13.1/npm 12.2.2. Listener/HTTP/JWT validation,
-protected rotation and real OAuth/desktop acceptance remain unfinished.
+The [OAuth authentication boundary](PHASE3_OAUTH.md) now implements bounded
+HTTP/discovery/JWKS, jose ID-token validation, owned loopback, protected machine
+registrations and checkpointed refresh/cancellation/sign-out. Full checks pass
+182 tests on Linux Node 26.13.1/npm 12.2.2. The [new Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md)
+is ready but unrun and sends zero inference requests. Actual OAuth/refresh/desktop,
+included-only enforcement and direct request/durable compatibility remain open.

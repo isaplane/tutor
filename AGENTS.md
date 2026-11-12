@@ -37,10 +37,15 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   passed all 15 checks on Node 26.13.1, including permissions/replacement/cleanup
   and 1 unchanged Learning file. Do not repeat it; actual multi-process refresh,
   OAuth and desktop lifecycle remain unverified. OAuth/live factories stay disabled.
-- The [offline OAuth core](docs/PHASE3_OAUTH.md) constructs PKCE/state/nonce,
-  one-use bounded callbacks and public-client forms. It performs no HTTP, JWT
-  validation, browser login, credential activation or refresh. Current checks:
-  159 tests/lint/typecheck/build on isolated Node 26.13.1/npm 12.2.2.
+- The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
+  discovery/JWKS, jose ID-token validation, owned loopback, protected registration
+  records and lease-held checkpointed refresh, cancellation and explicit sign-out.
+  Current checks: 182 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  The [new Windows consent/catalog check](docs/PHASE3_WINDOWS_CONSENT_CHECK.md) is
+  ready but unrun: zero inference, one machine, automatic local sign-out and
+  accurate revocation status. This is the only new owner test requested. Actual
+  OAuth/refresh/desktop evidence and included-only enforcement remain unverified;
+  plugin factories stay disabled. Never replay an uncertain exchange/refresh.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

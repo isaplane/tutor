@@ -59,6 +59,7 @@ test('subscription reauthorization retains the selected subject/client/host and 
 test('subscription callbacks consume once, bind state, reject duplicate parameters and never expose OAuth errors', () => {
   for (const [changes, code] of [
     [{ state: 'wrong-private-state' }, 'oauth_state_mismatch'], [{ state: null }, 'oauth_state_mismatch'],
+    [{ iss: 'https://untrusted.invalid' }, 'oauth_issuer_mismatch'],
     [{ code: null }, 'oauth_code_missing'], [{ code: '' }, 'oauth_code_missing'],
     [{ client_id: null }, 'oauth_registration_incomplete'], [{ client_id: 'dynamic_agent_client' }, 'oauth_registration_incomplete'],
     [{ error: 'access_denied', error_description: 'PRIVATE-DETAIL' }, 'oauth_consent_declined'],

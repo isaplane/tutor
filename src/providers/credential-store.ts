@@ -18,6 +18,12 @@ const recordSchema = z.strictObject({ version: z.literal(1), kind: z.literal('tu
 type RecordEnvelope = z.infer<typeof recordSchema>;
 export interface CredentialStoreContext { root: string; localAppData: string; scope: string; excludedRoots: readonly string[] }
 export type CredentialStoreFault = (stage: 'before_replace' | 'after_replace') => void | Promise<void>;
+export interface CredentialTransaction {
+  readonly revision: number;
+  readonly value: Buffer | null;
+  // Each checkpoint is flushed/replaced while the same exclusive lease is held.
+  replace(value: Buffer, beforeCommit?: () => void): Promise<void>;
+}
 function fail(code: string): never { throw new CredentialStoreFailure(code); }
 function normalize(error: unknown): never {
   if (error instanceof CredentialStoreFailure || error instanceof LocalProtectionFailure) throw error;
@@ -59,12 +65,13 @@ async function assertRoot(context: CredentialStoreContext): Promise<void> {
   }
 }
 
-/** Encrypted byte records only. Identity/token validation belongs to the future
- * OAuth controller. This module never authenticates, scans credentials or retries.
+/** Encrypted byte records only. Identity/token validation belongs to the
+ * OAuth controller. This module never authenticates, scans other credentials or retries.
  * A lease covers read -> caller renewal -> atomic replace across processes. */
 export class LocalCredentialStore {
   private constructor(private context: CredentialStoreContext, private hostId: string,
     private protector: LocalDataProtector, private access: CredentialFileAccess, private fault?: CredentialStoreFault) {}
+  get hostIdentifier(): string { return `urn:uuid:${this.hostId}`; }
   static async open(rawContext: CredentialStoreContext, protector: LocalDataProtector, access: CredentialFileAccess,
     initialize = false, fault?: CredentialStoreFault): Promise<LocalCredentialStore> {
     try {
@@ -92,6 +99,7 @@ export class LocalCredentialStore {
     const path = join(this.context.root, 'store.lock'), owner = randomUUID();
     try {
       await assertRoot(this.context); await this.access.verifyDirectory(this.context.root);
+      await this.access.verifyFile(join(this.context.root, 'store.json'));
       const marker = markerSchema.parse(JSON.parse((await boundedFile(join(this.context.root, 'store.json'), 1024)).toString('utf8')));
       if (marker.hostId !== this.hostId) fail('credential_host_changed');
       try { file = await open(path, 'wx', 0o600); leaseOwned = true; }
@@ -128,40 +136,65 @@ export class LocalCredentialStore {
     return this.update(id, 0, async () => value);
   }
   async update(id: string, expected: number, produce: (value: Buffer | null) => Promise<Buffer>): Promise<{ revision: number }> {
+    return this.transaction(id, expected, async tx => {
+      await tx.replace(await produce(tx.value));
+      return { revision: tx.revision };
+    });
+  }
+  async listIds(): Promise<string[]> {
+    return this.lease(async () => {
+      const names = await readdir(this.context.root);
+      if (names.length > 130) fail('credential_record_limit');
+      return names.filter(name => name.endsWith('.record') && uuid.safeParse(name.slice(0, -7)).success)
+        .map(name => name.slice(0, -7)).sort();
+    });
+  }
+  /** Checkpoint BEFORE a rotating-token request. A crash or failed final replace
+   * leaves a durable pending record, so a later process cannot reuse the token. */
+  async transaction<T>(id: string, expected: number, operation: (tx: CredentialTransaction) => Promise<T>): Promise<T> {
     const path = this.path(id);
     if (!Number.isSafeInteger(expected) || expected < 0 || expected >= Number.MAX_SAFE_INTEGER) fail('credential_revision_refused');
     return this.lease(async () => {
-      let current: { revision: number; value: Buffer } | undefined, next: Buffer | undefined, temp: string | undefined;
-      let committed = false, retainPending = false;
+      let current: { revision: number; value: Buffer } | undefined, openTransaction = true, replacing = false;
       try {
         current = await this.readUnlocked(id);
         if ((current?.revision ?? 0) !== expected) fail('credential_revision_changed');
-        const supplied = await produce(current?.value ?? null);
-        if (!Buffer.isBuffer(supplied) || supplied.length < 1 || supplied.length > PROTECTION_LIMITS.plainBytes) fail('credential_value_bounds');
-        next = Buffer.from(supplied);
-        const revision = expected + 1, cipher = await this.protector.protect(next, this.entropy(id, revision));
-        if (!cipher.length || cipher.length > PROTECTION_LIMITS.cipherBytes || cipher.includes(next)) fail('credential_plaintext_refused');
-        const record: RecordEnvelope = { version: 1, kind: 'tutor.encrypted-record', hostId: this.hostId,
-          scope: this.context.scope, id, revision, ciphertext: cipher.toString('base64') };
-        const candidate = join(this.context.root, `pending-${randomUUID()}.record`), file = await open(candidate, 'wx', 0o600); temp = candidate;
-        try { await file.writeFile(JSON.stringify(record)); await file.sync(); } finally { await file.close(); }
-        await this.access.verifyFile(temp);
-        await this.fault?.('before_replace');
-        await rename(temp, path); temp = undefined; committed = true;
-        await this.fault?.('after_replace'); await this.access.verifyFile(path);
-        return { revision };
-      } catch (error) {
-        if (error instanceof LocalProtectionFailure && error.code === 'local_protection_cleanup_failed') {
-          retainPending = true;
-          if (committed) fail('credential_commit_cleanup_failed');
-          throw error;
-        }
-        if (committed) fail('credential_commit_uncertain'); return normalize(error);
-      }
-      finally {
-        current?.value.fill(0); next?.fill(0);
-        if (temp && !retainPending) { try { await unlink(temp); } catch { fail('credential_pending_cleanup_failed'); } }
-      }
+        const replace = async (supplied: Buffer, beforeCommit?: () => void) => {
+          if (!openTransaction || replacing) fail('credential_transaction_inactive');
+          replacing = true;
+          let next: Buffer | undefined, temp: string | undefined, committed = false, retainPending = false;
+          try {
+            if (!Buffer.isBuffer(supplied) || supplied.length < 1 || supplied.length > PROTECTION_LIMITS.plainBytes) fail('credential_value_bounds');
+            next = Buffer.from(supplied);
+            const revision = (current?.revision ?? 0) + 1;
+            if (!Number.isSafeInteger(revision)) fail('credential_revision_refused');
+            const cipher = await this.protector.protect(next, this.entropy(id, revision));
+            if (!cipher.length || cipher.length > PROTECTION_LIMITS.cipherBytes || cipher.includes(next)) fail('credential_plaintext_refused');
+            const record: RecordEnvelope = { version: 1, kind: 'tutor.encrypted-record', hostId: this.hostId,
+              scope: this.context.scope, id, revision, ciphertext: cipher.toString('base64') };
+            const candidate = join(this.context.root, `pending-${randomUUID()}.record`), file = await open(candidate, 'wx', 0o600); temp = candidate;
+            try { await file.writeFile(JSON.stringify(record)); await file.sync(); } finally { await file.close(); }
+            await this.access.verifyFile(temp);
+            await this.fault?.('before_replace');
+            beforeCommit?.();
+            await rename(temp, path); temp = undefined; committed = true;
+            await this.fault?.('after_replace'); await this.access.verifyFile(path);
+            current?.value.fill(0); current = { revision, value: next }; next = undefined;
+          } catch (error) {
+            openTransaction = false;
+            if (error instanceof LocalProtectionFailure && error.code === 'local_protection_cleanup_failed') {
+              retainPending = true;
+              if (committed) fail('credential_commit_cleanup_failed');
+              throw error;
+            }
+            if (committed) fail('credential_commit_uncertain'); return normalize(error);
+          } finally {
+            replacing = false; next?.fill(0);
+            if (temp && !retainPending) { try { await unlink(temp); } catch { fail('credential_pending_cleanup_failed'); } }
+          }
+        };
+        return await operation({ get revision() { return current?.revision ?? 0; }, get value() { return current?.value ?? null; }, replace });
+      } finally { openTransaction = false; current?.value.fill(0); }
     });
   }
   async remove(id: string, expected: number): Promise<void> {

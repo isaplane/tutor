@@ -1,0 +1,291 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { mkdtemp, mkdir, readFile, readdir, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawn } from 'node:child_process';
+import { build } from 'esbuild';
+import { LocalCredentialStore } from '../src/providers/credential-store';
+import type { CredentialStoreFault } from '../src/providers/credential-store';
+import { SubscriptionSessions } from '../src/providers/subscription-session';
+import { bindSubscriptionLoopback } from '../src/providers/subscription-loopback';
+import { SUBSCRIPTION_OAUTH } from '../src/providers/subscription-oauth';
+import { exerciseSubscriptionConsent } from '../tools/phase3/oauth-check';
+import { fixtureProtector, FIXTURE_FILE_ACCESS } from './support/local-protection';
+import { jsonResponse, testAuthHttp, testTokens, TEST_AUTH_NOW } from './support/subscription-auth';
+
+async function fixture(options: { fault?: CredentialStoreFault; realListener?: boolean } = {}) {
+  const local = await mkdtemp(join(tmpdir(), 'tutor-oauth-')), root = join(local, 'Tutor/SubscriptionAuth');
+  await mkdir(root, { recursive: true });
+  const protector = fixtureProtector(), context = { root, localAppData: local, scope: 'c'.repeat(64), excludedRoots: [] };
+  const store = await LocalCredentialStore.open(context, protector, FIXTURE_FILE_ACCESS, true, options.fault);
+  let now = TEST_AUTH_NOW, nonce = '', clientId = 'oaiapp_test', subject = 'subject-A', tokenCalls = 0, refreshCalls = 0;
+  let onToken: (() => Promise<Response | undefined>) | undefined, onRevoke: (() => Promise<Response | undefined>) | undefined;
+  let callback!: (value: string) => void, closed = 0, browserCalls = 0;
+  const http = testAuthHttp(async (route, init) => {
+    if (route === 'token') {
+      tokenCalls++; if (new URLSearchParams(String(init.body)).get('grant_type') === 'refresh_token') refreshCalls++;
+      const override = await onToken?.(); if (override) return override;
+      return jsonResponse({ ...await testTokens({ nonce, aud: clientId, sub: subject, iat: now / 1000, exp: now / 1000 + 3600 }),
+        refresh_token: `generated-rotation-${tokenCalls}` });
+    }
+    if (route === 'revoke') return onRevoke?.();
+    return undefined;
+  }, () => now);
+  const bind = options.realListener ? bindSubscriptionLoopback : async () => ({ redirectUri: 'http://127.0.0.1:54321/auth/callback',
+    callback: new Promise<string>(resolve => { callback = resolve; }), async close() { closed++; } });
+  const sessions = new SubscriptionSessions(store, http.client, () => now, bind);
+  const browser = async (raw: string) => {
+    browserCalls++;
+    const url = new URL(raw); nonce = url.searchParams.get('nonce')!;
+    assert.equal(url.searchParams.has('id_token_hint'), false);
+    const redirect = new URL(url.searchParams.get('redirect_uri')!);
+    redirect.search = new URLSearchParams({ code: 'generated-code', state: url.searchParams.get('state')!, client_id: clientId }).toString();
+    if (options.realListener) { const response = await fetch(redirect); await response.text(); }
+    else callback(redirect.href);
+  };
+  const reopen = async () => new SubscriptionSessions(await LocalCredentialStore.open(context, protector, FIXTURE_FILE_ACCESS), http.client, () => now, bind);
+  return { local, root, store, context, protector, sessions, browser, http, reopen,
+    setNow: (value: number) => { now = value; }, changeAccount: (client: string, sub: string) => { clientId = client; subject = sub; },
+    onToken: (handler: typeof onToken) => { onToken = handler; }, onRevoke: (handler: typeof onRevoke) => { onRevoke = handler; },
+    counts: () => ({ tokenCalls, refreshCalls, browserCalls, closed }), remove: () => rm(local, { recursive: true, force: true }) };
+}
+
+test('synthetic consent over a real loopback validates and encrypts one registration; restart/disconnect make no requests', async () => {
+  const f = await fixture({ realListener: true });
+  try {
+    const result = await f.sessions.signIn(f.browser); assert.equal(result.status, 'ready'); assert.equal(f.sessions.connected, true);
+    const ciphertext = await readFile(join(f.root, `${result.id}.record`), 'utf8');
+    for (const secret of ['generated-access', 'generated-rotation', 'subject-A', 'oaiapp_test']) assert.ok(!ciphertext.includes(secret));
+    assert.equal(JSON.stringify(f.sessions), '{}');
+    assert.deepEqual(await f.sessions.models(result.id), [{ slug: 'fixture-model', displayName: 'Fixture model' }]);
+    const before = f.http.calls.length; await f.sessions.disconnect(); assert.equal(f.sessions.connected, false);
+    const reopened = await f.reopen(); assert.equal(reopened.connected, false); assert.deepEqual(await reopened.registrations(), [result]);
+    assert.equal(f.http.calls.length, before);
+    const oldHost = f.store.hostIdentifier;
+    assert.equal((await LocalCredentialStore.open(f.context, f.protector, FIXTURE_FILE_ACCESS)).hostIdentifier, oldHost);
+    const signedOut = await reopened.signOut(result.id); assert.equal(signedOut.remoteRevocation, 'confirmed'); assert.equal(signedOut.status, 'signed_out');
+    const record = await f.store.read(result.id);
+    try {
+      assert.ok(!record.value.toString().includes('generated-rotation')); assert.ok(!record.value.toString().includes('idToken'));
+      assert.ok(record.value.toString().includes('oaiapp_test')); assert.ok(record.value.toString().includes('subject-A'));
+    } finally { record.value.fill(0); }
+    const returned = await reopened.signIn(async url => {
+      assert.equal(new URL(url).searchParams.get('client_id'), 'oaiapp_test'); assert.equal(new URL(url).searchParams.has('id_token_hint'), false);
+      await f.browser(url);
+    }, result.id);
+    assert.equal(returned.id, result.id); assert.equal(returned.status, 'ready');
+  } finally { await f.sessions.disconnect(); await f.remove(); }
+});
+
+test('separate registrations never merge by subject/email and reauthorization cannot replace selected identity/client', async () => {
+  const f = await fixture();
+  try {
+    const first = await f.sessions.signIn(f.browser); f.changeAccount('oaiapp_second_workspace', 'subject-A');
+    const second = await f.sessions.signIn(f.browser); assert.notEqual(first.id, second.id);
+    assert.equal((await f.sessions.registrations()).length, 2);
+    await assert.rejects(f.sessions.signIn(f.browser, first.id), /registration_mismatch/);
+    assert.equal(f.counts().tokenCalls, 2);
+    f.changeAccount('oaiapp_test', 'subject-B');
+    await assert.rejects(f.sessions.signIn(f.browser, first.id), /identity_mismatch/);
+    const saved = await f.store.read(first.id);
+    try { assert.ok(saved.value.toString().includes('subject-A')); assert.ok(!saved.value.toString().includes('subject-B')); } finally { saved.value.fill(0); }
+    assert.equal((await f.sessions.registrations()).find(row => row.id === second.id)?.status, 'ready');
+  } finally { await f.remove(); }
+});
+
+test('refresh holds one lease across pending checkpoint, exchange and replacement; concurrent processes refuse before HTTP', async () => {
+  const f = await fixture();
+  try {
+    const first = await f.sessions.signIn(f.browser); const other = await f.reopen();
+    await assert.rejects(f.sessions.refresh(first.id), /refresh_not_due/); assert.equal(f.counts().refreshCalls, 0);
+    f.setNow(TEST_AUTH_NOW + 3_550_000);
+    f.onToken(async () => {
+      await assert.rejects(other.refresh(first.id), /credential_store_busy/);
+      const raw = await readFile(join(f.root, `${first.id}.record`), 'utf8'); assert.ok(!raw.includes('generated-rotation'));
+      return undefined;
+    });
+    const refreshed = await f.sessions.refresh(first.id);
+    assert.equal(refreshed.revision, first.revision + 2); assert.equal(f.counts().refreshCalls, 1);
+    const bytes = await f.store.read(first.id);
+    try { assert.ok(bytes.value.toString().includes('generated-rotation-2')); assert.ok(!bytes.value.toString().includes('generated-rotation-1')); }
+    finally { bytes.value.fill(0); }
+    await assert.rejects(other.refresh(first.id), /refresh_not_due/); assert.equal(f.counts().refreshCalls, 1);
+  } finally { await f.remove(); }
+});
+
+test('a separate native process cannot begin refresh while the owner holds the rotating-token lease', async () => {
+  const f = await fixture(), output = await mkdtemp(join(process.cwd(), 'work/oauth-contender-'));
+  try {
+    const bundle = join(output, 'child.cjs');
+    await build({ entryPoints: ['tests/support/subscription-contender.ts'], outfile: bundle, bundle: true, platform: 'node', format: 'cjs', target: 'node24', logLevel: 'silent' });
+    const first = await f.sessions.signIn(f.browser); f.setNow(TEST_AUTH_NOW + 3_550_000);
+    f.onToken(async () => {
+      await new Promise<void>((resolve, reject) => {
+        const child = spawn(process.execPath, [bundle, f.local, f.root, first.id], { stdio: ['ignore', 'pipe', 'pipe'] });
+        let stdout = ''; const timer = setTimeout(() => { child.kill(); reject(new Error('contender_timeout')); }, 10_000);
+        child.stdout.on('data', bytes => { stdout += String(bytes); }); child.stderr.resume();
+        child.on('error', error => { clearTimeout(timer); reject(error); });
+        child.on('close', code => { clearTimeout(timer); try { assert.equal(code, 0); assert.equal(stdout, 'credential_store_busy'); resolve(); } catch (error) { reject(error); } });
+      });
+      return undefined;
+    });
+    assert.equal((await f.sessions.refresh(first.id)).status, 'ready'); assert.equal(f.counts().refreshCalls, 1);
+  } finally { await rm(output, { recursive: true, force: true }); await f.remove(); }
+});
+
+test('an uncertain exchange survives restart without replay and reuses only its issued client for an explicit fresh sign-in', async () => {
+  const f = await fixture();
+  try {
+    f.onToken(async () => { throw new Error('PRIVATE-NETWORK-DETAIL'); });
+    await assert.rejects(f.sessions.signIn(f.browser), /^Error: oauth_http_failed$/);
+    const restored = await f.reopen(), [pending] = await restored.registrations();
+    assert.equal(pending!.status, 'exchange_pending'); assert.equal(f.counts().tokenCalls, 1);
+    await assert.rejects(restored.models(pending!.id), /reauthorization_required/);
+    await assert.rejects(restored.refresh(pending!.id), /reauthorization_required/); assert.equal(f.counts().tokenCalls, 1);
+    f.onToken(undefined);
+    const ready = await restored.signIn(async url => {
+      const params = new URL(url).searchParams; assert.equal(params.get('client_id'), 'oaiapp_test');
+      assert.equal(params.has('id_token_hint'), false); assert.equal(params.has('agent_name_hint'), false); await f.browser(url);
+    }, pending!.id);
+    assert.equal(ready.status, 'ready'); assert.equal(f.counts().tokenCalls, 2);
+  } finally { await f.remove(); }
+});
+
+test('uncertain refresh preserves pending state and terminal refresh errors clear unusable tokens without retry', async () => {
+  for (const terminal of [false, true]) {
+    const f = await fixture();
+    try {
+      const first = await f.sessions.signIn(f.browser); f.setNow(TEST_AUTH_NOW + 3_550_000);
+      f.onToken(async () => { if (terminal) return jsonResponse({ error: 'refresh_token_reused', error_description: 'PRIVATE' }, 400); throw new Error('PRIVATE'); });
+      await assert.rejects(f.sessions.refresh(first.id), terminal ? /oauth_remote_refresh_token_reused/ : /oauth_http_failed/);
+      const reopened = await f.reopen(), [saved] = await reopened.registrations();
+      assert.equal(saved!.status, terminal ? 'reauthorization_required' : 'refresh_pending');
+      await assert.rejects(reopened.refresh(first.id), /reauthorization_required/);
+      await assert.rejects(reopened.models(first.id), /reauthorization_required/);
+      assert.equal(f.counts().refreshCalls, 1);
+      const bytes = await f.store.read(first.id);
+      try { assert.equal(bytes.value.toString().includes('generated-rotation'), !terminal); } finally { bytes.value.fill(0); }
+    } finally { await f.remove(); }
+  }
+});
+
+test('checkpoint failure prevents HTTP; final replacement failures reconcile locally without replaying a rotating token', async () => {
+  for (const faultAt of [1, 3, 4]) for (const stage of ['before_replace', 'after_replace'] as const) {
+    let replacements = 0, injected = false;
+    const f = await fixture({ fault(step) {
+      if (step === 'before_replace') replacements++;
+      if (!injected && replacements === faultAt && step === stage) { injected = true; throw new Error('PRIVATE-DISK-ERROR'); }
+    } });
+    try {
+      if (faultAt === 1) {
+        await assert.rejects(f.sessions.signIn(f.browser), /credential_(store_failed|commit_uncertain)/);
+        assert.equal(f.counts().tokenCalls, 0);
+      } else {
+        const first = await f.sessions.signIn(f.browser); f.setNow(TEST_AUTH_NOW + 3_550_000);
+        await assert.rejects(f.sessions.refresh(first.id), /credential_(store_failed|commit_uncertain)/);
+        const before = f.counts().tokenCalls, reopened = await f.reopen(), [saved] = await reopened.registrations();
+        assert.equal(f.counts().tokenCalls, before);
+        if (faultAt === 3) assert.equal(f.counts().refreshCalls, 0);
+        else assert.equal(f.counts().refreshCalls, 1);
+        assert.equal(saved!.status, (faultAt === 3 && stage === 'before_replace') || (faultAt === 4 && stage === 'after_replace') ? 'ready' : 'refresh_pending');
+      }
+      assert.ok(!(await readdir(f.root)).includes('store.lock'));
+    } finally { await f.remove(); }
+  }
+});
+
+test('cancel during exchange rejects late tokens, duplicate operations refuse and disconnect waits for owned listener cleanup', async () => {
+  const f = await fixture();
+  try {
+    let started!: () => void, finish!: () => void;
+    const began = new Promise<void>(resolve => { started = resolve; }), delay = new Promise<void>(resolve => { finish = resolve; });
+    f.onToken(async () => { started(); await delay; return undefined; });
+    const signing = f.sessions.signIn(f.browser); const rejection = assert.rejects(signing, /cancelled/);
+    await began; await assert.rejects(f.sessions.signIn(f.browser), /operation_in_progress/);
+    await f.sessions.disconnect(); finish(); await rejection;
+    assert.equal(f.sessions.connected, false); assert.ok(f.counts().closed >= 1);
+    const [saved] = await f.sessions.registrations(); assert.equal(saved!.status, 'exchange_pending');
+    const bytes = await f.store.read(saved!.id);
+    try { assert.ok(!bytes.value.toString().includes('generated-rotation')); } finally { bytes.value.fill(0); }
+    assert.equal(f.counts().tokenCalls, 1);
+  } finally { await f.remove(); }
+});
+
+test('sign-out retains mapping/host, clears selected tokens and reports unconfirmed remote revocation accurately', async () => {
+  const f = await fixture();
+  try {
+    const first = await f.sessions.signIn(f.browser); f.changeAccount('oaiapp_second', 'subject-A'); const other = await f.sessions.signIn(f.browser);
+    f.onRevoke(async () => { throw new Error('PRIVATE-NETWORK-DETAIL'); });
+    const out = await f.sessions.signOut(first.id); assert.equal(out.remoteRevocation, 'unconfirmed'); assert.equal(out.status, 'signed_out');
+    const before = f.http.calls.length; assert.deepEqual(await f.sessions.signOut(first.id), out); assert.equal(f.http.calls.length, before);
+    assert.equal((await f.sessions.registrations()).find(row => row.id === other.id)?.status, 'ready');
+    const bytes = await f.store.read(first.id);
+    try { const record = JSON.parse(bytes.value.toString()) as Record<string, unknown>; assert.equal(record.tokens, undefined); assert.equal(record.clientId, 'oaiapp_test'); }
+    finally { bytes.value.fill(0); }
+    assert.equal(f.sessions.connected, false); assert.equal(SUBSCRIPTION_OAUTH.issuer, 'https://auth.openai.com');
+  } finally { await f.remove(); }
+});
+
+test('cancellation during final encryption cannot commit or activate a ready session', async () => {
+  let replacements = 0, cancel!: () => void;
+  const f = await fixture({ fault(stage) { if (stage === 'before_replace' && ++replacements === 2) cancel(); } });
+  try {
+    cancel = () => { void f.sessions.disconnect(); };
+    await assert.rejects(f.sessions.signIn(f.browser), /oauth_cancelled/);
+    const [pending] = await f.sessions.registrations(); assert.equal(pending!.status, 'exchange_pending');
+    assert.equal(f.sessions.connected, false);
+    const bytes = await f.store.read(pending!.id);
+    try { assert.ok(!bytes.value.toString().includes('generated-access')); } finally { bytes.value.fill(0); }
+  } finally { await f.remove(); }
+});
+
+test('cancelled refresh cannot replay; revoking an old uncertain token cannot claim the unseen replacement was revoked', async () => {
+  const f = await fixture();
+  try {
+    const first = await f.sessions.signIn(f.browser); f.setNow(TEST_AUTH_NOW + 3_550_000);
+    f.onToken(async () => { void f.sessions.disconnect(); return undefined; });
+    await assert.rejects(f.sessions.refresh(first.id), /cancelled/);
+    const reopened = await f.reopen(); assert.equal((await reopened.registrations())[0]!.status, 'refresh_pending');
+    await assert.rejects(reopened.refresh(first.id), /reauthorization_required/); assert.equal(f.counts().refreshCalls, 1);
+    const cleared = await reopened.signOut(first.id);
+    assert.equal(cleared.status, 'signed_out'); assert.equal(cleared.remoteRevocation, 'unconfirmed');
+  } finally { await f.remove(); }
+});
+
+test('consent helper confines requests to metadata/auth, signs out, and reports no identity or credentials', async () => {
+  const f = await fixture();
+  try {
+    const report = await exerciseSubscriptionConsent(f.sessions, f.browser, { signal: new AbortController().signal,
+      async choose(rows) { assert.equal(rows.length, 0); return undefined; }, status() {} });
+    assert.equal(report.passed, true); assert.equal(report.modelRequests, 0); assert.equal(report.remoteRevocation, 'confirmed');
+    assert.equal(report.visibleModelCount, 1); assert.equal(report.liveReadiness, 'blocked');
+    assert.ok(f.http.calls.every(call => ['discovery', 'jwks', 'token', 'models', 'revoke'].includes(call.route)));
+    const printed = JSON.stringify(report);
+    for (const secret of ['generated-', 'subject-A', 'oaiapp_', 'nonce', f.store.hostIdentifier]) assert.ok(!printed.includes(secret));
+    assert.equal((await f.sessions.registrations())[0]!.status, 'signed_out');
+  } finally { await f.remove(); }
+});
+
+test('consent helper does not infer ownership or sign out an existing registration when selection is cancelled', async () => {
+  const f = await fixture();
+  try {
+    const prior = await f.sessions.signIn(f.browser), before = f.http.calls.length;
+    const report = await exerciseSubscriptionConsent(f.sessions, f.browser, { signal: new AbortController().signal,
+      async choose() { throw new Error('cancelled choice'); }, status() {} });
+    assert.equal(report.passed, false); assert.equal(report.localSignOut, false);
+    assert.deepEqual(await f.sessions.registrations(), [prior]); assert.equal(f.http.calls.length, before);
+  } finally { await f.remove(); }
+});
+
+test('consent helper cleans its owned interrupted registration without claiming remote revocation', async () => {
+  const f = await fixture();
+  try {
+    f.onToken(async () => { throw new Error('PRIVATE'); });
+    const report = await exerciseSubscriptionConsent(f.sessions, f.browser, { signal: new AbortController().signal,
+      async choose() { return undefined; }, status() {} });
+    assert.equal(report.passed, false); assert.equal(report.failure, 'oauth_http_failed');
+    assert.equal(report.localSignOut, true); assert.equal(report.remoteRevocation, 'unconfirmed');
+    assert.equal((await f.sessions.registrations())[0]!.status, 'signed_out');
+  } finally { await f.remove(); }
+});

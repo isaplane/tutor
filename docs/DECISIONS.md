@@ -36,10 +36,15 @@ alternative.” This revises ADR-007's initial transport and the plan's Codex-ow
 credential contract for new primary-route work. Preserve Codex code/records and
 all production gates. Approval authorizes gated implementation, not live use.
 The Windows DPAPI primitive and [generated-record encrypted store](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result)
-passed on one machine. An [offline OAuth protocol core](PHASE3_OAUTH.md) now
-constructs bounded one-use attempts/forms; no browser/login or actual token store
-is wired. Actual OAuth renewal/lifecycle and authoritative included-only usage
-remain unverified.
+passed on one machine. The [authentication boundary](PHASE3_OAUTH.md) now has
+bounded official HTTP/JWKS, jose validation, owned loopback and protected machine
+registrations. Pending checkpoints precede exchange/refresh under the same lease;
+uncertain operations require explicit recovery rather than automatic token reuse.
+Disconnect preserves records; sign-out clears selected tokens and distinguishes
+confirmed from unconfirmed revocation. These are implementation choices within
+ADR-015, not new scope. The zero-inference Windows consent check is ready but
+unrun. Actual renewal/lifecycle and authoritative included-only usage remain
+unverified; no plugin factory or inference gate is enabled.
 
 ## Phase 1 implementation choices
 
