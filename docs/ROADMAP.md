@@ -201,5 +201,9 @@ binding. Plugin 0.3.3 exposes native auth controls and pinned HTTPS for the
 [zero-inference desktop check](PHASE3_NATIVE_AUTH.md), now passed and accepted.
 The ten report checks pass with zero inference, one original Learning file
 unchanged and one added; selected sign-out/revocation completed. No rerun is
-requested. New durable lessons, direct inference, pending-work unload and actual
-renewal/multi-process evidence remain open.
+requested. Plugin 0.3.4 adds [v3 lessons/v2 manifests and gated native inference
+wiring](PHASE3_DIRECT_LESSONS.md), with exact pre-HTTP persistence, usage/registration
+binding and abort-aware draft/insertion recovery. **221 tests**, lint, typecheck
+and build pass on Node 26.13.1/npm 12.2.2. The new short zero-network Windows v3
+durability check is ready; its result is pending. Direct inference, pending-work
+desktop unload and actual renewal/multi-process evidence remain open.

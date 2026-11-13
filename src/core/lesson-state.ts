@@ -3,6 +3,7 @@ import { eventSchema, hashSchema, idSchema, snapshotSchema, timestampSchema } fr
 import { textHash } from './canonical';
 import { contextBundleSchema, contextSelectionSchema } from './tutor-context';
 import { parseTutorOutput, tutorOutputSchema } from './tutor-output';
+import { subscriptionContextSchema, subscriptionLessonProviderSchema } from './subscription-context';
 
 export const LESSON_LIMITS = Object.freeze({ recordBytes: 128 * 1024, requestBytes: 16 * 1024,
   draftBytes: 8 * 1024, revisions: 256, attempts: 8 });
@@ -51,6 +52,8 @@ const gptLessonObject = z.strictObject({ ...legacyLessonObject.shape, schemaVers
   provider: z.strictObject({ id: z.literal('codex'), modelId: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,100}$/), cliVersion: z.literal('0.162.1') }),
   selection: contextSelectionSchema, request: contextBundleSchema.optional(), output: tutorOutputSchema.optional(),
 });
+const subscriptionLessonObject = z.strictObject({ ...gptLessonObject.shape, schemaVersion: z.literal(3),
+  provider: subscriptionLessonProviderSchema, request: subscriptionContextSchema.optional() });
 export const lessonStateSchema = z.union([legacyLessonObject.superRefine(validateLesson), gptLessonObject.superRefine((s, ctx) => {
   validateLesson(s, ctx);
   if (s.output) {
@@ -68,6 +71,31 @@ export const lessonStateSchema = z.union([legacyLessonObject.superRefine(validat
     if (m.snapshotId !== a.snapshot.id || m.inputHash !== a.inputHash || input.question !== a.snapshot.exerciseText || input.answer !== a.snapshot.responseText ||
       (s.output && a.draft !== s.output.replyMarkdown)) ctx.addIssue({ code: 'custom', message: 'GPT request/output identity mismatch' });
   }
+}), subscriptionLessonObject.superRefine((s, ctx) => {
+  validateLesson(s, ctx);
+  try {
+    const a = s.attempt, request = s.request, output = s.output;
+    const completed = !!a && ['ready', 'conflict', 'inserted'].includes(a.status);
+    if (!s.dialog || !!request !== !!a || !!output !== completed || (!output && s.dialog.next)) throw new Error();
+    if (output) {
+      parseTutorOutput(JSON.stringify(output));
+      if (a!.draft !== output.replyMarkdown ||
+        (s.dialog.next && s.dialog.next.exerciseText !== output.nextQuestion) ||
+        (output.nextQuestion && s.attemptCount < LESSON_LIMITS.attempts && s.dialog.turn < LESSON_LIMITS.attempts && !s.dialog.next)) throw new Error();
+    }
+    if (a && request) {
+      const m = request.manifest, exact = m.sources[0]!;
+      const input = JSON.parse(JSON.parse(request.request.body).input[0].content) as { question: string; answer: string };
+      if (m.snapshotId !== a.snapshot.id || m.inputHash !== a.inputHash || m.domainId !== s.domainId ||
+        m.binding !== s.provider.binding || m.modelId !== s.provider.modelId || exact.hash !== a.snapshot.contentHash ||
+        exact.revision !== a.snapshot.updatedAt || input.question !== a.snapshot.exerciseText || input.answer !== a.snapshot.responseText) throw new Error();
+      for (const source of m.sources) {
+        if (source.reason === 'explicit_definition' && !s.selection.definitionIds.includes(source.id)) throw new Error();
+        if (source.reason === 'explicit_excerpt' && !s.selection.excerpts.some(e =>
+          e.id === source.id && e.start === source.start && e.end === source.end && e.hash === source.hash)) throw new Error();
+      }
+    }
+  } catch { ctx.addIssue({ code: 'custom', message: 'Invalid direct subscription lesson binding/output' }); }
 })]);
 export type LessonState = z.infer<typeof lessonStateSchema>;
 export interface LoadedLesson { state: LessonState; digest: string }

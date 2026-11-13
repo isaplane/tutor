@@ -1,5 +1,33 @@
 # Validation and test boundaries
 
+## Phase 3 direct durable lessons — 0.3.4
+
+November 12, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
+`npm run check` passed lint, strict typecheck, **221 tests, zero failures/skips**,
+and build. Dependencies and Node24 helper/type/ES2022 plugin targets are unchanged.
+
+Twelve cases beyond the 209-test native-auth baseline cover v3 exact editor input,
+snapshot/event/intent persistence before synthetic HTTP, exact full-wire hashes,
+bounded context/history, malformed private drafts/no automatic resend, cancellation
+during an Intent write and after HTTP, native Disconnect waiting for that writer,
+offline insertion recovery, edited-target/new-attempt follow-up ownership,
+source/binding/schema tamper refusal, per-machine/
+vault/registration/model binding, included-use review invalidation, and a new
+filesystem-helper subprocess with original raw-byte preservation/unmarked refusal.
+The first run found a test-helper LF-only answer replacement; the helper now
+accepts CRLF and the exact-input/multi-turn case passes. No application data was
+changed to obtain a pass.
+
+The [new Windows durability helper](PHASE3_DIRECT_LESSONS.md) ran in the automated
+Linux subprocess case against a newly created temporary marked vault. All seven
+v3 checks passed with five synthetic streams, zero authentication/real model
+requests and one binary Learning file preserved byte-for-byte. Temporary fixtures
+were removed by their owning test. Existing cloud vault/authentication was not
+used. This does not certify Windows, Obsidian editor behavior, actual process
+crashes, renewal or real Responses. **Windows result pending; live inference stays
+blocked.** No accepted Phase1/2, waived performance, GPT smoke or OAuth diagnostic
+was rerun. All 30 earlier tracked raw JSON reports remain unchanged.
+
 ## Node 26 and npm 12 compatibility
 
 On November 12, 2026 (America/New_York), the owner reported upgrading Windows to

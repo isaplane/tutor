@@ -15,11 +15,15 @@ import { buildTutorContext } from './tutor-context';
 import type { ContextSelection, RecentTurn } from './tutor-context';
 import { parseTutorOutput } from './tutor-output';
 import { LESSON_STARTERS } from '../domain-packs/lesson-starters';
+import { buildSubscriptionContext } from './subscription-context';
+import { SubscriptionLessonFailure } from './subscription-lesson';
+import type { SubscriptionLessonProvider, SubscriptionLessonRun } from './subscription-lesson';
 
 /** Bounded explicit-submit dialogs; legacy mock lessons remain supported. */
 export class LessonService {
   private tails = new Map<string, Promise<unknown>>();
   private controllers = new Map<string, AbortController>();
+  private directOperations = new Set<string>();
   private stopped = false;
   private cancelled = new Set<string>();
   private observed = new Map<string, LessonState>();
@@ -29,11 +33,12 @@ export class LessonService {
   private auditTexts = new Map<string, string>();
   constructor(readonly store: LessonStore, readonly ledger: EvidenceLedger, readonly notes: CatalogRepository,
     private provider: ModelProvider = new MockProvider(), private progress: (text: string) => void = () => {},
-    private gpt?: ModelProvider) {
+    private gpt?: ModelProvider, private subscription?: SubscriptionLessonProvider) {
     if (provider.id !== 'mock' || provider.processing !== 'mock') throw new Error('Phase 2 accepts only the local mock');
   }
   private providerFor(s: LessonState): ModelProvider {
     if (s.schemaVersion === 1) return this.provider;
+    if (s.schemaVersion === 3) throw new Error('Direct subscription lessons require their bound transport; no fallback');
     if (!this.gpt || this.gpt.id !== 'codex' || this.gpt.processing !== 'cloud') throw new Error('GPT provider unavailable; no fallback');
     this.gpt.assertReady?.(s.provider.modelId);
     return this.gpt;
@@ -48,6 +53,9 @@ export class LessonService {
   async settled(): Promise<void> { await Promise.allSettled([...this.tails.values()]); }
   stop(): void { this.stopped = true; for (const controller of this.controllers.values()) controller.abort(); }
   cancel(id: string): void { if (this.tails.has(id)) this.cancelled.add(id); this.controllers.get(id)?.abort(); }
+  cancelSubscription(): void {
+    for (const id of this.directOperations) this.cancel(id);
+  }
   private event(s: LessonState, content: Record<string, unknown>): LearningEvent {
     return eventSchema.parse({ schemaVersion: 1, id: newId(), transactionId: newId(), writerId: this.ledger.writerId,
       recordedAt: new Date().toISOString(), sessionId: s.sessionId, domainId: s.domainId, ...content });
@@ -58,13 +66,13 @@ export class LessonService {
     if (bytes(JSON.stringify(messages)) > LESSON_LIMITS.requestBytes) throw new Error('Exercise/answer exceeds the provisional 16 KiB request budget; no truncation');
     return messages;
   }
-  private async save(loaded: LoadedLesson, changes: Partial<LessonState>): Promise<LoadedLesson> {
+  private async save(loaded: LoadedLesson, changes: Partial<LessonState>, beforeWrite?: () => void): Promise<LoadedLesson> {
     if (loaded.state.revision >= LESSON_LIMITS.revisions - 2 && changes.status !== 'completed')
       throw new Error('Lesson revision limit reached; complete this lesson and start another');
     const merged = { ...loaded.state, ...changes, revision: loaded.state.revision + 1,
       previous: loaded.digest, recordedAt: new Date().toISOString() };
     if ('output' in merged && changes.attemptCount !== undefined && changes.attemptCount !== loaded.state.attemptCount) delete merged.output;
-    const next = await this.store.append(lessonStateSchema.parse(merged), loaded);
+    const next = await this.store.append(lessonStateSchema.parse(merged), loaded, beforeWrite);
     this.remember(next.state); return next;
   }
   private remember(state: LessonState): void {
@@ -86,21 +94,28 @@ export class LessonService {
     return loaded;
   }
   async start(session: Session, pack: 'statistics' | 'language', format: 'dialog' | 'legacy' = 'dialog',
-    gpt?: { modelId: string; selection: ContextSelection }): Promise<string> {
+    gpt?: { modelId: string; selection: ContextSelection } | { provider: 'subscription'; selection: ContextSelection }): Promise<string> {
     return this.serial(session.id, async () => {
       if (await this.store.load(session.id)) throw new Error('Lesson already exists');
-      const state: LessonState = { ...(gpt ? { schemaVersion: 2 as const, kind: 'tutor.lesson' as const,
+      const direct = gpt && 'provider' in gpt ? this.subscription?.identity(session.id) : undefined;
+      if (gpt && 'provider' in gpt && !direct) throw new Error('ChatGPT tutoring is blocked; no fallback');
+      const state: LessonState = { ...(direct ? { schemaVersion: 3 as const, kind: 'tutor.lesson' as const,
+        provider: direct, selection: gpt!.selection } : gpt && 'modelId' in gpt ? { schemaVersion: 2 as const, kind: 'tutor.lesson' as const,
         provider: { id: 'codex' as const, modelId: gpt.modelId, cliVersion: '0.162.1' as const }, selection: gpt.selection } : { schemaVersion: 1 as const, kind: 'mock.lesson' as const }),
         sessionId: session.id, domainId: session.domainId,
         turnId: newId(), exerciseId: newId(), pack, recordedAt: new Date().toISOString(),
         revision: 0, previous: null, status: 'active', attemptCount: 0, ...(format === 'dialog' ? { dialog: { turn: 1 } } : {}) };
-      this.providerFor(state);
+      if (state.schemaVersion !== 3) this.providerFor(state);
       // An interrupted note creation fails closed; its lesson record is retained.
-      await this.store.append(state);
-      const body = lessonBody(state, LESSON_STARTERS[pack]);
-      return this.notes.create(session, gpt ? body.replace('# Mock lesson', '# Lesson')
-        .replace('Local scripted practice; no grading or mastery.', 'GPT subscription tutoring; no grading or mastery.')
-        .replace('Submit mock lesson answer', 'Submit lesson answer') : body);
+      const run = state.schemaVersion === 3 ? this.subscription!.open(session.id, state.provider, new AbortController().signal) : undefined;
+      try {
+        await this.store.append(state, undefined, () => { if (this.stopped) throw new Error('Lesson service stopped'); run?.assertActive(); });
+        run?.assertActive();
+        const body = lessonBody(state, LESSON_STARTERS[pack]);
+        return await this.notes.create(session, gpt ? body.replace('# Mock lesson', '# Lesson')
+          .replace('Local scripted practice; no grading or mastery.', 'GPT subscription tutoring; no grading or mastery.')
+          .replace('Submit mock lesson answer', 'Submit lesson answer') : body);
+      } finally { run?.close(); }
     });
   }
   private path(s: LessonState): string {
@@ -182,29 +197,46 @@ export class LessonService {
       if (!input.responseText.trim()) throw new Error(s.dialog ? `Write your response below You ${s.dialog.turn} before submitting` : 'Write an answer between the markers before submitting');
       if (s.attempt && !newAttempt && !advancing) {
         if (s.attempt.inputHash !== input.inputHash || s.attempt.invalidationEvent)
-          throw new Error(`Answer changed. Use Submit as new ${s.schemaVersion === 2 ? '' : 'mock '}attempt to preserve the earlier submission`);
-        if (s.schemaVersion === 2 && !['ready', 'conflict', 'inserted'].includes(s.attempt.status))
+          throw new Error(`Answer changed. Use Submit as new ${s.schemaVersion !== 1 ? '' : 'mock '}attempt to preserve the earlier submission`);
+        if (s.schemaVersion !== 1 && !['ready', 'conflict', 'inserted'].includes(s.attempt.status))
           throw new Error('GPT delivery may be uncertain. Inspect the saved draft; Submit as new attempt explicitly to send again.');
         await this.continue(loaded); return;
       }
       if (s.dialog && newAttempt && hasDialogReply(text, s.dialog.turn))
         throw new Error('A tutor reply is already saved for this response. Resume its recovery before starting another response.');
+      // A validated reply may conflict with an edited target before insertion.
+      // Its unused follow-up belongs to that old attempt, not a new request.
+      if (s.schemaVersion === 3 && s.dialog && newAttempt && !advancing) s = { ...s, dialog: { turn: s.dialog.turn } };
       if (s.attemptCount >= LESSON_LIMITS.attempts) throw new Error('Eight-attempt limit reached; complete this lesson and start another');
       if (s.revision > LESSON_LIMITS.revisions - 25) throw new Error('Lesson revision budget nearly full; complete and start another');
       const now = new Date().toISOString();
       const content = { schemaVersion: 1, kind: 'snapshot', id: newId(), createdAt: now, updatedAt: now,
         sessionId: id, turnId: s.turnId, exerciseId: s.exerciseId, submissionId: newId(), submittedAt: now,
-        exerciseText: input.exerciseText, responseText: input.responseText, assistance: 'independent', contextKey: `${s.schemaVersion === 2 ? 'gpt' : 'mock'}.${s.pack}.v1`,
+        exerciseText: input.exerciseText, responseText: input.responseText, assistance: 'independent', contextKey: `${s.schemaVersion === 3 ? 'subscription' : s.schemaVersion === 2 ? 'gpt' : 'mock'}.${s.pack}.v1`,
         ...(s.attempt && !advancing ? { previousSnapshotId: s.attempt.snapshot.id } : {}) };
       const snapshot = snapshotSchema.parse({ ...content, contentHash: snapshotHash(content) });
-      this.providerFor(s);
-      const request = s.schemaVersion === 2 ? await buildTutorContext(snapshot, s.domainId, s.selection, this.notes, await this.recent(s)) : undefined;
-      const submittedEvent = this.event(s, { kind: 'response.submitted', snapshotId: snapshot.id });
-      loaded = await this.save(loaded, { turnId: s.turnId, exerciseId: s.exerciseId, ...(s.dialog ? { dialog: s.dialog } : {}),
-        ...(request ? { request } : {}),
-        attemptCount: s.attemptCount + 1, attempt: { snapshot, submittedEvent,
-        inputHash: input.inputHash, status: 'pending', draft: '' } });
-      await this.continue(loaded);
+      const controller = new AbortController();
+      let run: SubscriptionLessonRun | undefined;
+      const guard = () => {
+        if (this.stopped || this.cancelled.has(id) || controller.signal.aborted) throw new SubscriptionLessonFailure('subscription_cancelled');
+        run?.assertActive();
+      };
+      try {
+        if (s.schemaVersion === 3) {
+          if (!this.subscription) throw new Error('ChatGPT tutoring is blocked; no fallback');
+          this.directOperations.add(id); this.controllers.set(id, controller); guard(); run = this.subscription.open(id, s.provider, controller.signal);
+        } else this.providerFor(s);
+        const request = s.schemaVersion === 3 ? await buildSubscriptionContext(snapshot, s.domainId, s.selection, s.provider, this.notes, await this.recent(s)) :
+          s.schemaVersion === 2 ? await buildTutorContext(snapshot, s.domainId, s.selection, this.notes, await this.recent(s)) : undefined;
+        const submittedEvent = this.event(s, { kind: 'response.submitted', snapshotId: snapshot.id });
+        loaded = await this.save(loaded, { turnId: s.turnId, exerciseId: s.exerciseId, ...(s.dialog ? { dialog: s.dialog } : {}),
+          ...(request ? { request } : {}),
+          attemptCount: s.attemptCount + 1, attempt: { snapshot, submittedEvent,
+          inputHash: input.inputHash, status: 'pending', draft: '' } }, s.schemaVersion === 3 ? guard : undefined);
+        await this.continue(loaded, run ? { controller, run } : undefined);
+      } finally {
+        run?.close(); if (this.controllers.get(id) === controller) this.controllers.delete(id); this.directOperations.delete(id);
+      }
     });
   }
   private async recent(s: LessonState): Promise<RecentTurn[]> {
@@ -274,7 +306,7 @@ export class LessonService {
     this.audits.set(id, task);
     try { await task; } finally { this.audits.delete(id); this.auditTexts.delete(id); }
   }
-  private async continue(initial: LoadedLesson): Promise<void> {
+  private async continue(initial: LoadedLesson, direct?: { controller: AbortController; run: SubscriptionLessonRun }): Promise<void> {
     let loaded = initial;
     let a = loaded.state.attempt;
     if (!a || a.status === 'inserted') {
@@ -284,57 +316,93 @@ export class LessonService {
     }
     if (a.invalidationEvent) throw new Error('Submitted answer was edited; use a new attempt. Draft retained');
     if (loaded.state.revision > LESSON_LIMITS.revisions - 24) throw new Error('Lesson revision budget nearly full; complete or start another lesson');
-    const controller = new AbortController(); this.controllers.set(loaded.state.sessionId, controller);
+    const controller = direct?.controller ?? new AbortController(); this.controllers.set(loaded.state.sessionId, controller);
+    if (loaded.state.schemaVersion === 3) this.directOperations.add(loaded.state.sessionId);
+    const active = () => {
+      if (this.stopped || controller.signal.aborted || this.cancelled.has(loaded.state.sessionId)) throw new SubscriptionLessonFailure('subscription_cancelled');
+      direct?.run.assertActive();
+    };
+    const writeGuard = loaded.state.schemaVersion === 3 ? active : undefined;
     try {
       this.progress('Tutor is thinking…');
       if (this.stopped || this.cancelled.has(loaded.state.sessionId)) controller.abort();
       await this.commit(loaded.state);
       if (!['ready', 'conflict'].includes(a.status) || !a.draft) {
-        const provider = this.providerFor(loaded.state);
+        if (loaded.state.schemaVersion === 3 && !direct) throw new SubscriptionLessonFailure('subscription_explicit_attempt_required');
+        const provider = loaded.state.schemaVersion === 3 ? undefined : this.providerFor(loaded.state);
         a = { ...a, status: 'streaming', draft: '' }; delete a.error;
-        loaded = await this.save(loaded, { attempt: a });
-        const gpt = loaded.state.schemaVersion === 2 ? loaded.state : undefined;
-        const messages = gpt ? gpt.request!.messages : this.messages(loaded.state.pack, a.snapshot.exerciseText, a.snapshot.responseText, loaded.state.dialog?.turn);
-        const request: TutorRequest = { requestId: a.snapshot.submissionId, modelId: gpt ? gpt.provider.modelId : 'scripted.v1', messages,
-          context: { inputHash: hash(messages), sourceIds: gpt ? gpt.request!.manifest.sources.map(s => s.id) : [], characterBudget: LESSON_LIMITS.requestBytes } };
+        loaded = await this.save(loaded, { attempt: a }, writeGuard);
         let complete = false, persistedBytes = 0;
-        for await (const event of provider.stream(request, controller.signal)) {
-          if (controller.signal.aborted || this.stopped) break;
-          if (event.type === 'error') throw new Error(`Provider error: ${event.code}`);
-          if (event.type === 'complete') { if (event.reason !== 'stop') throw new Error('Incomplete provider output'); complete = true; break; }
-          const draft: string = a.draft + event.text;
-          if (bytes(draft) > LESSON_LIMITS.draftBytes) throw new Error('Draft exceeds 8 KiB; last bounded partial retained');
-          a = { ...a, draft };
-          if (!gpt || bytes(draft) - persistedBytes >= 1024) { loaded = await this.save(loaded, { attempt: a }); persistedBytes = bytes(draft); }
-          this.progress('Tutor is replying…');
+        if (loaded.state.schemaVersion === 3) {
+          active();
+          const request = loaded.state.request!.request;
+          // A transport timeout may reject while a filesystem write is pending.
+          // Drain that writer before reloading/recovering its durable intent.
+          let checkpoint = Promise.resolve();
+          try {
+            const result = await direct!.run.respond(request, (delta, owned) => {
+              checkpoint = (async () => {
+                const guard = () => { active(); if (owned.aborted) throw new SubscriptionLessonFailure('subscription_cancelled'); };
+                guard();
+                const draft = a!.draft + delta;
+                if (bytes(draft) > LESSON_LIMITS.draftBytes) throw new SubscriptionLessonFailure('subscription_draft_bounds');
+                a = { ...a!, draft };
+                if (bytes(draft) - persistedBytes >= 1024) { loaded = await this.save(loaded, { attempt: a }, guard); persistedBytes = bytes(draft); }
+                guard(); this.progress('Tutor is replying…');
+              })();
+              return checkpoint;
+            });
+            active();
+            if (result.requestHash !== request.requestHash || result.text !== a.draft) throw new SubscriptionLessonFailure('subscription_response_binding_refused');
+            complete = true;
+          } catch (error) {
+            if (error instanceof SubscriptionLessonFailure && bytes(error.draft) >= bytes(a.draft) && bytes(error.draft) <= LESSON_LIMITS.draftBytes)
+              a = { ...a, draft: error.draft };
+            throw error;
+          } finally { await checkpoint.catch(() => {}); }
+        } else {
+          const gpt = loaded.state.schemaVersion === 2 ? loaded.state : undefined;
+          const messages = gpt ? gpt.request!.messages : this.messages(loaded.state.pack, a.snapshot.exerciseText, a.snapshot.responseText, loaded.state.dialog?.turn);
+          const request: TutorRequest = { requestId: a.snapshot.submissionId, modelId: gpt ? gpt.provider.modelId : 'scripted.v1', messages,
+            context: { inputHash: hash(messages), sourceIds: gpt ? gpt.request!.manifest.sources.map(s => s.id) : [], characterBudget: LESSON_LIMITS.requestBytes } };
+          for await (const event of provider!.stream(request, controller.signal)) {
+            if (controller.signal.aborted || this.stopped) break;
+            if (event.type === 'error') throw new Error(`Provider error: ${event.code}`);
+            if (event.type === 'complete') { if (event.reason !== 'stop') throw new Error('Incomplete provider output'); complete = true; break; }
+            const draft: string = a.draft + event.text;
+            if (bytes(draft) > LESSON_LIMITS.draftBytes) throw new Error('Draft exceeds 8 KiB; last bounded partial retained');
+            a = { ...a, draft };
+            if (!gpt || bytes(draft) - persistedBytes >= 1024) { loaded = await this.save(loaded, { attempt: a }); persistedBytes = bytes(draft); }
+            this.progress('Tutor is replying…');
+          }
         }
         if (controller.signal.aborted || this.stopped) {
           loaded = await this.save(loaded, { attempt: { ...a, status: 'cancelled', error: 'Cancelled; partial output is incomplete' } });
-          this.progress(loaded.state.schemaVersion === 2 ? 'GPT cancelled. Incomplete draft retained; inspect it and explicitly Submit as new attempt to send again.' :
+          this.progress(loaded.state.schemaVersion !== 1 ? 'GPT cancelled. Incomplete draft retained; inspect it and explicitly Submit as new attempt to send again.' :
             'Mock cancelled. Incomplete draft retained; Resume explicitly to retry.'); return;
         }
         if (!complete || !a.draft) throw new Error('Provider stream ended without a complete response');
-        if (gpt && loaded.state.attempt?.draft !== a.draft) loaded = await this.save(loaded, { attempt: a });
-        const output = loaded.state.schemaVersion === 2 ? parseTutorOutput(a.draft) : undefined;
+        if (loaded.state.schemaVersion !== 1 && loaded.state.attempt?.draft !== a.draft) loaded = await this.save(loaded, { attempt: a }, writeGuard);
+        const output = loaded.state.schemaVersion !== 1 ? parseTutorOutput(a.draft) : undefined;
         a = { ...a, status: 'ready', ...(output ? { draft: output.replyMarkdown } : {}) };
         const s = loaded.state;
         const nextQuestion = output ? output.nextQuestion : s.dialog ? mockQuestion(s.pack, Math.min(LESSON_LIMITS.attempts, s.dialog.turn + 1)) : null;
         const dialog = s.dialog && !s.dialog.next && nextQuestion && s.attemptCount < LESSON_LIMITS.attempts && s.dialog.turn < LESSON_LIMITS.attempts ?
           { ...s.dialog, next: { turnId: newId(), exerciseId: newId(), turn: s.dialog.turn + 1, exerciseText: nextQuestion } } : s.dialog;
-        loaded = await this.save(loaded, { attempt: a, ...(dialog ? { dialog } : {}), ...(output ? { output } : {}) });
+        loaded = await this.save(loaded, { attempt: a, ...(dialog ? { dialog } : {}), ...(output ? { output } : {}) }, writeGuard);
       }
       // The callback re-reads the live buffer (or uses Vault.process for a closed note).
       const path = this.path(loaded.state);
       let result = '';
       await this.notes.io.process(path, text => {
-        if (this.stopped || controller.signal.aborted) throw new Error('Cancelled before insertion');
+        active();
         result = insertContinuation(text, loaded.state, a!.inputHash, a!.snapshot.submissionId, a!.draft); return result;
       });
       this.notes.index.update(path, result);
-      await this.save(loaded, { attempt: { ...a, status: 'inserted' } });
+      await this.save(loaded, { attempt: { ...a, status: 'inserted' } }, writeGuard);
       this.progress(loaded.state.dialog?.next ? `Tutor reply saved. Write your next response under You ${loaded.state.dialog.next.turn}.` : 'Tutor reply saved. Pause or complete the lesson explicitly.');
     } catch (error) {
-      this.progress(loaded.state.schemaVersion === 2 ? 'Tutor reply interrupted. Inspect the retained draft before explicitly submitting a new attempt. Resume only recovers validated insertion.' :
+      this.progress(loaded.state.schemaVersion !== 1 ? 'Tutor reply interrupted. Inspect the retained draft before explicitly submitting a new attempt. Resume only recovers validated insertion.' :
         'Tutor reply interrupted. Any saved draft remains incomplete. Resume explicitly to retry.');
       // Reload after a write failure: a durable intent may already contain the next revision.
       const partial = a;
@@ -347,10 +415,17 @@ export class LessonService {
           loaded = await this.invalidate(loaded, input.inputHash); a = loaded.state.attempt!;
         } catch { /* Missing/malformed targets remain recoverable conflicts. */ }
       }
-      const status = ['ready', 'conflict', 'inserted'].includes(a.status) ? 'conflict' : 'error';
-      await this.save(loaded, { attempt: { ...a, status, error: error instanceof Error ? error.message.slice(0, 200) : 'Mock failure' } });
+      const cancelled = loaded.state.schemaVersion === 3 && (this.stopped || controller.signal.aborted || direct?.run.signal.aborted);
+      const status = ['ready', 'conflict', 'inserted'].includes(a.status) ? 'conflict' : cancelled ? 'cancelled' : 'error';
+      const failure = loaded.state.schemaVersion === 3 ? error instanceof SubscriptionLessonFailure ? error.code : 'subscription_lesson_failed' :
+        error instanceof Error ? error.message.slice(0, 200) : 'Mock failure';
+      // Recovery writes may finish after cancellation, but never promote output
+      // or insert it. They preserve only this attempt's bounded draft/intent.
+      await this.save(loaded, { attempt: { ...a, status, error: failure } });
+      if (cancelled) return;
+      if (loaded.state.schemaVersion === 3) throw new SubscriptionLessonFailure(failure);
       throw error;
-    } finally { this.controllers.delete(loaded.state.sessionId); this.cancelled.delete(loaded.state.sessionId); }
+    } finally { this.controllers.delete(loaded.state.sessionId); this.cancelled.delete(loaded.state.sessionId); this.directOperations.delete(loaded.state.sessionId); }
   }
   async resume(id: string): Promise<void> {
     this.cancelled.delete(id);
@@ -365,7 +440,7 @@ export class LessonService {
       const input = readLesson(text, loaded.state);
       loaded = await this.invalidate(loaded, input.inputHash);
       loaded = await this.auditDialog(loaded, text);
-      if (loaded.state.schemaVersion === 2 && loaded.state.attempt && !['ready', 'conflict', 'inserted'].includes(loaded.state.attempt.status))
+      if (loaded.state.schemaVersion !== 1 && loaded.state.attempt && !['ready', 'conflict', 'inserted'].includes(loaded.state.attempt.status))
         throw new Error('GPT delivery may be uncertain. Inspect the saved draft; Submit as new attempt explicitly to send again.');
       await this.continue(loaded);
     });

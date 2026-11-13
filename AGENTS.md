@@ -40,7 +40,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 209 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 221 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -59,16 +59,21 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   exact bounded wire bytes, strict SSE completion/output checks, cancellation and
   private draft recovery, with no retry. Its default policy refuses before HTTP;
   its internal session seam now checks the selected registration/catalog and
-  protected revision under one lease. New v3 lessons/v2 context manifests remain
-  unfinished. Plugin 0.3.3 exposes explicit native OAuth controls with inference
+  protected revision under one lease. Plugin 0.3.4 adds [v3 lessons/v2 manifests](docs/PHASE3_DIRECT_LESSONS.md),
+  exact durable pre-HTTP requests, registration-bound included-use review and
+  abort-aware draft/insertion recovery. Default native inference stays blocked.
+  Plugin 0.3.3 exposed explicit native OAuth controls with inference
   blocked; no credential read/network on load. The [new Windows desktop auth
   check](docs/PHASE3_NATIVE_AUTH.md) now passed all ten checks: cancellation,
   selection, reload/Connect and sign-out with confirmed revocation, zero inference,
   one original Learning file unchanged and one added. Do not repeat it. The
   embedded runtime was Node 20.18.2/Electron 34.2.0; the helper used Node 26.13.1.
   This does not establish renewal, account identity continuity, pending-work unload
-  or real inference. Next implement v3 lessons/v2 manifests and durable direct
-  integration. Never force early renewal or clear unknown locks.
+  or real inference. The new short Windows v3 filesystem durability check is ready;
+  it uses synthetic streams, zero authentication/network/model requests and a
+  fresh fixture root in the existing marked local vault. Do not count it as live
+  or editor/auth evidence. Await that report, then continue the remaining natural
+  renewal/desktop/inference boundaries. Never force early renewal or clear unknown locks.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

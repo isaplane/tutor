@@ -21,6 +21,7 @@ import { responseEvents, responseSse, FIXTURE_SUBSCRIPTION_POLICY, streamRespons
 import FoundationPlugin from '../src/main';
 import { AppStub, Plugin as PluginStub } from './support/obsidian';
 import { VAULT_MARKER, VAULT_MARKER_TEXT } from '../src/obsidian/disposable';
+import { hash, newId } from '../src/core/canonical';
 
 async function fixture(options: { fault?: CredentialStoreFault; realListener?: boolean; responses?: SubscriptionResponseClient } = {}) {
   const local = await mkdtemp(join(tmpdir(), 'tutor-oauth-')), root = join(local, 'Tutor/SubscriptionAuth');
@@ -54,7 +55,7 @@ async function fixture(options: { fault?: CredentialStoreFault; realListener?: b
     if (options.realListener) { const response = await fetch(redirect); await response.text(); }
     else callback(redirect.href);
   };
-  const reopen = async () => new SubscriptionSessions(await LocalCredentialStore.open(context, protector, FIXTURE_FILE_ACCESS), http.client, () => now, bind);
+  const reopen = async () => new SubscriptionSessions(await LocalCredentialStore.open(context, protector, FIXTURE_FILE_ACCESS), http.client, () => now, bind, options.responses);
   return { local, root, store, context, protector, sessions, browser, http, reopen,
     setNow: (value: number) => { now = value; }, changeAccount: (client: string, sub: string) => { clientId = client; subject = sub; },
     onToken: (handler: typeof onToken) => { onToken = handler; }, onRevoke: (handler: typeof onRevoke) => { onRevoke = handler; },
@@ -381,6 +382,53 @@ test('bound inference defaults to blocked and cancelled streams release the leas
     assert.equal(cancelled, true); assert.equal(f.sessions.connected, false);
     assert.equal((await f.sessions.registrations())[0]!.status, 'ready');
   } finally { await f.sessions.disconnect(); await f.remove(); }
+});
+
+test('lesson binding is specific to machine, vault, registration, model and lesson, and survives an explicit reconnect', async () => {
+  const responses = () => new SubscriptionResponseClient(async () => streamResponse(), FIXTURE_SUBSCRIPTION_POLICY);
+  const f = await fixture({ responses: responses() }), other = await fixture({ responses: responses() });
+  try {
+    const first = await f.sessions.signIn(f.browser); await f.sessions.models(first.id);
+    const lesson = newId(), scope = hash('fixture-vault'), binding = f.sessions.lessonBinding(first.id, scope, lesson, 'fixture-model');
+    assert.match(binding, /^[0-9a-f]{64}$/);
+    assert.notEqual(f.sessions.lessonBinding(first.id, hash('other-vault'), lesson, 'fixture-model'), binding);
+    assert.notEqual(f.sessions.lessonBinding(first.id, scope, newId(), 'fixture-model'), binding);
+    assert.throws(() => f.sessions.lessonBinding(first.id, scope, lesson, 'foreign-model'), /selected_model_required/);
+    const second = await other.sessions.signIn(other.browser); await other.sessions.models(second.id);
+    assert.notEqual(other.sessions.lessonBinding(second.id, scope, lesson, 'fixture-model'), binding);
+    await f.sessions.disconnect(); assert.throws(() => f.sessions.lessonBinding(first.id, scope, lesson, 'fixture-model'), /selected_model_required/);
+    const restored = await f.reopen(); await restored.models(first.id);
+    assert.equal(restored.lessonBinding(first.id, scope, lesson, 'fixture-model'), binding); await restored.disconnect();
+    f.changeAccount('oaiapp_another', 'subject-B'); const changed = await f.sessions.signIn(f.browser); await f.sessions.models(changed.id);
+    assert.notEqual(f.sessions.lessonBinding(changed.id, scope, lesson, 'fixture-model'), binding);
+  } finally { await f.sessions.disconnect(); await other.sessions.disconnect(); await f.remove(); await other.remove(); }
+});
+
+test('native lesson seam needs a selected included-use review, checks it at send and cancels runs beyond HTTP completion', async () => {
+  let sends = 0;
+  const f = await fixture({ responses: new SubscriptionResponseClient(async () => { sends++; return streamResponse(); }, FIXTURE_SUBSCRIPTION_POLICY) });
+  const controls = new SubscriptionControls(async () => f.sessions, f.browser, FIXTURE_SUBSCRIPTION_POLICY);
+  const lessons = controls.forLessons(hash('fixture-vault')), lessonId = newId();
+  try {
+    await controls.act('sign_in'); controls.selectModel('fixture-model');
+    assert.throws(() => lessons.identity(lessonId), /included_use_review_required/); assert.equal(sends, 0);
+    controls.reviewPersonalCreditsOff(); const identity = lessons.identity(lessonId);
+    const run = lessons.open(lessonId, identity, new AbortController().signal);
+    const result = await run.respond(prepareSubscriptionRequest('fixture-model', 'exact input'), async () => {});
+    assert.equal(result.text, RESPONSE_TEXT); assert.equal(controls.diagnostic().modelRequests, 1);
+    await assert.rejects(run.respond(prepareSubscriptionRequest('fixture-model', 'repeat'), async () => {}), /lesson_binding_refused/);
+    await controls.disconnect(); assert.equal(run.signal.aborted, true); assert.throws(run.assertActive, /subscription_cancelled/);
+    assert.equal(controls.status().includedUseReviewed, false); run.close();
+    await controls.act('connect'); controls.selectModel('fixture-model');
+    assert.throws(() => lessons.open(lessonId, identity, new AbortController().signal), /included_use_review_required/);
+    controls.reviewPersonalCreditsOff(); assert.deepEqual(lessons.identity(lessonId), identity);
+    const cancelled = lessons.open(lessonId, identity, new AbortController().signal);
+    controls.selectModel('fixture-model'); assert.equal(cancelled.signal.aborted, true); cancelled.close();
+    assert.equal(sends, 1);
+    const blocked = new SubscriptionControls(async () => { throw new Error('must not initialize'); }, f.browser);
+    assert.throws(() => blocked.forLessons(hash('unused')).identity(lessonId), /subscription_inference_blocked/);
+    assert.equal(blocked.diagnostic().modelRequests, 0);
+  } finally { await controls.disconnect(); await f.remove(); }
 });
 
 test('native controls require explicit local selection, never infer accounts/models on reload and expose no credentials or inference', async () => {

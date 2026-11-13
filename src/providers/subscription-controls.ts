@@ -3,6 +3,9 @@ import { randomUUID } from 'node:crypto';
 import { SubscriptionAuthFailure } from './subscription-oauth';
 import { subscriptionFailureCode } from './subscription-session';
 import type { OpenSubscriptionBrowser, SubscriptionRegistration, SubscriptionSessions } from './subscription-session';
+import { SubscriptionLessons } from './subscription-lessons';
+import type { SubscriptionInferencePolicy } from './subscription-responses';
+import { BLOCKED_SUBSCRIPTION_INFERENCE } from './subscription-responses';
 
 export type SubscriptionSessionFactory = (signal: AbortSignal) => Promise<SubscriptionSessions>;
 export type SubscriptionControlAction = 'load' | 'sign_in' | 'connect' | 'renew' | 'sign_out';
@@ -11,7 +14,8 @@ type Observation = { action: SubscriptionControlAction | 'disconnect' | 'select'
 /** Native authentication controls only. Construction/status/load of the plugin
  * performs no credential read or network request. Local registration selection
  * and model selection are memory-only; no account is inferred after reload.
- * This class deliberately exposes no inference or bearer-credential method. */
+ * The lesson adapter has its own default-blocked inference policy. No bearer
+ * credential is exposed, and authentication actions never send a model request. */
 export class SubscriptionControls {
   #factory: SubscriptionSessionFactory;
   #browser: OpenSubscriptionBrowser;
@@ -28,12 +32,27 @@ export class SubscriptionControls {
   #observations: Observation[] = [];
   #dropped = 0;
   #instance = randomUUID();
-  constructor(factory: SubscriptionSessionFactory, browser: OpenSubscriptionBrowser) { this.#factory = factory; this.#browser = browser; }
+  #lessons: { scope: string; provider: SubscriptionLessons } | undefined;
+  constructor(factory: SubscriptionSessionFactory, browser: OpenSubscriptionBrowser,
+    private inferencePolicy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE) { this.#factory = factory; this.#browser = browser; }
+  forLessons(vaultScope: string): SubscriptionLessons {
+    if (this.#lessons && this.#lessons.scope !== vaultScope) authFailure('oauth_lesson_binding_refused');
+    if (!this.#lessons) this.#lessons = { scope: vaultScope, provider: new SubscriptionLessons(() => {
+      this.available();
+      if (!this.#sessions || !this.#connected || !this.#selected || !this.#model) authFailure('oauth_selected_model_required');
+      return { sessions: this.#sessions, registration: this.#selected, model: this.#model };
+    }, vaultScope, this.inferencePolicy) };
+    return this.#lessons.provider;
+  }
+  reviewPersonalCreditsOff(): void {
+    if (!this.#lessons) authFailure('oauth_lesson_binding_refused');
+    this.#lessons.provider.reviewPersonalCreditsOff();
+  }
   status() {
     return { busy: this.#active?.action ?? (this.#stopping ? 'disconnect' : null), connected: this.#connected,
       registrations: this.#rows.map(row => ({ ...row })), selected: this.#selected,
       models: this.#models.map(model => ({ ...model })), model: this.#model, error: this.#error,
-      cleanupFailed: this.#cleanupFailed, inference: 'blocked' as const };
+      cleanupFailed: this.#cleanupFailed, includedUseReviewed: this.#lessons?.provider.reviewed ?? false, inference: 'blocked' as const };
   }
   diagnostic() {
     const selected = this.#rows.find(row => row.id === this.#selected);
@@ -43,14 +62,14 @@ export class SubscriptionControls {
       remoteRevocation: selected?.remoteRevocation ?? null, visibleModelCount: this.#models.length,
       modelSelected: !!this.#model, cleanupFailed: this.#cleanupFailed, lastFailure: this.#error,
       observations: this.#observations.map(row => ({ ...row })), droppedObservations: this.#dropped,
-      modelRequests: 0, inference: 'blocked' as const,
-      evidence: 'Current plugin instance only. Explicit auth controls have no inference path. Counts/statuses do not attest prior reloads, renewal, account identity or remote cancellation.' };
+      modelRequests: this.#sessions?.modelRequests ?? 0, inference: 'blocked' as const,
+      evidence: 'Current plugin instance only. Native inference remains gated; authentication actions send no model requests. Counts/statuses do not attest prior reloads, renewal, account identity or remote cancellation.' };
   }
   private observe(value: Observation): void {
     if (this.#observations.length === 32) { this.#observations.shift(); this.#dropped++; }
     this.#observations.push(value);
   }
-  private clear(): void { this.#connected = false; this.#models = []; this.#model = ''; }
+  private clear(): void { this.#lessons?.provider.invalidate(); this.#connected = false; this.#models = []; this.#model = ''; }
   private available(): void {
     if (this.#cleanupFailed) authFailure('oauth_cleanup_failed');
     if (this.#active || this.#stopping) authFailure('oauth_operation_in_progress');
@@ -64,7 +83,7 @@ export class SubscriptionControls {
   selectModel(model: string): void {
     this.available();
     if (!this.#connected || !this.#models.some(row => row.slug === model)) authFailure('oauth_selected_model_required');
-    this.#model = model; this.observe({ action: 'model', outcome: 'passed', code: null });
+    this.#lessons?.provider.invalidate(); this.#model = model; this.observe({ action: 'model', outcome: 'passed', code: null });
   }
   async act(action: SubscriptionControlAction): Promise<void> {
     this.available();

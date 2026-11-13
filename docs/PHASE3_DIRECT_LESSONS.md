@@ -1,0 +1,126 @@
+# Direct subscription lessons and the new Windows durability check
+
+November 12, 2026 (America/New_York), plugin **0.3.4**. New v3 lessons/v2 context
+manifests are implemented behind the closed native inference policy. The native
+authentication check remains accepted; no repeat is requested. This milestone
+uses generated data and synthetic streams, with no real inference or credentials.
+
+## Persisted contract
+
+`src/core/lesson-state.ts` adds strict version **3** `tutor.lesson` records. Provider
+identity contains `subscription`, the explicitly selected model,
+`subscription.responses.v1` and a per-lesson local binding digest. Identity and
+context selection are immutable across revisions. V1 mock/v2 Codex readers,
+request serialization and recovery remain; nothing converts or resends them.
+
+`subscription-context.ts` builds a version **2** manifest over the complete
+canonical HTTP body, including instructions, model and disabled tools/storage.
+The required exact question/answer is never truncated. The existing bounds remain:
+16 KiB total wire bytes, four definitions, two pinned excerpts of at most 2 KiB
+each, and two applicable recent turns. Selection uses the existing index and
+explicit IDs; only selected excerpt notes are read. Optional omissions are
+recorded. The manifest checks domain, model, input/wire hashes, source IDs,
+content/revision hashes, excerpt offsets, byte count and the local binding. Its
+exact source must match the immutable snapshot and selected sources must match
+the lesson's explicit selection. The model chooses neither provenance nor IDs.
+
+Before HTTP, the service saves the snapshot, submission event, exact request and
+content-addressed Intent/State revision, and commits the snapshot/event to the
+evidence ledger. A request cannot start until those writes succeed. Saved request
+inspection accepts both GPT formats. Local preview uses the appropriate serializer
+and explicitly omits recent turns; it sends nothing.
+
+## Selection, usage and cancellation
+
+The protected session derives a per-lesson HMAC digest from its machine host ID,
+canonical-vault hash, registration, lesson and model. The digest goes in the
+learning record; raw registration/account IDs and credentials do not. It checks
+the current authenticated catalog and model without reading arbitrary stores.
+HTTP additionally requires the selected protected revision and unexpired access
+under one exclusive lease. Renewal and fallback are never implicit.
+
+The native adapter binds the owner-reported personal credit-use-OFF review to the
+selected registration in memory. The settings action **Confirm credit use is off**
+records that local review; it does not read/change ChatGPT settings or open the
+independent inference gate. Disconnect, authentication, registration/model changes
+and reload discard the review. A new account cannot inherit it. The owner's
+personal/100%/credits-OFF conclusion remains as documented in
+[included usage](PHASE3_INCLUDED_USAGE.md); do not ask those chat questions again
+unless configuration changes. Unknown remaining allowance is never unlimited.
+
+An owned lesson operation spans preparation, HTTP, checkpointing and insertion.
+Disconnect/account/model changes invalidate it even after HTTP completion. Draft
+checkpoints honor both the transport and lesson abort signals before **each**
+Intent/State write. A transport timeout can precede completion of an existing
+filesystem write, so recovery first drains that writer, then reloads the durable
+intent. Disconnect/unload wait for owned lesson work. Filesystem writes already
+started cannot be rolled back: an Intent may remain without its final State copy;
+that valid Intent is recovery authority. No late callback begins another final
+copy, promotes incomplete output or inserts a reply after cancellation.
+
+Successful matching SSE completion and safe tutor-envelope validation are required
+before assigning follow-up IDs and inserting output. Notices remain status only.
+Raw partials stay in bounded draft records and are excluded from errors. A changed
+target keeps a recoverable conflict. Validated insertion can recover with no
+provider; pending/streaming/error/cancelled attempts cannot resend on reopen,
+Resume or duplicate Submit. Only **Submit as new attempt** can send again, retaining
+the prior snapshot and exact request. If an edited target prevented the old reply
+from being inserted, its unused follow-up stays with that old attempt; an explicit
+new attempt receives its own follow-up IDs. A different local machine/sign-in/model
+cannot silently take over the saved lesson; start a new lesson explicitly.
+
+## What remains gated
+
+`BLOCKED_SUBSCRIPTION_INFERENCE` still refuses before protected reads or model
+HTTP. Selecting ChatGPT for a new native lesson refuses before example/lesson
+writes. The app-specific Node HTTPS transport is wired for both auth and future
+Responses, with no renderer fetch, tools, paid API or provider fallback.
+
+The accepted Windows authentication report proves its bounded consent/cancel/
+reload/Connect/sign-out flow only. Real naturally due renewal/rotation, Windows
+multi-process refresh, account/workspace changes, pending-work desktop unload,
+direct inference and real editor/teaching behavior remain unverified. Fixture
+success does not close those gates. Do not force early renewal, break locks,
+deliberately exhaust usage or rerun accepted diagnostics to manufacture evidence.
+
+## New short Windows check — zero authentication and inference
+
+This is a **new v3 filesystem durability check**, separate from completed Phase 1/2,
+Codex smoke and OAuth diagnostics. It runs the direct serializer/SSE/lesson engine
+against synthetic responses and fresh files under `DirectLessonFixtures/<run-id>`
+in the existing marked local test vault. It does not load Obsidian, deploy a plugin,
+open a browser, read authentication or contact any server. It compares every
+original selected Learning-root file as raw bytes. Existing files/failed fixture
+runs are retained. It does not prove editor, auth, network or actual Windows
+process-crash behavior.
+
+Close Obsidian to keep that baseline stable. Let OneDrive sync finish and avoid a
+simultaneous build on the other PC. In PowerShell in the existing checkout on
+`phase3/gpt-subscription`, keep Node **26.13.1/npm 12.2.2** and run:
+
+```powershell
+git pull --ff-only origin phase3/gpt-subscription
+if ($LASTEXITCODE -ne 0) { throw 'Update failed; preserve work and stop.' }
+$directTestVault = Read-Host 'Full path of this machine’s existing marked local test vault'
+npm.cmd run check:phase3-direct-lessons -- "$directTestVault" Learning
+```
+
+Use the configured learning-folder name if it differs from `Learning`. Never use
+a primary vault or create/change a marker to admit another location. Dependencies
+are unchanged; no tooling downgrade, authentication/deployment or clipboard step
+is needed. The helper checks the exact 43-byte marker and refuses symlinked
+destinations. Its compiled helper and unique report stay under checkout `work/`,
+outside the vault. Return the printed **`work/phase3-direct-lessons-…json`** file.
+On refusal, return only the fixed error and retain all files; do not retry the old
+authentication checklist.
+
+The report must show seven passed checks, five synthetic requests, **zero model
+and authentication requests**, preserved original files and live readiness
+**blocked**. It reports fixed statuses/counts and the generated fixture root,
+without learner text, private paths, credentials or account IDs. The seven checks
+cover exact pre-HTTP persistence, duplicate refusal, bounded prior context/invalid
+output, restart without resend, explicit new-attempt lineage, cancellation during
+an Intent write, and provider-free insertion recovery after an injected fault.
+
+Cloud validation and any returned Windows result are recorded in
+[TESTING](TESTING.md) and [HANDOFF](HANDOFF.md). **The Windows result is pending.**

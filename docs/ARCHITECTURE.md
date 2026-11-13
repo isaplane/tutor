@@ -29,8 +29,10 @@ strict canonical wire request and bounded SSE/terminal validation with no tool
 executor or fallback. It is separate from auth metadata HTTP and remains default
 blocked for inference. Its internal session seam binds the catalog/registration/
 protected revision under a lease. Plugin 0.3.3 adds [native authentication controls](PHASE3_NATIVE_AUTH.md)
-and pinned Node HTTPS for Electron; new durable variants and inference controls
-are still required. [Included-use controls](PHASE3_INCLUDED_USAGE.md)
+and pinned Node HTTPS for Electron. Plugin 0.3.4 adds [v3 lessons/v2 manifests and
+gated native inference wiring](PHASE3_DIRECT_LESSONS.md): exact pre-HTTP intent,
+registration/model/vault binding and cancellation spanning durable writes and
+insertion. The production inference policy stays blocked. [Included-use controls](PHASE3_INCLUDED_USAGE.md)
 have a documented personal-account path; that result does not finish integration.
 
 ## Boundaries

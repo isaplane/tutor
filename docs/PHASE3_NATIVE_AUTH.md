@@ -61,10 +61,11 @@ below now prompt for copying the report **after** the command has started.
   registration, a catalog observed within five minutes and the same protected
   revision under one lease. Tokens never leave that seam. No implicit refresh,
   account/model switch or retry occurs. The default inference policy remains
-  blocked; this seam is **not called by native auth controls or the lesson engine**.
+  blocked; native authentication actions never call it. Plugin 0.3.4 subsequently
+  added a separate gated [lesson adapter](PHASE3_DIRECT_LESSONS.md).
 
-New v3 lessons/v2 context manifests, durable direct-request checkpoints and real
-inference remain unfinished. The preserved v1/v2 lessons and Codex adapter retain
+V3 lessons/v2 context manifests and durable direct-request checkpoints are now
+implemented in 0.3.4; real inference remains gated. The preserved v1/v2 lessons and Codex adapter retain
 their original behavior/gates. [Included-use controls](PHASE3_INCLUDED_USAGE.md)
 are documented for the owner's confirmed personal/100%/credits-off configuration;
 this test does not change or ask to reconfirm those settings.

@@ -31,16 +31,15 @@ export const contextSelectionSchema = z.strictObject({
 });
 export type ContextSelection = z.infer<typeof contextSelectionSchema>;
 export interface RecentTurn { id: string; question: string; answer: string; reply: string }
+export interface SelectedTutorInput { question: string; answer: string; definitions: unknown[]; excerpts: { id: string; content: string }[]; recent: RecentTurn[] }
 
 /** Only explicitly selected IDs are resolved. Definitions come from the existing index;
  * excerpt reads are bounded to two indexed notes, never paths supplied by the model. */
-export async function buildTutorContext(snapshot: Snapshot, domainId: string, selected: ContextSelection,
-  notes: CatalogRepository, recent: readonly RecentTurn[] = []): Promise<ContextBundle> {
+export async function selectTutorContext(snapshot: Snapshot, domainId: string, selected: ContextSelection,
+  notes: CatalogRepository, recent: readonly RecentTurn[], fitsInput: (input: SelectedTutorInput) => boolean) {
   const selection = contextSelectionSchema.parse(selected);
-  const input = { question: snapshot.exerciseText, answer: snapshot.responseText,
-    definitions: [] as unknown[], excerpts: [] as unknown[], recent: [] as RecentTurn[] };
-  const messages = () => [{ role: 'system' as const, content: TUTOR_INSTRUCTIONS }, { role: 'user' as const, content: JSON.stringify(input) }];
-  const fits = () => bytes(JSON.stringify(messages())) <= CONTEXT_LIMITS.requestBytes;
+  const input: SelectedTutorInput = { question: snapshot.exerciseText, answer: snapshot.responseText, definitions: [], excerpts: [], recent: [] };
+  const fits = () => fitsInput(input);
   if (!fits()) throw new Error('Exact question/answer exceeds the 16 KiB context budget; no truncation');
   const sources: ContextBundle['manifest']['sources'] = [{ id: snapshot.id, hash: snapshot.contentHash, reason: 'exact_submission', revision: snapshot.updatedAt }];
   const omissions: ContextBundle['manifest']['omissions'] = [];
@@ -72,7 +71,17 @@ export async function buildTutorContext(snapshot: Snapshot, domainId: string, se
     if (!fits()) { input.recent.pop(); omit('history', turn.id, 'budget'); continue; }
     sources.push({ id: turn.id, hash: hash(turn), reason: 'recent_turn', revision: hash(turn) });
   }
-  const payload = messages(), requestBytes = bytes(JSON.stringify(payload));
+  return { input, sources, omissions };
+}
+
+/** Preserved Codex v1 serialization; selection is shared, saved bundles are never
+ * translated to another transport. Each caller measures its own exact wire. */
+export async function buildTutorContext(snapshot: Snapshot, domainId: string, selected: ContextSelection,
+  notes: CatalogRepository, recent: readonly RecentTurn[] = []): Promise<ContextBundle> {
+  const messages = (input: SelectedTutorInput) => [{ role: 'system' as const, content: TUTOR_INSTRUCTIONS }, { role: 'user' as const, content: JSON.stringify(input) }];
+  const { input, sources, omissions } = await selectTutorContext(snapshot, domainId, selected, notes, recent,
+    input => bytes(JSON.stringify(messages(input))) <= CONTEXT_LIMITS.requestBytes);
+  const payload = messages(input), requestBytes = bytes(JSON.stringify(payload));
   return contextBundleSchema.parse({ messages: payload, manifest: { version: 1, promptVersion: TUTOR_PROMPT_VERSION, providerVersion: 'codex.0.162.1',
     snapshotId: snapshot.id, inputHash: textHash(JSON.stringify([snapshot.exerciseText, snapshot.responseText])), requestHash: hash(payload),
     sources, omissions, requestBytes, budgetBytes: CONTEXT_LIMITS.requestBytes, estimatedTokens: Math.ceil(requestBytes / 3), tokenEstimate: 'UTF-8 bytes / 3; estimate only' } });

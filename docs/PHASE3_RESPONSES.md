@@ -1,11 +1,12 @@
 # Direct subscription request and streaming boundary
 
 November 12, 2026 (America/New_York). The approved direct OAuth route now has a
-fixture-tested request/transport component and an internal protected-session seam.
-**It is not wired into the lesson engine or native inference controls.** Its default
-policy refuses before HTTP. Plugin 0.3.3 adds separate native authentication
-controls; old adapters/records and dependencies remain unchanged. No live request
-was sent. See the [new desktop authentication check](PHASE3_NATIVE_AUTH.md).
+fixture-tested request/transport component and a protected-session seam.
+Plugin **0.3.4** adds [v3 lesson/v2 manifest and native adapter wiring](PHASE3_DIRECT_LESSONS.md),
+with its default policy still refusing before protected reads/HTTP. Native
+authentication remains separate; its [Windows check](PHASE3_NATIVE_AUTH.md) is
+accepted. Old adapters/records and dependencies remain unchanged. No live request
+was sent in this milestone.
 
 ## Request bytes
 
@@ -21,7 +22,7 @@ false`, `stream: true`, empty tools, `tool_choice: none` and disabled parallel t
 calls. No remote conversation/response IDs, uploads, service-tier changes,
 background requests, hidden capabilities or unsupported output-token parameter
 are added. The request hash covers exactly the bytes sent, not an approximate
-messages representation. A future v2 context manifest must bind this body to its
+messages representation. The new v2 context manifest binds this body to its
 snapshot/provenance; existing v1 manifests and v1/v2 lessons are untouched.
 
 ## HTTP, streams and failure ownership
@@ -45,8 +46,9 @@ provider error code. Remote error descriptions and unknown codes are never logge
 Interrupted/failed/cancelled output is available through an explicit private draft
 accessor; normal error serialization excludes it. A draft observer receives the
 owned abort signal and is awaited under the deadline. Observer failure stops the
-operation. Future durable writers must also honor that signal before committing;
-no lesson/Obsidian write is performed by this component.
+operation. The lesson writer now honors that signal before each Intent/State
+write and drains an in-flight write before recovery. No lesson/Obsidian write is
+performed by the transport itself.
 
 Timeout/cancellation abort the request and cancel owned readers/unread bodies;
 late fetch completion is discarded. Receipt cancellation cannot prove that remote
@@ -63,9 +65,11 @@ bounds are not a provider billing cap. See [included-use controls](PHASE3_INCLUD
 | HTTP error body | 32 KiB |
 | Raw tutor output / output items | 8 KiB / 8; one assistant text message |
 
-Transport milestone: **199 tests**, lint/typecheck/build passed. Current 0.3.3
+Transport milestone: **199 tests**, lint/typecheck/build passed. The 0.3.3
 Linux Node 26.13.1/npm 12.2.2 checks pass **209 tests** including session/native
 authentication binding and report fixtures.
+Current 0.3.4 passes **221 tests**, lint/typecheck/build, adding durable lesson,
+local usage/registration binding, cancellation/recovery and filesystem-helper cases.
 Twelve new cases use generated bearer strings and fixture HTTP only. They cover
 exact serialization/restoration, default blocking, UTF-8/chunk/line endings,
 reasoning exclusion, completion/identity/order checks, quota/admission errors,
@@ -79,16 +83,15 @@ No Windows diagnostic, GPT smoke, performance or earlier acceptance was rerun.
 its authenticated catalog (at most five minutes old) and the exact protected
 revision under one lease. It checks expiry without implicit renewal, never exports
 a bearer, and retains private drafts across failures/lease cleanup uncertainty.
-The native auth controller exposes no method that invokes this seam.
-
-Add an explicit v3
-lesson/v2 context manifest carrying the wire hash and selected transport identity,
-with durable intent/snapshot checkpoints before HTTP and recoverable partials.
-Do not silently translate or resend existing/uncertain Codex attempts. Bind future
-inference controls to the reviewed personal registration before enabling a tutoring
-test. The [native authentication check](PHASE3_NATIVE_AUTH.md) passed with no
-model requests; no rerun is requested. Real refresh, inference cancellation,
-pending-work unload and direct tutoring behavior remain unverified.
+The native authentication actions never invoke this seam. The separate lesson
+adapter now binds it to immutable v3 lesson identity, an explicit personal
+credit-use-off review and exact durable intent/snapshot/request checkpoints.
+Cancellation spans file writes and insertion after HTTP; uncertain drafts never
+resend automatically. The native production inference policy remains blocked.
+See [the implemented lesson contract and new Windows fixture check](PHASE3_DIRECT_LESSONS.md).
+The accepted [native authentication check](PHASE3_NATIVE_AUTH.md) is not repeated.
+Real refresh, inference cancellation, pending-work desktop unload and direct
+tutoring behavior remain unverified.
 
 ## Official sources reviewed
 

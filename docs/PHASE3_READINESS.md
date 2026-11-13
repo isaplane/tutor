@@ -1,7 +1,7 @@
 # Phase 3 provider readiness
 
-Reviewed November 12, 2026 (America/New_York). Execution is restored: 0.3.3 passed
-209 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
+Reviewed November 12, 2026 (America/New_York). Plugin 0.3.4 passed
+221 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
 also passed. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
@@ -22,9 +22,9 @@ the preserved legacy Codex adapter retains its own gates.
 | New-route gate | Current status |
 | --- | --- |
 | Protected Windows storage | **Generated-record store exercise verified on one machine.** The [Windows store report](phase3-windows-store-passed.json) passed all 15 checks on Node 26.13.1, including owner-only ACLs, encrypted save/reopen, lease/CAS refusal, injected replacement failures, tamper/context refusal and cleanup; exact marker and 1 Learning file preserved. Actual multi-process OAuth renewal and crash/power-loss recovery remain unverified; the separate native auth check now covers its bounded Obsidian flow |
-| Included-only usage | **Documented personal-control path; owner configuration confirmed.** See [investigation and conditions](PHASE3_INCLUDED_USAGE.md). This supersedes the blanket missing-contract claim. Future live integration must bind the selected registration to that configuration and re-review changes; a catalog alone is not evidence of the controls |
+| Included-only usage | **Documented personal-control path; owner configuration confirmed; local binding implemented.** See [investigation and conditions](PHASE3_INCLUDED_USAGE.md). The native adapter requires the selected registration's memory-only personal credit-use-off review; auth/model/Disconnect/reload changes invalidate it. This does not read or change the remote setting or open the independent inference gate; a catalog alone is not evidence of the controls |
 | Eligibility/auth lifecycle | **Consent/catalog check verified on one Windows run.** The [v2 report](phase3-windows-consent-catalog-passed.json) passed ID-token/grant validation, protected read-back, catalog access (8 visible models), Disconnect preservation, local sign-out, confirmed revocation and cleanup, with zero inference and 1 unchanged Learning file. The [native report](phase3-windows-native-auth-passed.json) additionally passed pending sign-in cancellation, model choice, separate-instance restore/Connect and sign-out in Obsidian. Renewal, account/workspace switching, identity continuity, pending-work unload and broader desktop behavior remain unverified |
-| Request isolation/compatibility | **Transport fixtures passed; integration unfinished.** [Exact wire serialization/bounded SSE](PHASE3_RESPONSES.md) is implemented with a default blocked policy. Protected-session/model/revision binding is fixture-tested; native auth controls passed their zero-inference Windows check. V3 lessons/v2 manifests and actual direct-request/inference behavior remain open |
+| Request isolation/compatibility | **Transport/durable/native-adapter fixtures passed; real inference unverified.** [V3 lessons/v2 manifests](PHASE3_DIRECT_LESSONS.md) bind exact wire bytes, sources, local registration/model and durable pre-HTTP intent/evidence. Cancellation drains pending file writes before recovery; uncertain attempts never resend. The new zero-network Windows v3 durability check is ready, with its result pending. Native default inference remains blocked; this cannot attest actual Responses/editor/teaching behavior |
 
 The primitive and [store reports](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result)
 accessed no real OAuth credentials. Both passed; no rerun is needed. The store
@@ -34,7 +34,7 @@ acceptance.
 The [OAuth authentication boundary](PHASE3_OAUTH.md) now implements official
 bounded HTTP/discovery/JWKS, maintained ID-token validation, owned loopback,
 protected per-machine sessions, checkpointed lease-held refresh, cancellation and
-sign-out. Full checks pass 209 tests, including real loopback sockets and a
+sign-out. Full checks pass 221 tests, including real loopback sockets and a
 separate synthetic contender process. The [v2 Windows check](PHASE3_WINDOWS_CONSENT_CHECK.md)
 passed on Node 26.13.1/tool 0.3.2 at `2026-11-12T20:50:36.172Z`. Its HTTP 200
 catalog contained 655,729 decoded bytes: larger than the old 256 KiB cap, within
@@ -58,7 +58,10 @@ were changed and no inference/exhaustion test is required to establish the
 documented control contract. Native authentication now has a pinned Node HTTPS
 transport for Electron and its bounded desktop check is accepted. No further owner
 authentication action is currently requested. Live tutoring factories stay disabled
-pending durable lesson/inference integration and the remaining evidence gates.
+pending the new Windows durability result and remaining actual renewal/desktop/
+direct inference evidence. Implemented native wiring is not real-provider
+acceptance. The [new short fixture check](PHASE3_DIRECT_LESSONS.md) needs no sign-in,
+credential read, browser, deployment or earlier acceptance rerun.
 
 ## Gate ledger
 

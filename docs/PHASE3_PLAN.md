@@ -20,8 +20,11 @@ now fixture-tested with a default blocked policy.
 The subsequent 0.3.3 milestone binds the internal request seam to the protected
 session/catalog/revision and exposes native authentication controls. A
 [zero-inference Windows desktop check](PHASE3_NATIVE_AUTH.md) passed and is
-accepted. No rerun is requested. It does not enable tutoring; v3 lessons/
-v2 manifests and live inference controls remain unfinished.
+accepted. No rerun is requested. It does not enable tutoring. Plugin 0.3.4 adds
+[v3 lessons/v2 manifests and gated native inference wiring](PHASE3_DIRECT_LESSONS.md),
+with exact pre-HTTP persistence and abort-aware draft/insertion recovery. A new
+zero-network Windows v3 durability fixture check is ready; actual live integration
+and remaining authentication/desktop evidence remain gated.
 
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation
 instruction, superseding earlier documents' authorization status. No merge is

@@ -13,18 +13,20 @@ function transition(state: LessonState, old?: LessonState): void {
   const advancing = !!old.dialog?.next && state.turnId === old.dialog.next.turnId && state.exerciseId === old.dialog.next.exerciseId &&
     state.dialog?.turn === old.dialog.next.turn && state.attemptCount === old.attemptCount + 1 && old.attempt?.status === 'inserted';
   if (state.schemaVersion !== old.schemaVersion || state.kind !== old.kind ||
-    (state.schemaVersion === 2 && old.schemaVersion === 2 && (hash(state.provider) !== hash(old.provider) || hash(state.selection) !== hash(old.selection))) ||
+    (state.schemaVersion !== 1 && old.schemaVersion !== 1 && (hash(state.provider) !== hash(old.provider) || hash(state.selection) !== hash(old.selection))) ||
     state.domainId !== old.domainId || state.pack !== old.pack || (!!state.dialog !== !!old.dialog) ||
     (!advancing && (state.turnId !== old.turnId || state.exerciseId !== old.exerciseId || state.dialog?.turn !== old.dialog?.turn)))
     throw new Error('Lesson identity changed');
-  if (!advancing && old.dialog?.next && hash(state.dialog?.next ?? null) !== hash(old.dialog.next)) throw new Error('Pending dialog identity changed');
+  const replacingUnusedDirect = state.schemaVersion === 3 && old.schemaVersion === 3 && !advancing &&
+    state.attemptCount === old.attemptCount + 1 && old.attempt?.status !== 'inserted' && !state.dialog?.next;
+  if (!advancing && !replacingUnusedDirect && old.dialog?.next && hash(state.dialog?.next ?? null) !== hash(old.dialog.next)) throw new Error('Pending dialog identity changed');
   if ((old.invalidations ?? []).some((e, i) => hash(e) !== hash(state.invalidations?.[i] ?? null))) throw new Error('Invalidation history changed');
   if (state.attemptCount < old.attemptCount || state.attemptCount > old.attemptCount + 1 ||
     (old.status === 'completed' && state.status !== 'completed')) throw new Error('Invalid lesson lifecycle/attempt transition');
   if (state.attemptCount === old.attemptCount && old.attempt) {
-    if (state.schemaVersion === 2 && old.schemaVersion === 2 && hash(state.request ?? null) !== hash(old.request ?? null))
+    if (state.schemaVersion !== 1 && old.schemaVersion !== 1 && hash(state.request ?? null) !== hash(old.request ?? null))
       throw new Error('Immutable context changed');
-    if (state.schemaVersion === 2 && old.schemaVersion === 2 && old.output && hash(state.output ?? null) !== hash(old.output))
+    if (state.schemaVersion !== 1 && old.schemaVersion !== 1 && old.output && hash(state.output ?? null) !== hash(old.output))
       throw new Error('Validated tutor output changed');
     if (!state.attempt || hash(state.attempt.snapshot) !== hash(old.attempt.snapshot) ||
       hash(state.attempt.submittedEvent) !== hash(old.attempt.submittedEvent) ||
@@ -79,7 +81,7 @@ export class LessonStore {
     }
     return history;
   }
-  async append(state: LessonState, expected?: LoadedLesson): Promise<LoadedLesson> {
+  async append(state: LessonState, expected?: LoadedLesson, beforeWrite: () => void = () => {}): Promise<LoadedLesson> {
     const parsed = lessonStateSchema.parse(state), text = canonical(parsed), digest = hash(parsed);
     if (bytes(text) > LESSON_LIMITS.recordBytes || bytes(parsed.attempt?.draft ?? '') > LESSON_LIMITS.draftBytes)
       throw new Error('Lesson record/draft limit; no truncation');
@@ -88,7 +90,9 @@ export class LessonStore {
       parsed.revision !== (expected ? expected.state.revision + 1 : 0)) throw new Error('Lesson changed; retry after inspection');
     transition(parsed, current?.state);
     const folder = `${this.folder}/${parsed.sessionId}`;
+    beforeWrite();
     await this.io.write(`${folder}/Intent/${digest}.json`, text);
+    beforeWrite();
     await this.io.write(`${folder}/State/${digest}.json`, text);
     return { state: parsed, digest };
   }

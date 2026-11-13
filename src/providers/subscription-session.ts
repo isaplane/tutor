@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, createHmac } from 'node:crypto';
 import { z } from 'zod';
 import { CredentialStoreFailure, LocalCredentialStore } from './credential-store';
 import type { CredentialTransaction } from './credential-store';
@@ -13,6 +13,7 @@ import type { OAuthLoopback } from './subscription-loopback';
 import { validateSubscriptionRequest } from '../core/subscription-request';
 import type { PreparedSubscriptionRequest } from '../core/subscription-request';
 import { SubscriptionResponseClient, SubscriptionResponseFailure } from './subscription-responses';
+import { hashSchema, idSchema } from '../core/schemas';
 
 const statusSchema = z.enum(['exchange_pending', 'ready', 'refresh_pending', 'revocation_pending', 'signed_out', 'reauthorization_required']);
 const recordSchema = z.strictObject({ version: z.literal(1), kind: z.literal('tutor.subscription-session'),
@@ -68,6 +69,18 @@ export class SubscriptionSessions {
     this.#store = store; this.#http = http; this.#clock = clock; this.#bind = bind; this.#responses = responses;
   }
   get connected(): boolean { return this.#active !== undefined; }
+  get modelRequests(): number { return this.#responses.requestCount; }
+  /** A per-lesson digest, never a credential/account/registration identifier.
+   * Stable only for this protected machine, vault, registration and model. */
+  lessonBinding(id: string, vaultScope: string, lessonId: string, model: string): string {
+    this.#responses.assertReady();
+    if (!idSchema.safeParse(id).success || !idSchema.safeParse(lessonId).success || !hashSchema.safeParse(vaultScope).success)
+      authFailure('oauth_lesson_binding_refused');
+    this.selectedCatalog(id, model);
+    return createHmac('sha256', this.#store.hostIdentifier).update(JSON.stringify([
+      'tutor.subscription-lesson.v1', vaultScope, lessonId, id, model,
+    ])).digest('hex');
+  }
   // Only set after this attempt successfully writes its owned checkpoint. Never
   // infer ownership from a directory diff or a colliding client ID.
   get lastSignInRegistration(): string | undefined { return this.#lastSignInRegistration; }
@@ -244,9 +257,7 @@ export class SubscriptionSessions {
     this.#responses.assertReady();
     const request = validateSubscriptionRequest(supplied);
     return this.run(async owned => {
-      const catalog = this.#catalog, now = authTime(this.#clock);
-      if (this.#active !== id || !catalog || catalog.id !== id || !catalog.models.includes(request.model) ||
-        now < catalog.at || now - catalog.at > 5 * 60_000) authFailure('oauth_selected_model_required');
+      const catalog = this.selectedCatalog(id, request.model);
       let result: Awaited<ReturnType<SubscriptionResponseClient['respond']>> | undefined;
       let failure: SubscriptionResponseFailure | undefined;
       try {
@@ -270,6 +281,13 @@ export class SubscriptionSessions {
       if (owned.aborted && result) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text);
       assertAuthActive(owned); return result!;
     }, signal);
+  }
+  private selectedCatalog(id: string, model: string) {
+    const catalog = this.#catalog, now = authTime(this.#clock);
+    if (this.#cleanupFailed) authFailure('oauth_cleanup_failed');
+    if (this.#active !== id || !catalog || catalog.id !== id || !catalog.models.includes(model) ||
+      now < catalog.at || now - catalog.at > 5 * 60_000) authFailure('oauth_selected_model_required');
+    return catalog;
   }
   async signOut(id: string): Promise<SubscriptionRegistration> {
     // Stop owned work first. This never signs out a shared Codex client.

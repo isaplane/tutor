@@ -70,8 +70,12 @@ protected-session/model binding. Plugin 0.3.3 wires [native auth controls](PHASE
 and native HTTPS; the zero-inference Windows check passed and is accepted, with
 no rerun requested. All ten report checks recompute true, prior Learning bytes
 are preserved (one new file is counted), and sign-out/revocation completed.
-The unchanged automated baseline passes 209 tests. Actual renewal, inference
-behavior and new durable lesson integration remain open. No native inference control invokes the transport.
+Plugin 0.3.4 now passes 221 tests/lint/typecheck/build. It adds [v3 durable lessons
+and gated native inference wiring](PHASE3_DIRECT_LESSONS.md), including selected
+registration/usage binding and abort-aware drafts/insertion. The production
+policy still refuses before model HTTP. The new Windows v3 filesystem fixture
+check is ready; its result, actual renewal, pending-work desktop unload and real
+direct inference/editor behavior remain unverified.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 

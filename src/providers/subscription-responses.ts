@@ -5,7 +5,7 @@ import { SubscriptionResponseStream, SubscriptionSseDecoder, SubscriptionStreamF
 
 export const SUBSCRIPTION_RESPONSES_ENDPOINT = 'https://api.openai.com/v1/responses';
 export interface SubscriptionInferencePolicy { assertReady(): void }
-/** No production/session/plugin wiring exists yet. Fixture policies do not
+/** The native lesson factory remains closed. Fixture policies do not
  * attest account controls, durable submission or desktop readiness. */
 export const BLOCKED_SUBSCRIPTION_INFERENCE: SubscriptionInferencePolicy = Object.freeze({
   assertReady(): never { throw new SubscriptionStreamFailure('subscription_inference_blocked'); },
@@ -36,6 +36,7 @@ export class SubscriptionResponseClient {
   #policy: SubscriptionInferencePolicy;
   #timeouts: Timeouts;
   #busy = false;
+  #requests = 0;
   constructor(fetcher: typeof fetch = fetch, policy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE,
     timeouts: Timeouts = SUBSCRIPTION_RESPONSE_LIMITS) {
     for (const name of ['headerMs', 'idleMs', 'totalMs'] as const) {
@@ -47,6 +48,7 @@ export class SubscriptionResponseClient {
     try { this.#policy.assertReady(); }
     catch { throw new SubscriptionResponseFailure('subscription_inference_blocked', emptyDiagnostic(), ''); }
   }
+  get requestCount(): number { return this.#requests; }
   async respond(prepared: PreparedSubscriptionRequest, accessToken: string, signal: AbortSignal,
     onDelta: (text: string, signal: AbortSignal) => void | Promise<void> = () => {}) {
     this.assertReady();
@@ -92,6 +94,7 @@ export class SubscriptionResponseClient {
       // Recheck the policy at the actual send boundary. It never supplies a
       // different account, model or billing route if the current one refuses.
       this.assertReady();
+      this.#requests++;
       const response = await Promise.race([this.#fetch(SUBSCRIPTION_RESPONSES_ENDPOINT, {
         method: 'POST', headers: { authorization: `Bearer ${accessToken}`, 'content-type': 'application/json', accept: 'text/event-stream' },
         body: request.body, signal: controller.signal, redirect: 'error', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',

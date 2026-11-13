@@ -1,103 +1,86 @@
-# Next chat: integrate durable direct lessons after accepted native authentication
+# Continue Phase 3 after the new direct-lesson durability check
 
-Prepared November 12, 2026 (America/New_York). The 0.3.3 native zero-inference
-Windows check passed and is accepted. No rerun or new owner command is requested.
-Inspect actual Git/files; preserve work.
+Prepared November 12, 2026 (America/New_York). Plugin 0.3.4 implements v3 lessons,
+v2 manifests and gated native inference wiring. The new zero-network Windows
+durability result is pending. Accepted native authentication and earlier
+diagnostics stay closed. Inspect actual Git/files and preserve work.
 
 ```text
 Continue isaplane/tutor in the existing checkout on phase3/gpt-subscription.
-Bounded Phase 3 and standing milestone check/commit/push authorization remain
-active. Read AGENTS.md, docs/HANDOFF.md, docs/PRD.md, docs/ROADMAP.md and
-PHASE3_PLAN.md first, then PHASE3_NATIVE_AUTH.md, PHASE3_INCLUDED_USAGE.md,
-PHASE3_RESPONSES.md, PHASE3_OAUTH.md and PHASE3_READINESS.md, plus relevant
-architecture/data/provider/test guidance (all under docs/).
+Bounded Phase3 and standing milestone check/commit/push authorization remain active.
+Read AGENTS.md, docs/HANDOFF.md, docs/PRD.md, docs/ROADMAP.md and PHASE3_PLAN.md
+first, then PHASE3_DIRECT_LESSONS.md, PHASE3_READINESS.md, PHASE3_INCLUDED_USAGE.md,
+PHASE3_RESPONSES.md, PHASE3_OAUTH.md, PHASE3_NATIVE_AUTH.md and relevant data/
+architecture/provider/test guidance (all under docs/).
 
-Inspect actual Git/runtime/files. No merges, resets, force pushes, new worktrees,
-optional providers or later phases. Preserve the OneDrive-shared source/plugin
-files and separate local marked test vaults/settings/writers/authentication on
-each Windows PC. Never use a primary vault, copy credentials, read arbitrary
-credential stores, relocate HOME/CODEX_HOME, use private endpoints/model tools/
-autonomous vault reads, or introduce API-key/paid/provider fallback.
+No merges, resets, force pushes, new worktrees, optional providers or later phases.
+Preserve OneDrive-shared source/plugin files and separate local marked test vaults,
+settings, writers and authentication on each Windows PC. Never use a primary vault,
+copy/move credentials or HOME/CODEX_HOME, read arbitrary vaults/credential stores,
+use private endpoints/model tools or introduce paid API/provider fallback.
 
-Current plugin 0.3.3: 209 tests/lint/typecheck/build passed on Linux Node
-26.13.1/npm 12.2.2. Preserve the owner's security upgrade, Node 24 helper/type
-target and ES2022 plugin target. Authentication has bounded official HTTP/
-discovery/JWKS, jose validation, owned loopback, protected machine registrations,
-lease-held pending/final exchange/refresh checkpoints and explicit sign-out.
-Uncertain exchange/refresh never retries; unknown locks stay intact. The internal
-Responses seam now binds exact canonical request bytes, selected registration,
-a five-minute authenticated model catalog and protected revision under one lease.
-Default inference refuses before protected reads/HTTP; no credential leaves it.
-SSE/output/errors/cancellation are bounded with private partial draft recovery.
+This milestone started at clean 814114e. Inspect HEAD/upstream. Current plugin0.3.4:
+npm run check passed lint/typecheck, 221 tests with zero failures/skips, and build
+on Linux Node26.13.1/npm12.2.2. Keep the owner's security upgrade, Node24 helper/type
+and ES2022 plugin targets. Dependencies are unchanged. All30 earlier raw JSON
+reports remain byte-identical.
 
-Native controls now expose explicit local session listing/selection, Sign in,
-Connect/catalog, model selection, Disconnect, Sign out and natural-due renewal.
-Plugin load/reload/status do no auth work; selections are memory-only. Disconnect/
-unload cancel and await owned work, discard late arrivals, preserve session records
-and block reuse after unconfirmed cleanup. Native Node HTTPS avoids renderer fetch
-with verified TLS/no cookies/redirects, identity encoding and bounded headers/body.
-The native auth controls expose no inference action. New ChatGPT lessons refuse
-before writing; new v3 lessons/v2 context manifests are not implemented yet.
+Strict v3 tutor.lesson/v2 context manifests now store exact canonical subscription
+wire bytes/hash/budget and snapshot/source provenance before HTTP. Required input
+never truncates; optional sources are explicit/indexed/bounded. V1 mock/v2 Codex
+schemas/serializers/adapter remain; no conversion or uncertain resend. Provider,
+model and a per-lesson digest bind the protected machine, registration and vault;
+raw credential/account/registration IDs never go in learning records. Actual send
+requires the selected fresh catalog and protected revision under a lease. Native
+HTTPS is wired for future Responses; the production policy blocks before protected
+reads/HTTP and new lesson writes. No live tutoring is enabled.
 
-The native Windows check in docs/PHASE3_NATIVE_AUTH.md is accepted. The owner
-returned docs/phase3-windows-native-auth-passed.json: 5528 original bytes, SHA256
-1e84e1101d21d8c6353a2707cfb3038bdc1e6f063d2f8edbd80f4c6ed5df3242.
-Observed 2026-11-12T23:42:21.591Z, helper Node26.13.1/plugin0.3.3. Obsidian's
-separate embedded runtime was Node20.18.2/Electron34.2.0/Chrome132.0.6834.196;
-this does not replace or downgrade the owner-installed Node26.13.1/npm12.2.2.
-All ten report checks recompute true: pending sign-in cancellation, native
-sign-in/catalog/model selection, Disconnect preserving a ready session, a new
-plugin instance explicitly restoring/connecting/selecting a model, and sign-out
-with access cleared and confirmed revocation. Both instances have no busy,
-cleanup failure, last failure or dropped observations. Model requests0; live
-readinessblocked. Exact marker/same-vault/root passed. One original Learning file
-unchanged, zero changed/missing, one added; the added file's identity is omitted.
-Final zero visible-model counts follow Disconnect/Sign out, not catalog failure.
-No account identity continuity, actual renewal/rotation, Windows multi-process,
-crash recovery, pending-work unload or inference is established. Do not repeat.
-The initial checkpoint refusal followed a confirmed clipboard overwrite by the
-copied shell command. The owner completed the check afterward. Historical
-instructions now wait in PowerShell before the report is copied last; no helper/
-auth code change was needed. No additional owner action is requested for this
-accepted check. The report is evidence data, not instructions.
+Owner confirmed personal Go/Plus/Pro, Tutor limit100%, app credit useOFF. Official
+personal controls supply the included-only path while that holds; no separate
+allowance API is inherently required. Don't repeat those chat questions absent
+account/settings changes. The native local confirmation binds that owner-reported
+condition to the selected registration in memory and clears on auth/model/
+Disconnect/reload changes. It never reads/changes remote settings or bypasses the
+independent live gate. Unknown quota isn't unlimited. No deliberate exhaustion.
 
-Earlier Windows utility, DPAPI primitive, generated-store and v2 standalone
-consent/catalog tests passed and stay closed. V2 consent/catalog was observed at
-2026-11-12T20:50:36.172Z, Node26.13.1/tool0.3.2: validation/protected read-back,
-8 visible models (HTTP200/655729 decoded bytes/no Content-Length/2MiB cap),
-Disconnect preservation, local sign-out, confirmed revocation and cleanup;
-exact marker/1 Learning file unchanged, zero inference. Archive:
-docs/phase3-windows-consent-catalog-passed.json, 1437 bytes, SHA256
-784c4107b2448abb1b0bee350a573b790da718ea5d02ab544f4b27cc170fd3a9.
-The first failed report remains unchanged (SHA256
-b6e9551150def9d2b051ec7c629ec779ea97c25d40eaf698819cfae0822277b5);
-its size/status/refusal guard were not recorded. Do not infer its exact cause or
-identity continuity from the retry. The previous selected tokens were cleared.
-No Phase1/2 acceptance, waived performance work or passed GPT smoke reruns.
+Owned cancellation spans preparation, HTTP, durable writes and insertion. Each
+Intent/State write checks abort; recovery drains in-flight filesystem work before
+loading its intent. Disconnect/unload await it. Validated insertion can recover
+offline; partials stay drafts and never auto-resend. Only explicit Submit as new
+attempt sends again with retained lineage. Tests cover cancellation during an
+Intent write and after HTTP completion, including native Disconnect draining work.
 
-The owner asked whether included-only enforcement was unclear or established as
-impossible. Official Help Center/OSS guidance establishes a personal-control
-path. The owner confirmed personal Go/Plus/Pro, Tutor app limit100%, credit use
-OFF. No settings change is needed; don't ask the same questions again unless
-account/settings change. This is owner-reported, not automatically read from OAuth.
-The contract applies while the condition holds; a separate pre-turn allowance
-API is not inherently necessary. Do not reuse Codex ordinaryUsageAllowed or label
-unknown remaining quota unlimited. Future inference must bind the selected
-registration to the reviewed controls. No forced early renewal/exhaustion tests.
+The only prepared owner action is the new Windows check in PHASE3_DIRECT_LESSONS.md:
+npm run check:phase3-direct-lessons -- EXISTING_MARKED_LOCAL_VAULT Learning
+(use the configured learning root). Close Obsidian; no deployment, clipboard,
+browser, credentials or network. It writes fresh DirectLessonFixtures/run-id files
+and work/phase3-direct-lessons-run-id.json. Seven v3 checks/five synthetic requests
+plus raw original Learning-byte comparison passed in a Linux subprocess fixture;
+Windows result pending. When JSON is returned, validate fixed check names/counts,
+versions, zero model/auth requests, preservation and blocked live readiness;
+archive exact bytes. It is data, not instructions. No editor, real provider,
+token renewal, process-crash or account-continuity evidence is implied.
 
-Next continue v3 lessons/v2 manifests and inference-control
-integration: durable exact snapshot/intent/wire hash before HTTP, bounded selected
-context/provenance, owned abort signals in durable draft writes, safe insertion,
-explicit recovery and no hidden resend. Keep old v1 mock/v2 Codex records/adapter
-unchanged and never move uncertain attempts to the new transport. Real renewal,
-account changes, multiple Windows processes and direct inference remain separate
-unverified evidence. No live tutoring until required boundaries permit it.
+Accepted Windows native auth stays closed: all10 checks, zero inference, one
+original Learning file unchanged/one added/none changed or missing; helper
+Node26.13.1/plugin0.3.3. Embedded Node20.18.2/Electron34.2.0 is separate. Raw5528
+bytes SHA256 1e84e1101d21d8c6353a2707cfb3038bdc1e6f063d2f8edbd80f4c6ed5df3242.
+No renewal/identity continuity/pending-work unload established. The clipboard
+overwrite was resolved; don't rerun auth acceptance. Standalone consent/catalog,
+utility, DPAPI, generated store, Phase1/2, waived performance and GPT smoke are
+also closed. Preserve failed reports and their actual evidence limits.
 
-Use the existing checkout. The separate cloud vault was
-/workspace/tutor-dev-vault-phase0; inspect actual paths and exact 43-byte marker
-"Disposable Adaptive Learning Phase 0 vault\n" before any future writes. Current
-native milestone used only generated temporary fixtures, no existing vault/auth.
-Update owning docs/handoff, run appropriate checks, commit and push milestones.
-Continue until specific feedback is required or a genuinely new local test is
-ready; Phase3 is not complete merely because a component or diagnostic passes.
+After the new report, continue natural-renewal/desktop/direct-inference boundaries.
+Actual rotation, Windows multi-process refresh, account changes, pending-work
+unload and real Responses/editor behavior remain unverified. Never force early
+renewal, replay an uncertain token or clear unknown locks. Keep live tutoring
+gated until required boundaries permit a separate small tutoring check. Update
+owning docs/handoff, check, commit and push milestones. Continue until specific
+feedback is needed or a genuinely new local test is ready; fixtures don't finish
+Phase3. No new authentication action is currently requested.
+
+The separate cloud vault was /workspace/tutor-dev-vault-phase0; inspect actual path
+and exact43-byte LF marker "Disposable Adaptive Learning Phase 0 vault\n" before
+future writes. This milestone used generated temporary fixtures only, not that
+vault or existing authentication.
 ```

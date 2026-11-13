@@ -88,7 +88,7 @@ streams as drafts without automatic inference retry.
 Actual code inspection found `src/core/lesson-state.ts` hardcodes v2 provider
 `codex`/CLI 0.162.1 and `src/core/tutor-context.ts` hardcodes its manifest/version,
 system-role payload and request hash. Do not silently relabel or translate those
-saved bytes. Planned implementation: a new v3 lesson variant and v2 context
+saved bytes. Implemented in 0.3.4: a new v3 lesson variant and v2 context
 manifest with the new subscription transport identity and exact wire-request
 hash alongside source/context provenance. Preserve strict v1 mock/v2 Codex
 readers and hashes. Old uncertain attempts remain paused; validated insertion
@@ -98,7 +98,8 @@ The [direct request/stream component](PHASE3_RESPONSES.md) now prepares and hash
 the supported wire body, validates bounded terminal output and retains private
 drafts on failure without retry. It is deliberately not a conversion of saved
 Codex context. Protected-session/catalog/revision binding is now implemented under
-one lease; v3 lesson/v2 manifest integration remains unfinished. The default
+one lease; [v3 lesson/v2 manifest integration](PHASE3_DIRECT_LESSONS.md) is now
+implemented with bound native controls and abort-aware recovery. The default
 transport policy refuses before HTTP. The separate [native authentication check](PHASE3_NATIVE_AUTH.md)
 passed on Windows with zero inference and is accepted without a rerun.
 
@@ -132,8 +133,8 @@ until safely observed; deliberate exhaustion is not required.
    partial/terminal failures, old record byte preservation and no hidden resend.
    The [authentication boundary](PHASE3_OAUTH.md) is now implemented and tested,
    including HTTP/JWKS validation, owned loopback and checkpointed protected rotation.
-   The request/stream and protected-session binding are fixture-tested; durable
-   lesson/inference integration and actual direct inference evidence remain unfinished.
+   Request/stream, protected-session binding and [durable lessons/native adapter](PHASE3_DIRECT_LESSONS.md)
+   are fixture-tested; actual direct inference/desktop evidence remains open.
 3. The [v2 Windows consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md) passed
    ID-token/grant validation, protected read-back, eight visible models,
    Disconnect preservation and sign-out/revocation, with **zero inference** and

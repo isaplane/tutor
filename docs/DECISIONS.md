@@ -65,14 +65,25 @@ inference; existing lesson/context formats and Codex behavior are unchanged.
 Plugin 0.3.3 exposes explicit native authentication and pinned Node HTTPS for a
 [new zero-inference Windows check](PHASE3_NATIVE_AUTH.md). This is an auth-only
 acceptance boundary within the approved scope, with no automatic credential
-restore/network work on load and no model action. V3 lessons/v2 manifests and
-inference-control integration remain unfinished. The owner-returned
+restore/network work on load and no model action in that version. The owner-returned
 [native report](phase3-windows-native-auth-passed.json) now passes all ten checks:
 pending consent cancellation, sign-in/model selection, Disconnect, separate-instance
 restore/Connect and sign-out/revocation; zero inference and prior-file preservation.
 This closes that Windows check without promoting live inference. The embedded
 Node 20.18.2/Electron 34.2.0 runtime is distinct from the owner's Node 26.13.1 CLI.
 Actual renewal, account identity continuity and multi-process behavior remain open.
+
+Plugin 0.3.4 implements the approved additive v3 lesson/v2 manifest contract and
+gated native inference adapter. Exact wire/source/snapshot records precede HTTP;
+a per-lesson digest binds the protected machine/registration/vault/model without
+syncing raw authentication identifiers. The personal credit-use-off review is
+explicit, registration-bound and memory-only; it never bypasses the production
+inference policy. Owned cancellation spans draft writes and insertion, draining
+pending filesystem work before recovery. Old formats/uncertain attempts never
+convert or resend automatically. A new zero-network Windows durability fixture
+check is ready; this is implementation validation, not live/desktop acceptance.
+See [the contract](PHASE3_DIRECT_LESSONS.md). Existing owner confirmations and
+accepted diagnostic reports remain authoritative within their original scopes.
 
 ## Phase 1 implementation choices
 

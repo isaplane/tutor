@@ -6,10 +6,11 @@ not complete.** [Readiness](PHASE3_READINESS.md) owns the enabling blockers.
 
 The owner approved [app-specific subscription OAuth/direct Responses](PHASE3_ROUTE_PROPOSAL.md)
 for new primary work. The contract below describes the preserved 0.3.2 Codex
-implementation. Current plugin 0.3.3 adds separate [native OAuth controls](PHASE3_NATIVE_AUTH.md)
+implementation. Plugin 0.3.3 added separate [native OAuth controls](PHASE3_NATIVE_AUTH.md)
 and internal protected-session/direct-request binding. The zero-inference
-Windows desktop check passed and is accepted without a rerun. Planned v3 lessons/v2 manifests are not yet
-implemented; v1/v2 data and legacy Codex gates remain unchanged. Native OAuth
+Windows desktop check passed and is accepted without a rerun. Plugin 0.3.4 adds
+[v3 lessons/v2 manifests and gated native inference wiring](PHASE3_DIRECT_LESSONS.md);
+v1/v2 data and legacy Codex gates remain unchanged. Native OAuth
 authentication does not enable inference or use this older credential contract.
 
 ## Provider boundary and native controls

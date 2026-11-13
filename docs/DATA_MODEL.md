@@ -7,10 +7,11 @@ ownership, limits and replay. [proposed-data-model.ts](proposed-data-model.ts) i
 historical design reference, including later-phase fields.
 
 The owner approved [a new primary subscription transport](PHASE3_ROUTE_PROPOSAL.md)
-on November 12, 2026 (America/New_York). Planned v3 lessons/v2 request manifests
-must identify and hash the actual direct-route request without relabeling old
-Codex v2 bytes. These variants are not implemented yet; current v1/v2 schemas,
-hashes and uncertain-delivery recovery remain unchanged. Credential records are
+on November 12, 2026 (America/New_York). Plugin 0.3.4 implements
+[v3 lessons/v2 request manifests](PHASE3_DIRECT_LESSONS.md) that identify and hash
+the actual direct-route request without relabeling old Codex v2 bytes. Native
+inference remains blocked; v1/v2 schemas, hashes and uncertain-delivery recovery
+remain supported. Credential records are
 separate protected machine-local state, never learning records or synced plugin data.
 
 ## Machine-local authentication records
@@ -26,9 +27,8 @@ No v1 mock/v2 Codex record or request hash is changed or automatically migrated.
 
 The [direct wire request](PHASE3_RESPONSES.md) now has an independent
 `subscription.responses.v1` descriptor: selected model, exact canonical JSON body,
-UTF-8 byte count and SHA-256 of those bytes. This is not yet a persisted lesson or
-context-manifest variant. Future v3 lessons/v2 manifests must bind that descriptor
-to the explicit snapshot/provenance before HTTP. Existing saved bytes remain
+UTF-8 byte count and SHA-256 of those bytes. V3 lessons/v2 manifests bind that
+descriptor to the explicit snapshot/provenance before HTTP. Existing saved bytes remain
 unchanged; there is no implicit Codex conversion or replay path.
 
 ## Entities
@@ -215,14 +215,14 @@ contain only paths/lengths/hashes and a hashed canonical vault identity.
 Version 0.3.2 changes only owned process/check lifecycle; persisted schemas and
 local settings are unchanged. Cancellation never creates or rewrites lesson data.
 
-Version 0.3.3 adds `subscription` as a selectable local setting for future new
+Version 0.3.3 added `subscription` as a selectable local setting for future new
 lessons, which currently refuse before any lesson write. Native sign-in/model
 choices remain in memory, never in shared settings. Protected credentials stay
-outside the vault. No v3 lessons/v2 manifests are yet persisted. Native auth
+outside the vault. That version persisted no v3 lessons/v2 manifests. Native auth
 diagnostics contain random instance IDs and a hashed vault binding only; they
 remain test evidence outside the learning ledger. See [the check](PHASE3_NATIVE_AUTH.md).
 
-New GPT lessons use version 2 `tutor.lesson`, retaining the bounded content-addressed
+Preserved Codex GPT lessons use version 2 `tutor.lesson`, retaining the bounded content-addressed
 Intent/State chain. Provider/model/CLI identity and explicit context selection are
 immutable for the lesson. Each submission saves exact messages and a hash-linked
 manifest before inference; the strict bundle validates snapshot identity, exact
@@ -239,3 +239,17 @@ An explicit new attempt may send again, preserving prior context/draft/snapshot.
 No remote exactly-once claim, assessment, mastery, new storage authority or lifetime
 transcript is introduced. Settings remain local to each disposable vault; tokens
 are not stored in settings, records or reports.
+
+Version 0.3.4 adds strict v3 `tutor.lesson` and v2 context-manifest variants for
+`subscription.responses.v1`. They store the exact canonical wire body, its SHA-256
+and UTF-8 size, source provenance, domain/model and a per-lesson local binding
+digest. The digest derives from the protected machine host, registration, vault,
+lesson and model; it contains no raw credential/account/registration ID. Provider,
+selection and an attempt's request remain immutable. Sources bind to the exact
+snapshot and explicit selected definitions/excerpts. Runtime review of personal
+credit use being off is registration-bound and memory-only, cleared on auth/model/
+Disconnect/reload changes; it is not a synced authorization claim or gate bypass.
+Draft writes honor abort signals and drain before intent-based recovery. Unknown
+schema versions remain read-only; v1/v2 records are not rewritten. The native
+factory still refuses before lesson writes. See [the contract and new fixture
+check](PHASE3_DIRECT_LESSONS.md) for limits and evidence boundaries.

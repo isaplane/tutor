@@ -95,7 +95,7 @@ the tutor's instructions or be sent with every lesson.
 
 The current [copyable continuation prompt](PHASE3_NEXT_CHAT_PROMPT.md) records the
 completed app-specific authentication implementation/consent diagnostic milestone
-and the next independent direct request/durable integration work. The Windows
+and the current direct request/durable integration milestone. The Windows
 utility, DPAPI primitive, generated-record store and [v2 consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md)
 passed and must not be repeated. V2 validates consent, protected read-back, eight
 visible models, Disconnect preservation and sign-out/revocation, with zero
@@ -108,9 +108,12 @@ replaces the broad missing-contract blocker with a documented path and owner
 configuration. The [direct request/stream component](PHASE3_RESPONSES.md) is now
 fixture-tested with internal session/model/revision binding. Plugin 0.3.3 adds
 native auth controls and pinned Node HTTPS. Their bounded Windows flow passed;
-actual renewal, pending-work unload and new durable lesson/inference integration
-remain open; the diagnostic pass does
-not enable tutoring.
+actual renewal and pending-work unload remain open. Plugin 0.3.4 now implements
+[v3 lessons/v2 manifests and the gated native adapter](PHASE3_DIRECT_LESSONS.md),
+with 221 passing tests/lint/typecheck/build. A new short zero-network Windows v3
+filesystem durability check is ready; its result is pending. No deployment,
+clipboard or sign-in is needed. It does not enable tutoring or repeat accepted
+authentication/earlier acceptance.
 
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
 owner explicitly authorized bounded Phase 3; prior planning-only status is

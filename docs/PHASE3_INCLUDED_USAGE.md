@@ -52,5 +52,12 @@ This resolves the documentary billing question for the stated configuration;
 it does not certify the unfinished plugin. The [request/stream implementation](PHASE3_RESPONSES.md)
 is fixture-tested with a default blocked policy and protected-session/model binding.
 Native authentication controls passed their [zero-inference desktop check](PHASE3_NATIVE_AUTH.md).
-Durable lesson integration and direct inference remain unfinished; real renewal,
-inference cancellation, pending-work unload and tutoring evidence remain open. The accepted consent/catalog and older diagnostics are not repeated.
+Plugin 0.3.4 adds [durable direct lessons and the gated native adapter](PHASE3_DIRECT_LESSONS.md).
+The local **Confirm credit use is off** action binds this owner-reported personal
+condition to the currently selected registration in memory. It does not inspect
+or change the remote setting, persist a synced authorization flag, or open the
+independent live gate. Disconnect, auth/model/registration changes and reload
+clear it. This supplies the implementation binding, not new evidence about a
+different account. Real renewal, inference cancellation, pending-work desktop
+unload and tutoring evidence remain open. The accepted consent/catalog and older
+diagnostics are not repeated.
