@@ -1,4 +1,4 @@
-# Phase 3 Windows durability accepted; naturally due renewal check prepared
+# Phase 3 renewal timing visible; brief checkpoint sequence prepared
 
 Updated November 13, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 [the authorized plan](PHASE3_PLAN.md), [direct lessons/new check](PHASE3_DIRECT_LESSONS.md),
@@ -15,30 +15,34 @@ threading or old-note rewrites. Preserve OneDrive-shared source/plugin files and
 separate local marked vaults/settings/writers/authentication on both Windows PCs.
 Never use a primary vault or move/copy HOME/CODEX_HOME/credentials.
 
-This milestone began at clean **`e1ba760`** in `/workspace/tutor`, the 0.3.4 durable
-direct-lesson/native-adapter milestone. `814114e` accepted the Windows native auth
-report and corrected the historical clipboard directions.
-Earlier commits: `5bfa0a4` native auth/protected request seam (209 tests), `e3eb37d`
-direct request/SSE/included-use investigation (199), `ffd6540` accepted standalone
-consent/catalog, `88ffcc2` separate catalog budget, `c2883f2` authentication boundary.
-Current source/helper version stays **0.3.4**; inspect HEAD/upstream for this
-acceptance/renewal-collector commit. All 30 earlier raw JSON reports remain
-byte-identical; the new report is archived exactly, bringing the total to 31.
-Production source/auth behavior, manifest, lockfile/dependencies, engines, Node24
-helper/type and ES2022 plugin targets are unchanged. A package script exposes
-the new read-only renewal collector; no authentication or inference gate changed.
+This milestone began at clean **`a801f63`** in `/workspace/tutor`. The owner cannot
+wait indefinitely or poll blindly and asked whether an early Load ruins the test.
+Before the saved checkpoint, an early local Load neither resets token timing nor
+invalidates the test; after the checkpoint, it breaks the required action sequence.
+Repeated polling can fill the bounded 32-entry observation history.
 
-The following documentation clarification starts at **`3a7db45`**. The owner
-reported that selecting Saved 1, signing in through the browser and loading saved
-sign-ins again leaves Renew if due disabled. Source inspection confirms that a
-fresh sign-in is not sufficient to make renewal due: both the returned earliest
-refresh time and the last 60 seconds of access validity must be reached. Load
-recomputes the status and redraws settings; it does not advance that boundary.
-The check instructions now explain this and avoid another sign-in while waiting.
-Actual owner token timing is unknown; no renewal report or new pass is claimed.
-This follow-up changes documentation only; source conditions and links were
-reviewed and `git diff --check` passed. The 223-test result below remains the
-preceding implementation validation; no application or Windows checks were rerun.
+Plugin/helper **0.3.5** now displays a local date/time for the next renewal check,
+derived from the explicitly loaded protected session. No token/identity value or
+new field is added to copied reports. Startup/display performs no credential read
+or network request; no timer or automatic renewal was added. Actual refresh
+eligibility, rotation, pending-operation rules and inference gates are unchanged.
+Dependencies, engines, Node24 helper/type and ES2022 plugin targets are unchanged;
+package/manifest/lockfile root versions advance together. All 31 raw JSON reports
+remain byte-identical. The collector accepts 0.3.4/0.3.5 pairs with matching versions.
+
+The owner may close Obsidian before the checkpoint and return at or after the
+displayed time. Start a fresh instance, load/select/load the same saved registration
+without new consent, then capture the Learning baseline immediately before the
+short checkpoint/Renew/report sequence. Same-instance restrictions begin at the
+checkpoint. Preserve earlier baseline files; a new baseline has a unique filename.
+This supersedes the earlier instruction to keep Obsidian open during the wait.
+No real renewal or Windows UI result has been returned for this change.
+
+Earlier milestones: `a801f63` explained natural timing; `3a7db45` accepted Windows
+v3 durability and prepared the read-only collector (223 tests); `e1ba760` added
+v3 lessons/native adapter (221); `814114e` accepted native auth; `5bfa0a4` added
+native auth/protected request seam (209); `e3eb37d` direct request/SSE (199);
+`ffd6540` accepted consent/catalog; `88ffcc2` catalog budget; `c2883f2` OAuth boundary.
 
 ## Implemented now
 
@@ -66,7 +70,14 @@ refuses a new ChatGPT lesson before example/lesson writes or credential access.
 ## Actual validation
 
 **Linux x64 Node 26.13.1/npm 12.2.2: `npm run check` passed lint, strict typecheck,
-223 tests, zero failures/skips, and build.** The e1ba760 implementation passed 221;
+224 tests, zero failures/skips, and build.** A new session/control fixture verifies
+the displayed timing at both expiry and a later server-imposed boundary, early
+Load and early-refresh refusal with byte-identical stored credentials/no extra
+HTTP, explicit restore after restart, due-state transition, rotation updating the
+time and sign-out removing it. The report fixture now checks both supported
+versions, mixed-version refusal, early loads before a checkpoint, extra loads
+afterward and the observation-capacity boundary. No real credentials are used.
+The e1ba760 implementation passed 221;
 its twelve cases beyond the 209 baseline
 cover direct exact submission/wire persistence, bounded history/context, malformed
 drafts/no resend, cancellation during an Intent write and after HTTP, Disconnect
@@ -105,18 +116,17 @@ evidence. Source/auth behavior did not change for accepting it.
 
 ## Next owner action — renewal only when naturally due
 
-The [new native renewal check](PHASE3_NATIVE_RENEWAL.md) is prepared for plugin
-0.3.4. Its collector captures a Learning-byte baseline and two redacted reports
-outside the vault. It cannot read credentials, renew or contact a server. The
-owner explicitly uses the existing **Renew if due** control once, only after
-**Load saved sign-ins** shows the selected ready session naturally due. If signed
-out, fresh consent for the selected app-owned registration is setup for that new
-boundary, not a repeat of accepted authentication acceptance. There is no forced
-early renewal or fixed waiting interval. The owner's disabled button immediately
-after fresh sign-in is consistent with this boundary, not evidence of a failed
-refresh. Leave that session selected; use Load saved sign-ins later to recheck,
-without another browser sign-in or changing the clock. The actual token timing
-is unknown; no actual renewal result exists yet.
+The [revised native renewal check](PHASE3_NATIVE_RENEWAL.md) is prepared for plugin
+0.3.5. Update/build/deploy only before a saved checkpoint, explicitly load/select
+the ready saved sign-in and read the displayed time. No new Sign in or Connect is
+needed. The owner can leave and return later, including after access expiry.
+Use a fresh instance and a new short file baseline for checkpoint/Renew/report;
+keep that instance open only for this sequence. The read-only collector cannot
+read credentials, renew or contact a server. Actual owner token timing is not
+known here and no actual renewal result exists. If a fresh load after the
+displayed time still leaves renewal disabled, report that fact rather than poll
+or replace the grant. A pre-existing 0.3.4 checkpoint can finish with 0.3.4 reports
+without updating/reloading between them.
 
 The helper requires the same instance/vault/runtime, unchanged action history plus
 one successful Renew, ready access/catalog afterward, settled work and zero

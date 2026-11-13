@@ -1,7 +1,7 @@
 # Phase 3 provider readiness
 
-Reviewed November 13, 2026 (America/New_York). Plugin/helper 0.3.4 passed
-223 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
+Reviewed November 13, 2026 (America/New_York). Plugin/helper 0.3.5 passed
+224 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
 also passed. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
@@ -66,6 +66,11 @@ inference evidence. The new [native renewal check](PHASE3_NATIVE_RENEWAL.md) is 
 only once a selected ready session is naturally due; its collector cannot perform
 authentication or force timing. It observes exactly one existing native Renew
 action. No old acceptance test or successful authentication flow is rerun by it.
+Version 0.3.5 shows the next check's local date/time from explicit session status;
+the owner may close Obsidian and return later before the checkpoint. Early Load
+does not reset token timing; extra actions after the checkpoint invalidate that
+report sequence. The display and revised instructions provide no new real renewal
+evidence and do not alter the refresh or inference gates.
 
 ## Gate ledger
 

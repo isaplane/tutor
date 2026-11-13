@@ -112,11 +112,16 @@ actual renewal and pending-work unload remain open. Plugin 0.3.4 now implements
 [v3 lessons/v2 manifests and the gated native adapter](PHASE3_DIRECT_LESSONS.md),
 with a 221-test implementation baseline. The Windows v3 filesystem durability
 report is now accepted: seven checks/five synthetic requests, zero auth/model
-calls, 2 original files unchanged. No rerun is requested. Current helper changes
-pass 223 tests/lint/typecheck/build and prepare a separate [native renewal
+calls, 2 original files unchanged. No rerun is requested. Current 0.3.5 changes
+pass 224 tests/lint/typecheck/build and prepare a separate [native renewal
 check](PHASE3_NATIVE_RENEWAL.md) using the existing control only when naturally due.
 The collector cannot access credentials or change timing. It preserves the
 copy-command-first/report-last clipboard sequence. Live tutoring remains gated.
+The owner cannot wait indefinitely or poll blindly. Settings now shows the next
+renewal check's local date/time. Before the checkpoint, early loads do not reset
+the token timing and Obsidian can close; resume with explicit load/select/load in
+a fresh instance and capture the file baseline just before the short sequence.
+Only checkpoint/Renew/report must share one instance. Preserve earlier files.
 
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
 owner explicitly authorized bounded Phase 3; prior planning-only status is

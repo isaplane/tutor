@@ -1,5 +1,26 @@
 # Validation and test boundaries
 
+## Visible renewal time and bounded owner check — 0.3.5
+
+November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
+`npm run check` passed lint, strict typecheck, **224 tests, zero failures/skips**,
+and build. One new generated-session fixture checks both expiry and a later
+server refresh boundary, the exact due transition, early local loads/early
+refresh refusal with unchanged credential bytes and no extra HTTP, explicit
+restore after restart, renewed timing and sign-out clearing it. The existing
+report fixture now accepts matched 0.3.4/0.3.5 pairs, refuses mixed versions,
+allows pre-checkpoint loads, refuses extra post-checkpoint loads and checks the
+32-entry history limit. The filesystem collector fixture passes with helper0.3.5.
+
+The derived renewal time appears only in the local settings summary, using the
+PC's locale/time zone; the copied report shape remains unchanged. The
+[instructions](PHASE3_NATIVE_RENEWAL.md) allow closing Obsidian before the
+checkpoint and returning at the displayed time. Capture a fresh short baseline
+then; preserve earlier files. No existing vault/credentials, Windows acceptance
+or real auth/model requests were used for this milestone. All 31 raw reports and
+dependency versions remain unchanged. Actual Windows rendering and renewal stay
+unverified; no live gate is opened.
+
 ## Accepted Windows durability and new renewal collector — November 13
 
 The [owner-returned v3 durability report](phase3-windows-direct-lessons-passed.json)

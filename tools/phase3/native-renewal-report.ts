@@ -3,7 +3,7 @@ import { nativeAuthReportSchema } from './native-auth-report';
 
 // The existing 0.3.3 acceptance reader stays pinned to its original report.
 // This new check consumes the current plugin's metadata-only report shape.
-export const nativeRenewalReportSchema = nativeAuthReportSchema.extend({ toolVersion: z.literal('0.3.4') });
+export const nativeRenewalReportSchema = nativeAuthReportSchema.extend({ toolVersion: z.enum(['0.3.4', '0.3.5']) });
 type Report = z.infer<typeof nativeRenewalReportSchema>;
 const settled = (report: Report) => report.busy === null && !report.cleanupFailed && report.lastFailure === null && report.droppedObservations === 0;
 const native = (report: Report) => report.platform === 'win32' && !!report.electronVersion && !!report.chromeVersion;
@@ -28,7 +28,7 @@ export function evaluateNativeRenewal(first: unknown, second: unknown) {
   const appended = after.observations.slice(before.observations.length);
   const checks = {
     nativeWindowsHost: native(before) && native(after),
-    sameInstanceVaultAndRuntime: before.instanceId === after.instanceId && before.vaultIdentity === after.vaultIdentity &&
+    sameInstanceVaultAndRuntime: before.instanceId === after.instanceId && before.toolVersion === after.toolVersion && before.vaultIdentity === after.vaultIdentity &&
       before.learningRoot === after.learningRoot && before.nodeVersion === after.nodeVersion &&
       before.electronVersion === after.electronVersion && before.chromeVersion === after.chromeVersion,
     orderedReports: Date.parse(after.observedAt) > Date.parse(before.observedAt),

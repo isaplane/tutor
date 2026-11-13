@@ -32,6 +32,8 @@ export interface SubscriptionRegistration {
   id: string; revision: number; status: z.infer<typeof statusSchema>;
   remoteRevocation: SessionRecord['remoteRevocation'];
   accessReady: boolean; refreshDue: boolean;
+  // Derived timing for the local settings UI, never a credential or identity.
+  renewAt: number | null;
 }
 export type OpenSubscriptionBrowser = (url: string, signal: AbortSignal) => Promise<void>;
 export type BindSubscriptionLoopback = (signal: AbortSignal) => Promise<OAuthLoopback>;
@@ -97,7 +99,8 @@ export class SubscriptionSessions {
     const now = authTime(this.#clock), tokens = record.status === 'ready' ? record.tokens : undefined;
     return { id, revision, status: record.status, remoteRevocation: record.remoteRevocation,
       accessReady: !!tokens && now >= tokens.receivedAt && now < tokens.expiresAt - 5000,
-      refreshDue: !!tokens && now >= tokens.receivedAt && now >= tokens.refreshAfter && now >= tokens.expiresAt - 60_000 };
+      refreshDue: !!tokens && now >= tokens.receivedAt && now >= tokens.refreshAfter && now >= tokens.expiresAt - 60_000,
+      renewAt: tokens ? Math.max(tokens.receivedAt, tokens.refreshAfter, tokens.expiresAt - 60_000) : null };
   }
   private async read(id: string): Promise<{ record: SessionRecord; revision: number }> {
     const saved = await this.#store.read(id);

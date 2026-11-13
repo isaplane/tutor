@@ -1,8 +1,8 @@
-# Continue Phase 3 with the naturally due native renewal boundary
+# Continue Phase 3 with visible renewal timing and a brief checkpoint sequence
 
 Prepared November 13, 2026 (America/New_York). The Windows v3 durability report is
-accepted. The new native renewal check is prepared for the selected session's
-natural due boundary; its result is pending. Native authentication and all earlier
+accepted. Plugin 0.3.5 shows when to return for the selected session's natural
+renewal boundary; its result is pending. Native authentication and all earlier
 accepted checks stay closed. Inspect actual Git/files and preserve work.
 
 ```text
@@ -19,13 +19,19 @@ settings, writers and authentication on each Windows PC. Never use a primary vau
 copy/move credentials or HOME/CODEX_HOME, read arbitrary vaults/credential stores,
 use private endpoints/model tools or introduce paid API/provider fallback.
 
-This milestone started at clean e1ba760. Inspect HEAD/upstream. Current plugin/helper0.3.4:
-npm run check passed lint/typecheck, 223 tests with zero failures/skips, and build
-on Linux Node26.13.1/npm12.2.2. Keep the owner's security upgrade, Node24 helper/type
-and ES2022 plugin targets. Application/auth source, manifest, lockfile/dependencies
-and engines are unchanged. The new package script invokes a read-only renewal
-collector. All30 earlier raw JSON reports are unchanged; the new durability report
-was archived exactly, bringing the total to31. No live gate was changed.
+This milestone started at clean a801f63. Inspect HEAD/upstream. Current plugin/helper
+0.3.5: npm run check passed lint/typecheck, 224 tests with zero failures/skips, and
+build on Linux Node26.13.1/npm12.2.2. Keep the owner's security upgrade, Node24
+helper/type and ES2022 plugin targets. Settings now displays a derived renewAt
+time from the explicitly loaded protected session, in the PC's local time zone.
+Copied reports omit timing/token/identity values. No timer, startup credential
+read, automatic renewal or inference was added. Actual refresh timing/rotation
+and protected record format are unchanged. Package/manifest/lockfile root versions
+advance together; dependencies/engines are unchanged. All 31 raw JSON reports
+remain byte-identical. No live gate was changed. The new fixture checks the real
+local store with generated credentials, early loads preserving bytes/no extra
+HTTP, expiry and later-server due boundaries, explicit restore, rotation updating
+the time and sign-out clearing it. This is not real Windows/authentication evidence.
 
 Strict v3 tutor.lesson/v2 context manifests now store exact canonical subscription
 wire bytes/hash/budget and snapshot/source provenance before HTTP. Required input
@@ -63,24 +69,26 @@ compared root; new fixture files live outside it. The report omits file/vault/ro
 identities; don't connect its counts to older reports. It establishes the reported
 synthetic Windows filesystem flow, not editor, process crash, renewal or inference.
 
-The only new owner test prepared is PHASE3_NATIVE_RENEWAL.md. Deploy0.3.4 in the
-existing local marked vault, capture the baseline, explicitly select the app-owned
-sign-in and refresh local status using Load saved sign-ins. If signed out, fresh
-consent for that selected registration is setup for renewal, not a repetition of
-the accepted auth checklist. Proceed only when status is ready and Renew if due
-is enabled after the load. The owner reports it stays disabled after selecting
-Saved 1, fresh browser sign-in and Load. Source inspection confirms this is
-expected immediately after fresh sign-in: due requires both the earliest allowed
-refresh time and at most 60 seconds of remaining access validity (or expired
-access). It is not 60 seconds after sign-in. Load recomputes status/redraws settings;
-there is no timer update. Actual owner token timing is unknown. Leave that selected
-session in place and load later; do not sign in again to try to make it due.
-This clarification is documentation-only after 3a7db45; no auth/source change or
-renewal evidence is claimed. Never force early renewal or set a clock. No fixed
-waiting interval is required.
+The only new owner test prepared is PHASE3_NATIVE_RENEWAL.md, now revised for 0.3.5.
+The owner cannot wait indefinitely or poll blindly. An early Load before the saved
+checkpoint does not reset timing or invalidate the test; extra Load after the
+checkpoint breaks its sequence, and repeated polling can fill the 32-entry history.
+Before a checkpoint, deploy 0.3.5 to the existing marked local vault, explicitly
+load/select the ready saved sign-in and read Session's displayed date/time. No
+new Sign in or Connect is needed. The owner may close Obsidian and return at or
+after that time. This supersedes the earlier keep-it-open-throughout-wait advice.
+At that time, start a fresh instance, load/select/load the same saved registration,
+then capture a new short file baseline followed by checkpoint/Renew/report.
+Preserve earlier baseline files; no overwrite. Only this short sequence must keep
+the same instance/selection. A saved 0.3.4 checkpoint can finish with 0.3.4 reports
+without updating/reloading between them. If renewal remains disabled after the
+displayed time and a fresh local load, ask for that specific result instead of
+blind polling or new consent. Never force early renewal, set a clock or replay
+an uncertain token. Actual owner token timing and real renewal remain unverified.
 
 The read-only collector accepts two copied native reports with one observed Renew
-between them. It cannot read credentials, call a server or renew. It pins0.3.4,
+between them. It cannot read credentials, call a server or renew. It accepts
+0.3.4 or 0.3.5 with the same version required within a pair, and
 refuses reports predating the baseline, early/repeated checkpoints, private fields,
 changed instance/vault/runtime/history/selection, observation loss or nonzero
 inference. Terminal blocks wait before the report is copied last to avoid the

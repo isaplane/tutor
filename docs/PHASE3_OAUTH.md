@@ -145,7 +145,7 @@ component](PHASE3_RESPONSES.md) now passes fixtures. V3 lessons/v2 manifests and
 gated native inference wiring were implemented in 0.3.4; the [Windows synthetic
 durability check](PHASE3_DIRECT_LESSONS.md) is now accepted. Live tutoring stays
 blocked pending remaining real renewal/desktop/direct inference evidence.
-Current full checks pass 223 tests; the 187-test authentication baseline above
+Current full checks pass 224 tests; the 187-test authentication baseline above
 retains its original scope. Plugin 0.3.3 now adds an internal selected-session/model
 request seam and explicit native authentication controls with pinned Node HTTPS;
 the [zero-inference desktop check](PHASE3_NATIVE_AUTH.md) now passed all ten
@@ -162,6 +162,16 @@ It cannot change authentication timing or read credentials. The production refre
 path is unchanged and still refuses an uncertain or early refresh. The Windows
 renewal result is pending; an omitted ID token must not be reported as a newly
 verified ID token. Account changes, multiple processes and unload remain separate.
+
+Plugin 0.3.5 exposes a derived `renewAt` only in the explicitly loaded local
+session summary: the maximum of receipt time, server earliest refresh time and
+access expiry minus 60 seconds. Settings formats it in the PC's local time zone;
+no token/identity or new timing field goes into copied reports. There is no timer,
+startup read, automatic refresh or change to the actual eligibility check. Early
+local loads leave credentials/timing unchanged. Obsidian can close before the
+renewal checkpoint; on return, explicit load/select/load restores the saved
+registration without new consent. The collector accepts matched 0.3.4/0.3.5
+report pairs, preserving the historical 0.3.3 auth reader.
 
 ## Official sources checked November 12
 

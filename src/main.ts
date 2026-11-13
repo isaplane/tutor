@@ -507,7 +507,10 @@ class FoundationSettings extends PluginSettingTab {
         dropdown.setValue(subscription.model).setDisabled(busy || !subscription.connected)
           .onChange(value => run(() => this.plugin.subscriptionControl('model', value)));
       });
-    new Setting(this.containerEl).setName('Session').setDesc(`${selected?.status ?? 'No saved sign-in selected'}. Sign out clears this app’s selected tokens. Disconnect keeps them. Renewal only runs when due.`)
+    const renewal = selected?.refreshDue ? 'Renewal is due.' : selected?.renewAt != null ?
+      `Check renewal at or after ${new Date(selected.renewAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'long' })}. Use Load saved sign-ins to recheck.` :
+      'Renewal timing is available for a saved ready sign-in.';
+    new Setting(this.containerEl).setName('Session').setDesc(`${selected?.status ?? 'No saved sign-in selected'}. ${renewal} Sign out clears this app’s selected tokens. Disconnect keeps them.`)
       .addButton(button => button.setButtonText('Renew if due').setDisabled(busy || !selected?.refreshDue).onClick(() => run(() => this.plugin.subscriptionControl('renew'))));
     this.containerEl.createEl('p', { text: 'Remaining allowance is unavailable here. Personal included-only use depends on app credit use staying off in ChatGPT Settings → Usage. No credit setting is changed by this plugin.' });
     new Setting(this.containerEl).setName('Included usage').setDesc(subscription.includedUseReviewed ?

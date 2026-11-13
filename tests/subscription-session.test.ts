@@ -23,7 +23,7 @@ import { AppStub, Plugin as PluginStub } from './support/obsidian';
 import { VAULT_MARKER, VAULT_MARKER_TEXT } from '../src/obsidian/disposable';
 import { hash, newId } from '../src/core/canonical';
 
-async function fixture(options: { fault?: CredentialStoreFault; realListener?: boolean; responses?: SubscriptionResponseClient } = {}) {
+async function fixture(options: { fault?: CredentialStoreFault; realListener?: boolean; responses?: SubscriptionResponseClient; earliestRefreshAt?: number } = {}) {
   const local = await mkdtemp(join(tmpdir(), 'tutor-oauth-')), root = join(local, 'Tutor/SubscriptionAuth');
   await mkdir(root, { recursive: true });
   const protector = fixtureProtector(), context = { root, localAppData: local, scope: 'c'.repeat(64), excludedRoots: [] };
@@ -37,7 +37,7 @@ async function fixture(options: { fault?: CredentialStoreFault; realListener?: b
       tokenCalls++; if (new URLSearchParams(String(init.body)).get('grant_type') === 'refresh_token') refreshCalls++;
       const override = await onToken?.(); if (override) return override;
       return jsonResponse({ ...await testTokens({ nonce, aud: clientId, sub: subject, iat: now / 1000, exp: now / 1000 + 3600 }),
-        refresh_token: `generated-rotation-${tokenCalls}` });
+        refresh_token: `generated-rotation-${tokenCalls}`, earliest_refresh_at: options.earliestRefreshAt === undefined ? undefined : options.earliestRefreshAt / 1000 });
     }
     if (route === 'revoke') return onRevoke?.();
     if (route === 'models') return onModels?.();
@@ -455,6 +455,38 @@ test('native controls require explicit local selection, never infer accounts/mod
       for (const secret of ['subject-A', 'oaiapp_test', 'generated-access', 'generated-rotation', 'id_token']) assert.ok(!value.includes(secret));
     assert.ok(!JSON.stringify(restored.diagnostic()).includes(selected));
   } finally { await controls.disconnect(); await f.remove(); }
+});
+
+test('local renewal timing survives early loads and restart, and respects both expiry and a later server boundary', async () => {
+  for (const earliestRefreshAt of [undefined, TEST_AUTH_NOW + 7_200_000]) {
+    const f = await fixture(earliestRefreshAt === undefined ? {} : { earliestRefreshAt });
+    const controls = new SubscriptionControls(async () => f.sessions, f.browser);
+    const restored = new SubscriptionControls(f.reopen, f.browser);
+    try {
+      await controls.act('sign_in'); const id = controls.status().selected;
+      const due = earliestRefreshAt ?? TEST_AUTH_NOW + 3_540_000;
+      assert.equal(controls.status().registrations[0]!.renewAt, due);
+      assert.equal(controls.status().registrations[0]!.refreshDue, false);
+      assert.equal(Object.hasOwn(controls.diagnostic(), 'renewAt'), false);
+      const recordPath = join(f.root, `${id}.record`), original = await readFile(recordPath), calls = f.http.calls.length;
+      await controls.act('load'); await controls.act('load'); await controls.disconnect();
+      assert.equal(restored.status().selected, ''); assert.deepEqual(restored.status().registrations, []);
+      await restored.act('load'); await restored.select(id);
+      f.setNow(TEST_AUTH_NOW + 3_539_999); await restored.act('load');
+      assert.equal(restored.status().registrations[0]!.refreshDue, false);
+      f.setNow(due - 1); await restored.act('load');
+      assert.equal(restored.status().registrations[0]!.renewAt, due);
+      assert.equal(restored.status().registrations[0]!.refreshDue, false);
+      await assert.rejects(restored.act('renew'), /refresh_not_due/);
+      f.setNow(due); await restored.act('load');
+      assert.equal(restored.status().selected, id); assert.equal(restored.status().registrations[0]!.refreshDue, true);
+      assert.equal(f.http.calls.length, calls); assert.deepEqual(await readFile(recordPath), original);
+      await restored.act('renew');
+      assert.equal(restored.status().registrations[0]!.renewAt, due + 3_540_000);
+      assert.equal(restored.status().registrations[0]!.refreshDue, false);
+      await restored.act('sign_out'); assert.equal(restored.status().registrations[0]!.renewAt, null);
+    } finally { await restored.disconnect(); await controls.disconnect(); await f.remove(); }
+  }
 });
 
 test('native Disconnect cancels pending consent and late factory arrivals without activation or implicit work', async () => {

@@ -46,7 +46,7 @@ try {
     } else {
       if (await realpath(firstPath) !== firstPath || !(await lstat(firstPath)).isFile() || (await lstat(firstPath)).size > 16 * 1024) throw new Error();
       const result = evaluateNativeRenewal(JSON.parse(await readFile(firstPath, 'utf8')), copied);
-      const report = { schemaVersion: 1, kind: 'phase3.native-renewal-acceptance', observedAt: new Date().toISOString(), toolVersion: '0.3.4',
+      const report = { schemaVersion: 1, kind: 'phase3.native-renewal-acceptance', observedAt: new Date().toISOString(), toolVersion: '0.3.5',
         nodeVersion: process.version, result, preservation, passed: result.passed && preservation.passed,
         helperAuthenticationRequests: 0, modelRequests: 0, liveReadiness: 'blocked' };
       const reportPath = `work/phase3-native-renewal-${randomUUID()}.json`;

@@ -12,7 +12,7 @@ import { hash, newId } from '../src/core/canonical';
 // not evidence that a Windows renewal was performed by this test.
 const observation = (action: string, outcome = 'passed', code: string | null = null) => ({ action, outcome, code });
 function reports() {
-  const base = { schemaVersion: 1, kind: 'phase3.native-subscription-auth', observedAt: '2026-11-13T19:00:00Z', toolVersion: '0.3.4',
+  const base = { schemaVersion: 1, kind: 'phase3.native-subscription-auth', observedAt: '2026-11-13T19:00:00Z', toolVersion: '0.3.5',
     platform: 'win32', nodeVersion: 'v20.18.2', electronVersion: '34.2.0', chromeVersion: '132.0.6834.196', exactMarkerVerified: true,
     instanceId: newId(), vaultIdentity: 'a'.repeat(64), learningRoot: 'Learning',
     connection: 'disconnected', busy: null, registrationCount: 1, selectedStatus: 'ready', accessReady: false, refreshDue: true,
@@ -26,21 +26,30 @@ function reports() {
 test('renewal reports require a fresh naturally-due status and exactly one same-instance Renew with no selection change', () => {
   const { before, after } = reports(), result = evaluateNativeRenewal(before, after);
   assert.equal(result.passed, true); assert.equal(Object.keys(result.checks).length, 8);
+  assert.equal(evaluateNativeRenewal({ ...before, toolVersion: '0.3.4' }, { ...after, toolVersion: '0.3.4' }).passed, true);
+  const earlyLoads = [observation('load'), observation('load'), ...before.observations];
+  assert.equal(evaluateNativeRenewal({ ...before, observations: earlyLoads }, { ...after, observations: [...earlyLoads, observation('renew')] }).passed, true);
+  const fullHistory = Array.from({ length: 32 }, () => observation('load'));
+  assert.equal(nativeRenewalStart({ ...before, observations: fullHistory }).reason, 'observation_capacity');
+  assert.equal(evaluateNativeRenewal({ ...before, observations: fullHistory.slice(1) },
+    { ...after, observations: [...fullHistory.slice(1), observation('renew')] }).passed, true);
   assert.equal(nativeRenewalStart(before).ready, true);
   assert.equal(nativeRenewalStart({ ...before, refreshDue: false }).reason, 'renewal_not_due');
   assert.equal(nativeRenewalStart({ ...before, selectedStatus: 'signed_out' }).reason, 'ready_selected_sign_in_required');
   assert.equal(nativeRenewalStart({ ...before, observations: before.observations.slice(0, -1) }).ready, false);
-  for (const change of [{ instanceId: newId() }, { vaultIdentity: 'b'.repeat(64) }, { learningRoot: 'OtherLearning' }, { nodeVersion: 'v24.0.0' },
+  for (const change of [{ instanceId: newId() }, { toolVersion: '0.3.4' }, { vaultIdentity: 'b'.repeat(64) }, { learningRoot: 'OtherLearning' }, { nodeVersion: 'v24.0.0' },
     { observedAt: before.observedAt }, { platform: 'linux' }, { cleanupFailed: true }, { busy: 'renew' }, { droppedObservations: 1 },
     { accessReady: false }, { refreshDue: true }, { visibleModelCount: 0 }, { modelSelected: true }, { registrationCount: 2 },
     { remoteRevocation: 'confirmed' }, { selectedStatus: 'refresh_pending' },
     { observations: [...before.observations, observation('select'), observation('renew')] },
+    { observations: [...before.observations, observation('load'), observation('renew')] },
+    { observations: [...before.observations, observation('renew'), observation('load')] },
     { observations: [...before.observations, observation('renew'), observation('renew')] },
     { observations: [observation('connect'), ...after.observations.slice(1)] },
     { observations: [...before.observations, observation('renew', 'failed', 'oauth_operation_failed')], lastFailure: 'oauth_operation_failed' }])
     assert.equal(evaluateNativeRenewal(before, { ...after, ...change }).passed, false);
   assert.equal(evaluateNativeRenewal({ ...before, refreshDue: false }, after).passed, false);
-  for (const change of [{ modelRequests: 1 }, { token: 'PRIVATE' }, { toolVersion: '0.3.3' }])
+  for (const change of [{ modelRequests: 1 }, { token: 'PRIVATE' }, { toolVersion: '0.3.3' }, { toolVersion: '0.3.6' }])
     assert.equal(nativeRenewalReportSchema.safeParse({ ...before, ...change }).success, false);
   assert.match(result.evidence, /do not establish a newly issued ID token/);
 });
@@ -69,7 +78,7 @@ test('renewal collector refuses early or historical checkpoints and combines onl
     const finished = invoke(['--after', 'Learning', baseline], JSON.stringify(after)); assert.equal(finished.status, 0, finished.stderr);
     const path = finished.stdout.match(/Report saved: ([^\r\n]+)/)![1]!; files.push(path);
     const report = JSON.parse(await readFile(path, 'utf8'));
-    assert.equal(report.passed, true); assert.equal(report.result.before.accessReady, false); assert.equal(report.preservation.unchanged, 1);
+    assert.equal(report.passed, true); assert.equal(report.toolVersion, '0.3.5'); assert.equal(report.result.before.accessReady, false); assert.equal(report.preservation.unchanged, 1);
     assert.equal(report.preservation.changed, 0); assert.equal(report.liveReadiness, 'blocked'); assert.equal(report.modelRequests, 0);
     assert.equal(report.helperAuthenticationRequests, 0); assert.match(report.result.before.evidence, /Synthetic/);
     assert.deepEqual(await readFile(join(vault, 'Learning', 'kept.bin')), bytes);
