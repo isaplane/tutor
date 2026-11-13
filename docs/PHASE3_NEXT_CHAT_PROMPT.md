@@ -68,8 +68,16 @@ existing local marked vault, capture the baseline, explicitly select the app-own
 sign-in and refresh local status using Load saved sign-ins. If signed out, fresh
 consent for that selected registration is setup for renewal, not a repetition of
 the accepted auth checklist. Proceed only when status is ready and Renew if due
-is enabled after the load. Current owner session readiness is unknown. Never
-force early renewal or set a clock. No fixed waiting interval is required.
+is enabled after the load. The owner reports it stays disabled after selecting
+Saved 1, fresh browser sign-in and Load. Source inspection confirms this is
+expected immediately after fresh sign-in: due requires both the earliest allowed
+refresh time and at most 60 seconds of remaining access validity (or expired
+access). It is not 60 seconds after sign-in. Load recomputes status/redraws settings;
+there is no timer update. Actual owner token timing is unknown. Leave that selected
+session in place and load later; do not sign in again to try to make it due.
+This clarification is documentation-only after 3a7db45; no auth/source change or
+renewal evidence is claimed. Never force early renewal or set a clock. No fixed
+waiting interval is required.
 
 The read-only collector accepts two copied native reports with one observed Renew
 between them. It cannot read credentials, call a server or renew. It pins0.3.4,

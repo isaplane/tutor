@@ -28,6 +28,18 @@ Production source/auth behavior, manifest, lockfile/dependencies, engines, Node2
 helper/type and ES2022 plugin targets are unchanged. A package script exposes
 the new read-only renewal collector; no authentication or inference gate changed.
 
+The following documentation clarification starts at **`3a7db45`**. The owner
+reported that selecting Saved 1, signing in through the browser and loading saved
+sign-ins again leaves Renew if due disabled. Source inspection confirms that a
+fresh sign-in is not sufficient to make renewal due: both the returned earliest
+refresh time and the last 60 seconds of access validity must be reached. Load
+recomputes the status and redraws settings; it does not advance that boundary.
+The check instructions now explain this and avoid another sign-in while waiting.
+Actual owner token timing is unknown; no renewal report or new pass is claimed.
+This follow-up changes documentation only; source conditions and links were
+reviewed and `git diff --check` passed. The 223-test result below remains the
+preceding implementation validation; no application or Windows checks were rerun.
+
 ## Implemented now
 
 [V3 lessons/v2 manifests](PHASE3_DIRECT_LESSONS.md) preserve the exact direct wire
@@ -100,8 +112,11 @@ owner explicitly uses the existing **Renew if due** control once, only after
 **Load saved sign-ins** shows the selected ready session naturally due. If signed
 out, fresh consent for the selected app-owned registration is setup for that new
 boundary, not a repeat of accepted authentication acceptance. There is no forced
-early renewal or fixed waiting interval. The current readiness of the owner's
-session is unknown; no actual renewal result exists yet.
+early renewal or fixed waiting interval. The owner's disabled button immediately
+after fresh sign-in is consistent with this boundary, not evidence of a failed
+refresh. Leave that session selected; use Load saved sign-ins later to recheck,
+without another browser sign-in or changing the clock. The actual token timing
+is unknown; no actual renewal result exists yet.
 
 The helper requires the same instance/vault/runtime, unchanged action history plus
 one successful Renew, ready access/catalog afterward, settled work and zero

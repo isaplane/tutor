@@ -68,12 +68,23 @@ fresh official browser consent. This is setup for renewal, not a rerun of the
 accepted authentication checklist. Do not change accounts/settings or test a
 different workspace. Leave this plugin instance running.
 
-Renewal may not be due yet. Later, click **Load saved sign-ins** again to refresh
-the local status. This is a local read; it clears the catalog/model selection and
-does not send a refresh request. **Proceed only when the selected status is
-`ready` and Renew if due is enabled after that load.** Expired access alone is
-allowed: the protected refresh grant is the renewal credential. There is no
-required stopwatch interval and no reason to force an earlier renewal.
+**A disabled Renew if due button immediately after successful sign-in is
+expected.** Fresh consent supplies a new token validity period. Renewal becomes
+due only when both the server's earliest permitted refresh time (if supplied)
+has passed and the access token has at most 60 seconds left before expiry (or
+has already expired). **This is not a 60-second wait after signing in.** The
+actual wait depends on the returned token timing; this UI/report does not expose
+that timing, so no fixed waiting interval can be inferred here.
+
+Leave the selected sign-in and this plugin instance in place. Do not sign in again
+to try to enable renewal: that replaces the saved grant with fresh tokens. Later,
+click **Load saved sign-ins** to recompute the local due status and redraw the
+settings. The button does not update on a timer. Loading is a local read; it
+clears the catalog/model selection and does not send a refresh request or advance
+the token's due time. **Proceed to the checkpoint below only when the selected
+status is `ready` and Renew if due is enabled after that load.** Expired access
+alone is allowed: the protected refresh grant is the renewal credential. Do not
+force early renewal or change the system clock.
 
 Before clicking Renew, run this PowerShell block **first**:
 
