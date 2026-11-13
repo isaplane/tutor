@@ -141,15 +141,27 @@ eligibility and included-only permission remain separate gates.
 The subsequent [included-use investigation](PHASE3_INCLUDED_USAGE.md) establishes
 a documented personal-control path for the owner-confirmed configuration; it
 supersedes the earlier missing-contract conclusion. The [direct request/stream
-component](PHASE3_RESPONSES.md) now passes fixtures. Live tutoring stays blocked
-while v3 lessons/v2 manifests and inference-control integration remain unfinished.
-Current full checks pass 209 tests; the 187-test authentication baseline above
+component](PHASE3_RESPONSES.md) now passes fixtures. V3 lessons/v2 manifests and
+gated native inference wiring were implemented in 0.3.4; the [Windows synthetic
+durability check](PHASE3_DIRECT_LESSONS.md) is now accepted. Live tutoring stays
+blocked pending remaining real renewal/desktop/direct inference evidence.
+Current full checks pass 223 tests; the 187-test authentication baseline above
 retains its original scope. Plugin 0.3.3 now adds an internal selected-session/model
 request seam and explicit native authentication controls with pinned Node HTTPS;
 the [zero-inference desktop check](PHASE3_NATIVE_AUTH.md) now passed all ten
 checks. It establishes the tested native cancellation/sign-in/selection/restore/
 Connect/sign-out flow on one Windows machine, not actual renewal, identity
 continuity, pending-work unload, multiple processes or inference.
+
+The next [native renewal check](PHASE3_NATIVE_RENEWAL.md), prepared November 13,
+uses the existing Renew if due control only after a fresh local status read shows
+the selected ready session naturally due. Its read-only helper requires one
+successful renewal observation without selection/instance changes, ready access
+and catalog afterward, settled work, zero inference and original-file preservation.
+It cannot change authentication timing or read credentials. The production refresh
+path is unchanged and still refuses an uncertain or early refresh. The Windows
+renewal result is pending; an omitted ID token must not be reported as a newly
+verified ID token. Account changes, multiple processes and unload remain separate.
 
 ## Official sources checked November 12
 

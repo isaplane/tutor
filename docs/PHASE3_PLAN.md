@@ -23,8 +23,11 @@ session/catalog/revision and exposes native authentication controls. A
 accepted. No rerun is requested. It does not enable tutoring. Plugin 0.3.4 adds
 [v3 lessons/v2 manifests and gated native inference wiring](PHASE3_DIRECT_LESSONS.md),
 with exact pre-HTTP persistence and abort-aware draft/insertion recovery. A new
-zero-network Windows v3 durability fixture check is ready; actual live integration
-and remaining authentication/desktop evidence remain gated.
+zero-network Windows v3 durability fixture check is now accepted: all seven
+checks, five synthetic requests, zero auth/model calls and 2 original files
+unchanged. No rerun is requested. The separate [native renewal check](PHASE3_NATIVE_RENEWAL.md)
+is prepared for the existing control's natural due boundary; actual live
+integration and remaining authentication/desktop evidence remain gated.
 
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation
 instruction, superseding earlier documents' authorization status. No merge is

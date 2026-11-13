@@ -80,8 +80,12 @@ syncing raw authentication identifiers. The personal credit-use-off review is
 explicit, registration-bound and memory-only; it never bypasses the production
 inference policy. Owned cancellation spans draft writes and insertion, draining
 pending filesystem work before recovery. Old formats/uncertain attempts never
-convert or resend automatically. A new zero-network Windows durability fixture
-check is ready; this is implementation validation, not live/desktop acceptance.
+convert or resend automatically. The zero-network Windows durability fixture
+check is now accepted: seven checks/five synthetic requests, 2 original files
+unchanged, no auth/model calls. It is implementation validation, not live/editor
+acceptance. The next [native renewal check](PHASE3_NATIVE_RENEWAL.md) is prepared
+for one existing Renew action at its natural due boundary; no authentication
+behavior/timing or gate is changed by the read-only collector.
 See [the contract](PHASE3_DIRECT_LESSONS.md). Existing owner confirmations and
 accepted diagnostic reports remain authoritative within their original scopes.
 

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase3.direct-lessons-check",
+  "observedAt": "2026-11-13T19:26:11.587Z",
+  "toolVersion": "0.3.4",
+  "platform": "win32",
+  "nodeVersion": "v26.13.1",
+  "exactMarkerVerified": true,
+  "runRoot": "DirectLessonFixtures/f47d23dd-8377-4507-aa20-55114c6c3d8d",
+  "modelRequests": 0,
+  "authenticationRequests": 0,
+  "passed": true,
+  "liveReadiness": "blocked",
+  "result": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "v3 snapshot, evidence, intent and exact v2 wire hash persisted before synthetic HTTP",
+        "passed": true
+      },
+      {
+        "name": "duplicate submission sends nothing",
+        "passed": true
+      },
+      {
+        "name": "bounded prior turn included; invalid SSE output retained only as an incomplete draft",
+        "passed": true
+      },
+      {
+        "name": "new service/store/ledger refuses uncertain resend without any provider",
+        "passed": true
+      },
+      {
+        "name": "only explicit new attempt sends again; previous snapshot and authored paragraph retained",
+        "passed": true
+      },
+      {
+        "name": "cancelled in-flight Intent is recoverable; no late final copy, output promotion, insertion or resend",
+        "passed": true
+      },
+      {
+        "name": "validated insertion recovers offline exactly once after an injected storage fault",
+        "passed": true
+      }
+    ],
+    "syntheticRequests": 5,
+    "modelRequests": 0,
+    "authenticationRequests": 0,
+    "evidence": "Synthetic direct Responses/SSE with actual local v3 lesson files. No browser, credentials, network, real model, Obsidian editor, token renewal or live eligibility attestation."
+  },
+  "preservation": {
+    "passed": true,
+    "originalFiles": 2,
+    "unchanged": 2,
+    "changed": 0,
+    "missing": 0,
+    "added": 0,
+    "capturedAt": "2026-11-13T19:26:11.583Z",
+    "evidence": "Original file-byte baseline comparison; new files allowed. Does not attest manual actions. Disable plugin before capture, then reload to start a fresh event segment."
+  },
+  "failure": null
+}

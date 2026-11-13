@@ -1,5 +1,34 @@
 # Validation and test boundaries
 
+## Accepted Windows durability and new renewal collector — November 13
+
+The [owner-returned v3 durability report](phase3-windows-direct-lessons-passed.json)
+passes all seven expected helper checks, with five synthetic requests, zero
+authentication/model requests and the exact disposable marker. **2 original
+selected-root files unchanged; 0 changed/missing/added.** Observed
+`2026-11-13T19:26:11.587Z` (2:26 p.m. New York), Windows Node26.13.1/helper0.3.4.
+Original **2085 bytes**, SHA256
+`ed97874a825500132c05cf3b2aeb5a98e62fe84d06b9153da559332d631d1da1`.
+Structure, labels against the checked-in helper, counts/statuses/timestamps and
+preservation consistency were validated; original bytes are archived unchanged.
+The fixture root is outside the compared Learning root; zero added files applies
+to that selected root. No file identity or relationship to older counts is inferred.
+This check is closed. It does not certify an editor, real process crashes, token
+renewal or real inference, and live readiness remains blocked.
+
+The new [native renewal collector](PHASE3_NATIVE_RENEWAL.md) changes no production
+auth/source behavior. **`npm run check` passed on Linux x64 Node26.13.1/npm12.2.2:
+lint, strict typecheck, 223 tests, zero failures/skips, and build.** Two cases beyond
+the 221-test application baseline cover fresh naturally-due status, exactly one
+Renew, unchanged selected-context/action history, same instance/vault/runtime,
+ready catalog afterward, early/historical/repeated checkpoint refusal, private
+clipboard refusal without echo, and actual temporary-file byte preservation.
+Windows/runtime/session metadata in these tests is explicitly synthetic; the
+collector subprocess performs no authentication/network/model requests. The
+owner's real renewal result remains pending. No old Windows diagnostic was rerun.
+The raw 30 earlier reports, application source, manifest, lockfile/dependencies and
+runtime targets remain unchanged; a package script exposes the new collector.
+
 ## Phase 3 direct durable lessons — 0.3.4
 
 November 12, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
@@ -24,8 +53,8 @@ v3 checks passed with five synthetic streams, zero authentication/real model
 requests and one binary Learning file preserved byte-for-byte. Temporary fixtures
 were removed by their owning test. Existing cloud vault/authentication was not
 used. This does not certify Windows, Obsidian editor behavior, actual process
-crashes, renewal or real Responses. **Windows result pending; live inference stays
-blocked.** No accepted Phase1/2, waived performance, GPT smoke or OAuth diagnostic
+crashes, renewal or real Responses. **The Windows result is now accepted above;
+live inference stays blocked.** No accepted Phase1/2, waived performance, GPT smoke or OAuth diagnostic
 was rerun. All 30 earlier tracked raw JSON reports remain unchanged.
 
 ## Node 26 and npm 12 compatibility

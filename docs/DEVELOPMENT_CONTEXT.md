@@ -110,10 +110,13 @@ fixture-tested with internal session/model/revision binding. Plugin 0.3.3 adds
 native auth controls and pinned Node HTTPS. Their bounded Windows flow passed;
 actual renewal and pending-work unload remain open. Plugin 0.3.4 now implements
 [v3 lessons/v2 manifests and the gated native adapter](PHASE3_DIRECT_LESSONS.md),
-with 221 passing tests/lint/typecheck/build. A new short zero-network Windows v3
-filesystem durability check is ready; its result is pending. No deployment,
-clipboard or sign-in is needed. It does not enable tutoring or repeat accepted
-authentication/earlier acceptance.
+with a 221-test implementation baseline. The Windows v3 filesystem durability
+report is now accepted: seven checks/five synthetic requests, zero auth/model
+calls, 2 original files unchanged. No rerun is requested. Current helper changes
+pass 223 tests/lint/typecheck/build and prepare a separate [native renewal
+check](PHASE3_NATIVE_RENEWAL.md) using the existing control only when naturally due.
+The collector cannot access credentials or change timing. It preserves the
+copy-command-first/report-last clipboard sequence. Live tutoring remains gated.
 
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
 owner explicitly authorized bounded Phase 3; prior planning-only status is

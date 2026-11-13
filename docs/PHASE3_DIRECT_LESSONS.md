@@ -1,9 +1,34 @@
-# Direct subscription lessons and the new Windows durability check
+# Direct subscription lessons and accepted Windows durability check
 
 November 12, 2026 (America/New_York), plugin **0.3.4**. New v3 lessons/v2 context
 manifests are implemented behind the closed native inference policy. The native
 authentication check remains accepted; no repeat is requested. This milestone
 uses generated data and synthetic streams, with no real inference or credentials.
+
+## Accepted Windows result — no rerun
+
+The owner returned [the passing report](phase3-windows-direct-lessons-passed.json),
+observed **November 13, 2026 at 2:26:11 p.m. America/New_York**
+(`2026-11-13T19:26:11.587Z`), Windows, helper **0.3.4**, Node **26.13.1**.
+All seven expected check names/results match the checked-in helper. It reports
+**five synthetic requests, zero real model requests and zero authentication
+requests**. The exact marker passed; **2 original selected-root files unchanged,
+0 changed, 0 missing, 0 added**. Live readiness remains **blocked**.
+
+The original **2,085 bytes** are archived unchanged; SHA-256:
+`ed97874a825500132c05cf3b2aeb5a98e62fe84d06b9153da559332d631d1da1`.
+The generated fixture directory is outside the compared Learning root; zero added
+files describes that selected root, not the whole vault. The report omits original
+file identities and the vault/root identity, so no relationship to locations or
+files counted in older reports is inferred.
+Its observation timestamp is the helper's start timestamp, not a duration measure.
+
+This closes the v3 filesystem check, with no rerun requested. It establishes the
+reported synthetic direct-stream/saved-record/recovery flow on that Windows run,
+not Obsidian editor behavior, real process crashes, live Responses, renewal,
+account continuity or multiple processes. The next separate preparation is the
+[naturally due native renewal check](PHASE3_NATIVE_RENEWAL.md); it keeps inference
+blocked and does not repeat this or earlier accepted checks.
 
 ## Persisted contract
 
@@ -83,9 +108,9 @@ direct inference and real editor/teaching behavior remain unverified. Fixture
 success does not close those gates. Do not force early renewal, break locks,
 deliberately exhaust usage or rerun accepted diagnostics to manufacture evidence.
 
-## New short Windows check — zero authentication and inference
+## Historical Windows instructions — completed; do not rerun
 
-This is a **new v3 filesystem durability check**, separate from completed Phase 1/2,
+This was the **v3 filesystem durability check**, separate from completed Phase 1/2,
 Codex smoke and OAuth diagnostics. It runs the direct serializer/SSE/lesson engine
 against synthetic responses and fresh files under `DirectLessonFixtures/<run-id>`
 in the existing marked local test vault. It does not load Obsidian, deploy a plugin,
@@ -122,5 +147,5 @@ cover exact pre-HTTP persistence, duplicate refusal, bounded prior context/inval
 output, restart without resend, explicit new-attempt lineage, cancellation during
 an Intent write, and provider-free insertion recovery after an injected fault.
 
-Cloud validation and any returned Windows result are recorded in
-[TESTING](TESTING.md) and [HANDOFF](HANDOFF.md). **The Windows result is pending.**
+Cloud validation and the accepted Windows result are recorded in
+[TESTING](TESTING.md) and [HANDOFF](HANDOFF.md). **This check is closed.**

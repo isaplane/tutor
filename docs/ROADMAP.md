@@ -203,7 +203,11 @@ The ten report checks pass with zero inference, one original Learning file
 unchanged and one added; selected sign-out/revocation completed. No rerun is
 requested. Plugin 0.3.4 adds [v3 lessons/v2 manifests and gated native inference
 wiring](PHASE3_DIRECT_LESSONS.md), with exact pre-HTTP persistence, usage/registration
-binding and abort-aware draft/insertion recovery. **221 tests**, lint, typecheck
-and build pass on Node 26.13.1/npm 12.2.2. The new short zero-network Windows v3
-durability check is ready; its result is pending. Direct inference, pending-work
-desktop unload and actual renewal/multi-process evidence remain open.
+binding and abort-aware draft/insertion recovery. The [Windows v3 durability
+report](phase3-windows-direct-lessons-passed.json) now passes seven checks/five
+synthetic requests with zero auth/model requests and 2 original files unchanged.
+That check is closed. **223 tests**, lint, typecheck and build pass on Node
+26.13.1/npm12.2.2, including the new read-only [native renewal collector](PHASE3_NATIVE_RENEWAL.md).
+The next local check observes one existing Renew action only when naturally due.
+Direct inference, pending-work desktop unload and actual renewal/multi-process
+evidence remain open. Production authentication and inference gates are unchanged.

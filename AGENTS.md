@@ -40,7 +40,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 221 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 223 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -69,11 +69,15 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   one original Learning file unchanged and one added. Do not repeat it. The
   embedded runtime was Node 20.18.2/Electron 34.2.0; the helper used Node 26.13.1.
   This does not establish renewal, account identity continuity, pending-work unload
-  or real inference. The new short Windows v3 filesystem durability check is ready;
-  it uses synthetic streams, zero authentication/network/model requests and a
-  fresh fixture root in the existing marked local vault. Do not count it as live
-  or editor/auth evidence. Await that report, then continue the remaining natural
-  renewal/desktop/inference boundaries. Never force early renewal or clear unknown locks.
+  or real inference. The [Windows v3 durability report](docs/phase3-windows-direct-lessons-passed.json)
+  now passed all seven checks/five synthetic requests: zero authentication/model
+  requests, exact marker and 2 original files unchanged, none changed/missing/added.
+  Do not repeat it or count it as live/editor/auth evidence. The next separate
+  [native renewal check](docs/PHASE3_NATIVE_RENEWAL.md) is prepared, using the
+  existing Renew if due control only once the selected session is naturally due.
+  Its helper only collects redacted reports; production/auth code is unchanged.
+  Pending-work desktop unload and real inference remain separate unverified
+  boundaries. Never force early renewal, replay an uncertain token or clear locks.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

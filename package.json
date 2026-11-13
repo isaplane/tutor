@@ -23,7 +23,8 @@
     "diagnose:phase3-store": "node tools/phase3/credential-store.mjs",
     "check:phase3-consent": "node tools/phase3/oauth-check.mjs",
     "check:phase3-native-auth": "node tools/phase3/native-auth.mjs",
-    "check:phase3-direct-lessons": "node tools/phase3/direct-lessons-check.mjs"
+    "check:phase3-direct-lessons": "node tools/phase3/direct-lessons-check.mjs",
+    "check:phase3-native-renewal": "node tools/phase3/native-renewal.mjs"
   },
   "dependencies": {
     "jose": "6.2.17",

@@ -68,8 +68,12 @@ bounds are not a provider billing cap. See [included-use controls](PHASE3_INCLUD
 Transport milestone: **199 tests**, lint/typecheck/build passed. The 0.3.3
 Linux Node 26.13.1/npm 12.2.2 checks pass **209 tests** including session/native
 authentication binding and report fixtures.
-Current 0.3.4 passes **221 tests**, lint/typecheck/build, adding durable lesson,
+The 0.3.4 implementation passed **221 tests**, lint/typecheck/build, adding durable lesson,
 local usage/registration binding, cancellation/recovery and filesystem-helper cases.
+Its Windows v3 filesystem check is now accepted, with 2 original files unchanged
+and zero auth/model calls. Current helper changes pass **223 tests** and prepare
+the separate [naturally due native renewal check](PHASE3_NATIVE_RENEWAL.md);
+transport and production authentication code are unchanged.
 Twelve new cases use generated bearer strings and fixture HTTP only. They cover
 exact serialization/restoration, default blocking, UTF-8/chunk/line endings,
 reasoning exclusion, completion/identity/order checks, quota/admission errors,
