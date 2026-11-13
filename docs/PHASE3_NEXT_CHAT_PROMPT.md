@@ -19,7 +19,7 @@ settings, writers and authentication on each Windows PC. Never use a primary vau
 copy/move credentials or HOME/CODEX_HOME, read arbitrary vaults/credential stores,
 use private endpoints/model tools or introduce paid API/provider fallback.
 
-This milestone started at clean a801f63. Inspect HEAD/upstream. Current plugin/helper
+The 0.3.5 implementation started at clean a801f63. Inspect HEAD/upstream. Plugin/helper
 0.3.5: npm run check passed lint/typecheck, 224 tests with zero failures/skips, and
 build on Linux Node26.13.1/npm12.2.2. Keep the owner's security upgrade, Node24
 helper/type and ES2022 plugin targets. Settings now displays a derived renewAt
@@ -68,6 +68,12 @@ were validated before archiving. Do not repeat. Zero additions refers to the
 compared root; new fixture files live outside it. The report omits file/vault/root
 identities; don't connect its counts to older reports. It establishes the reported
 synthetic Windows filesystem flow, not editor, process crash, renewal or inference.
+
+The owner requests clear, succinct numbered Windows local test steps, with
+optional background/justification at the bottom. Follow DEVELOPMENT_CONTEXT.md
+for both wiki procedures and chat instructions. The documentation-only follow-up
+from 7265ff7 rewrites the current renewal procedure as 11 numbered steps without
+changing command bodies, source or test evidence. No application checks were rerun.
 
 The only new owner test prepared is PHASE3_NATIVE_RENEWAL.md, now revised for 0.3.5.
 The owner cannot wait indefinitely or poll blindly. An early Load before the saved

@@ -15,8 +15,18 @@ threading or old-note rewrites. Preserve OneDrive-shared source/plugin files and
 separate local marked vaults/settings/writers/authentication on both Windows PCs.
 Never use a primary vault or move/copy HOME/CODEX_HOME/credentials.
 
-This milestone began at clean **`a801f63`** in `/workspace/tutor`. The owner cannot
-wait indefinitely or poll blindly and asked whether an early Load ruins the test.
+Documentation follow-up from clean **`7265ff7`**: the owner requests succinct,
+numbered Windows test steps with optional background/justification at the bottom.
+This is recorded in [the wiki guidance](DEVELOPMENT_CONTEXT.md) and `AGENTS.md`.
+The [current renewal instructions](PHASE3_NATIVE_RENEWAL.md) now use 11 numbered
+steps, with resume points and command-first/report-last actions kept explicit.
+Only Markdown changed. Command bodies, numbering, local links and
+`git diff --check` were checked; application/Windows tests were not rerun.
+The 224-test result below remains the preceding implementation's validation.
+
+The 0.3.5 implementation began at clean **`a801f63`** in `/workspace/tutor`.
+The owner cannot wait indefinitely or poll blindly and asked whether an early
+Load ruins the test.
 Before the saved checkpoint, an early local Load neither resets token timing nor
 invalidates the test; after the checkpoint, it breaks the required action sequence.
 Repeated polling can fill the bounded 32-entry observation history.

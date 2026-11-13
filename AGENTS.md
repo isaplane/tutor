@@ -95,6 +95,9 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   and visible duplicate-submit feedback. Heading-localized follow-ups returning
   to a parent lesson remain a future direction; full nested threading, grading/
   mastery, later phases and old-note relabeling are outside this scope.
+- Write Windows local test instructions as clear, succinct numbered steps. Put
+  optional background/justification at the bottom; keep essential constraints
+  beside the affected step. Follow [the wiki guidance](docs/DEVELOPMENT_CONTEXT.md).
 - Keep proposed architecture choices distinct from approved user requirements.
   Preserve tested/unverified/blocked status accurately and date observations.
 - Use the existing isolated checkout. Do not create a worktree unless requested.

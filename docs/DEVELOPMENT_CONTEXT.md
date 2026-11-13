@@ -27,6 +27,15 @@ for the selected task. An entire old transcript is usually unnecessary.
 
 ## During a chat
 
+Owner instruction for Windows local tests (November 13, 2026, America/New_York):
+write clear **numbered steps**, not paragraph-based procedures. Keep the main
+sequence succinct: concrete actions, copy/paste commands, expected results and
+necessary stop conditions. Put optional background and justification **after the
+steps**, or link the owning technical document. Keep essential constraints beside
+the action they affect; do not bury them in the optional explanation. Apply this
+to future test documents and test instructions in chat. The current example is
+[the numbered renewal check](PHASE3_NATIVE_RENEWAL.md).
+
 Owner acceptance-testing preference (October 17, 2026, America/New_York): use
 copy/paste terminal commands and concrete Obsidian actions. Automate ID, count,
 status, folder and report comparisons; do not ask the owner to transcribe modal

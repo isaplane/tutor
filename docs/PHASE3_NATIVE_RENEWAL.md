@@ -1,174 +1,114 @@
-# Native renewal check — return at the displayed time
+# Windows: test one ChatGPT sign-in renewal
 
-Updated November 13, 2026 (America/New_York), for plugin/helper **0.3.5**.
-**This test has not run on the owner's Windows machine. Live tutoring stays
-blocked.** The [v3 durability report](phase3-windows-direct-lessons-passed.json)
-and earlier native auth/consent/catalog/store checks are accepted and closed.
+Plugin/helper **0.3.5** · Updated November 13, 2026 (America/New_York).
+Use your existing **marked local test vault**, never a primary vault. Keep
+Node **26.13.1/npm 12.2.2**.
 
-## Purpose and boundary
+**Resume:** If you already clicked Renew, go to step 9; do not renew again.
+If a checkpoint is saved but you have not clicked Renew, go to step 8 without
+updating or reopening Obsidian. Otherwise, if 0.3.5 is installed, start at step 2.
 
-This is a new check of **one naturally due renewal in Obsidian**. The existing
-native **Renew if due** control reads only the explicitly selected protected
-registration, checkpoints under its lease, makes one official refresh request,
-requires replacement tokens, validates a returned ID token if present, commits
-the protected replacement, re-reads local status and fetches the model catalog.
-An omitted ID token retains the previously validated identity; this test must
-not claim that a new ID token was necessarily issued.
+1. **Update the plugin.** Close Obsidian, let OneDrive finish syncing, and avoid
+   building on the other PC. In PowerShell in your existing Tutor checkout, run:
 
-The new helper only compares two copied redacted native reports and a raw-byte
-Learning-root baseline. It cannot read credentials, open a browser, change timing,
-refresh a token or send a model request. The native action performs the actual
-renewal and authenticated metadata access. No early-renewal override, automatic
-retry, paid/provider fallback, model call or included-usage settings change is
-part of this check. Keep Node **26.13.1/npm 12.2.2** and the current per-machine
-authentication location. No credentials or callback URLs should be copied.
+   ```powershell
+   git pull --ff-only origin phase3/gpt-subscription
+   if ($LASTEXITCODE -ne 0) { throw 'Update failed; preserve work and stop.' }
+   $renewalVault = Read-Host 'Full path of this machine’s existing marked local test vault'
+   npm.cmd run build
+   if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
+   npm.cmd run deploy:test-vault -- "$renewalVault"
+   if ($LASTEXITCODE -ne 0) { throw 'Deployment refused; preserve the existing layout.' }
+   ```
 
-A passing report requires eight checks: native Windows host; same instance/vault/
-runtime; ordered reports; freshly loaded, naturally due selected ready session;
-unchanged action history plus exactly one successful Renew with no selection
-change; ready access and a catalog afterward; settled work without cleanup/error/
-observation-loss indicators; and zero inference. It does not attest account
-switching, Windows multi-process refresh, pending-work unload, real crash behavior,
-a new ID token, or real tutoring. These remain separate evidence boundaries.
+2. **Select the saved sign-in.** Open Obsidian with plugin **0.3.5** and Tutor
+   settings. Click **Load saved sign-ins**, then select your intended saved
+   sign-in. If its status is `ready`, do not click Sign in or Connect. Only if it
+   is signed out or requires reauthorization, click **Sign in** for that same
+   registration and complete browser consent without changing accounts.
 
-## Update once and find the renewal time
+3. **Read the renewal time under Session.** You may close Obsidian and PowerShell
+   and return at or after that time. No polling is needed. Do not sign out, sign
+   in again or change the system clock. If renewal is already due, continue now.
 
-An early **Load saved sign-ins** before the saved checkpoint does **not** reset
-token timing or invalidate the test. It makes no authentication request and does
-not replace tokens. After the checkpoint, an extra Load changes the required
-action sequence and invalidates that pair of reports. The actual renewal must
-never be retried after an uncertain result.
+4. **Start the short test.** Close and reopen Obsidian in the same test vault.
+   Click **Load saved sign-ins**, select the same registration, then click
+   **Load saved sign-ins** again. Continue only if the status is `ready` and
+   **Renew if due** is enabled. Otherwise stop and report what you see.
 
-Version 0.3.5 shows a renewal date/time in **Session**, in this PC's local time
-zone. You can close Obsidian and return at or after that time; there is no need
-to keep it open or poll. This supersedes the earlier instruction to leave the
-instance running throughout the wait. The same-instance requirement begins at
-the saved checkpoint, not at browser sign-in or baseline capture.
+5. **Save a file baseline.** In PowerShell in your Tutor checkout, run this block.
+   Use the configured learning folder if it differs from `Learning`. Keep this
+   terminal and Obsidian open through step 11, and leave Learning files unchanged.
+   Keep any older baseline files; this creates a new one.
 
-If a checkpoint is already saved, finish its existing short sequence before any
-update/reload; the collector still accepts pairs of 0.3.4 reports. Otherwise:
+   ```powershell
+   $renewalVault = Read-Host 'Full path of this machine’s existing marked local test vault'
+   $renewalRoot = 'Learning' # Use its configured learning folder if different.
+   $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+   npm.cmd run check:phase3-native-renewal -- "$renewalVault" --before "$renewalRoot"
+   if ($LASTEXITCODE -ne 0) { throw 'Baseline failed.' }
+   $renewalBaseline = Read-Host 'Paste the printed work/phase3-native-renewal-...baseline.json path'
+   ```
 
-Close Obsidian and let the shared OneDrive source/plugin files finish syncing.
-Avoid concurrent builds on the other PC. In PowerShell in the existing
-`phase3/gpt-subscription` checkout:
+6. **Start checkpoint collection.** Run this block first. Leave PowerShell
+   waiting at its prompt; do not press Enter yet.
 
-```powershell
-git pull --ff-only origin phase3/gpt-subscription
-if ($LASTEXITCODE -ne 0) { throw 'Update failed; preserve work and stop.' }
-$renewalVault = Read-Host 'Full path of this machine’s existing marked local test vault'
-npm.cmd run build
-if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
-npm.cmd run deploy:test-vault -- "$renewalVault"
-if ($LASTEXITCODE -ne 0) { throw 'Deployment refused; preserve the existing layout.' }
-```
+   ```powershell
+   & {
+     [void](Read-Host 'Now copy the authentication report in Obsidian, return here and press Enter')
+     Get-Clipboard -Raw | npm.cmd run check:phase3-native-renewal -- "$renewalVault" --checkpoint "$renewalRoot" "$renewalBaseline"
+   }
+   ```
 
-Open Obsidian with **0.3.5** and Tutor settings. **Load saved sign-ins** and
-explicitly select the intended app-owned registration. If it is signed out or
-requires reauthorization, use **Sign in** for that selected registration with
-fresh official browser consent. This is setup for renewal, not a rerun of the
-accepted authentication checklist. Do not change accounts/settings or test a
-different workspace. A ready saved sign-in needs no new browser sign-in or Connect.
+7. **Copy the first report.** In Obsidian's command palette, run **Copy ChatGPT
+   authentication report (no inference)** and click **Copy report**. Return to
+   PowerShell and press Enter without copying anything else. Continue only when
+   it reports `phase3.native-renewal-checkpoint` with `saved: true`.
+   Otherwise stop, keep the files and send the fixed error message.
 
-**A disabled Renew if due button immediately after successful sign-in is
-expected.** Fresh consent supplies a new token validity period. Renewal becomes
-due only when both the server's earliest permitted refresh time (if supplied)
-has passed and the access token has at most 60 seconds left before expiry (or
-has already expired). **This is not a 60-second wait after signing in.** The
-actual wait depends on the returned token timing. **Session** now displays the
-computed time; the copied diagnostic report continues to omit token timing.
+8. **Click Renew if due once.** Wait for the action to finish. Until step 11,
+   do not load sign-ins again, change the sign-in/model, disconnect, sign out,
+   close or reload Obsidian. If renewal fails, **do not retry**; continue to
+   step 9 to collect the failure report. Never clear a lock.
 
-You may close Obsidian and the terminal until that time. Do not sign out or sign
-in again to try to enable renewal: another sign-in replaces the saved grant with
-fresh tokens. No system-clock change or early-renewal override is needed. Expired
-access alone is allowed: the protected refresh grant is the renewal credential,
-so you do not need to catch the minute just before access expiry.
+9. **Start final report collection.** In the same PowerShell window, run this
+   block first and leave it waiting:
 
-## Return at or after that time and capture the checkpoint
+   ```powershell
+   & {
+     [void](Read-Host 'Now copy the new authentication report in Obsidian, return here and press Enter')
+     Get-Clipboard -Raw | npm.cmd run check:phase3-native-renewal -- "$renewalVault" --after "$renewalRoot" "$renewalBaseline"
+   }
+   ```
 
-Start a fresh Obsidian instance in the same marked local test vault. **Load saved
-sign-ins**, explicitly select the same registration, then **Load saved sign-ins**
-once more. This local read recomputes status and clears catalog/model selection;
-it does not advance token timing. **Proceed only when the selected status is
-`ready` and Renew if due is enabled.** The button does not update on a timer.
-If it is still disabled after the displayed time, stop and report that fact.
+10. **Copy the second report.** In Obsidian's command palette, run **Copy ChatGPT
+    authentication report (no inference)** and click **Copy report**. Return to
+    PowerShell and press Enter without copying anything else.
 
-Repeated loads consume the bounded 32-entry diagnostic history. Starting a fresh
-instance before this checkpoint avoids losing the required observation history
-without changing the saved credentials. Do not reload after the checkpoint.
+11. **Send the result.** Upload the `work/phase3-native-renewal-…json` file named
+    after `Report saved:`, even if it reports failure. If no report is produced,
+    send only the fixed error message and keep the files. Do not send credentials,
+    callback URLs or other clipboard contents. You may now Disconnect or close
+    Obsidian; no sign-out is needed.
 
-In PowerShell in the existing checkout, capture the baseline now. This keeps the
-file-preservation interval short. If you made an earlier baseline, retain it;
-this command creates a distinct file and overwrites nothing.
+## Optional context
 
-```powershell
-$renewalVault = Read-Host 'Full path of this machine’s existing marked local test vault'
-$renewalRoot = 'Learning' # Use its configured learning folder if different.
-$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-npm.cmd run check:phase3-native-renewal -- "$renewalVault" --before "$renewalRoot"
-if ($LASTEXITCODE -ne 0) { throw 'Baseline failed.' }
-$renewalBaseline = Read-Host 'Paste the printed work/phase3-native-renewal-...baseline.json path'
-```
+- **Early Load is safe before the checkpoint.** It does not reset token timing.
+  Repeated loads can fill the 32-entry diagnostic history; reopening in step 4
+  starts fresh without replacing credentials. After the checkpoint, an extra
+  Load invalidates the required report sequence.
+- **The displayed time comes from the saved session.** Renewal requires both the
+  server's earliest permitted refresh time and access expiry being at most
+  60 seconds away. This is not a 60-second wait after login. Expired access can
+  still be renewed, so there is no need to catch a one-minute window.
+- **Copy the report last.** Copying a command afterward replaces the clipboard
+  report. Steps 6–7 and 9–10 avoid that problem.
+- **The helper only collects evidence.** It saves files under checkout `work/`,
+  compares Learning files and reads the copied redacted reports. The explicit
+  Renew action performs authentication and model-catalog access; no model request
+  is made. Existing 0.3.4 checkpoint/report pairs remain supported.
 
-Keep this terminal and Obsidian instance open through collection. Use only the
-existing marked local test vault; never a primary vault, relocated authentication
-or a changed marker. The collector saves baseline/checkpoints/report under
-checkout `work/`, outside the vault, and refuses symlinked/escaping targets. It
-changes no existing Learning file. Leave Learning files unchanged during this
-short check; newly created files are counted separately and are allowed.
-
-Before clicking Renew, run this PowerShell block **first**:
-
-```powershell
-& {
-  [void](Read-Host 'Now copy the authentication report in Obsidian, return here and press Enter')
-  Get-Clipboard -Raw | npm.cmd run check:phase3-native-renewal -- "$renewalVault" --checkpoint "$renewalRoot" "$renewalBaseline"
-}
-```
-
-While it waits, in Obsidian run **Copy ChatGPT authentication report (no inference)**,
-click **Copy report**, then return and press Enter. Copy the report last so a
-copied command cannot overwrite it. Continue only if the helper reports
-`phase3.native-renewal-checkpoint` with `saved: true`. `renewal_not_due` means no
-checkpoint was created; wait for the natural boundary and refresh local status
-later. For another refusal, return its fixed error and retain files; do not
-repeatedly attempt renewal.
-
-## Renew once and collect the result
-
-In the same plugin instance and with the same selected registration, click
-**Renew if due once**. Wait for it to settle. Do not select a model, switch a
-registration, load again, disconnect, sign out or reload between these two reports;
-the check requires exactly one new Renew observation. If renewal fails, stop and
-collect its report; never retry an uncertain rotating token or clear a lock.
-
-Run the block below first, then copy the new native authentication report last:
-
-```powershell
-& {
-  [void](Read-Host 'Now copy the new authentication report in Obsidian, return here and press Enter')
-  Get-Clipboard -Raw | npm.cmd run check:phase3-native-renewal -- "$renewalVault" --after "$renewalRoot" "$renewalBaseline"
-}
-```
-
-Return the generated **`work/phase3-native-renewal-…json`**, including a failed
-report if one is produced. On `native_renewal_check_refused`, return only that
-fixed error and retain existing files. Do not post clipboard data unless it is
-the redacted plugin report. After collection, **Disconnect** may be used to end
-the connection while preserving the selected app-owned record. No extra sign-out
-or authentication acceptance rerun is requested.
-
-## Implementation and validation
-
-Plugin 0.3.5 exposes only a derived renewal time from the explicit protected
-session read, formatted locally in settings. Display/reload starts no credential
-read, network request or timer; only the existing explicit auth actions read the
-store. Refresh timing/rotation, protected records, inference gates and the copied
-diagnostic shape are unchanged. `native-renewal-report.ts` accepts 0.3.4 or 0.3.5
-reports and requires the same version within a pair; the historical 0.3.3 auth
-reader remains pinned and unchanged. Before checkpointing, the collector
-requires due status after an explicit local load and rejects reports predating
-this baseline. It refuses repeated checkpoint writes, unexpected/private fields,
-changed vault/root/runtime/action history, observation loss and nonzero inference.
-Errors contain fixed codes, not clipboard contents. The next action is this new
-local check once its natural timing boundary permits it; it is not a live-tutoring
-enablement. Automated results are recorded in [TESTING](TESTING.md).
+The Windows renewal result is still pending and live tutoring stays blocked.
+No previously passed test needs repeating. Technical details and evidence limits:
+[OAuth boundary](PHASE3_OAUTH.md), [validation](TESTING.md),
+[remaining readiness gates](PHASE3_READINESS.md).
