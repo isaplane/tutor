@@ -1,6 +1,10 @@
 # Direct subscription request and streaming boundary
 
-**Current 0.3.16 update:** [Windows cancellation/recovery](phase3-windows-native-cancellation-passed.json)
+**Current 0.3.17 update:** normal-use feedback reports reasonable responses.
+The direct prompt now specifies Obsidian math formatting; see below. No new
+acceptance report is needed.
+
+**0.3.16 admission:** [Windows cancellation/recovery](phase3-windows-native-cancellation-passed.json)
 now passes all nine checks, with 93 prior files unchanged. Together with accepted
 first-reply insertion, this completes the requested scoped live checks. No rerun.
 [Normal marked-vault Windows lessons](PHASE3_WINDOWS_USE.md) now use explicit
@@ -14,6 +18,27 @@ with its default policy still refusing before protected reads/HTTP. Native
 authentication remains separate; its [Windows check](PHASE3_NATIVE_AUTH.md) is
 accepted. Old adapters/records and dependencies remain unchanged. No live request
 was sent in this milestone.
+
+## Obsidian math instructions — 0.3.17
+
+November 14 owner feedback reports ordinary answering and reasonable responses,
+but equations using bracket-style LaTeX delimiters did not render in Obsidian.
+New direct requests use prompt `tutor.v2`: both replyMarkdown and nextQuestion
+must use `$...$` for inline math, `$$` on separate lines for display math, and
+JSON escaping that decodes to normal LaTeX backslashes and real line breaks.
+Equations intended to render must not be wrapped in code fences.
+
+The exact old `tutor.v1` instructions remain supported for saved requests.
+Version-2 context manifests accept only the two known instruction/version pairs;
+hashes and byte/token estimates cover the complete corresponding wire request.
+The Codex serializer, transport/lesson versions, response parser and insertion
+rules are unchanged. Old requests/output are never rewritten or automatically
+resent. The prompt fix applies to the next explicit new submission, including a
+new turn in an existing normal lesson. It is a model instruction, not a claim
+that every future response is guaranteed to render correctly.
+
+No new Windows test/report is requested. The separate
+[heading hierarchy](PRD.md#lesson-organization-for-a-future-phase) is future work.
 
 ## Accepted cancellation and bounded native use — 0.3.16
 

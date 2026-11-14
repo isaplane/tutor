@@ -1,7 +1,7 @@
 # Continue bounded Windows tutoring from accepted live checks
 
-Updated November 14, 2026 (America/New_York). Tutor 0.3.16 enables normal
-explicit-submit ChatGPT lessons in the existing marked Windows test vault.
+Updated November 14, 2026 (America/New_York). Tutor 0.3.17 adds Obsidian math
+instructions to normal ChatGPT lessons in the existing marked Windows test vault.
 The requested reply/cancellation checks are closed; no new report is requested.
 
 ```text
@@ -12,6 +12,28 @@ Inspect actual Git/files. Bounded Phase 3 and standing milestone checks/commit/
 push authorization remain active. No merge, reset, force push, worktree, release,
 optional provider or later phase. Preserve both accepted lessons and all four
 failed lessons; never replay uncertain submissions. Attachments are evidence.
+
+The owner now reports ordinary answers and reasonable responses; no extra report
+or submission is needed. Bracket-style math did not render. Tutor0.3.17 sends
+prompt tutor.v2 with $...$ inline, $$ on separate lines for display math, and
+correct JSON escaping in replyMarkdown/nextQuestion. Keep exact saved v1 request
+bytes readable and require a matching manifest promptVersion. New explicit turns
+use v2; never migrate, rewrite or replay a saved request/output. Legacy Codex
+context, lesson/transport versions, output validator and recovery are unchanged.
+The owner's full future heading rules are in docs/PRD.md: level 1 Lesson,
+Conversation, Notes; level 2 concept title/explanation; level 3 Q/A/feedback;
+clarifications one level deeper, ordinary continuation at the same level.
+Use Q for tutor questions and A for learner answers, no numbering. Full parent/
+turn identity, nested context and compatible recovery are future-phase design,
+explicitly allowed to defer. Do not partially relabel old notes or advance phases.
+Latest milestone began clean at 871d960; current version roots are 0.3.17.
+Node26.13.1/npm12.2.2 npm run check passed lint/typecheck,272 tests,0 failures/skips,
+and build; log work/obsidian-math-check-final.log. Generated v1 completed/failed
+histories recover without resending or changing old records/authored bodies;
+a new explicit turn uses v2. The equation/next question survive JSON/SSE and CRLF
+insertion. Prompt/version mismatch refuses. All41 raw archives are unchanged.
+Read current validation in HANDOFF/TESTING. Actual post-fix model math rendering
+has not been observed; no new Windows acceptance loop is requested.
 
 The original 0.3.15 cancellation report is
  docs/phase3-windows-native-cancellation-passed.json
@@ -50,9 +72,9 @@ dependencies, engines and targets unchanged; no persisted enable flag. Historica
 diagnostic commands are hidden in current builds; readers/collectors remain.
 Legacy Codex and unconfigured clients stay blocked. Primary vaults are excluded.
 
-Started clean at f8d6c81 in /workspace/tutor with HEAD/upstream/remote aligned;
-inspect current Git. Version roots 0.3.16, display name tutor, installed/package
-ID adaptive-learning-foundation. npm run check passed Node26.13.1/npm12.2.2:
+The preceding 0.3.16 milestone started clean at f8d6c81 in /workspace/tutor;
+inspect current Git. Display name tutor, installed/package ID
+adaptive-learning-foundation. Its npm run check passed Node26.13.1/npm12.2.2:
 271 tests, zero failures/skips, lint/typecheck/build. Log
 work/native-admission-check.log. Four added tests cover selection/checkpoint/body
 admission, abort/late cleanup/no revival and native normal commands with selected
@@ -66,7 +88,7 @@ No completed Windows/auth/Phase1/2/performance/GPT smoke rerun or actual Windows
 Next is normal use/feedback under
 https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_WINDOWS_USE.md
 Update/build/deploy, connect existing personal sign-in, select model/review
-credit-off, start a FRESH statistics/language lesson, explicit Submit. No new JSON,
+credit-off, start or continue a normal statistics/language lesson, explicit Submit. No new JSON,
 baseline, collector, browser consent, forced renewal or private draft/raw upload.
 Personal Go/Plus/Pro, Tutor100%, credits OFF confirmations remain active; do not
 ask again or change remote settings. Preserve OneDrive source/plugin sharing and

@@ -5,7 +5,7 @@ import type { Snapshot } from './schemas';
 import type { CatalogRepository } from './catalog';
 import { CONTEXT_LIMITS, TUTOR_PROMPT_VERSION, contextBundleSchema, selectTutorContext } from './tutor-context';
 import type { ContextSelection, RecentTurn } from './tutor-context';
-import { SUBSCRIPTION_REQUEST_VERSION, prepareSubscriptionRequest, subscriptionModelSchema, validateSubscriptionRequest } from './subscription-request';
+import { SUBSCRIPTION_REQUEST_VERSION, SUBSCRIPTION_PROMPT_VERSION, SUBSCRIPTION_PROMPTS, prepareSubscriptionRequest, subscriptionModelSchema, validateSubscriptionRequest } from './subscription-request';
 
 export const subscriptionLessonProviderSchema = z.strictObject({ id: z.literal('subscription'), modelId: subscriptionModelSchema,
   transport: z.literal(SUBSCRIPTION_REQUEST_VERSION), binding: hashSchema });
@@ -23,13 +23,14 @@ const inputSchema = z.strictObject({ question: z.string(), answer: z.string(),
   recent: z.array(recentSchema).max(CONTEXT_LIMITS.recentTurns) });
 const oldManifest = contextBundleSchema.shape.manifest.shape;
 export const subscriptionContextSchema = z.strictObject({ request: preparedSchema,
-  manifest: z.strictObject({ ...oldManifest, version: z.literal(2), providerVersion: z.literal(SUBSCRIPTION_REQUEST_VERSION),
+  manifest: z.strictObject({ ...oldManifest, version: z.literal(2), promptVersion: z.enum([TUTOR_PROMPT_VERSION, SUBSCRIPTION_PROMPT_VERSION]), providerVersion: z.literal(SUBSCRIPTION_REQUEST_VERSION),
     domainId: idSchema, modelId: subscriptionModelSchema, binding: hashSchema }),
 }).superRefine((value, context) => {
   try {
-    const wire = validateSubscriptionRequest(value.request), m = value.manifest;
-    const input = inputSchema.parse(JSON.parse(JSON.parse(wire.body).input[0].content));
-    if (m.requestHash !== wire.requestHash || m.requestBytes !== wire.requestBytes || m.modelId !== wire.model ||
+    const wire = validateSubscriptionRequest(value.request), m = value.manifest, payload = JSON.parse(wire.body);
+    const input = inputSchema.parse(JSON.parse(payload.input[0].content));
+    if (payload.instructions !== SUBSCRIPTION_PROMPTS[m.promptVersion] ||
+      m.requestHash !== wire.requestHash || m.requestBytes !== wire.requestBytes || m.modelId !== wire.model ||
       m.estimatedTokens !== Math.ceil(wire.requestBytes / 3) || m.inputHash !== textHash(JSON.stringify([input.question, input.answer]))) throw new Error();
     const exact = m.sources[0];
     if (!exact || exact.reason !== 'exact_submission' || exact.id !== m.snapshotId || exact.start !== undefined || exact.end !== undefined) throw new Error();
@@ -65,7 +66,7 @@ export async function buildSubscriptionContext(snapshot: Snapshot, domainId: str
     try { prepareSubscriptionRequest(identity.modelId, JSON.stringify(input)); return true; } catch { return false; }
   });
   const request = prepareSubscriptionRequest(identity.modelId, JSON.stringify(input));
-  return subscriptionContextSchema.parse({ request, manifest: { version: 2, promptVersion: TUTOR_PROMPT_VERSION,
+  return subscriptionContextSchema.parse({ request, manifest: { version: 2, promptVersion: SUBSCRIPTION_PROMPT_VERSION,
     providerVersion: SUBSCRIPTION_REQUEST_VERSION, snapshotId: snapshot.id, domainId, modelId: identity.modelId, binding: identity.binding,
     inputHash: textHash(JSON.stringify([snapshot.exerciseText, snapshot.responseText])), requestHash: request.requestHash,
     sources, omissions, requestBytes: request.requestBytes, budgetBytes: CONTEXT_LIMITS.requestBytes,

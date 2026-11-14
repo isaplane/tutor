@@ -1,5 +1,29 @@
 # Validation and test boundaries
 
+## Obsidian math prompt and existing lessons — 0.3.17
+
+November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed lint, strict typecheck, **272 tests, zero failures/skips**,
+and build. Log: `work/obsidian-math-check-final.log`.
+
+The exact-submit integration case now sends the Obsidian math instructions and
+inserts the owner's equation example plus an inline-math next question through
+generated JSON/SSE, retaining normal backslashes and the note's CRLF convention.
+A new regression seeds generated `tutor.v1` completed/failed revision chains,
+proves reopen/resume/duplicate Submit send nothing and preserve old records and
+authored bodies, then submits a new `tutor.v2` turn while preserving those old
+records. The manifest checks reject a v1 version paired with v2 instructions.
+The initial run had two test-assumption failures (LF-only insertion and an
+app-owned timestamp updated by Reopen); correcting the expectations required no
+production behavior change. All 41 original JSON archives remain byte-exact.
+
+The owner reports normal lessons and reasonable responses. This is usability
+feedback, not an independently audited turn count or teaching-quality claim.
+Post-update model adherence/Obsidian rendering has not been observed. No new
+Windows report, real inference, auth access or acceptance rerun is requested or
+performed. The future [heading hierarchy](PRD.md#lesson-organization-for-a-future-phase)
+is documented only; no parser/layout/migration test claim is made for it.
+
 ## Accepted cancellation and normal native admission — 0.3.16
 
 November 14, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:

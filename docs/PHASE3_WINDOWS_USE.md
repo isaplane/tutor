@@ -1,10 +1,12 @@
 # Use ChatGPT lessons in the marked Windows test vault
 
-**tutor 0.3.16** · November 14, 2026 (America/New_York).
+**tutor 0.3.17** · November 14, 2026 (America/New_York).
 The Windows first-reply and cancellation/recovery checks are accepted. No rerun
 or new acceptance report is requested. This build enables ordinary explicit-submit
 lessons in the existing marked test vault. Keep the successful lesson, cancelled
-lesson and all four failed lessons intact; begin a fresh lesson for new work.
+lesson and all four failed lessons intact. The owner reports normal lessons are
+working; no additional submission/report is needed. This update requests correct
+Obsidian math syntax in future replies/questions and leaves saved text intact.
 
 1. **Update and deploy.** Close Obsidian, let OneDrive sync and avoid concurrent
    builds on the other PC. In PowerShell in the existing checkout:
@@ -23,17 +25,19 @@ lesson and all four failed lessons intact; begin a fresh lesson for new work.
    never add a marker to a primary vault to enable it. No baseline/collector needed.
 
 2. **Connect the existing personal sign-in.** Open the vault and confirm **tutor
-   0.3.16**. In settings choose **ChatGPT**, then **Load saved sign-ins** and your
+   0.3.17**. In settings choose **ChatGPT**, then **Load saved sign-ins** and your
    existing personal sign-in. Use **Renew if due** only when due; otherwise
    **Connect**. Choose a visible model and **Confirm credit use is off**. Keep
    ChatGPT app credit use off. This local review clears on Disconnect, sign-in or
    model changes and reload. No new browser consent is requested.
 
-3. **Start a fresh lesson.** Run **Ctrl+P → Start a statistics lesson with selected
+3. **Start or continue a normal lesson.** For a fresh lesson, run **Ctrl+P → Start a statistics lesson with selected
    provider** or **Start a language lesson with selected provider**. Starting a
    lesson sends nothing. Optional context comes only from your explicit selection
    for that new lesson. **Preview bounded lesson context (local; sends nothing)**
    previews the current question/answer and selected sources; it omits recent turns.
+   An existing normal lesson can continue under its next unanswered **You** heading;
+   the updated math instructions apply to that next explicit submission too.
 
 4. **Use explicit submission.** Write under the current **You** heading, then run
    **Submit lesson answer** once. Continue under the new answer area after a saved

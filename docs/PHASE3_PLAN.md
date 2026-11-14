@@ -179,6 +179,13 @@ deferrals; limits remain provisional and waived performance work stays waived.
 
 ## Conversation direction and exclusions
 
+November 14 follow-up: the owner reports normal answers and reasonable tutor
+responses; no further acceptance report is needed. Correct Obsidian math syntax
+in sent instructions is a bounded Phase 3 fix. The owner's complete
+[Lesson/Conversation/Notes and nested Q/A hierarchy](PRD.md#lesson-organization-for-a-future-phase)
+is recorded for a future interaction phase, without changing existing notes or
+the current turn parser. This refines the earlier direction below.
+
 The owner now considers `In reply to You 1` unnecessary and visible numbering
 probably unnecessary. Turn identity/association is required; those labels are not
 a product requirement. Eventually headings should support a localized follow-up

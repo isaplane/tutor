@@ -1,11 +1,44 @@
-# Windows live checks accepted; normal bounded lessons available
+# Normal-use feedback and Obsidian math instructions
 
 Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [the plan](PHASE3_PLAN.md), [dated admission](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
 and [next-chat prompt](PHASE3_NEXT_CHAT_PROMPT.md). Inspect actual Git/files.
-**Tutor 0.3.16 enables normal explicit-submit lessons in the existing marked
-Windows test vault. The requested reply/cancellation checks are closed. No rerun
-or new JSON acceptance report is requested.** No later phase, release or merge.
+**Tutor 0.3.17 adds explicit Obsidian math instructions to the normal lessons
+admitted in 0.3.16. The owner reports answering questions and receiving reasonable
+responses. No additional submission/report is needed.** The accepted Windows
+reply/cancellation checks stay closed. No later phase, release or merge.
+
+## Latest feedback and fix — 0.3.17
+
+Started clean at **871d960** on `phase3/gpt-subscription`. The owner reported
+non-rendering bracket-style math delimiters. New direct requests use prompt
+`tutor.v2`, specifying `$...$` inline, `$$` on separate lines for display math,
+and valid JSON escaping in both replyMarkdown and nextQuestion. Saved v1 request
+bytes remain readable, with strict instruction/manifest-version pairing. Existing
+normal lessons use v2 on the next explicit new submission; no request or output
+is migrated, transformed or replayed. The old Codex context, transport/lesson
+versions, output validator, dialog parser and recovery engine are unchanged.
+
+The owner's [complete lesson hierarchy](PRD.md#lesson-organization-for-a-future-phase)
+is recorded in the PRD/plan/roadmap: level 1 Lesson/Conversation/Notes, level 2
+concept titles/explanations, level 3 Q/A/feedback and nested clarification at the
+next level. No numbering. Full parent/turn ownership, context and compatible
+recovery require future interaction work; do not implement it by implication.
+User permission to defer this work is explicit in the feedback.
+
+The usability feedback is owner-reported, with no exact turn count or independent
+quality audit. Post-fix model adherence and actual Obsidian rendering are not
+observed here; no new test/report is requested. All 41 raw archives remain exact.
+
+**0.3.17 validation:** Node26.13.1/npm12.2.2 `npm run check` passed lint, strict
+typecheck, **272 tests, zero failures/skips**, and build. Log:
+`work/obsidian-math-check-final.log`. The changed exact-submit test inserts the
+owner's math example and a math next question through generated JSON/SSE with
+CRLF note preservation. A new compatibility test seeds generated v1 completed
+and failed revision chains, reopens/resumes without resend or record/body change,
+then explicitly submits a new v2 turn while keeping old revisions exact. A
+mismatched prompt version refuses. No real provider request, credential access
+or completed Windows check was performed here.
 
 ## Accepted report
 
@@ -38,7 +71,7 @@ Separate runs do not establish live two-turn continuity or teaching quality.
 
 ## Admission and implementation
 
-Started clean at **f8d6c81** in `/workspace/tutor`, `phase3/gpt-subscription`,
+The preceding 0.3.16 milestone started clean at **f8d6c81** in `/workspace/tutor`, `phase3/gpt-subscription`,
 HEAD/upstream/remote aligned. Existing work/branches preserved. No worktree,
 reset, merge, force push, real inference or existing cloud vault/auth access.
 
@@ -84,8 +117,8 @@ other-account certification.
 ## Next action
 
 Use [the normal four-step instructions](PHASE3_WINDOWS_USE.md): update/build/deploy,
-connect the existing personal sign-in, select a model/review credit-off, start a
-fresh statistics/language lesson and use explicit Submit. No baseline, collector,
+connect the existing personal sign-in, select a model/review credit-off, start or
+continue a normal statistics/language lesson and use explicit Submit. No baseline, collector,
 new consent, forced renewal or manual cancellation timing is required. Keep all
 prior lessons. Normal use/feedback or a specific error is the next input, not
 another acceptance checklist.

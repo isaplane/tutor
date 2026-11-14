@@ -3,13 +3,17 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: bounded Windows ChatGPT lessons available in tutor 0.3.16.**
+**Status: bounded Windows ChatGPT lessons available in tutor 0.3.17.**
 The selected personal subscription route has accepted Windows authentication,
 first-reply insertion and local cancellation/recovery evidence. Normal lesson
 commands now work in the existing marked local test vault, with explicit Submit,
 credit-off review, exact durable requests, strict output validation and no automatic
 retry. See [normal use](docs/PHASE3_WINDOWS_USE.md) and [readiness/limits](docs/PHASE3_READINESS.md).
 No completed acceptance rerun or new report is requested.
+The owner reports ordinary lessons are working. This update adds explicit
+Obsidian math instructions for future responses. The requested
+[concept/Q/A heading hierarchy](docs/PRD.md#lesson-organization-for-a-future-phase)
+is recorded for a future phase.
 
 The model teaches and proposes; application code owns context selection, note
 writes and evidence. Current lessons do not perform automatic grading/mastery.

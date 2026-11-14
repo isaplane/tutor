@@ -274,6 +274,19 @@ threading model; keep durable identity independent of display choices, preserve
 old notes/recovery and do not infer routing from arbitrary heading edits. The
 bounded Phase 3 plan integrates a provider without implementing nested threading.
 
+The owner's November 14 [concrete hierarchy](PRD.md#lesson-organization-for-a-future-phase)
+requires parent/turn ownership independent of repeated Q/A labels, selected
+branch context and compatible insertion/recovery. Record those as future design
+work; the current numbered-heading parser and old notes remain intact.
+
+Version 0.3.17 sends direct-request prompt `tutor.v2`, explicitly requiring
+Obsidian inline/display math in both output fields and correct JSON escaping.
+The v1 prompt and legacy Codex serializer remain exact. Direct context validation
+accepts only the known v1/v2 instruction text paired with its manifest prompt
+version. A new submission budgets and saves its complete v2 wire bytes before
+HTTP. Output is not rewritten after generation; ordinary output/heading guards
+and historical recovery behavior remain in effect.
+
 Version0.3.11 fixes response media handling after the first native HTTP200 failed
 at the old MIME check. Streaming mode now selects the existing strict SSE decoder
 as in the official SDK; the declared media type is only a fixed diagnostic

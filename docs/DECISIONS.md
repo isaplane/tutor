@@ -409,3 +409,24 @@ instructions with no new acceptance report. Legacy/unconfigured clients stay
 blocked. Primary vaults, Linux desktop, optional providers, later phases, release
 and merge remain outside scope. Broader account/crash/quality/remote-stop claims
 remain unverified limits. [Explicit readiness assessment](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316).
+
+## November 14 normal-use feedback and Obsidian math — 0.3.17
+
+The owner reports answering questions and receiving reasonable responses during
+ordinary use. Accept that as owner-reported usability feedback; no extra JSON or
+acceptance replay is requested. It is not a recorded turn-count/quality audit.
+
+The returned equation used non-Obsidian display delimiters. Direct prompt
+`tutor.v2` now explicitly requests `$...$` inline and `$$` on separate lines for
+display math in both replyMarkdown and nextQuestion, with correct JSON escaping.
+This is a bounded Phase 3 output-formatting fix. Keep v1 request bytes readable
+and validate the prompt/version pair; never update a saved request or replay it
+to obtain better formatting. Preserve model output rather than applying a broad
+regex conversion that could change learner text or code. Actual model adherence
+after this prompt change is not yet observed; no new live check is requested.
+
+The owner also specifies [a complete lesson hierarchy](PRD.md#lesson-organization-for-a-future-phase),
+with level 1 Lesson/Conversation/Notes, level 2 concepts, unnumbered Q/A and nested
+clarifications. Record it as the future interaction requirement. It changes turn
+ownership/context/recovery, so the full design belongs in a later authorized
+phase. No partial relabeling or old-note migration is included in 0.3.17.

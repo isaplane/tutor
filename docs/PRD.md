@@ -1,8 +1,9 @@
 # Current product requirements
 
-November 14, 2026 implementation status: tutor 0.3.16 admits normal explicit-submit
-ChatGPT lessons in the existing marked Windows test vault after accepted native
-reply/cancellation and authentication evidence. [Scope and limits](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
+November 14, 2026 implementation status: tutor 0.3.17 adds Obsidian math
+instructions to the normal explicit-submit ChatGPT lessons admitted in the marked
+Windows test vault in 0.3.16 after accepted native reply/cancellation and
+authentication evidence. [Scope and limits](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
 remain binding; primary-vault use, later phases, optional providers and release/
 merge are not included. No completed acceptance check is repeated.
 
@@ -34,13 +35,34 @@ Settings labels and descriptions must remain readable in narrow panes. Long
 account/model labels must fit the pane, and button groups must wrap without
 clipping actions or squeezing descriptions into a narrow column.
 
-Latest owner feedback: the repeated `In reply to You 1` blurb is unnecessary, and
-visible numbering is probably unnecessary. Association and stable identity must
-not depend on those presentation choices. Eventually heading hierarchy should
-allow a follow-up localized beneath feedback, then a return to the parent lesson
-conversation. This is a future interaction direction; arbitrary heading edits
-must not silently submit or reparent turns. The accepted mock keeps its current
-layout for now; no nested-thread implementation or old-note rewrite is requested.
+November 14 owner feedback confirms that ordinary questions/answers produce
+reasonable responses. No further acceptance report is requested. Equations must
+use Obsidian syntax: `$...$` inline and `$$` on separate lines for display math,
+with normal LaTeX backslashes after JSON decoding. Include this requirement in
+the sent tutor instructions for both feedback and next questions.
+
+### Lesson organization for a future phase
+
+The owner specifies the following interaction direction; implementing the full
+heading/thread model is outside bounded Phase 3:
+
+1. Use level 1 headings **Lesson**, **Conversation** and **Notes**.
+2. Under Conversation, begin a concept with a descriptive level 2 heading and
+   the tutor's explanation.
+3. Questions about that concept and learner responses use level 3 headings.
+   The tutor's response also stays at level 3. A clarification about a learner
+   response goes beneath that response at level 4. In general, questions about
+   preceding content descend one level; ordinary continuation stays at the same
+   level and can return to its parent conversation.
+4. Label tutor questions **Q** and learner answers **A**, with no visible
+   numbering or repeated Tutor/You/Tutor reply labels.
+
+Turn identity and association must remain independent of display labels.
+Arbitrary heading edits must not silently submit or reparent turns. A future
+design must specify tutor-feedback labels and behavior at Markdown's six-level
+limit, preserve old layouts/recovery and introduce explicit parent/turn identity.
+These are implementation questions, not new requirements imposed on the owner.
+The current layout stays compatible; no old-note rewrite is requested.
 
 The model teaches, interprets and proposes. Application code retrieves context,
 validates structured output, persists evidence, derives mastery and schedules work.

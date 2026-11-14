@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bytes, hash, newId, textHash } from '../src/core/canonical';
+import { bytes, canonical, hash, newId, textHash } from '../src/core/canonical';
 import { CatalogRepository } from '../src/core/catalog';
 import { LessonService } from '../src/core/lessons';
 import { readLesson } from '../src/core/lesson-note';
 import { lessonStateSchema } from '../src/core/lesson-state';
 import { buildSubscriptionContext, subscriptionContextSchema } from '../src/core/subscription-context';
+import { TUTOR_INSTRUCTIONS } from '../src/core/tutor-context';
 import { LessonStore } from '../src/storage/lessons';
 import { exampleSession, seedId } from '../src/domain-packs/examples';
 import { setup } from './support/memory';
@@ -33,6 +34,9 @@ async function fixture() {
 
 test('direct lessons persist exact unsaved snapshot/intent/wire bytes before SSE and use bounded prior turns without duplicate sends', async () => {
   const c = await fixture(); c.answer(1, '  α🙂 $x=2$\r\n');
+  const replyMarkdown = 'Feedback α🙂. Both means are $1$.\n\n$$\n\\frac{0+2}{2}=1,\\qquad \\frac{1+1}{2}=1.\n$$',
+    nextQuestion = 'What is $\\frac{2+2}{2}$?';
+  c.response(() => streamResponse(responseSse(responseEvents(JSON.stringify({ replyMarkdown, nextQuestion })))));
   const source = c.io.files.get(c.path)!, initial = (await c.store.load(c.session.id))!.state;
   const input = readLesson(source, initial);
   // Saved source differs: caller's immediate editor capture remains authoritative.
@@ -53,7 +57,10 @@ test('direct lessons persist exact unsaved snapshot/intent/wire bytes before SSE
   assert.equal(c.sent[0], first.request!.request.body); assert.equal(first.request!.manifest.version, 2);
   assert.equal(first.request!.manifest.requestBytes, bytes(c.sent[0]!));
   assert.equal(first.request!.manifest.binding, first.provider.binding);
-  assert.ok(c.io.files.get(c.path)!.includes('Feedback α🙂.'));
+  assert.equal(first.request!.manifest.promptVersion, 'tutor.v2');
+  assert.match(JSON.parse(c.sent[0]!).instructions, /Obsidian: use \$\.\.\.\$ for inline math and \$\$ on separate lines for display math/);
+  assert.equal(first.output!.replyMarkdown, replyMarkdown); assert.equal(first.output!.nextQuestion, nextQuestion);
+  assert.ok(c.io.files.get(c.path)!.replace(/\r\n/g, '\n').includes(replyMarkdown)); assert.ok(c.io.files.get(c.path)!.includes(nextQuestion));
   await c.service.submit(c.session.id); assert.equal(c.sent.length, 1);
   c.beforeSend(async () => {}); c.answer(2, 'Second response.\n'); await c.service.submit(c.session.id);
   const second = (await c.store.load(c.session.id))!.state; if (second.schemaVersion !== 3) throw new Error();
@@ -64,6 +71,54 @@ test('direct lessons persist exact unsaved snapshot/intent/wire bytes before SSE
   const events = (await c.ledger.exportSession(c.session.id)).flatMap(f => f.events);
   assert.equal(events.filter(e => e.kind === 'response.submitted').length, 2);
   assert.equal(events.some(e => e.kind === 'assessment.recorded'), false);
+});
+
+test('saved v1 prompt histories remain byte-exact and recover without resend; a new turn uses v2', async () => {
+  for (const outcome of ['inserted', 'error'] as const) {
+    const c = await fixture(); c.answer(1, 'Generated historical answer.\n');
+    if (outcome === 'error') {
+      c.response(() => streamResponse(responseSse(responseEvents('Generated invalid output'))));
+      await assert.rejects(c.service.submit(c.session.id), /subscription_/);
+    } else await c.service.submit(c.session.id);
+    // Seed a generated pre-upgrade history, including its exact v1 request and
+    // content-addressed revision chain. No real lesson or provider is accessed.
+    const history = await c.store.history(c.session.id), folder = `${c.store.folder}/${c.session.id}`;
+    for (const path of await c.io.list(folder)) c.io.files.delete(path);
+    let previous: string | null = null;
+    for (const { state } of history) {
+      assert.equal(state.schemaVersion, 3); if (state.schemaVersion !== 3) throw new Error();
+      if (state.request) {
+        const request = state.request.request, manifest = state.request.manifest;
+        request.body = canonical({ ...JSON.parse(request.body), instructions: TUTOR_INSTRUCTIONS });
+        request.requestHash = textHash(request.body); request.requestBytes = bytes(request.body);
+        manifest.promptVersion = 'tutor.v1'; manifest.requestHash = request.requestHash;
+        manifest.requestBytes = request.requestBytes; manifest.estimatedTokens = Math.ceil(request.requestBytes / 3);
+      }
+      state.previous = previous; const digest = hash(state);
+      for (const kind of ['Intent', 'State']) c.io.files.set(`${folder}/${kind}/${digest}.json`, canonical(state));
+      previous = digest;
+    }
+    const preserved = new Map(c.io.files), restarted = new LessonService(c.store, c.ledger, c.repo, undefined, undefined, undefined, c.provider);
+    await restarted.reopen(c.session.id);
+    if (outcome === 'error') {
+      await assert.rejects(restarted.resume(c.session.id), /delivery may be uncertain/);
+      await assert.rejects(restarted.submit(c.session.id), /delivery may be uncertain/);
+    } else {
+      await restarted.resume(c.session.id); await restarted.submit(c.session.id);
+    }
+    assert.equal(c.sent.length, 1);
+    for (const [path, value] of preserved) {
+      // Reopen synchronizes app-owned session timestamps, preserving the body.
+      const content = (text: string) => path === c.path ? text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '') : text;
+      assert.equal(content(c.io.files.get(path)!), content(value));
+    }
+    if (outcome === 'inserted') {
+      c.answer(2, 'A new explicitly submitted answer.\n'); await restarted.submit(c.session.id);
+      const current = (await c.store.load(c.session.id))!.state; if (current.schemaVersion !== 3) throw new Error();
+      assert.equal(c.sent.length, 2); assert.equal(current.request!.manifest.promptVersion, 'tutor.v2');
+      for (const [path, value] of preserved) if (path.startsWith(folder)) assert.equal(c.io.files.get(path), value);
+    }
+  }
 });
 
 test('direct invalid output keeps private raw draft and never resends on reopen/resume/duplicate submit', async () => {
@@ -191,6 +246,7 @@ test('direct manifests enforce snapshot, wire, model, source and local binding; 
   tamper(s => { s.request!.manifest.sources[0]!.revision = 'wrong'; });
   tamper(s => { s.request!.manifest.domainId = newId(); });
   tamper(s => { s.request!.request.body += ' '; });
+  tamper(s => { s.request!.manifest.promptVersion = 'tutor.v1'; });
   tamper(s => { s.selection.definitionIds = []; });
   tamper(s => { delete s.output; s.attempt!.status = 'pending'; });
   const changed = structuredClone(loaded.state); changed.provider.binding = '0'.repeat(64); changed.request!.manifest.binding = changed.provider.binding;

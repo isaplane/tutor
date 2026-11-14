@@ -41,7 +41,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 271 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 272 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -199,9 +199,15 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   local marked disposable vaults/settings/writer IDs on both machines. Inspect the
   actual cloud vault path and exact marker before writes; never use a primary vault.
 - The owner prefers minimal labels, renderable Markdown/math, status-only notices
-  and visible duplicate-submit feedback. Heading-localized follow-ups returning
-  to a parent lesson remain a future direction; full nested threading, grading/
-  mastery, later phases and old-note relabeling are outside this scope.
+  and visible duplicate-submit feedback. On November 14 the owner reported
+  ordinary answers/reasonable responses; no additional report is needed.
+  Version 0.3.17 sends explicit Obsidian inline/display math instructions as
+  tutor.v2; keep exact v1 requests readable and their prompt versions matched.
+  Never rewrite or replay saved attempts to change formatting. The owner's
+  [full heading rules](docs/PRD.md#lesson-organization-for-a-future-phase) use
+  level 1 Lesson/Conversation/Notes, level 2 concepts, unnumbered Q/A and nested
+  clarifications. Record them for a future phase; full nested threading, grading/
+  mastery, later phases and old-note relabeling remain outside this scope.
 - Write Windows local test instructions as clear, succinct numbered steps. Put
   optional background/justification at the bottom; keep essential constraints
   beside the affected step. In chat, link instruction pages on GitHub using the

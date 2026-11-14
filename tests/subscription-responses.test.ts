@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { bytes, textHash } from '../src/core/canonical';
-import { prepareSubscriptionRequest, validateSubscriptionRequest } from '../src/core/subscription-request';
-import { CONTEXT_LIMITS, TUTOR_INSTRUCTIONS } from '../src/core/tutor-context';
+import { prepareSubscriptionRequest, validateSubscriptionRequest, SUBSCRIPTION_PROMPTS, SUBSCRIPTION_PROMPT_VERSION } from '../src/core/subscription-request';
+import { CONTEXT_LIMITS } from '../src/core/tutor-context';
 import { SubscriptionResponseClient, SubscriptionResponseFailure, SUBSCRIPTION_RESPONSES_ENDPOINT } from '../src/providers/subscription-responses';
 import type { SubscriptionResponseReceipt } from '../src/providers/subscription-responses';
 import { diagnosticEventFingerprint, streamDiagnosticSchema } from '../src/providers/subscription-stream-diagnostic';
@@ -24,7 +24,7 @@ test('direct request freezes the exact bounded supported wire bytes without tran
   const request = prepared(), body = JSON.parse(request.body);
   assert.equal(Object.isFrozen(request), true); assert.equal(request.requestHash, textHash(request.body));
   assert.equal(request.requestBytes, bytes(request.body));
-  assert.deepEqual(body, { model: RESPONSE_MODEL, instructions: TUTOR_INSTRUCTIONS,
+  assert.deepEqual(body, { model: RESPONSE_MODEL, instructions: SUBSCRIPTION_PROMPTS[SUBSCRIPTION_PROMPT_VERSION],
     input: [{ role: 'user', content: JSON.stringify({ question: 'Explain α.', answer: 'Exact unsaved answer.\n' }) }],
     store: false, stream: true, tools: [], tool_choice: 'none', parallel_tool_calls: false });
   assert.deepEqual(validateSubscriptionRequest(JSON.parse(JSON.stringify(request))), request);

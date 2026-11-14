@@ -344,3 +344,11 @@ explicit source selection and recent-turn bounds. Owned request state and its
 revocation generation are memory-only. Old diagnostic receipt schemas/collectors
 stay unchanged; normal copied status reports inference as explicit_submit_gated.
 All original raw reports retain their actual kind, version and result. [Scope](PHASE3_RESPONSES.md#accepted-cancellation-and-bounded-native-use--0316).
+
+Version 0.3.17 adds prompt `tutor.v2` to direct v2 context manifests. It specifies
+Obsidian math delimiters and JSON escaping for future submissions. The manifest
+prompt version must match one of two exact supported instruction strings; v1
+requests, hashes, byte counts and history remain readable unchanged. New direct
+requests use v2, including subsequent explicitly submitted turns in existing
+lessons. Transport `subscription.responses.v1` and lesson schema 3 are unchanged;
+legacy Codex context keeps `tutor.v1`. No automatic conversion or resend occurs.

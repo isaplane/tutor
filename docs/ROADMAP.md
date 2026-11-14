@@ -140,6 +140,13 @@ Each phase has its own review and acceptance boundary. Phase 1 does not authoriz
 implementation of later phases. A minimal command/picker can support Phase 2
 without bringing the polished dashboard forward.
 
+Future interaction work must include the owner's November 14
+[lesson heading rules](PRD.md#lesson-organization-for-a-future-phase): level 1
+Lesson/Conversation/Notes, level 2 concept explanations, unnumbered Q/A exchanges,
+and nested clarifications with a return to the parent conversation. Schedule its
+own design/compatibility work when a future phase is authorized; it is not part
+of the current subscription or math-formatting fix.
+
 ## Phase 2 Windows feedback milestone
 
 The owner supplied a [passing pre-feedback Windows audit](phase2-windows-acceptance.json)
