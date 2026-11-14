@@ -1,5 +1,40 @@
 # Validation and test boundaries
 
+## Phase 4 assessment-validation core
+
+November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed lint, strict typecheck, **289 tests, zero failures/skips**,
+and build. Log: `work/phase4-assessment-check.log`. This environment initially
+provided Node24.19.0/npm11.9.0; exact preferred Node26.13.1/npm12.2.2 were installed
+only under ignored `work/toolchain`, leaving project engines/dependencies/lockfile
+and the user's installed tooling unchanged. Use that local bin directory on PATH
+to reproduce in this checkout; normal configured Node26/npm12 also works.
+
+The 17 new generated statistics/language tests cover the [proposal and eligibility
+contract](PHASE4_ASSESSMENT_VALIDATION.md): strict/ambiguous JSON, authority-field
+injection, exactly one known result per criterion, exact Unicode/CRLF source spans,
+byte/field/nesting bounds, snapshot and target hash mismatches, indexed selection,
+explicit capture/assistance/confidence, legacy/manual/generated exclusion, event
+matching, definition changes and dependency-resolved corrections/conflicts.
+Positive native-condition cases supply generated app assertions; they do not
+attest real native capture, model grading quality, terminal completion or mastery.
+An initial check stopped at a TypeScript cast in a new malformed-event fixture;
+the boundary now accepts unknown event input for its runtime schema check. The
+completed check above passed all cases after that fix.
+
+The existing regression suite passed, including old exact tutor.v1/v2 request,
+lesson/recovery, schema/hash, provider and archived-report fixture coverage.
+All 41 tracked documentation JSON files (40 reports and the research source
+inventory) and all 159 existing source/test/toolchain files were compared
+byte-for-byte with closeout12e4ae7 and remain unchanged. Historical "41 raw
+archives" counts included the inventory. No actual vault/authentication/model access, standalone acceptance
+command, completed Windows/Phase1/2/3/GPT check or waived benchmark was performed.
+No new Windows action is needed for this core-only milestone. The deferred math
+observation and other Phase 3 limits remain deferred. Documentation links and Git
+whitespace passed separately after the code checks: 323 local links and 48 anchors
+across the 12 affected Markdown files. Documentation-only edits do not trigger
+another full regression run.
+
 ## Phase 3 closeout and Phase 4 handoff
 
 November 14, 2026 (America/New_York): documentation-only transition from runtime

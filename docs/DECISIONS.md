@@ -455,3 +455,28 @@ pinned rubrics and app-assigned provenance, preserving old bytes/no-resend rules
 Numeric policy thresholds remain explicit provisional implementation choices.
 The full nested heading redesign stays separately deferred; Phase 5+, optional
 providers and primary-vault use are not authorized by this transition.
+
+## November 14 Phase 4 assessment-validation milestone
+
+Implement the first authorized core milestone with separate `assessment.target.v1`,
+`assessment.proposal.v1` and application-only `assessment.capture.v1` contracts.
+Pin one explicit competency with exact domain/rubric content, require every
+criterion and exact UTF-16 response spans, refuse ambiguous/unknown/oversize JSON,
+and keep model text as data. Model bindings are echoes, never assigned authority.
+No v1 event/snapshot/replay or teaching-request migration, native feature, provider
+request, event writer or version bump is needed for this unwired core.
+
+Layer `assessment-eligibility.v1` over technical replay with explicit app capture
+facts. Legacy defaults and generated/manual provenance cannot establish independent
+evidence. Capture JSON is not proof of a real action or durable completion; those
+guarantees belong to the next attempt/integration milestone. Independent failures
+remain potential evidence, not successful grades. The provisional configurable
+confidence set defaults to moderate/high, returns a configuration hash and makes
+no probability claim. Current definition changes exclude pending explicit policy,
+without rewriting old records. No mastery thresholds or lifetime coverage are
+invented. [Full contract, bounds and remaining work](PHASE4_ASSESSMENT_VALIDATION.md).
+
+Linux generated checks pass 289 tests (17 new), lint/typecheck/build on
+Node26.13.1/npm12.2.2. Existing runtime/package/provider contracts and all raw
+archives stay unchanged. No actual vault/auth/model or completed acceptance
+rerun; next is durable assessment attempts within the already authorized phase.

@@ -2,39 +2,47 @@
 
 November 14, 2026 (America/New_York). Phase 3 is complete with documented
 deferrals; the owner authorized Phase 4 and deferred checking math rendering.
+The assessment-validation core milestone is complete; durable attempts are next.
 
 ```text
 Continue isaplane/tutor in the existing checkout on phase4/assessment-mastery.
 Read AGENTS.md, docs/HANDOFF.md, docs/PRD.md, docs/PHASE3_CLOSEOUT.md and
-docs/PHASE4_PLAN.md, including relevant architecture/data-model/testing guidance.
+docs/PHASE4_PLAN.md and docs/PHASE4_ASSESSMENT_VALIDATION.md, including relevant
+architecture/data-model/testing guidance.
 Inspect actual Git/files. Phase 4 assessment/mastery/evidence correction is
 authorized by the owner's November 14 instruction; no repeat permission needed.
 
-Phase 3 runtime baseline is tutor0.3.17 at 7a5438f. Its last npm run check passed
-Node26.13.1/npm12.2.2:272 tests,0 failures/skips,lint,typecheck,build; log
-work/obsidian-math-check-final.log. The closeout is documentation only; no runtime
-checks were repeated. Verify the branch/closeout commit from actual Git. Preserve
+Phase 3 runtime baseline is tutor0.3.17 at 7a5438f, closeout12e4ae7. Phase4
+milestone1 added pure proposal/eligibility modules, with no plugin/provider wiring
+or package-version change. Its npm run check passed Node26.13.1/npm12.2.2:
+289 tests,0 failures/skips,lint,typecheck,build (17 new generated cases); log
+work/phase4-assessment-check.log. Check actual tooling; this cloud checkout uses
+ignored work/toolchain/node_modules/.bin on PATH. Verify actual Git. Preserve
 phase3/gpt-subscription and all other work. No merge/reset/force push/worktree.
 
 The owner reports normal answers/reasonable responses. Real first-reply and
-separate cancellation/recovery checks are accepted. All41 raw JSON archives,
+separate cancellation/recovery checks are accepted. All41 tracked docs JSON files
+(40 reports plus the research source inventory),
 four failed lessons, completed/cancelled lessons and later normal lessons stay
 intact. No completed Windows/auth/Phase1/2/3/GPT smoke/performance rerun and no
 uncertain replay. Math instructions are fixed in tutor.v2, but actual post-fix
 model adherence/Obsidian rendering is owner-deferred to a future appropriate
 test. Do not request a separate math check or rewrite old output.
 
-Start Phase4 milestone1: inspect src/core/schemas.ts, src/core/replay.ts, src/core/lessons.ts,
-src/storage/ledger.ts and current versioned request/output contracts. Implement a
-bounded assessment-proposal validator and educational eligibility boundary for
-one explicitly selected competency/rubric using generated tests. Model output
-must not assign trusted IDs/provenance or mastery. Keep technical applicability
-separate from educational eligibility; current teaching snapshots hardcode
-independent assistance, so do not promote them or fixture/manual evidence merely
-from those fields. No automatic grading/backfill of old lessons or live requests
-are needed for this first milestone. Subsequent authorized work is in the plan:
-durable assessment attempts, versioned explained mastery, correction and native
-workflow, then focused validation of new behavior.
+Continue Phase4 milestone2: inspect the new assessment-proposal.ts and
+assessment-eligibility.ts, existing schemas/replay/lessons/storage and versioned
+request/output/native admission contracts. Add durable assessment attempts with
+fresh explicit capture, one pinned target/rubric, prompt/evaluator/model versions,
+owned operation and exact bounded request bytes saved before HTTP. Assessment
+needs a separate versioned purpose; incomplete output stays private, and only
+validated terminal completion can create one app-assigned event. Duplicate
+actions, cancellation/restart/uncertain delivery must never auto-resend or
+duplicate assessments. The new capture schema is not durable/native authority.
+Do not infer capture or unaided work from old teaching independent defaults or
+fixture/manual evidence. Preserve technical applicability versus educational
+eligibility and all old schema/hash/read paths. Begin with generated fixtures;
+no live model/old vault access or backfill is needed. Versioned mastery, correction
+and native workflow follow in the authorized sequence, then focused new testing.
 
 Retain strict known-prompt/version/hash validation, v1/v2 tutor compatibility,
 all stream/model/safety/credential guards and exact durable pre-HTTP admission.

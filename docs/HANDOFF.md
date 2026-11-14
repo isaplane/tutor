@@ -1,27 +1,32 @@
-# Phase 3 closed; Phase 4 authorized
+# Phase 4 assessment-validation core complete
 
 Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
-[Phase 3 closeout](PHASE3_CLOSEOUT.md) and [Phase 4 plan](PHASE4_PLAN.md).
+[Phase 3 closeout](PHASE3_CLOSEOUT.md), [Phase 4 plan](PHASE4_PLAN.md) and
+[the completed validation contract](PHASE4_ASSESSMENT_VALIDATION.md).
 Use the [new next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md); the old Phase 3 prompt
 is historical. Inspect actual Git/files rather than treating this page as runtime proof.
 
 **Bounded Phase 3 is complete with documented deferrals. The owner authorizes
 Phase 4 assessment, mastery and evidence correction, and explicitly defers the
 post-fix Obsidian math-rendering check to a future test. Nothing further is needed
-from the owner to close Phase 3.** No merge or release is authorized.
+from the owner to close Phase 3.** Phase 4 milestone 1 is now implemented and
+fixture-validated; durable assessment attempts are next. No merge or release is
+authorized, and no new Windows check is needed for this core milestone.
 
 ## Git and runtime baseline
 
-- Existing checkout: `/workspace/tutor`. This transition started clean on
-  `phase3/gpt-subscription` at **7a5438fa843d0d6fb22d6e47546153d2ce14a3a7**, aligned
-  with GitHub. That is the **tutor0.3.17 runtime baseline**.
-- Preserve `phase3/gpt-subscription` with this documentation closeout. The next
-  working branch is **phase4/assessment-mastery**, created from the closeout in
-  this same checkout. No worktree, merge, reset or force push. Inspect current
-  HEAD/upstream and working-tree state; the closeout commit is in Git history.
-- This handoff changes documentation only. Runtime/package version stays 0.3.17;
-  no Phase 4 feature or new assessment event is shipped yet. No existing vault,
-  credential, model request or remote account setting was accessed for the handoff.
+- Existing checkout: `/workspace/tutor`. On this pickup it was clean on an older
+  `work` branch at `bee802c`. Fetched the named remote branch and continued from
+  **12e4ae72a20f22ff50fbf03e8f0aa8c1f8492889**, the Phase 3 closeout, preserving
+  the original local branches. The narrow fetch configuration was extended for
+  this branch; no reset, worktree, merge or force push occurred.
+- Working branch is **phase4/assessment-mastery**. Preserve
+  `phase3/gpt-subscription` and all prior work. Inspect actual HEAD/upstream;
+  milestone commits and the closeout are recorded in Git history.
+- Runtime/package version stays **0.3.17**, baseline runtime commit
+  **7a5438fa843d0d6fb22d6e47546153d2ce14a3a7**. New pure core modules are not wired
+  into the plugin; no native assessment, model request or event writer is added.
+  No existing vault, credential or remote account setting was accessed.
 - Standing milestone checks/commit/push authorization remains active. Preserve
   unrelated work and exclude authentication files, logs, fixtures and caches from
   commits except intentionally generated repository test fixtures.
@@ -42,7 +47,8 @@ The [closeout matrix](PHASE3_CLOSEOUT.md#completion-review) links the accepted
 storage/authentication/renewal/identity/usage/editor evidence and distinguishes
 fixtures from native evidence. No completed Windows check is repeated.
 
-Preserve all **41 raw report archives**, all **four failed lessons**, the accepted
+Preserve all **41 tracked documentation JSON files** (40 reports plus the research
+source inventory), all **four failed lessons**, the accepted
 completed and cancelled lessons, and subsequent normal lessons/private drafts.
 Historical diagnostic full false stays false; do not invent a combined live
 two-turn pass. No old request replay, raw draft upload or remote-stop/refund claim.
@@ -55,17 +61,27 @@ in an appropriate future interaction if useful; no standalone math test now.
 
 ## Validation and remaining limits
 
-The last runtime `npm run check` passed on Node26.13.1/npm12.2.2: **272 tests,
-zero failures/skips, lint, strict typecheck and build**. Log:
-`work/obsidian-math-check-final.log`. Generated tests cover exact math JSON/SSE/
-CRLF insertion, strict prompt-version pairing, old v1 completed/failed histories,
-no-resend recovery and a new v2 turn retaining old records. All native/stream/
-request and earlier regression coverage passed. No actual new Windows rendering
-result is inferred.
+`npm run check` passed for this implementation on Linux x64
+Node26.13.1/npm12.2.2: **289 tests, zero failures/skips, lint, strict typecheck
+and build**. Log: `work/phase4-assessment-check.log`. The 17 new generated cases
+cover proposal/schema/source/binding bounds and educational eligibility. Existing
+exact math JSON/SSE/CRLF, tutor.v1/v2 pairing, old histories, no-resend recovery,
+provider/native and archived-report regressions also pass. No actual new Windows
+rendering or grading-quality result is inferred. The prior 272-test result remains
+historical evidence in [TESTING.md](TESTING.md).
 
-This documentation-only closeout reuses that result; no full suite was rerun.
-Checks cover local Markdown targets/anchors, Git whitespace, unchanged runtime/
-tests/package/tool files and all raw JSON archives. [Validation record](TESTING.md).
+The restored cloud runtime started at Node24.19.0/npm11.9.0. Preferred exact
+Node26.13.1/npm12.2.2 were installed only in ignored `work/toolchain`; project
+engines, dependencies and lockfile are unchanged. For this checkout use
+`export PATH="$PWD/work/toolchain/node_modules/.bin:$PATH"` before npm commands.
+Existing v1 schemas/hashes/replay, lessons/prompts/provider/Obsidian files and all
+41 documentation JSON files remain unchanged. No completed standalone acceptance command,
+Windows/auth/GPT smoke check or waived benchmark was repeated. New tests use
+in-memory generated data; the regression suite retains its disposable fixtures.
+Preservation was checked byte-for-byte against closeout12e4ae7, including all
+159 existing source/test/toolchain files. All 323 local links and 48 anchors in
+the 12 affected Markdown files pass; Git whitespace passes. Earlier handoffs'
+"41 raw archives" count included the research source inventory.
 
 Broader account/workspace, real simultaneous-grant, full crash/exit, every
 pending-auth unload, live teaching-quality and remote stopping/refund evidence
@@ -74,25 +90,39 @@ planner/FSRS/dashboard/Voice, release and merge remain excluded. Earlier waived
 performance work and provisional bounds stay deferred. Do not force renewal,
 require a second account or exhaust quota to manufacture evidence.
 
-## First Phase 4 task
+## Completed Phase 4 milestone 1
 
-Implement [milestone 1](PHASE4_PLAN.md#bounded-implementation-sequence): a strict,
-bounded assessment-proposal validator and educational eligibility boundary for
-one explicitly selected competency and pinned rubric, using generated fixtures.
-Inspect `src/core/schemas.ts`, `src/core/replay.ts`, `src/core/lessons.ts`,
-`src/storage/ledger.ts` and the existing request/output contracts first.
+`src/core/assessment-proposal.ts` pins one explicitly chosen indexed target and
+validates complete bounded JSON, every rubric criterion, exact response spans,
+snapshot/target hashes, assistance and confidence. It refuses duplicate keys,
+unknown/authority fields and mismatched output. It creates no events or scores.
 
-Model output cannot assign trusted IDs/provenance or mastery. Existing replay
-checks technical applicability only. Teaching snapshots currently hardcode
-assistance as independent; that cannot retroactively prove unaided performance.
-Do not backfill grades/mastery from old tutoring or fixture/manual data merely
-because those fields exist. Preserve old schema/hash/read paths and no-resend
-recovery. This first core milestone needs no real model or existing vault access.
+`src/core/assessment-eligibility.ts` layers an explained single-observation
+decision over unchanged technical replay. App-owned explicit capture is required;
+manual/generated/legacy evidence cannot qualify through native_text or independent
+labels alone. Hinted/guided/solution-shown work remains distinct. Provisional
+accepted confidence is configurable (default moderate/high), with a policy hash.
+Independent failures are evidence too; eligibility does not award mastery.
+Changed/missing targets, corrections and conflicts remain exclusions. The capture
+shape is an in-memory contract, not durable/native/terminal authority. [Details](PHASE4_ASSESSMENT_VALIDATION.md).
 
-The authorized following work is durable assessment attempts, versioned explained
-mastery, correction and explicit native assessment controls, then focused testing
-of the new behavior. Keep thresholds explicit, provisional and configurable;
-confidence is not a calibrated mastery probability. [Detailed plan](PHASE4_PLAN.md).
+## Next Phase 4 task
+
+Implement [milestone 2](PHASE4_PLAN.md#bounded-implementation-sequence), durable
+assessment attempts: fresh explicit capture, pinned target/rubric, evaluator and
+prompt/model versions, owned operation and exact bounded request bytes before
+HTTP. Use a separate versioned assessment purpose, preserving tutor.v1/v2 and
+all old schema/hash/read paths. App code assigns event identities/provenance only
+after validated terminal completion. Keep incomplete proposals private and make
+duplicate actions, cancellation, restart and uncertain delivery unable to resend
+or duplicate evidence. Capture JSON alone must never authorize native inference.
+Inspect the new core plus `lessons.ts`, ledger/store and exact request/output/
+native admission contracts before integration. No backfill from old teaching or
+fixture/manual evidence, and no real model/old vault access is needed to begin.
+
+Versioned explained mastery, correction, explicit native assessment controls and
+focused testing follow in the authorized sequence. Keep thresholds explicit,
+provisional and configurable; confidence is not a calibrated probability.
 
 The owner's complete [lesson heading/Q/A hierarchy](PRD.md#lesson-organization-for-a-future-phase)
 is separately tracked future interaction work. Do not add nested threading or

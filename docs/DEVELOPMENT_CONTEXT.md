@@ -4,8 +4,10 @@
 The owner defers the post-fix math check and authorizes [Phase 4](PHASE4_PLAN.md).
 Use the [Phase 4 next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md) and current handoff.
 Work on `phase4/assessment-mastery` in the existing checkout, preserving the
-Phase 3 closeout branch and all prior lessons/reports. No completed test rerun,
-uncertain replay, merge or release. This handoff changes documentation only.
+Phase 3 closeout branch and all prior lessons/reports. No completed acceptance
+rerun, uncertain replay, merge or release. The first [assessment-validation core](PHASE4_ASSESSMENT_VALIDATION.md)
+milestone is complete; durable assessment attempts are next. Current ordinary
+regression checks pass 289 tests/lint/typecheck/build; native grading is unwired.
 
 
 Use repository documents as the durable project wiki. Chat is the working

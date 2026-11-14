@@ -16,8 +16,10 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   all existing work. No main/review merge, reset, force push, worktree, optional
   provider, Phase 5+ or release. Earlier milestone exclusions of Phase 4 below
   are historical and superseded only by this explicit authorization.
-- First Phase 4 implementation milestone: assessment-proposal validation and
-  educational eligibility using generated fixtures, before live integration.
+- First Phase 4 implementation milestone is complete: [assessment-proposal
+  validation and educational eligibility](docs/PHASE4_ASSESSMENT_VALIDATION.md),
+  with 17 new generated cases and 289 total tests/lint/typecheck/build passed.
+  Next is durable assessment attempts, still before native assessment integration.
   Teaching snapshots currently hardcode independent assistance; do not promote
   old tutoring or fixture/manual evidence into mastery from those fields.
   Preserve known prompt/version pairs, old hashes and no-resend recovery.

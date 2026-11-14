@@ -11,7 +11,8 @@ Bounded [Phase 3 is complete with documented deferrals](PHASE3_CLOSEOUT.md) at
 tutor0.3.17. The direct native subscription route can tutor under its accepted
 marked-Windows admission; the preserved Codex factory remains blocked separately.
 The owner authorizes [Phase 4](PHASE4_PLAN.md): assessment validation, explained
-versioned mastery and evidence correction. The handoff adds no runtime behavior.
+versioned mastery and evidence correction. The first [assessment-validation core](PHASE4_ASSESSMENT_VALIDATION.md)
+is implemented separately; native assessment and mastery remain unwired.
 See [the implementation contract](PHASE1_FOUNDATION.md).
 
 GPT through supported ChatGPT subscription integration is the primary path.
@@ -42,6 +43,14 @@ explicitly: current teaching snapshots' hardcoded `independent` field cannot
 establish unaided performance retrospectively. Preserve strict teaching envelopes
 and add a versioned assessment purpose with exact durable admission. Detailed
 milestones are in the [Phase 4 plan](PHASE4_PLAN.md#bounded-implementation-sequence).
+
+The implemented proposal boundary pins one indexed, explicitly selected target
+and validates bounded model JSON against the exact snapshot and all rubric
+criteria. Its separate eligibility helper requires app-owned capture facts and
+dependency-resolved replay, excluding legacy/manual/generated or assisted evidence
+from independent mastery claims. It supplies no durable or provider authority and
+performs no I/O. [Detailed contract](PHASE4_ASSESSMENT_VALIDATION.md); durable
+assessment requests/attempts are next, keeping the teaching contract unchanged.
 
 ## Boundaries
 

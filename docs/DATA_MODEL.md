@@ -15,12 +15,21 @@ remain supported. Credential records are
 separate protected machine-local state, never learning records or synced plugin data.
 
 Current status: [Phase 3 closed](PHASE3_CLOSEOUT.md) with admitted marked-Windows
-lessons, and [Phase 4 is authorized](PHASE4_PLAN.md). No schema change occurs in
-this handoff. Phase 4 must preserve existing records, add explicit assessment
-attempt/context authority and distinguish technical applicability from educational
-eligibility. Ordinary teaching snapshots hardcode assistance as independent;
+lessons, and [Phase 4 is authorized](PHASE4_PLAN.md). Its first [assessment-validation
+milestone](PHASE4_ASSESSMENT_VALIDATION.md) adds separate proposal, pinned-target
+and in-memory capture contracts without changing v1 learning schemas or hashes.
+Durable attempt/context authority remains the next task. Technical applicability
+and educational eligibility are distinct. Ordinary teaching snapshots hardcode assistance as independent;
 that field and native_text provenance alone do not establish eligible independent
 assessment evidence. Do not backfill mastery from old tutoring or generated data.
+
+The new core validates exact answer spans and every pinned criterion before
+comparing a candidate v1 event with the proposal. Educational eligibility needs
+separate app-established explicit capture facts, matching technical replay and
+current definitions; manual/generated/legacy evidence cannot gain eligibility
+from native_text/independent labels alone. Its single-observation policy returns
+exclusions/version/configuration hash, never an aggregate stage. Capture JSON is
+not persisted authority or proof of terminal completion. [Contract and bounds](PHASE4_ASSESSMENT_VALIDATION.md).
 
 ## Machine-local authentication records
 

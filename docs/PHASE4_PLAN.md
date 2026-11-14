@@ -12,6 +12,11 @@ the first implementation milestone. Standing milestone checks/commit/push
 authorization remains active. This plan establishes the next work; the handoff
 itself changes no runtime and performs no new real model request.
 
+Milestone 1 is now complete: [strict proposal and educational eligibility core](PHASE4_ASSESSMENT_VALIDATION.md),
+validated with 17 new generated tests (289 total, lint/typecheck/build passed).
+No provider/native assessment or event writer is connected; plugin0.3.17 and all
+existing contracts remain unchanged. Continue with milestone 2, durable attempts.
+
 ## Outcome and accepted requirements
 
 The model proposes an assessment of an explicitly submitted answer. Application
