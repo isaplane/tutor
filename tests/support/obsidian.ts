@@ -1,10 +1,18 @@
 import type { App, Command, PluginManifest } from 'obsidian';
 import { MemoryIO } from './memory';
 
-class ElementStub {
-  children: { tag: string; text?: string }[] = [];
-  createEl(tag: string, options: { text?: string } = {}): ElementStub { this.children.push({ tag, ...options }); return this; }
-  empty(): void { this.children = []; }
+export class ElementStub {
+  children: ElementStub[] = [];
+  settings: Setting[] = [];
+  style = { cssText: '' };
+  attributes: Record<string, string> = {};
+  constructor(public tag = 'div', public text = '') {}
+  createEl(tag: string, options: { text?: string; attr?: Record<string, string> } = {}): ElementStub {
+    const child = new ElementStub(tag, options.text); child.attributes = { ...options.attr }; this.children.push(child); return child;
+  }
+  setText(text: string): void { this.text = text; }
+  setAttribute(name: string, value: string): void { this.attributes[name] = value; }
+  empty(): void { this.children = []; this.settings = []; }
 }
 type Ref = { off: () => void };
 export class EventsStub {
@@ -108,11 +116,30 @@ export class Notice {
   setMessage(message: string): void { Notice.messages.push(message); }
   hide(): void { /* UI-only operation. */ }
 }
+export class ControlStub {
+  value = ''; disabled = false;
+  change: (value: string) => void = () => {};
+  setValue(value: string): this { this.value = value; return this; }
+  setDisabled(value: boolean): this { this.disabled = value; return this; }
+  addOption(): this { return this; }
+  onChange(callback: (value: string) => void): this { this.change = callback; return this; }
+}
+export class ButtonStub {
+  text = ''; disabled = false;
+  callback: () => unknown = () => {};
+  setButtonText(value: string): this { this.text = value; return this; }
+  setDisabled(value: boolean): this { this.disabled = value; return this; }
+  onClick(callback: () => unknown): this { this.callback = callback; return this; }
+  click(): void { if (!this.disabled) void this.callback(); }
+}
 export class Setting {
-  constructor(public element: unknown) {}
-  setName(): this { return this; }
-  setDesc(): this { return this; }
-  addText(): this { return this; }
-  addButton(): this { return this; }
+  name = ''; description = '';
+  buttons: ButtonStub[] = []; inputs: ControlStub[] = []; dropdowns: ControlStub[] = [];
+  constructor(public element: ElementStub) { element.settings.push(this); }
+  setName(value: string): this { this.name = value; return this; }
+  setDesc(value: string): this { this.description = value; return this; }
+  addText(callback: (control: ControlStub) => unknown): this { const control = new ControlStub(); this.inputs.push(control); callback(control); return this; }
+  addDropdown(callback: (control: ControlStub) => unknown): this { const control = new ControlStub(); this.dropdowns.push(control); callback(control); return this; }
+  addButton(callback: (button: ButtonStub) => unknown): this { const button = new ButtonStub(); this.buttons.push(button); callback(button); return this; }
 }
 export const normalizePath = (path: string): string => path;

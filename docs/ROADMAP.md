@@ -206,10 +206,14 @@ wiring](PHASE3_DIRECT_LESSONS.md), with exact pre-HTTP persistence, usage/regist
 binding and abort-aware draft/insertion recovery. The [Windows v3 durability
 report](phase3-windows-direct-lessons-passed.json) now passes seven checks/five
 synthetic requests with zero auth/model requests and 2 original files unchanged.
-That check is closed. **224 tests**, lint, typecheck and build pass on Node
+That check is closed. **227 tests**, lint, typecheck and build pass on Node
 26.13.1/npm12.2.2, including the new read-only [native renewal collector](PHASE3_NATIVE_RENEWAL.md).
-The next local check observes one existing Renew action only when naturally due.
+The native renewal report now passes all eight checks: one naturally due Renew,
+ready access/eight models, zero inference and 2 original files unchanged. It is
+closed; no rerun. Helper Node24.20.0/plugin0.3.5 retains its actual runtime.
 Plugin 0.3.5 shows that check's local date/time so the owner can close Obsidian
 and return later before checkpointing; no blind polling or new consent is needed.
-Direct inference, pending-work desktop unload and actual renewal/multi-process
-evidence remain open. Production authentication and inference gates are unchanged.
+Plugin 0.3.6 adds immediate/persistent settings feedback; the next
+[small UI check](PHASE3_SETTINGS_FEEDBACK.md) only loads local sign-ins.
+Direct inference, pending-work desktop unload, account changes and Windows
+multi-process evidence remain open. Production inference stays gated.

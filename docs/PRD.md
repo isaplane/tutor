@@ -19,6 +19,11 @@ renderable; do not enclose all interaction in code blocks or visible HTML tags.
 Notifications show thinking/replying status, never streamed answer text. Repeated
 Submit must explain that the answer was already submitted without duplicating it.
 
+Settings actions must acknowledge a click immediately with visible progress in
+the settings pane, then show completion, cancellation or failure. This includes
+Load saved sign-ins and Renew if due. Prevent duplicate actions while keeping
+Disconnect available for cancellation. Messages must not expose credentials.
+
 Latest owner feedback: the repeated `In reply to You 1` blurb is unnecessary, and
 visible numbering is probably unnecessary. Association and stable identity must
 not depend on those presentation choices. Eventually heading hierarchy should

@@ -1,6 +1,11 @@
 # Windows: test one ChatGPT sign-in renewal
 
 Plugin/helper **0.3.5** · Updated November 13, 2026 (America/New_York).
+**Passed and closed. Do not repeat these historical steps.** The
+[returned report](phase3-windows-native-renewal-passed.json) passes all eight
+checks, with zero inference and 2 original files unchanged. The next small
+owner check is [settings feedback](PHASE3_SETTINGS_FEEDBACK.md).
+
 Use your existing **marked local test vault**, never a primary vault. Keep
 Node **26.13.1/npm 12.2.2**.
 
@@ -108,7 +113,10 @@ updating or reopening Obsidian. Otherwise, if 0.3.5 is installed, start at step 
   Renew action performs authentication and model-catalog access; no model request
   is made. Existing 0.3.4 checkpoint/report pairs remain supported.
 
-The Windows renewal result is still pending and live tutoring stays blocked.
+The Windows renewal result is accepted and live tutoring stays blocked pending
+the remaining separate boundaries. The helper used Node **24.20.0**, an admitted
+engine, with plugin/helper **0.3.5**; embedded Node was **20.18.2**. This does not
+change the preferred Node26.13.1/npm12.2.2 development toolchain.
 No previously passed test needs repeating. Technical details and evidence limits:
 [OAuth boundary](PHASE3_OAUTH.md), [validation](TESTING.md),
 [remaining readiness gates](PHASE3_READINESS.md).

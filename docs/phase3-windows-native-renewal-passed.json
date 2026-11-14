@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase3.native-renewal-acceptance",
+  "observedAt": "2026-11-13T23:55:19.478Z",
+  "toolVersion": "0.3.5",
+  "nodeVersion": "v24.20.0",
+  "result": {
+    "before": {
+      "schemaVersion": 1,
+      "kind": "phase3.native-subscription-auth",
+      "observedAt": "2026-11-13T23:54:01.330Z",
+      "toolVersion": "0.3.5",
+      "platform": "win32",
+      "instanceId": "453350aa-63ed-43da-96d3-369c5683bf0b",
+      "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+      "learningRoot": "Learning",
+      "nodeVersion": "v20.18.2",
+      "electronVersion": "34.2.0",
+      "chromeVersion": "132.0.6834.196",
+      "exactMarkerVerified": true,
+      "connection": "disconnected",
+      "busy": null,
+      "registrationCount": 1,
+      "selectedStatus": "ready",
+      "accessReady": false,
+      "refreshDue": true,
+      "remoteRevocation": "not_attempted",
+      "visibleModelCount": 0,
+      "modelSelected": false,
+      "cleanupFailed": false,
+      "lastFailure": null,
+      "observations": [
+        {
+          "action": "load",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "disconnect",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "select",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "load",
+          "outcome": "passed",
+          "code": null
+        }
+      ],
+      "droppedObservations": 0,
+      "modelRequests": 0,
+      "inference": "blocked",
+      "evidence": "Current plugin instance only. Native inference remains gated; authentication actions send no model requests. Counts/statuses do not attest prior reloads, renewal, account identity or remote cancellation."
+    },
+    "after": {
+      "schemaVersion": 1,
+      "kind": "phase3.native-subscription-auth",
+      "observedAt": "2026-11-13T23:55:14.257Z",
+      "toolVersion": "0.3.5",
+      "platform": "win32",
+      "instanceId": "453350aa-63ed-43da-96d3-369c5683bf0b",
+      "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+      "learningRoot": "Learning",
+      "nodeVersion": "v20.18.2",
+      "electronVersion": "34.2.0",
+      "chromeVersion": "132.0.6834.196",
+      "exactMarkerVerified": true,
+      "connection": "connected",
+      "busy": null,
+      "registrationCount": 1,
+      "selectedStatus": "ready",
+      "accessReady": true,
+      "refreshDue": false,
+      "remoteRevocation": "not_attempted",
+      "visibleModelCount": 8,
+      "modelSelected": false,
+      "cleanupFailed": false,
+      "lastFailure": null,
+      "observations": [
+        {
+          "action": "load",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "disconnect",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "select",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "load",
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "action": "renew",
+          "outcome": "passed",
+          "code": null
+        }
+      ],
+      "droppedObservations": 0,
+      "modelRequests": 0,
+      "inference": "blocked",
+      "evidence": "Current plugin instance only. Native inference remains gated; authentication actions send no model requests. Counts/statuses do not attest prior reloads, renewal, account identity or remote cancellation."
+    },
+    "checks": {
+      "nativeWindowsHost": true,
+      "sameInstanceVaultAndRuntime": true,
+      "orderedReports": true,
+      "naturallyDueAfterExplicitLoad": true,
+      "singleRenewalWithoutSelectionChange": true,
+      "readyAccessAndCatalog": true,
+      "ownedWorkSettled": true,
+      "zeroInference": true
+    },
+    "passed": true,
+    "evidence": "Same-instance reports with an unchanged observation prefix and one successful native Renew action. The pinned refresh path requires token rotation and protected replacement before catalog access. Reports omit identity/token values and do not establish a newly issued ID token, account switching, another process, pending-work unload or inference."
+  },
+  "preservation": {
+    "passed": true,
+    "originalFiles": 2,
+    "unchanged": 2,
+    "changed": 0,
+    "missing": 0,
+    "added": 0,
+    "capturedAt": "2026-11-13T23:53:11.767Z",
+    "evidence": "Original file-byte baseline comparison; new files allowed. Does not attest manual actions. Disable plugin before capture, then reload to start a fresh event segment."
+  },
+  "passed": true,
+  "helperAuthenticationRequests": 0,
+  "modelRequests": 0,
+  "liveReadiness": "blocked"
+}

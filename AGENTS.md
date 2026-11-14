@@ -31,7 +31,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   Codex records/adapter and never automatically move an uncertain attempt.
   The [Windows DPAPI primitive report](docs/phase3-windows-protection-passed.json)
   passed roundtrip, tamper/entropy refusal, cleanup and one-file preservation.
-  Do not repeat it; actual token renewal remains unverified.
+  Do not repeat it; native renewal evidence is recorded separately below.
   Only generated data was used and no real credentials were accessed.
   The [generated-record Windows store report](docs/phase3-windows-store-passed.json)
   passed all 15 checks on Node 26.13.1, including permissions/replacement/cleanup
@@ -40,15 +40,15 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 224 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 227 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
   Disconnect preservation, local sign-out, confirmed revocation and cleanup.
   Exact marker and 1 Learning file were preserved; inference was zero. Do not
   repeat this check. The [earlier failure](docs/phase3-windows-consent-catalog-blocked.json)
-  stays archived; its response size/status/reason were not recorded. Refresh,
-  account switching and real cancellation/desktop evidence remain unverified;
+  stays archived; its response size/status/reason were not recorded. That check
+  does not establish refresh/account switching or native cancellation;
   inference stays disabled. Never replay an uncertain exchange/refresh.
 - The [included-use investigation](docs/PHASE3_INCLUDED_USAGE.md) found documented
   personal-plan controls. The owner confirmed a personal account, Tutor limit
@@ -72,14 +72,15 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   or real inference. The [Windows v3 durability report](docs/phase3-windows-direct-lessons-passed.json)
   now passed all seven checks/five synthetic requests: zero authentication/model
   requests, exact marker and 2 original files unchanged, none changed/missing/added.
-  Do not repeat it or count it as live/editor/auth evidence. The next separate
-  [native renewal check](docs/PHASE3_NATIVE_RENEWAL.md) is prepared, using the
-  existing Renew if due control only once the selected session is naturally due.
-  Its helper only collects redacted reports. Plugin 0.3.5 shows the next renewal
-  check's local time from explicitly loaded status; refresh eligibility is unchanged.
-  Early Load does not reset timing. The owner may close Obsidian and return later
-  before the checkpoint; only checkpoint/Renew/report must share one instance.
-  Use a fresh instance and short file baseline then, preserving earlier files.
+  Do not repeat it or count it as live/editor/auth evidence. The
+  [native renewal report](docs/phase3-windows-native-renewal-passed.json) now passes
+  all eight checks: one successful naturally due renewal, ready access/eight
+  models afterward, zero inference and 2 original files unchanged, none added/
+  changed/missing. Plugin/helper0.3.5, helper Node24.20.0, embedded Node20.18.2.
+  Preserve those actual versions; no rerun or toolchain downgrade is requested.
+  Plugin 0.3.6 adds immediate/persistent settings progress/results, duplicate
+  suppression and cancellation through pre-auth work. Its separate
+  [small UI check](docs/PHASE3_SETTINGS_FEEDBACK.md) only loads local sign-ins.
   Pending-work desktop unload and real inference remain separate unverified
   boundaries. Never force early renewal, replay an uncertain token or clear locks.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows

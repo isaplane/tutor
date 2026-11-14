@@ -1,5 +1,36 @@
 # Validation and test boundaries
 
+## Settings feedback and accepted native renewal — 0.3.6
+
+November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
+`npm run check` passed lint, strict typecheck, **227 tests, zero failures/skips**,
+and build. Three settings fixtures exercise actual button handlers with a DOM
+stub: immediate pending feedback, duplicate suppression, completion/fixed failure/
+cancellation, local save feedback, a stable status region, hide/reopen, unload
+ignoring late updates, and Disconnect during the pre-auth vault-marker read.
+That last case verifies no credential factory opens after cancellation. These
+fixtures use generated/deferred operations; real Windows rendering is unverified.
+The [short UI check](PHASE3_SETTINGS_FEEDBACK.md) loads local sign-ins only.
+
+The [owner's native renewal report](phase3-windows-native-renewal-passed.json)
+was accepted separately: all eight checks recompute true, one successful Renew,
+access not ready/due before and ready/not due afterward, eight visible models,
+zero inference, exact marker and **2 original files unchanged; 0 changed/missing/
+added**. Observed `2026-11-13T23:55:19.478Z` (6:55 p.m. New York). Original
+**4732 bytes**, SHA256
+`6d738f663622ae07e3b11e514d88830ac107c6daa11e333e4023b976a7f7df9c`.
+Plugin/helper0.3.5; helper **Node24.20.0**, embedded Node20.18.2/Electron34.2.0/
+Chrome132.0.6834.196. Node24 is admitted by the existing engines; do not relabel
+this report as Node26 or change the owner's preferred upgrade. npm is not recorded.
+
+Structure, recomputed checks, timestamps and preservation counts were validated
+before archiving exact bytes. The helper made zero auth requests; the native
+Renew performed authentication/catalog access. Original file identities are
+omitted; do not connect counts to prior reports. This closes one-machine native
+renewal/rotation, not newly issued ID-token evidence, account changes, multiple
+Windows processes, pending-work unload or inference. No rerun is requested.
+All 31 earlier JSON reports remain unchanged; this brings the archive to 32.
+
 ## Visible renewal time and bounded owner check — 0.3.5
 
 November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:

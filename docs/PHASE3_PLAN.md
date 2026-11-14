@@ -26,11 +26,14 @@ with exact pre-HTTP persistence and abort-aware draft/insertion recovery. A new
 zero-network Windows v3 durability fixture check is now accepted: all seven
 checks, five synthetic requests, zero auth/model calls and 2 original files
 unchanged. No rerun is requested. The separate [native renewal check](PHASE3_NATIVE_RENEWAL.md)
-is prepared for the existing control's natural due boundary; actual live
+now passed all eight checks: one naturally due Renew, ready access/eight models,
+zero inference and 2 original files unchanged. Do not repeat it. Actual live
 integration and remaining authentication/desktop evidence remain gated.
 Plugin 0.3.5 displays the next check's local date/time so the owner can close
 Obsidian and return later before the saved checkpoint. Only the brief checkpoint/
 Renew/report sequence must share an instance; the refresh policy is unchanged.
+Plugin 0.3.6 adds the owner's requested immediate/persistent settings feedback.
+The next [short UI check](PHASE3_SETTINGS_FEEDBACK.md) only loads local sign-ins.
 
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation
 instruction, superseding earlier documents' authorization status. No merge is

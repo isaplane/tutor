@@ -144,8 +144,8 @@ supersedes the earlier missing-contract conclusion. The [direct request/stream
 component](PHASE3_RESPONSES.md) now passes fixtures. V3 lessons/v2 manifests and
 gated native inference wiring were implemented in 0.3.4; the [Windows synthetic
 durability check](PHASE3_DIRECT_LESSONS.md) is now accepted. Live tutoring stays
-blocked pending remaining real renewal/desktop/direct inference evidence.
-Current full checks pass 224 tests; the 187-test authentication baseline above
+blocked pending remaining desktop/direct inference and multi-process evidence.
+Current full checks pass 227 tests; the 187-test authentication baseline above
 retains its original scope. Plugin 0.3.3 now adds an internal selected-session/model
 request seam and explicit native authentication controls with pinned Node HTTPS;
 the [zero-inference desktop check](PHASE3_NATIVE_AUTH.md) now passed all ten
@@ -153,15 +153,20 @@ checks. It establishes the tested native cancellation/sign-in/selection/restore/
 Connect/sign-out flow on one Windows machine, not actual renewal, identity
 continuity, pending-work unload, multiple processes or inference.
 
-The next [native renewal check](PHASE3_NATIVE_RENEWAL.md), prepared November 13,
+The [native renewal check](PHASE3_NATIVE_RENEWAL.md), prepared November 13,
 uses the existing Renew if due control only after a fresh local status read shows
 the selected ready session naturally due. Its read-only helper requires one
 successful renewal observation without selection/instance changes, ready access
 and catalog afterward, settled work, zero inference and original-file preservation.
 It cannot change authentication timing or read credentials. The production refresh
-path is unchanged and still refuses an uncertain or early refresh. The Windows
-renewal result is pending; an omitted ID token must not be reported as a newly
-verified ID token. Account changes, multiple processes and unload remain separate.
+path still refuses an uncertain or early refresh. The [Windows result](phase3-windows-native-renewal-passed.json)
+now passes all eight recomputed checks: one native Renew, ready access/eight
+models afterward, zero inference and 2 original files unchanged, none changed/
+missing/added. Plugin/helper0.3.5, helper Node24.20.0, embedded Node20.18.2/
+Electron34.2.0. Observed November 13 at 6:55 p.m. New York; exact bytes/hash are
+in [TESTING](TESTING.md). This closes one-machine natural renewal/rotation with
+no rerun. An omitted ID token must not be reported as newly verified; account
+changes, multiple processes, pending-work unload and inference remain separate.
 
 Plugin 0.3.5 exposes a derived `renewAt` only in the explicitly loaded local
 session summary: the maximum of receipt time, server earliest refresh time and
@@ -172,6 +177,14 @@ local loads leave credentials/timing unchanged. Obsidian can close before the
 renewal checkpoint; on return, explicit load/select/load restores the saved
 registration without new consent. The collector accepts matched 0.3.4/0.3.5
 report pairs, preserving the historical 0.3.3 auth reader.
+
+Plugin 0.3.6 adds immediate and persistent settings feedback, disables conflicting
+actions and preserves Disconnect cancellation. Its per-click signal is checked
+after marker reads/lesson settling so cancellation before auth starts cannot
+launch it later. No automatic auth, token retry, protected-format or refresh
+timing change is introduced. Late/cancelled actions cannot overwrite a newer
+UI result or update an unloaded plugin. The new [UI check](PHASE3_SETTINGS_FEEDBACK.md)
+only loads local sign-ins; actual Windows rendering remains unverified.
 
 ## Official sources checked November 12
 

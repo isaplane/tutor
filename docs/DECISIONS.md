@@ -48,8 +48,8 @@ budget preserves 256 KiB auth/discovery/JWKS limits; v2 diagnostics expose only
 fixed stages/status/counts/refusal reasons. The [v2 Windows report](phase3-windows-consent-catalog-passed.json)
 passed validation, protected read-back, eight visible models (655,729 decoded
 bytes), Disconnect preservation and sign-out/revocation, with zero inference.
-Do not repeat this accepted diagnostic. Actual renewal remains unverified; that
-diagnostic did not establish desktop lifecycle or enable any inference gate.
+Do not repeat this accepted diagnostic. That diagnostic did not establish actual
+renewal, desktop lifecycle or enable any inference gate; later evidence is below.
 The subsequent bounded native desktop flow is accepted below.
 
 The owner's follow-up asked whether included-only usage was an investigation
@@ -71,7 +71,7 @@ pending consent cancellation, sign-in/model selection, Disconnect, separate-inst
 restore/Connect and sign-out/revocation; zero inference and prior-file preservation.
 This closes that Windows check without promoting live inference. The embedded
 Node 20.18.2/Electron 34.2.0 runtime is distinct from the owner's Node 26.13.1 CLI.
-Actual renewal, account identity continuity and multi-process behavior remain open.
+That native auth report does not establish renewal, identity continuity or multi-process behavior.
 
 Plugin 0.3.4 implements the approved additive v3 lesson/v2 manifest contract and
 gated native inference adapter. Exact wire/source/snapshot records precede HTTP;
@@ -83,9 +83,12 @@ pending filesystem work before recovery. Old formats/uncertain attempts never
 convert or resend automatically. The zero-network Windows durability fixture
 check is now accepted: seven checks/five synthetic requests, 2 original files
 unchanged, no auth/model calls. It is implementation validation, not live/editor
-acceptance. The next [native renewal check](PHASE3_NATIVE_RENEWAL.md) is prepared
-for one existing Renew action at its natural due boundary; no authentication
-behavior/timing or gate is changed by the read-only collector.
+acceptance. The separate [native renewal check](PHASE3_NATIVE_RENEWAL.md) now
+passed all eight checks: one naturally due Renew, ready access/eight models,
+zero inference and 2 original files unchanged. No rerun. Helper Node24.20.0/
+plugin0.3.5 retains its actual runtime. Broader account/multi-process/unload and
+inference boundaries remain unverified. Plugin 0.3.6 implements the owner's
+requested visible settings progress/results without changing those gates.
 See [the contract](PHASE3_DIRECT_LESSONS.md). Existing owner confirmations and
 accepted diagnostic reports remain authoritative within their original scopes.
 

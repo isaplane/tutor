@@ -28,9 +28,11 @@ passed authentication, protected read-back, eight visible models, Disconnect
 preservation and sign-out/revocation, with zero inference. No rerun is requested.
 The [included-use controls](docs/PHASE3_INCLUDED_USAGE.md) are documented for the
 owner-confirmed configuration. The [direct request/stream boundary](docs/PHASE3_RESPONSES.md)
-is fixture-tested and bound internally to protected session/model selection. New
-durable lesson integration, direct inference and actual renewal remain open; the
-native authentication check is accepted, with no rerun requested.
+is fixture-tested and bound internally to protected session/model selection.
+Durable lesson fixtures, native authentication and one naturally due native
+renewal are accepted, with no reruns requested. Direct inference and broader
+authentication/desktop gates remain open. Plugin 0.3.6 adds visible settings
+progress/results; its [short UI check](docs/PHASE3_SETTINGS_FEEDBACK.md) is ready.
 
 ## Picking up development
 

@@ -34,7 +34,7 @@ necessary stop conditions. Put optional background and justification **after the
 steps**, or link the owning technical document. Keep essential constraints beside
 the action they affect; do not bury them in the optional explanation. Apply this
 to future test documents and test instructions in chat. The current example is
-[the numbered renewal check](PHASE3_NATIVE_RENEWAL.md).
+[the numbered settings feedback check](PHASE3_SETTINGS_FEEDBACK.md).
 
 Owner acceptance-testing preference (October 17, 2026, America/New_York): use
 copy/paste terminal commands and concrete Obsidian actions. Automate ID, count,
@@ -117,20 +117,25 @@ replaces the broad missing-contract blocker with a documented path and owner
 configuration. The [direct request/stream component](PHASE3_RESPONSES.md) is now
 fixture-tested with internal session/model/revision binding. Plugin 0.3.3 adds
 native auth controls and pinned Node HTTPS. Their bounded Windows flow passed;
-actual renewal and pending-work unload remain open. Plugin 0.3.4 now implements
+that report does not establish renewal or pending-work unload. Plugin 0.3.4 now implements
 [v3 lessons/v2 manifests and the gated native adapter](PHASE3_DIRECT_LESSONS.md),
 with a 221-test implementation baseline. The Windows v3 filesystem durability
 report is now accepted: seven checks/five synthetic requests, zero auth/model
-calls, 2 original files unchanged. No rerun is requested. Current 0.3.5 changes
-pass 224 tests/lint/typecheck/build and prepare a separate [native renewal
-check](PHASE3_NATIVE_RENEWAL.md) using the existing control only when naturally due.
-The collector cannot access credentials or change timing. It preserves the
-copy-command-first/report-last clipboard sequence. Live tutoring remains gated.
-The owner cannot wait indefinitely or poll blindly. Settings now shows the next
-renewal check's local date/time. Before the checkpoint, early loads do not reset
-the token timing and Obsidian can close; resume with explicit load/select/load in
-a fresh instance and capture the file baseline just before the short sequence.
-Only checkpoint/Renew/report must share one instance. Preserve earlier files.
+calls, 2 original files unchanged. No rerun is requested. The separate
+[native renewal report](phase3-windows-native-renewal-passed.json) is now accepted:
+eight checks, one naturally due renewal, ready access/eight models afterward,
+zero inference and 2 original files unchanged. Helper Node24.20.0/plugin0.3.5
+retains its actual runtime; it does not change the owner's preferred toolchain.
+No renewal rerun is requested. Remaining authentication/desktop/inference gates
+stay separate.
+
+The owner requested immediate visible status when clicking settings buttons.
+Plugin 0.3.6 now shows progress and persistent completion/cancellation/fixed errors,
+disables conflicting controls and preserves Disconnect cancellation. Current
+checks pass 227 tests/lint/typecheck/build. The new [short settings UI
+check](PHASE3_SETTINGS_FEEDBACK.md) only loads saved sign-ins; no consent, renewal
+or model request is needed. Use succinct numbered steps with optional context
+at the bottom. Actual Windows rendering remains unverified.
 
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
 owner explicitly authorized bounded Phase 3; prior planning-only status is
