@@ -112,6 +112,14 @@ Official API definitions and developer guides provide:
   Windows checks. Live inference remains gated. Never put tokens in notes,
   shared files, plugin `data.json` or reports; preserve legacy Codex authentication.
 
+The [generated Windows process-ownership check](PHASE3_AUTH_CONCURRENCY.md) now
+passed with three actual processes and DPAPI/ACLs. It does not establish real-account
+simultaneous grants. Plugin 0.3.7 instruments the existing native cancellation path
+for a focused [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md): redacted
+memory-only receipts cross disable/re-enable, without retaining session objects
+or credentials. Counter reads/ordinary plugin reload perform no authentication.
+The Windows unload result is pending; live inference remains blocked.
+
 The active note must be read from the editor to capture unsaved edits. Use editor
 transactions for targeted changes in that active buffer and `Vault.process` for
 closed-file updates. Do not mix whole-file disk replacement with a live editor

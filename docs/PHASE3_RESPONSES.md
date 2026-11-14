@@ -73,10 +73,11 @@ local usage/registration binding, cancellation/recovery and filesystem-helper ca
 Its Windows v3 filesystem check is now accepted, with 2 original files unchanged
 and zero auth/model calls. The separate [native renewal check](PHASE3_NATIVE_RENEWAL.md)
 now passed all eight checks, including one naturally due Renew and zero inference.
-Current checks pass **232 tests**; direct request/stream code and inference gates
+Current checks pass **238 tests**; direct request/stream code and inference gates
 remain unchanged. The [small UI check](PHASE3_SETTINGS_FEEDBACK.md) passed by owner
-report. The next [process-ownership check](PHASE3_AUTH_CONCURRENCY.md) uses generated
-records/fake HTTP and is awaiting its Windows result.
+report. The [process-ownership check](PHASE3_AUTH_CONCURRENCY.md) now passed with
+generated records/fake HTTP and real Windows processes/DPAPI/ACLs. The next
+[pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) is prepared, not yet run.
 Twelve new cases use generated bearer strings and fixture HTTP only. They cover
 exact serialization/restoration, default blocking, UTF-8/chunk/line endings,
 reasoning exclusion, completion/identity/order checks, quota/admission errors,

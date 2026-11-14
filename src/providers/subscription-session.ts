@@ -66,12 +66,21 @@ export class SubscriptionSessions {
   #catalog: { id: string; revision: number; at: number; models: string[] } | undefined;
   #responses: SubscriptionResponseClient;
   #cleanupFailed = false;
+  #waitingForCallback = false;
+  #listenersOpened = 0;
+  #listenersClosed = 0;
   constructor(store: LocalCredentialStore, http = new SubscriptionHttpClient(), clock: () => number = Date.now,
     bind: BindSubscriptionLoopback = bindSubscriptionLoopback, responses = new SubscriptionResponseClient()) {
     this.#store = store; this.#http = http; this.#clock = clock; this.#bind = bind; this.#responses = responses;
   }
   get connected(): boolean { return this.#active !== undefined; }
   get modelRequests(): number { return this.#responses.requestCount; }
+  /** Redacted in-memory lifecycle counters. Never opens a record or returns a
+   * callback URL, account identity, credential or network payload. */
+  consentLifecycle() {
+    return { waitingForCallback: this.#waitingForCallback, listenersOpened: this.#listenersOpened,
+      listenersClosed: this.#listenersClosed, signInCheckpointWritten: this.#lastSignInRegistration !== undefined };
+  }
   /** A per-lesson digest, never a credential/account/registration identifier.
    * Stable only for this protected machine, vault, registration and model. */
   lessonBinding(id: string, vaultScope: string, lessonId: string, model: string): string {
@@ -163,6 +172,13 @@ export class SubscriptionSessions {
       // Discovery/protected-store access and the bound listener precede browser launch.
       await this.#http.discover(signal); assertAuthActive(signal);
       const listener = await this.#bind(signal);
+      this.#listenersOpened++;
+      let listenerClosed = false;
+      const closeListener = async () => {
+        this.#waitingForCallback = false;
+        await listener.close();
+        if (!listenerClosed) { listenerClosed = true; this.#listenersClosed++; }
+      };
       let attempt: SubscriptionOAuthAttempt | undefined;
       const cancelAttempt = () => attempt?.cancel();
       signal.addEventListener('abort', cancelAttempt, { once: true });
@@ -175,8 +191,9 @@ export class SubscriptionSessions {
           ...(record?.identity ? { registration: { ...record.identity } }
             : record ? { pendingClientId: record.clientId } : {}) }, this.#clock);
         await openBrowser(attempt.authorizationUrl(), signal); assertAuthActive(signal);
+        this.#waitingForCallback = true;
         const exchange = attempt.consumeCallback(await listener.callback);
-        await listener.close();
+        await closeListener();
         const guard = () => { assertAuthActive(signal); attempt!.assertExchangeActive(); };
         guard();
         const id = selectedId ?? recordId(exchange.clientId);
@@ -198,7 +215,7 @@ export class SubscriptionSessions {
         });
         guard(); this.#active = id; return saved;
       } finally {
-        signal.removeEventListener('abort', cancelAttempt); attempt?.cancel(); await listener.close();
+        signal.removeEventListener('abort', cancelAttempt); attempt?.cancel(); await closeListener();
       }
     });
   }

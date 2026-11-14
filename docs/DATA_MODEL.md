@@ -25,6 +25,15 @@ uncertain delivery; signed-out records retain mapping/host but no tokens. These
 records and the stable host marker remain outside OneDrive, vaults and plugin data.
 No v1 mock/v2 Codex record or request hash is changed or automatically migrated.
 
+Plugin 0.3.7 adds a separate [pending-consent unload diagnostic](PHASE3_NATIVE_UNLOAD.md).
+An explicitly prepared, bounded JSON receipt lives only in the current renderer's
+memory across plugin disable/re-enable. It carries runtime metadata, random plugin
+instance IDs, a vault-path hash and allowlisted statuses/counters, never account/
+registration IDs, tokens or callback URLs. It is not a credential record or a new
+learning/settings schema; no localStorage, plugin data or vault persistence is
+used. Full app exit loses the receipt. The owner explicitly copies the redacted
+report to a read-only helper that combines it with original-file preservation.
+
 The [direct wire request](PHASE3_RESPONSES.md) now has an independent
 `subscription.responses.v1` descriptor: selected model, exact canonical JSON body,
 UTF-8 byte count and SHA-256 of those bytes. V3 lessons/v2 manifests bind that

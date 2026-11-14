@@ -1,5 +1,42 @@
 # Validation and test boundaries
 
+## Accepted Windows process ownership; pending-consent unload preparation — 0.3.7
+
+November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
+`npm run check` passed lint, strict typecheck, **238 tests, zero failures/skips**,
+and build. Six new cases cover bounded memory receipts, strict lifecycle evidence
+evaluation, premature/private/stale/unfinished refusal, the real collector and
+original-byte preservation, actual plugin disable/re-enable with a Linux loopback
+socket, receipt-write failure without skipping cleanup, and unconfirmed listener
+close that blocks reuse. The collector also preserves a reported unexpected
+nonzero model count while failing the check. Synthetic Windows/runtime fields in
+report tests are explicitly fixtures, not Windows evidence. Log:
+`work/native-unload-check.log`. Version roots advance together to 0.3.7; dependency
+graph/engines, Node24 helper/type target and ES2022 plugin target stay unchanged.
+No existing cloud vault/authentication was used. No completed Windows check,
+waived performance work or GPT smoke was rerun.
+
+The [original Windows process-ownership report](phase3-windows-auth-concurrency-passed.json)
+is accepted: ten checks true, three child processes and three generated token
+responses, confirmed close/probe cleanup, no probe retained, zero real auth/model
+requests, exact marker and **2 original Learning files unchanged; 0 changed/
+missing/added**. Observed `2026-11-14T00:53:19.645Z` (**November 13, 7:53 p.m.
+New York**), tool0.3.6/**Node24.20.0**. Original **1,487 bytes**, SHA256
+`61b5ab44da7ddd12e454c460b2e1881e01e1e6e3ae5a3d9a0ea8d89760014407`.
+Exact keys, expected source result flags/counts, preservation and timestamp order
+were validated without replaying the diagnostic. Its timestamp is the start;
+there is no recorded finish time/duration. File identities are omitted; do not
+equate counts across reports. Preserve this actual runtime and the owner's
+preferred Node26.13.1/npm12.2.2 upgrade. All 32 earlier JSON archives remain
+byte-identical; the new archive brings the total to 33.
+
+This closes generated-record Windows process ownership with actual DPAPI/ACLs,
+not real-account simultaneous refresh, crash/power-loss recovery or Obsidian
+unload. The [new pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) is prepared,
+**not yet run on Windows**. Its official browser/discovery flow starts without
+completing consent. The plugin records only redacted memory receipts/counters;
+the collector never authenticates or opens credentials. Live inference stays gated.
+
 ## Generated process ownership and accepted settings feedback — November 13
 
 Linux x64 **Node26.13.1/npm12.2.2**: `npm run check` passed lint, strict typecheck,
@@ -20,7 +57,7 @@ also refused before the helper ran; it was removed. No existing vault/auth store
 was used. Full-check log: `work/auth-concurrency-check.log`. All 32 archived JSON
 reports remain unchanged. Plugin/package0.3.6 and dependencies/engines are unchanged.
 
-The [new Windows check](PHASE3_AUTH_CONCURRENCY.md) is **prepared, not run**.
+The [Windows check](PHASE3_AUTH_CONCURRENCY.md) subsequently passed, as recorded above.
 It uses real DPAPI/ACLs and child processes with generated sessions/fake HTTP and
 clock. Its result will not certify real-account simultaneous refresh, crash or
 power-loss recovery, Obsidian pending-work unload or live Responses/teaching.

@@ -1,6 +1,26 @@
-# Windows: check refresh process ownership
+# Windows refresh process ownership — passed; do not repeat
 
-Prepared November 13, 2026 (America/New_York). **New check; not yet run on Windows.**
+Accepted November 13, 2026 (America/New_York). The [original Windows
+report](phase3-windows-auth-concurrency-passed.json) passes all ten checks:
+three child processes, three generated token responses, confirmed cleanup,
+zero real auth/model requests, exact marker and **2 original Learning files
+unchanged; 0 changed/missing/added**. No probe was retained.
+
+Observed `2026-11-14T00:53:19.645Z` (**November 13, 7:53 p.m. New York**),
+tool0.3.6, **Node24.20.0**. Original **1,487 bytes**, SHA256
+`61b5ab44da7ddd12e454c460b2e1881e01e1e6e3ae5a3d9a0ea8d89760014407`.
+Keep that actual runtime and the owner's preferred upgrade; no rerun or downgrade
+is requested. Report/schema/result keys, counts, preservation and timestamp order
+were checked against the producing source, without replaying the diagnostic.
+Its observation timestamp marks the start; no finish time or duration is recorded.
+File identities are omitted, so counts are not correlated with earlier reports.
+
+This closes generated-record Windows process ownership, not real-account
+simultaneous refresh or desktop unload. The next new check is
+[pending-consent plugin unload](PHASE3_NATIVE_UNLOAD.md).
+
+## Historical instructions — completed; do not rerun
+
 Keep Node **26.13.1/npm 12.2.2**. No plugin build, deployment or browser sign-in is needed.
 
 1. **Close Obsidian.** Let OneDrive finish syncing. Use your existing marked local

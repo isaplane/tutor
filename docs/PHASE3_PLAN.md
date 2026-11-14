@@ -34,10 +34,13 @@ Obsidian and return later before the saved checkpoint. Only the brief checkpoint
 Renew/report sequence must share an instance; the refresh policy is unchanged.
 Plugin 0.3.6 adds the owner's requested immediate/persistent settings feedback.
 The [short UI check](PHASE3_SETTINGS_FEEDBACK.md) passed by owner report on
-November 13; no rerun is requested. The next [Windows process-ownership
-check](PHASE3_AUTH_CONCURRENCY.md) uses generated records, three child processes
-and fake HTTP/clock with no real authentication or inference. It is prepared,
-not yet Windows evidence, and does not open the production inference gate.
+November 13; no rerun is requested. The [Windows process-ownership
+check](PHASE3_AUTH_CONCURRENCY.md) now passed all ten checks with generated records,
+three child processes, DPAPI/ACLs and fake HTTP/clock, zero real auth/model calls
+and 2 unchanged Learning files. It closes that bounded check, not real-account
+simultaneous grants. Plugin 0.3.7 prepares the next [pending-consent unload
+check](PHASE3_NATIVE_UNLOAD.md), with explicit redacted memory receipts and no
+inference gate change. Its Windows result is pending.
 
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation
 instruction, superseding earlier documents' authorization status. No merge is

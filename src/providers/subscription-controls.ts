@@ -32,6 +32,7 @@ export class SubscriptionControls {
   #observations: Observation[] = [];
   #dropped = 0;
   #instance = randomUUID();
+  #factoryStarts = 0;
   #lessons: { scope: string; provider: SubscriptionLessons } | undefined;
   constructor(factory: SubscriptionSessionFactory, browser: OpenSubscriptionBrowser,
     private inferencePolicy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE) { this.#factory = factory; this.#browser = browser; }
@@ -49,7 +50,7 @@ export class SubscriptionControls {
     this.#lessons.provider.reviewPersonalCreditsOff();
   }
   status() {
-    return { busy: this.#active?.action ?? (this.#stopping ? 'disconnect' : null), connected: this.#connected,
+    return { busy: this.#active?.action ?? (this.#stopping ? 'disconnect' as const : null), connected: this.#connected,
       registrations: this.#rows.map(row => ({ ...row })), selected: this.#selected,
       models: this.#models.map(model => ({ ...model })), model: this.#model, error: this.#error,
       cleanupFailed: this.#cleanupFailed, includedUseReviewed: this.#lessons?.provider.reviewed ?? false, inference: 'blocked' as const };
@@ -64,6 +65,15 @@ export class SubscriptionControls {
       observations: this.#observations.map(row => ({ ...row })), droppedObservations: this.#dropped,
       modelRequests: this.#sessions?.modelRequests ?? 0, inference: 'blocked' as const,
       evidence: 'Current plugin instance only. Native inference remains gated; authentication actions send no model requests. Counts/statuses do not attest prior reloads, renewal, account identity or remote cancellation.' };
+  }
+  /** The unload check reads memory only; the ordinary auth report stays stable. */
+  lifecycleSnapshot() {
+    return { instanceId: this.#instance, busy: this.status().busy, connected: this.#connected,
+      selected: !!this.#selected, modelSelected: !!this.#model, factoryStarts: this.#factoryStarts,
+      cleanupFailed: this.#cleanupFailed, lastFailure: this.#error,
+      observations: this.#observations.map(row => ({ ...row })), droppedObservations: this.#dropped,
+      modelRequests: this.#sessions?.modelRequests ?? 0,
+      ...(this.#sessions?.consentLifecycle() ?? { waitingForCallback: false, listenersOpened: 0, listenersClosed: 0, signInCheckpointWritten: false }) };
   }
   private observe(value: Observation): void {
     if (this.#observations.length === 32) { this.#observations.shift(); this.#dropped++; }
@@ -91,6 +101,7 @@ export class SubscriptionControls {
     const controller = new AbortController(), selected = this.#selected;
     const promise = Promise.resolve().then(async () => {
       assertAuthActive(controller.signal);
+      if (!this.#sessions) this.#factoryStarts++;
       const sessions = this.#sessions ?? await this.#factory(controller.signal);
       this.#sessions = sessions;
       if (controller.signal.aborted) await sessions.disconnect();

@@ -145,7 +145,7 @@ component](PHASE3_RESPONSES.md) now passes fixtures. V3 lessons/v2 manifests and
 gated native inference wiring were implemented in 0.3.4; the [Windows synthetic
 durability check](PHASE3_DIRECT_LESSONS.md) is now accepted. Live tutoring stays
 blocked pending remaining desktop/direct inference and multi-process evidence.
-Current full checks pass 232 tests; the 187-test authentication baseline above
+Current full checks pass 238 tests; the 187-test authentication baseline above
 retains its original scope. Plugin 0.3.3 now adds an internal selected-session/model
 request seam and explicit native authentication controls with pinned Node HTTPS;
 the [zero-inference desktop check](PHASE3_NATIVE_AUTH.md) now passed all ten
@@ -187,7 +187,7 @@ UI result or update an unloaded plugin. The [UI check](PHASE3_SETTINGS_FEEDBACK.
 passed by owner report: Load/reopen feedback, with no JSON or inference. It does
 not establish unexercised cancellation/unload behavior.
 
-The next [Windows process-ownership check](PHASE3_AUTH_CONCURRENCY.md) is prepared.
+The [Windows process-ownership check](PHASE3_AUTH_CONCURRENCY.md) now passed.
 It uses a new generated store, real child processes and the existing DPAPI/ACL
 backend. The parent pauses under its lease after the durable refresh checkpoint,
 before fixture HTTP, so child startup does not consume the HTTP deadline. A child
@@ -198,8 +198,31 @@ expiry. Child input is bounded private stdin; only the generated probe path and
 its parent challenge are accepted. Broken child transport/uncertain cleanup
 retains the owned directory, including when the store normalizes an error after
 a checkpoint. The helper has a three-minute operation deadline and fixed reports.
-Its Windows result is pending; neither generated HTTP nor this helper establishes
-real-account concurrent refresh, crash recovery, desktop unload or live tutoring.
+The [original result](phase3-windows-auth-concurrency-passed.json) passes all ten
+checks, three child processes and cleanup, with zero real auth/model requests,
+exact marker and 2 original files unchanged. Helper0.3.6/Node24.20.0; no rerun is
+requested. Generated HTTP does not establish real-account simultaneous grants,
+crash recovery, desktop unload or live tutoring.
+
+Plugin 0.3.7 adds memory-only consent lifecycle counters (waiting for callback,
+listeners opened/confirmed closed and whether a sign-in checkpoint was written),
+plus a factory-start count. These are read without opening credentials or sending
+requests; the ordinary auth-report shape remains unchanged. Only explicit
+**Prepare ChatGPT unload check** writes a bounded redacted receipt in renderer
+memory. It requires a new pending sign-in after browser launch, without a callback
+or prior auth actions. Unload records before/after its existing native cancellation
+and tracked cleanup. Receipt failure cannot skip cleanup or masquerade as success.
+
+After disable/re-enable, **Copy ChatGPT unload report (no inference)** waits at
+most ten seconds for the old cleanup, then reports the new untouched instance.
+The helper recomputes eleven checks and original-file preservation. Missing,
+unfinished, stale, mismatched, checkpointed or resumed flows cannot pass. No tokens,
+account/registration IDs, auth URLs, session objects or callbacks enter this memory
+receipt; no localStorage, settings or vault persistence is used. Full app exit
+loses it. The [Windows pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) is
+prepared, not run. It does not exercise process exit/crash, account changes,
+pending refresh/HTTP or inference. Refresh timing/records, usage policy and all
+live gates are unchanged.
 
 ## Official sources checked November 12
 

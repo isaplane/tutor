@@ -27,9 +27,10 @@ This closes the v3 filesystem check, with no rerun requested. It establishes the
 reported synthetic direct-stream/saved-record/recovery flow on that Windows run,
 not Obsidian editor behavior, real process crashes, live Responses, renewal,
 account continuity or multiple processes. The separate [naturally due native
-renewal check](PHASE3_NATIVE_RENEWAL.md) has since passed and is closed. The next
-[process-ownership check](PHASE3_AUTH_CONCURRENCY.md) uses generated records only;
-inference remains blocked and no accepted check is repeated.
+renewal check](PHASE3_NATIVE_RENEWAL.md) has since passed and is closed. The
+[generated process-ownership check](PHASE3_AUTH_CONCURRENCY.md) also passed on
+Windows. The next [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) is
+prepared; inference stays blocked and no accepted check is repeated.
 
 ## Persisted contract
 

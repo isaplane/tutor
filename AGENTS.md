@@ -40,7 +40,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 232 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 238 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -83,10 +83,16 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   [small UI check](docs/PHASE3_SETTINGS_FEEDBACK.md) passed by owner report; it
   only loaded local sign-ins and reopened settings. No JSON was requested and
   no unexercised cancellation/unload case is inferred. Do not repeat it.
-  The new [Windows process-ownership check](docs/PHASE3_AUTH_CONCURRENCY.md) is
-  prepared: fresh generated records, actual child processes/DPAPI/ACLs, fake
-  HTTP and clock, zero real auth/model calls. Never open the normal auth store.
-  Its Windows result is pending; Linux fixture success cannot promote live gates.
+  The [Windows process-ownership report](docs/phase3-windows-auth-concurrency-passed.json)
+  passed all ten checks: three actual child processes with DPAPI/ACLs, generated
+  records/fake HTTP and clock, confirmed cleanup, zero real auth/model calls,
+  2 original Learning files unchanged and none changed/missing/added. Helper
+  0.3.6/Node24.20.0; retain those actual versions. Do not repeat the check or
+  count generated evidence as real-account simultaneous refresh.
+  Plugin 0.3.7 prepares the [pending-consent unload check](docs/PHASE3_NATIVE_UNLOAD.md).
+  Explicit redacted memory receipts/counters survive disable/re-enable only;
+  they never contain credentials or go into settings/vault/browser storage.
+  Its Windows result is pending. Do not complete browser consent for that check.
   Pending-work desktop unload and real inference remain separate unverified
   boundaries. Never force early renewal, replay an uncertain token or clear locks.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows

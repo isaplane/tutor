@@ -4,7 +4,8 @@ Plugin **0.3.6** · November 13, 2026 (America/New_York).
 The owner reported **“It worked”** for this check and asked to continue Phase 3.
 This closes the requested Load/reopen settings feedback check without a JSON
 report. It does not attest unexercised cancellation or pending-work unload.
-The next new check is [refresh process ownership](PHASE3_AUTH_CONCURRENCY.md).
+The subsequent [refresh process-ownership check](PHASE3_AUTH_CONCURRENCY.md) also
+passed. The next new check is [pending-consent unload](PHASE3_NATIVE_UNLOAD.md).
 
 The instructions below are retained as history; **do not rerun them**.
 The renewal test also passed. This check only loaded local sign-ins.

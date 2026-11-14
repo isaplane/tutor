@@ -1,6 +1,6 @@
 {
   "name": "adaptive-learning-foundation",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "private": true,
   "type": "module",
   "engines": {
@@ -25,7 +25,8 @@
     "check:phase3-native-auth": "node tools/phase3/native-auth.mjs",
     "check:phase3-direct-lessons": "node tools/phase3/direct-lessons-check.mjs",
     "check:phase3-native-renewal": "node tools/phase3/native-renewal.mjs",
-    "check:phase3-auth-concurrency": "node tools/phase3/auth-concurrency.mjs"
+    "check:phase3-auth-concurrency": "node tools/phase3/auth-concurrency.mjs",
+    "check:phase3-native-unload": "node tools/phase3/native-unload.mjs"
   },
   "dependencies": {
     "jose": "6.2.17",

@@ -1,7 +1,7 @@
 # Phase 3 provider readiness
 
-Reviewed November 13, 2026 (America/New_York). Plugin 0.3.6 passed
-232 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
+Reviewed November 13, 2026 (America/New_York). Plugin 0.3.7 passed
+238 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
 also passed. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
@@ -21,9 +21,9 @@ the preserved legacy Codex adapter retains its own gates.
 
 | New-route gate | Current status |
 | --- | --- |
-| Protected Windows storage | **Generated-record store exercise verified on one machine.** The [Windows store report](phase3-windows-store-passed.json) passed all 15 checks on Node 26.13.1, including owner-only ACLs, encrypted save/reopen, lease/CAS refusal, injected replacement failures, tamper/context refusal and cleanup; exact marker and 1 Learning file preserved. Actual multi-process OAuth renewal and crash/power-loss recovery remain unverified; the separate native auth check now covers its bounded Obsidian flow |
+| Protected Windows storage | **Store and generated process-ownership exercises verified on one machine.** The [store report](phase3-windows-store-passed.json) passed its 15 checks on Node26.13.1. The new [process-ownership report](phase3-windows-auth-concurrency-passed.json) passed ten checks on Node24.20.0: three real processes/DPAPI/ACLs, lease refusal at the refresh checkpoint, rotated-record reopen/stale refusal, cancelled-pending replay refusal and cleanup; 2 original files unchanged, zero real auth/model calls. Real-account simultaneous refresh and crash/power-loss recovery remain unverified |
 | Included-only usage | **Documented personal-control path; owner configuration confirmed; local binding implemented.** See [investigation and conditions](PHASE3_INCLUDED_USAGE.md). The native adapter requires the selected registration's memory-only personal credit-use-off review; auth/model/Disconnect/reload changes invalidate it. This does not read or change the remote setting or open the independent inference gate; a catalog alone is not evidence of the controls |
-| Eligibility/auth lifecycle | **Consent/catalog check verified on one Windows run.** The [v2 report](phase3-windows-consent-catalog-passed.json) passed ID-token/grant validation, protected read-back, catalog access (8 visible models), Disconnect preservation, local sign-out, confirmed revocation and cleanup, with zero inference and 1 unchanged Learning file. The [native report](phase3-windows-native-auth-passed.json) additionally passed pending sign-in cancellation, model choice, separate-instance restore/Connect and sign-out in Obsidian. The [renewal report](phase3-windows-native-renewal-passed.json) now passes all eight checks for one naturally due native renewal/rotation with zero inference. Account/workspace switching, identity continuity, multiple Windows processes, pending-work unload and broader desktop behavior remain unverified |
+| Eligibility/auth lifecycle | **Consent/catalog, native auth and one-machine renewal verified within their report scopes.** [Consent/catalog](phase3-windows-consent-catalog-passed.json) covers ID-token/grant validation, eight visible models, protected read-back, Disconnect preservation and sign-out/revocation. [Native auth](phase3-windows-native-auth-passed.json) adds sign-in cancellation, model choice and separate-instance restore/Connect/sign-out. [Renewal](phase3-windows-native-renewal-passed.json) covers one naturally due native rotation. All had zero inference. Account/workspace changes, identity continuity, real-account simultaneous refresh and pending-work unload remain unverified. The new [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) is prepared, not run |
 | Request isolation/compatibility | **Transport/durable/native-adapter fixtures passed; Windows v3 filesystem check accepted.** [V3 lessons/v2 manifests](PHASE3_DIRECT_LESSONS.md) bind exact wire bytes, sources, local registration/model and durable pre-HTTP intent/evidence. The [Windows report](phase3-windows-direct-lessons-passed.json) passes all seven checks/five synthetic requests, with zero auth/model requests and 2 original Learning files unchanged. Cancellation/recovery did not resend uncertain attempts. Native inference remains blocked; synthetic filesystem evidence does not attest actual Responses/editor/teaching behavior |
 
 The primitive and [store reports](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result)
@@ -34,7 +34,7 @@ acceptance.
 The [OAuth authentication boundary](PHASE3_OAUTH.md) now implements official
 bounded HTTP/discovery/JWKS, maintained ID-token validation, owned loopback,
 protected per-machine sessions, checkpointed lease-held refresh, cancellation and
-sign-out. Full checks pass 232 tests, including real loopback sockets and a
+sign-out. Full checks pass 238 tests, including real loopback sockets and a
 separate synthetic contender process. The [v2 Windows check](PHASE3_WINDOWS_CONSENT_CHECK.md)
 passed on Node 26.13.1/tool 0.3.2 at `2026-11-12T20:50:36.172Z`. Its HTTP 200
 catalog contained 655,729 decoded bytes: larger than the old 256 KiB cap, within
@@ -78,16 +78,25 @@ check](PHASE3_SETTINGS_FEEDBACK.md) passed by owner report on November 13:
 Load/reopen feedback, no JSON and no inference. Unexercised cancellation/unload
 cases are not inferred from that result.
 
-The new [Windows process-ownership check](PHASE3_AUTH_CONCURRENCY.md) is prepared,
-not yet run on Windows. It uses real child processes and Windows DPAPI/ACLs on
-fresh generated sessions, with fake HTTP and a private clock. It checks lease
-contention at the durable refresh checkpoint, rotated-record reopen/stale refusal
-and interrupted-refresh refusal after cancellation. Five new Linux fixtures
-include three actual processes with a fixture cipher, path/challenge refusal,
-uncertain child cleanup retention, pre-HTTP failure without a hanging wait, and
-Linux refusal before allocation. Those fixtures do not establish Windows or
-real-account concurrency. Production inference and the separate legacy gates
-remain unchanged.
+The [Windows process-ownership result](PHASE3_AUTH_CONCURRENCY.md) is now accepted:
+all ten checks, three actual child processes, real DPAPI/ACLs with generated
+records/fake HTTP, confirmed cleanup, exact marker and 2 original files unchanged,
+none changed/missing/added. Zero real auth/model calls. Tool0.3.6/Node24.20.0,
+observed November 13 at 7:53 p.m. New York. Preserve actual runtime metadata and
+the owner's preferred Node26.13.1/npm12.2.2 upgrade. No rerun is requested. This
+closes generated Windows process ownership, not real-account simultaneous grants.
+
+Plugin 0.3.7 adds read-only lifecycle counters and an explicitly prepared,
+redacted in-memory receipt for the [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md).
+The receipt survives disable/re-enable in the same renderer; no credentials,
+URLs, session objects or callbacks enter it, and it is never saved to settings,
+the vault or browser storage. Ordinary load/unload does not access the receipt
+slot. Collection waits at most ten seconds and cannot restore credentials. The
+evaluator requires two plugin instances, a pending callback at preparation/unload,
+native cancellation, confirmed listener close, settled work, no exchange checkpoint
+and no automatic restore. Its Windows result is pending. Six new fixtures include
+actual Linux loopback/plugin unload and refusal of incomplete or stale evidence;
+they do not certify Windows. Production inference and legacy gates are unchanged.
 
 ## Gate ledger
 

@@ -9,7 +9,7 @@ import { LocalCredentialStore } from '../src/providers/credential-store';
 import type { CredentialStoreFault } from '../src/providers/credential-store';
 import { SubscriptionSessions } from '../src/providers/subscription-session';
 import { bindSubscriptionLoopback } from '../src/providers/subscription-loopback';
-import { SUBSCRIPTION_OAUTH } from '../src/providers/subscription-oauth';
+import { SUBSCRIPTION_OAUTH, SubscriptionAuthFailure } from '../src/providers/subscription-oauth';
 import { AUTH_HTTP_LIMITS } from '../src/providers/subscription-http';
 import { exerciseSubscriptionConsent } from '../tools/phase3/oauth-check';
 import { fixtureProtector, FIXTURE_FILE_ACCESS } from './support/local-protection';
@@ -19,7 +19,8 @@ import { prepareSubscriptionRequest } from '../src/core/subscription-request';
 import { SubscriptionControls } from '../src/providers/subscription-controls';
 import { responseEvents, responseSse, FIXTURE_SUBSCRIPTION_POLICY, streamResponse, RESPONSE_TEXT } from './support/subscription-responses';
 import FoundationPlugin from '../src/main';
-import { AppStub, Plugin as PluginStub } from './support/obsidian';
+import { AppStub, Modal, Notice, Plugin as PluginStub } from './support/obsidian';
+import { NativeUnloadJournal, evaluateNativeUnload } from '../src/obsidian/subscription-unload';
 import { VAULT_MARKER, VAULT_MARKER_TEXT } from '../src/obsidian/disposable';
 import { hash, newId } from '../src/core/canonical';
 
@@ -536,4 +537,58 @@ test('plugin native auth starts only on explicit action, keeps GPT lessons block
     assert.ok(!JSON.stringify(app.saved).includes('subscription-session'));
     assert.equal(controls.diagnostic().observations.find(row => row.action === 'sign_in')!.outcome, 'cancelled');
   } finally { (plugin as unknown as PluginStub).unload(); await plugin.settled(); await f.remove(); }
+});
+
+test('actual plugin unload records owned listener cancellation across reload; receipt failure never prevents cleanup', async () => {
+  for (const refuseReceipt of [false, true]) {
+    const f = await fixture({ realListener: true }), app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT);
+    let saved: unknown, refuse = false, redirect = '';
+    const storage = { read: () => saved, write: (value: string) => { if (refuse) throw new Error('PRIVATE receipt failure'); saved = value; } };
+    const manifest = { id: 'adaptive-learning-foundation', name: 'Tutor', version: '0.3.7', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
+    const first = new FoundationPlugin(app.asApp(), manifest), next = new FoundationPlugin(app.asApp(), manifest);
+    const controls = new SubscriptionControls(async () => f.sessions, async url => { redirect = new URL(url).searchParams.get('redirect_uri')!; });
+    Object.defineProperty(first, 'subscription', { value: controls });
+    for (const plugin of [first, next]) Object.defineProperty(plugin, 'unloadJournal', { value: new NativeUnloadJournal(storage) });
+    const until = async (ready: () => boolean) => { for (let i = 0; i < 100 && !ready(); i++) await new Promise(resolve => setTimeout(resolve, 10)); assert.ok(ready()); };
+    try {
+      await first.onload(); const before = new Map(app.io.files);
+      assert.equal(saved, undefined); assert.equal(controls.lifecycleSnapshot().factoryStarts, 0);
+      const pending = first.subscriptionControl('sign_in'), rejected = assert.rejects(pending, /oauth_cancelled/);
+      await until(() => controls.lifecycleSnapshot().waitingForCallback);
+      (first as unknown as PluginStub).commands.find(command => command.id === 'subscription-prepare-unload')!.callback!();
+      await until(() => typeof saved === 'string'); assert.match(Notice.messages.at(-1)!, /Unload check ready/);
+      refuse = refuseReceipt;
+      (first as unknown as PluginStub).unload(); await first.settled(); await rejected;
+      assert.equal(controls.lifecycleSnapshot().listenersClosed, 1); assert.equal(f.counts().tokenCalls, 0);
+      await assert.rejects(fetch(redirect)); assert.deepEqual(app.io.files, before); assert.equal(app.vault.listenerCount(), 0);
+      await next.onload();
+      (next as unknown as PluginStub).commands.find(command => command.id === 'subscription-unload-report')!.callback!();
+      await next.settled();
+      const text = Modal.shown.at(-1)!.contentEl.children.find(child => child.tag === 'pre')!.text;
+      assert.ok(!text.includes(redirect) && !text.includes('PRIVATE'));
+      const result = evaluateNativeUnload(JSON.parse(text));
+      assert.equal(result.checks.nativeWindowsRuntime, false); // This actual host is Linux, not synthetic Windows evidence.
+      assert.equal(result.checks.ownedWorkSettled, !refuseReceipt);
+      assert.equal(result.checks.ownedListenerClosed, !refuseReceipt);
+      assert.equal(result.checks.noAutomaticRestoreAfterReload, true);
+      if (!refuseReceipt) for (const [key, passed] of Object.entries(result.checks)) if (key !== 'nativeWindowsRuntime') assert.equal(passed, true, key);
+      assert.equal(next.subscription.lifecycleSnapshot().factoryStarts, 0);
+    } finally { (first as unknown as PluginStub).unload(); (next as unknown as PluginStub).unload(); await first.settled(); await next.settled(); await f.remove(); }
+  }
+});
+
+test('unconfirmed listener cleanup cannot produce a closed-listener receipt or allow session reuse', async () => {
+  const f = await fixture();
+  const sessions = new SubscriptionSessions(f.store, f.http.client, () => TEST_AUTH_NOW, async signal => {
+    const listener = await bindSubscriptionLoopback(signal);
+    return { ...listener, async close() { await listener.close(); throw new SubscriptionAuthFailure('oauth_listener_cleanup_failed'); } };
+  });
+  try {
+    const signing = sessions.signIn(async () => {}), rejected = assert.rejects(signing, /cleanup_failed/);
+    for (let i = 0; i < 100 && !sessions.consentLifecycle().waitingForCallback; i++) await new Promise(resolve => setTimeout(resolve, 10));
+    assert.equal(sessions.consentLifecycle().waitingForCallback, true);
+    await assert.rejects(sessions.disconnect(), /cleanup_failed/); await rejected;
+    assert.deepEqual(sessions.consentLifecycle(), { waitingForCallback: false, listenersOpened: 1, listenersClosed: 0, signInCheckpointWritten: false });
+    await assert.rejects(sessions.signIn(async () => {}), /cleanup_failed/); assert.equal(f.counts().tokenCalls, 0);
+  } finally { await sessions.disconnect().catch(() => {}); await f.remove(); }
 });

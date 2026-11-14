@@ -31,6 +31,7 @@ import { openWindowsSubscriptionBrowser, openWindowsSubscriptionStore } from './
 import { subscriptionNativeFetch } from './providers/subscription-native-http';
 import { SubscriptionResponseClient } from './providers/subscription-responses';
 import { buildSubscriptionContext } from './core/subscription-context';
+import { NativeUnloadJournal } from './obsidian/subscription-unload';
 
 const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema,
   provider: z.enum(['mock', 'codex', 'subscription']).default('mock'), modelId: z.string().max(101).default(''),
@@ -85,6 +86,7 @@ export default class FoundationPlugin extends Plugin {
   private refreshQueued = false;
   private installationCheck = new OwnedOperation('installation_check_in_progress');
   private settingsTab: FoundationSettings | undefined;
+  private readonly unloadJournal = new NativeUnloadJournal();
   async onload(): Promise<void> {
     this.running = true;
     const io = new ObsidianRecordIO(this.app.vault.adapter);
@@ -163,6 +165,19 @@ export default class FoundationPlugin extends Plugin {
           exactMarkerVerified: true, ...this.subscription.diagnostic() };
         const modal = new TextModal(this.app, 'ChatGPT authentication report', JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
         this.modals.add(modal); modal.open();
+      });
+      this.command('subscription-prepare-unload', 'Prepare ChatGPT unload check', async () => {
+        this.unloadJournal.prepare(this.unloadContext(), this.unloadSnapshot());
+        new Notice('Unload check ready. Disable and re-enable this plugin without closing Obsidian.', 10000);
+      });
+      this.command('subscription-unload-report', 'Copy ChatGPT unload report (no inference)', async () => {
+        const notice = new Notice('Preparing unload report…', 0);
+        try {
+          const report = await this.unloadJournal.collect(this.unloadContext(), () => this.unloadSnapshot());
+          if (!this.running) return;
+          const modal = new TextModal(this.app, 'ChatGPT unload report', JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
+          this.modals.add(modal); modal.open();
+        } finally { notice.hide(); }
       });
       // These run outside the ordinary command queue so Disconnect can interrupt
       // a pending browser consent. They are still tracked for unload/settled.
@@ -244,10 +259,19 @@ export default class FoundationPlugin extends Plugin {
     }
   }
   onunload(): void {
+    try { this.unloadJournal.begin(this.unloadSnapshot()); }
+    catch { new Notice('Unload report could not be recorded. Provider cleanup will still run.', 10000); }
     this.running = false; this.ready = false;
     this.settingsTab?.dispose();
     this.lessons?.stop(); this.draftNotice?.hide(); this.draftNotice = undefined;
-    const cleanup = this.stopProviderTasks().catch(() => { new Notice('GPT cleanup could not be confirmed. Retain local authentication records and report the status before reconnecting.', 10000); });
+    const receipt = (failure: string | null) => {
+      try { this.unloadJournal.finish(this.unloadSnapshot(cleanup), failure); }
+      catch { new Notice('Unload report could not be recorded. Retain existing files and report this message.', 10000); }
+    };
+    const cleanup: Promise<void> = this.stopProviderTasks().then(() => receipt(null), () => {
+      receipt('oauth_cleanup_failed');
+      new Notice('GPT cleanup could not be confirmed. Retain local authentication records and report the status before reconnecting.', 10000);
+    });
     this.lessonTasks.add(cleanup); void cleanup.finally(() => this.lessonTasks.delete(cleanup));
     for (const modal of this.modals) modal.close(); this.modals.clear();
     this.changedFiles.clear(); this.refreshQueued = false;
@@ -295,6 +319,14 @@ export default class FoundationPlugin extends Plugin {
   private vaultPath(): string {
     if (!(this.app.vault.adapter instanceof FileSystemAdapter)) throw new Error('Desktop filesystem adapter required');
     return this.app.vault.adapter.getBasePath();
+  }
+  private unloadContext() {
+    return { toolVersion: this.manifest.version, platform: process.platform, nodeVersion: process.version,
+      electronVersion: process.versions.electron ?? null, chromeVersion: process.versions.chrome ?? null,
+      vaultIdentity: hash(resolve(this.vaultPath())), learningRoot: this.settings.learningRoot, exactMarkerVerified: true };
+  }
+  private unloadSnapshot(excluded?: Promise<unknown>) {
+    return { auth: this.subscription.lifecycleSnapshot(), pendingTasks: [...this.lessonTasks].filter(task => task !== excluded).length };
   }
   async checkProviderInstallation(signal?: AbortSignal): Promise<void> {
     await requireDisposable(this.ledger.io);
