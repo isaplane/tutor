@@ -339,3 +339,21 @@ Restrict native0.3.12 to a single new diagnostic request, even after success;
 preserve both uncertain lessons. The collector retains failed full acceptance.
 Official SDK event names are a diagnostic vocabulary, not permission to process
 the listed capabilities. [Evidence and sources](PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312).
+
+## Preserve unknown-event evidence without widening acceptance (November 14, 2026)
+
+The returned 0.3.12 report identifies the event-type refusal branch but exports
+`unknown`; the exact name was discarded and cannot be recovered from a text
+draft. Its full false result is expected. Do not relabel it, guess a benign
+event or ignore metadata to finish the response. Archive its original bytes
+and preserve all three uncertain lessons. The current SDK stream union is
+already fully represented in 0.3.12's diagnostic list.
+
+Version 0.3.13 adds six further names from official server/Codex definitions for
+diagnosis only, plus a bounded domain-separated SHA256 of an unknown rejected
+type. No raw unknown name or payload is exported. The digest supports future
+offline public-source matching, not proof of safety or guaranteed identification.
+No parser acceptance, tools, exact request, auth, usage or live permit limit
+changes. Prepare one updated fresh-lesson capture; never repeat 0.3.12 unchanged
+or replay the failed turns. General tutoring and full two-send acceptance stay
+blocked. [Analysis and sources](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).

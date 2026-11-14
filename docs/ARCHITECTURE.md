@@ -288,3 +288,11 @@ payloads never enter reports. The response client snapshots this at settlement.
 Native `SubscriptionLiveCheck` now has requestLimit1, enforced at open and HTTP,
 with the cancellation step refused even after success. The historical two-send
 flow remains fixture-tested. [Diagnostic and evidence](PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312).
+
+Version 0.3.13 extends that diagnostic vocabulary with six fixed public server/
+metadata names; the parser still rejects each. Unknown rejected event types
+also carry a domain-separated SHA256 comparison fingerprint of the bounded type
+only, never the event payload. This permits offline comparison against future
+public sources without logging arbitrary names. It does not establish semantics
+or admit events. One-request native admission, exact requests, auth/usage and
+durability remain unchanged. [Returned diagnostic](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).

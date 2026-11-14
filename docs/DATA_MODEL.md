@@ -307,3 +307,14 @@ or account details are exported. The fixed vocabulary is diagnostic only, never
 an admission list. Historical0.3.10/0.3.11 reports retain absent fields. One-request
 reports remain failed under full two-request acceptance even when a diagnostic
 was collected successfully. Learning/auth/settings schemas stay unchanged.
+
+Version0.3.13 requires the additional per-stream `rejectedEventTypeSha256` field.
+It is null for known/no rejection, or a lowercase 64-character digest of
+`"tutor.stream-event-name.v1\0" + type` (UTF-8, literal NUL separator) for an
+unknown nonempty type of at most 100 UTF-16 code units. Invalid/unbounded types
+have no fingerprint. Only this type is hashed; no event payload or raw unknown
+name enters the receipt. The schema ties a non-null digest to an unknown
+rejection. Archive 0.3.12 keeps this field absent; no backfill/normalization.
+Six extra public names are diagnostic-only and remain parser refusals. Version1
+receipt kind and historical readers stay; lesson/auth/settings/request schemas
+do not change. [Evidence and limits](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).

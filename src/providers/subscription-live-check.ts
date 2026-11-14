@@ -19,7 +19,7 @@ const requestSchema = z.strictObject({ number: z.number().int().min(1).max(2), r
   stream: streamDiagnosticSchema.optional(), // Absent in archived 0.3.10/0.3.11 reports.
   httpStatus: z.number().int().min(100).max(599).nullable(), receivedBytes: z.number().int().nonnegative().max(2 ** 24),
   completed: z.boolean(), code: codeSchema, remoteCode: codeSchema });
-export const liveCheckContextSchema = z.strictObject({ toolVersion: z.enum(['0.3.10', '0.3.11', '0.3.12']),
+export const liveCheckContextSchema = z.strictObject({ toolVersion: z.enum(['0.3.10', '0.3.11', '0.3.12', '0.3.13']),
   platform: z.enum(['win32', 'linux', 'darwin']), nodeVersion: z.string().regex(/^v\d+\.\d+\.\d+$/),
   electronVersion: z.string().max(40).nullable(), chromeVersion: z.string().max(40).nullable(),
   vaultIdentity: z.string().regex(/^[a-f0-9]{64}$/), learningRoot: z.string().min(1).max(120), exactMarkerVerified: z.literal(true) });
@@ -33,7 +33,8 @@ export const nativeLiveReportSchema = z.strictObject({ schemaVersion: z.literal(
   modelRequests: z.number().int().nonnegative().max(1024), disconnected: z.boolean(), cleanupFailed: z.boolean(),
   workSettled: z.boolean(), recoveryRefusedResend: z.boolean(), recoveryPreservedAuthoredText: z.boolean(),
   recoverySentNothing: z.boolean(), audit: liveLessonAuditSchema }).superRefine((report, context) => {
-  const current = report.context.toolVersion === '0.3.12' || report.preparedContext.toolVersion === '0.3.12';
+  const fingerprintRequired = report.context.toolVersion === '0.3.13' || report.preparedContext.toolVersion === '0.3.13';
+  const current = fingerprintRequired || report.context.toolVersion === '0.3.12' || report.preparedContext.toolVersion === '0.3.12';
   if (current && (report.requestLimit !== 1 || report.requests.length > 1))
     context.addIssue({ code: 'custom', path: ['requestLimit'], message: 'Single diagnostic request required' });
   if (current || report.context.toolVersion === '0.3.11' || report.preparedContext.toolVersion === '0.3.11') {
@@ -42,6 +43,8 @@ export const nativeLiveReportSchema = z.strictObject({ schemaVersion: z.literal(
         context.addIssue({ code: 'custom', path: ['requests', index, 'contentType'], message: 'Response header category required' });
       if (current && !request.stream)
         context.addIssue({ code: 'custom', path: ['requests', index, 'stream'], message: 'Stream diagnostic required' });
+      if (fingerprintRequired && request.stream?.rejectedEventTypeSha256 === undefined)
+        context.addIssue({ code: 'custom', path: ['requests', index, 'stream', 'rejectedEventTypeSha256'], message: 'Event fingerprint field required' });
     }
   }
 });

@@ -235,6 +235,11 @@ The second0.3.11 run received text, then hit the capability guard; its exact
 rejected event/item is unknown. Version0.3.12 adds redacted event diagnostics and
 limits the next native check to one submission, with both prior lessons preserved.
 No parser capability is enabled; full acceptance stays open.
+The returned 0.3.12 report isolates an unknown event type after190 accepted events;
+44 original files and no-resend recovery passed. Full false is expected. Version
+0.3.13 adds diagnostic names/fingerprints only, retaining the one-request limit
+and all parser refusals. All three failed lessons stay untouched; no0.3.12 rerun.
+See [the review and next capture](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).
 Direct inference/editor behavior, other pending
 HTTP/refresh unload, account changes and real-account simultaneous refresh remain
 unverified. Production inference stays gated.

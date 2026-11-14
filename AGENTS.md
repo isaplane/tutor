@@ -130,9 +130,18 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   fixed event/item names, stages and counters to receipts without changing
   accepted events or tool restrictions. The native check is now limited to ONE
   request, even after success; collect immediately, skip duplicate/cancellation
-  steps. Its full acceptance result remains false by design. Preserve both failed
-  lessons; no resends or private drafts. See [analysis](docs/PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312)
-  and the dated readiness admission decision. Synthetic tests cannot promote it.
+  steps. Its full acceptance result remains false by design. The [returned 0.3.12
+  report](docs/phase3-windows-native-live-unknown-event.json) now validates exactly:
+  one 908-byte request, HTTP200/missing MIME,66,433 received bytes,191 events seen/
+  190 accepted, last output_text.delta, rejected event unknown, stage event_type,
+  no rejected item. All 44 original files unchanged,15 added, no-resend recovery and
+  cleanup passed. Full false is expected; do not repeat 0.3.12. Preserve all THREE
+  failed lessons. Version 0.3.13 adds six public diagnostic names and a bounded
+  unknown-type SHA256 fingerprint for offline public-name comparison; no raw
+  unknown name/payload export. It changes no accepted event, tool restriction or
+  one-request limit. The exact event remains unknown; this is not a fix. One
+  updated fresh-lesson capture is prepared. See [analysis](docs/PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313)
+  and readiness. No old-turn resend/private draft upload. Synthetic tests cannot promote it.
   Names/emails/registration IDs never enter its report or synced settings.
   Outside that explicit permit, live inference remains blocked. Never force early renewal, replay an uncertain
   token or clear locks. Different-account switching and real simultaneous grants

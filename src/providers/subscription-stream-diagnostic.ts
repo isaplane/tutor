@@ -1,8 +1,11 @@
 import { z } from 'zod';
+import { textHash } from '../core/canonical';
 
 // Diagnostic names only, reviewed against the official Responses SDK event
-// union on 2026-11-13. Membership NEVER admits an event or enables a tool.
-// https://github.com/openai/openai-node/blob/main/src/resources/responses/responses.ts
+// union on 2026-11-14. Membership NEVER admits an event or enables a tool.
+// https://github.com/openai/openai-node/blob/a0719fc6c835756cdf76f6c38f19a2240f0f0426/src/resources/responses/responses.ts
+// Additional server names are defined outside that union and in official Codex:
+// https://github.com/openai/codex/blob/336b19ab26e0d4e36b16d8a21d668632cd800207/codex-rs/codex-api/src/sse/responses.rs
 export const STREAM_EVENT_NAMES = [
   'response.audio.delta',
   'response.audio.done',
@@ -63,6 +66,12 @@ export const STREAM_EVENT_NAMES = [
   'response.queued',
   'response.custom_tool_call_input.delta',
   'response.custom_tool_call_input.done',
+  'response.steer.accepted',
+  'response.steer.failed',
+  'response.steer.pending',
+  'response.metadata',
+  'codex.response.metadata',
+  'responsesapi.websocket_timing',
 ] as const;
 export const STREAM_ITEM_TYPES = [
   'message', 'reasoning', 'file_search_call', 'function_call', 'function_call_output',
@@ -78,6 +87,9 @@ const itemTypeSchema = z.enum([...STREAM_ITEM_TYPES, 'unknown']);
 export const streamDiagnosticSchema = z.strictObject({
   eventsSeen: z.number().int().min(0).max(4096), eventsAccepted: z.number().int().min(0).max(4096),
   lastAcceptedEvent: eventNameSchema.nullable(), rejectedEvent: eventNameSchema.nullable(),
+  // Absent in archived 0.3.12 receipts. Only the bounded unknown type is hashed,
+  // never the event payload. Public candidate names can be matched offline later.
+  rejectedEventTypeSha256: z.string().regex(/^[a-f0-9]{64}$/).nullable().optional(),
   rejectedItemType: itemTypeSchema.nullable(),
   rejectionStage: z.enum(['event_type', 'output_item', 'event_validation', 'tutor_output']).nullable(),
 }).superRefine((value, context) => {
@@ -85,12 +97,20 @@ export const streamDiagnosticSchema = z.strictObject({
     (value.eventsAccepted === 0) !== (value.lastAcceptedEvent === null) ||
     (value.rejectedEvent === null) !== (value.rejectionStage === null) ||
     (value.rejectedItemType !== null) !== (value.rejectionStage === 'output_item') ||
-    (value.rejectionStage === 'output_item' && value.rejectedEvent !== 'response.output_item.added'))
+    (value.rejectionStage === 'output_item' && value.rejectedEvent !== 'response.output_item.added') ||
+    (value.rejectedEventTypeSha256 != null && value.rejectedEvent !== 'unknown') ||
+    (value.rejectedEventTypeSha256 === null && value.rejectedEvent === 'unknown' && value.rejectionStage === 'event_type'))
     context.addIssue({ code: 'custom', message: 'Invalid stream diagnostic' });
 });
 export type StreamDiagnostic = z.infer<typeof streamDiagnosticSchema>;
 export const emptyStreamDiagnostic = (): StreamDiagnostic => ({ eventsSeen: 0, eventsAccepted: 0,
-  lastAcceptedEvent: null, rejectedEvent: null, rejectedItemType: null, rejectionStage: null });
+  lastAcceptedEvent: null, rejectedEvent: null, rejectedEventTypeSha256: null, rejectedItemType: null, rejectionStage: null });
+/** A comparison fingerprint, not a name or evidence that an event is safe.
+ * Keep the domain separator stable so new public candidates need no live replay. */
+export function diagnosticEventFingerprint(value: unknown): string | null {
+  return typeof value === 'string' && value.length > 0 && value.length <= 100 ?
+    textHash('tutor.stream-event-name.v1\0' + value) : null;
+}
 export function diagnosticEventName(value: unknown): z.infer<typeof eventNameSchema> {
   return eventNameSchema.safeParse(value).data ?? 'unknown';
 }

@@ -127,6 +127,11 @@ test('live report evaluation rejects incomplete, unbound, unsettled, over-budget
   current.requests[0]!.stream = emptyStreamDiagnostic();
   assert.equal(nativeLiveReportSchema.safeParse(current).success, true); assert.equal(evaluateNativeLive(current).passed, false);
   current.requestLimit = 2; assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
+  current.requestLimit = 1;
+  current.context.toolVersion = current.preparedContext.toolVersion = '0.3.13';
+  assert.equal(nativeLiveReportSchema.safeParse(current).success, true);
+  delete current.requests[0]!.stream!.rejectedEventTypeSha256;
+  assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
 });
 
 test('archived first live failure keeps its exact recomputed result without inventing the unrecorded media header', async () => {
@@ -142,4 +147,11 @@ test('archived first live failure keeps its exact recomputed result without inve
   assert.equal(second.result.report.requests[0].stream, undefined);
   assert.equal(second.result.report.requests[0].contentType, 'missing');
   assert.equal(second.result.report.requests[0].deltaObserved, true); assert.equal(second.result.passed, false);
+  const third = JSON.parse(await readFile('docs/phase3-windows-native-live-unknown-event.json', 'utf8'));
+  assert.deepEqual(evaluateNativeLive(third.result.report), third.result);
+  assert.equal(third.result.report.requestLimit, 1); assert.equal(third.result.report.requests.length, 1);
+  assert.deepEqual(third.result.report.requests[0].stream, { eventsSeen: 191, eventsAccepted: 190,
+    lastAcceptedEvent: 'response.output_text.delta', rejectedEvent: 'unknown', rejectedItemType: null, rejectionStage: 'event_type' });
+  assert.equal(third.result.report.requests[0].stream.rejectedEventTypeSha256, undefined);
+  assert.equal(third.result.passed, false); assert.deepEqual(third.savedAudit, third.result.report.audit);
 });

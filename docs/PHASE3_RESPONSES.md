@@ -1,13 +1,12 @@
 # Direct subscription request and streaming boundary
 
-**Current 0.3.12 update:** the [second Windows live report](phase3-windows-native-live-stream-blocked.json)
-received text with HTTP200 and no Content-Type header, then failed at the
-capability guard. The rejected event/item was not recorded; no exact cause is
-claimed. All 29 prior files and no-resend recovery passed. Version0.3.12 adds
-redacted event diagnostics and limits the native check to **one request**; it
-does not relax accepted events or tool restrictions. [The short diagnostic](PHASE3_NATIVE_LIVE.md)
-is ready. Preserve both failed lessons; general tutoring and full acceptance
-remain blocked. See [analysis](PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312).
+**Current 0.3.13 update:** the [returned 0.3.12 diagnostic](phase3-windows-native-live-unknown-event.json)
+identifies an unknown **event type**, after 190 accepted events. All 44 original
+files and no-resend recovery passed. Full `passed: false` is expected. The name
+was not retained, so no compatibility fix is justified. Version 0.3.13 expands
+diagnostic names and fingerprints unknown types without admitting any event.
+[One new capture](PHASE3_NATIVE_LIVE.md) is prepared; do not rerun 0.3.12 or replay
+any of the three failed lessons. General tutoring and full acceptance stay blocked.
 
 November 12, 2026 (America/New_York). The approved direct OAuth route now has a
 fixture-tested request/transport component and a protected-session seam.
@@ -16,6 +15,73 @@ with its default policy still refusing before protected reads/HTTP. Native
 authentication remains separate; its [Windows check](PHASE3_NATIVE_AUTH.md) is
 accepted. Old adapters/records and dependencies remain unchanged. No live request
 was sent in this milestone.
+
+## Returned unknown-event diagnostic — 0.3.13
+
+The [original 0.3.12 report](phase3-windows-native-live-unknown-event.json) is
+archived byte-for-byte: **3,850 bytes**, SHA256
+`af38275a843ba3d1a3bc5f2865a365f554f2c625420808c60b13170f3516769d`.
+Observed `2026-11-14T05:08:55.120Z` (November 14, 12:08 a.m. New York),
+plugin/helper 0.3.12, helper Node 24.20.0, embedded Node 20.18.2/Electron 34.2.0.
+Keep those actual versions and the owner's preferred Node 26.13.1/npm 12.2.2.
+
+The source schema accepts the report; all ten evaluator checks reproduce exactly
+(five true/five false), the saved audit agrees, and baseline/preparation/native/
+collector timestamps are ordered. One **908-byte** exact request was committed
+with its snapshot/evidence before HTTP200. Header category `missing`, **66,433
+received bytes**, and text deltas precede `subscription_unexpected_capability`.
+The trace records **191 seen / 190 accepted**, last accepted
+`response.output_text.delta`, rejected event `unknown`, rejected item null,
+stage `event_type`. This isolates the event-type branch, not an output-item
+refusal. It does not identify the name, payload or remote generation/usage.
+
+No reply completed/inserted and no second request ran. Disconnect, settled work
+and offline recovery pass without resend or authored-text change. **44 original
+files unchanged, zero changed/missing, 15 added**. Helpers made zero auth/model
+requests; the plugin made one model request. The full two-request acceptance
+remains false by design; the diagnostic collector itself worked. All 37 earlier
+raw archives remain unchanged. Preserve all three uncertain lessons and drafts.
+
+On November 14, read-only source comparison found all **59** names in the
+[official Node SDK stream union at a0719fc](https://github.com/openai/openai-node/blob/a0719fc6c835756cdf76f6c38f19a2240f0f0426/src/resources/responses/responses.ts)
+already covered by 0.3.12. That source also defines server steering notifications
+outside the SSE union: `response.steer.accepted`, `.failed`, `.pending`.
+[Official Codex source at 336b19a](https://github.com/openai/codex/blob/336b19ab26e0d4e36b16d8a21d668632cd800207/codex-rs/codex-api/src/sse/responses.rs)
+also names `response.metadata`, `codex.response.metadata`, and
+`responsesapi.websocket_timing`. Some metadata is associated with model,
+moderation or safety handling; its name alone is not grounds to discard it.
+None of these sources identifies the owner's unknown event, nor establishes
+that these names are expected on this HTTP route. They are diagnostic candidates
+only. No private endpoint was contacted or adopted.
+
+Version 0.3.13 adds those six **fixed diagnostic names only**. All still refuse
+at the existing parser guard. A remaining unknown type adds
+`rejectedEventTypeSha256`: lowercase SHA256 of the UTF-8 string
+`"tutor.stream-event-name.v1\0" + type`, with a literal NUL separator, only for
+a nonempty string of at most 100 UTF-16 code units (the envelope's existing bound).
+No normalization or truncation occurs. Known/no rejected types use null;
+invalid/unbounded types have no fingerprint. The hash covers only the type,
+never payload, draft, identifiers, credentials, URLs or tool arguments. Unknown
+names are not exported. A digest supports exact offline comparison with future
+public candidate names; it is neither semantic validation nor guaranteed
+identification and must not be used to guess private values.
+
+Current reports require the fingerprint field; archived 0.3.12 retains its absent
+field with no invented digest. The older 0.3.10/0.3.11 readers also remain intact.
+All accepted events, completion/output checks, tool refusal, wire bytes, auth/
+usage gates, budgets, durable recovery and the **one-request** native limit remain.
+No general inference or two-send acceptance is reopened. A generated trace
+reproduces this report's counts/stage but cannot reproduce its unknown event.
+
+The raw name was discarded at collection, and the lesson stores text, not SSE.
+Re-reading the old draft cannot recover it. The next useful owner action is the
+[updated single-request capture](PHASE3_NATIVE_LIVE.md) in a **fresh** lesson,
+then review its name/fingerprint before any parser change. Do not repeat a
+completed acceptance, submit an old failed turn, or upload a private draft.
+If still unknown, compare later public-source candidates offline before
+considering further live work. Current [official direct-inference guidance](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference)
+still requires streaming/storage-off and explicit completion; it does not justify
+skipping unknown events to make this check pass.
 
 ## Second native failure and event diagnostic — 0.3.12
 

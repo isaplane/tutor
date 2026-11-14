@@ -163,6 +163,13 @@ is diagnosis, not a claimed fix; preserve both failed attempts. Use succinct
 numbered steps, optional context at the bottom and GitHub instruction-page links
 in chat. Keep the command-first/report-last clipboard sequence.
 
+The 0.3.12 result has now been reviewed: one request, unknown event-type refusal,
+191 seen/190 accepted,44 original files unchanged, expected full false. All three
+failed lessons remain uncertain. Version 0.3.13 prepares expanded public-name
+diagnostics and an opaque unknown-type fingerprint, leaving admission unchanged.
+Do not repeat 0.3.12; see [the analysis](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313)
+and current handoff for the updated single-request capture and offline matching.
+
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
 owner explicitly authorized bounded Phase 3; prior planning-only status is
 superseded. The independent 0.3.2 pieces include a gated native launcher, public

@@ -788,17 +788,17 @@ test('native single-request diagnostic exports the rejection without a replay or
   }, Date.now, () => true, 1);
   const events = responseEvents().slice(0, 6);
   // Illustrative rejected event, not a claim about the owner's unrecorded event.
-  events.push({ type: 'response.output_text.annotation.added', sequence_number: 6, item_id: 'PRIVATE_ID', annotation: { url: 'PRIVATE_URL' } });
+  events.push({ type: 'response.generated_private_event', sequence_number: 6, item_id: 'PRIVATE_ID', annotation: { url: 'PRIVATE_URL' } });
   const responses = new SubscriptionResponseClient(gate.fetch(async () => {
     sends++; const response = streamResponse(responseSse(events)); response.headers.delete('content-type'); return response;
   }), gate, undefined, receipt => gate.observe(receipt));
   const f = await fixture({ responses });
   const controls: SubscriptionControls = new SubscriptionControls(async () => f.sessions, f.browser, gate);
   const app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT); app.vault.adapter.getBasePath = () => vault;
-  const plugin = new FoundationPlugin(app.asApp(), { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.12', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true });
+  const plugin = new FoundationPlugin(app.asApp(), { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.13', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true });
   assert.equal((plugin as unknown as { liveCheck: SubscriptionLiveCheck }).liveCheck.requestLimit, 1);
   Object.defineProperty(plugin, 'subscription', { value: controls }); Object.defineProperty(plugin, 'liveCheck', { value: gate });
-  Object.defineProperty(plugin, 'authCheckContext', { value: () => ({ toolVersion: '0.3.12', platform: 'win32', nodeVersion: 'v20.18.2',
+  Object.defineProperty(plugin, 'authCheckContext', { value: () => ({ toolVersion: '0.3.13', platform: 'win32', nodeVersion: 'v20.18.2',
     electronVersion: '34.2.0', chromeVersion: '132.0.6834.196', vaultIdentity: hash(vault), learningRoot: 'Learning', exactMarkerVerified: true }) });
   const stub = plugin as unknown as PluginStub;
   const invoke = async (id: string) => { const command = stub.commands.find(c => c.id === id); assert.ok(command?.callback); command.callback(); await plugin.settled(); };
@@ -822,11 +822,12 @@ test('native single-request diagnostic exports the rejection without a replay or
     await invoke('finish-live-check');
     const copied = Modal.shown.at(-1)!.contentEl.children.find(el => el.tag === 'pre')?.text; assert.ok(copied, Notice.messages.slice(-5).join('\n'));
     const report = nativeLiveReportSchema.parse(JSON.parse(copied));
-    assert.equal(report.requestLimit, 1); assert.equal(report.requests[0]!.stream!.rejectedEvent, 'response.output_text.annotation.added');
+    assert.equal(report.requestLimit, 1); assert.equal(report.requests[0]!.stream!.rejectedEvent, 'unknown');
+    assert.match(report.requests[0]!.stream!.rejectedEventTypeSha256!, /^[a-f0-9]{64}$/);
     assert.equal(report.requests[0]!.stream!.lastAcceptedEvent, 'response.output_text.delta');
     assert.equal(report.recoverySentNothing && report.recoveryRefusedResend && report.recoveryPreservedAuthoredText, true);
     assert.equal(evaluateNativeLive(report).passed, false); // One diagnostic never closes two-request acceptance.
-    for (const secret of ['PRIVATE', 'Generated private', 'Feedback α', 'generated-access', controls.status().selected]) assert.ok(!copied.includes(secret));
+    for (const secret of ['PRIVATE', 'response.generated_private_event', 'Generated private', 'Feedback α', 'generated-access', controls.status().selected]) assert.ok(!copied.includes(secret));
     app.io.files.set(path, editor.text); stub.unload(); await plugin.settled();
     for (const [name, value] of app.io.files) { await mkdir(dirname(join(vault, name)), { recursive: true }); await writeFile(join(vault, name), value); }
     const result = helper(['--after', 'Learning', baseline], copied); assert.equal(result.status, 1);

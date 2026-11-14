@@ -1,9 +1,11 @@
-# Windows: one-request stream diagnostic
+# Windows: one-request event identification
 
-**tutor 0.3.12** · November 13, 2026 (America/New_York).
-This check captures event diagnostics for the reply failure. It allows **one
-model request** using included ChatGPT usage. Keep credit use off and preserve
-both failed lessons and their records.
+**tutor 0.3.13** · November 14, 2026 (America/New_York).
+The 0.3.12 diagnostic is reviewed; do not repeat that version. This updated
+capture adds public event names and a fingerprint for remaining unknown names.
+It allows **one new model request** using included ChatGPT usage. Keep credit
+use off and preserve all three failed lessons and their records. It is not a
+compatibility fix; full `passed: false` remains expected.
 
 1. **Update and capture the baseline.** Close Obsidian and let OneDrive sync.
    Avoid concurrent builds on the other PC. In PowerShell in your existing checkout:
@@ -27,7 +29,7 @@ both failed lessons and their records.
    primary vault; adjust `Learning` if needed. Keep Node26.13.1/npm12.2.2.
 
 2. **Connect the saved personal sign-in.** Open that vault and confirm **tutor
-   0.3.12**. In settings, select **ChatGPT (bounded test)**, then **Load saved
+   0.3.13**. In settings, select **ChatGPT (bounded test)**, then **Load saved
    sign-ins** and your existing personal sign-in. If **Renew if due** is enabled,
    click it once; otherwise click **Connect**. Once connected, choose a visible
    model and click **Confirm credit use is off**. If connection fails, stop and
@@ -36,7 +38,7 @@ both failed lessons and their records.
 
 3. **Prepare a fresh lesson.** Close settings. Run **Ctrl+P → Prepare live
    tutoring check**. Use the new lesson it opens. Submit soon after Connect and
-   finish within 15 minutes; do not return to either failed lesson.
+   finish within 15 minutes; do not return to any failed lesson.
 
 4. **Submit once.** Write a short answer under **You 1**, then run
    **Ctrl+P → Submit lesson answer**. Wait for the completion or error notice.
@@ -62,18 +64,20 @@ both failed lessons and their records.
 
 ## Optional context
 
-The latest report proves that reply text arrived, then an event or output item
-hit the capability guard. It did not capture which one; that information cannot
-be recovered from the saved reply draft. This version records fixed recognised
-event names, rejection stages and counts without exporting reply text, IDs, URLs,
-tool arguments or account details. Unknown names become `unknown`.
+The reviewed report isolates an unknown event type after 190 accepted events.
+The raw name was discarded; it cannot be recovered from the saved reply draft.
+This version expands the fixed public-name vocabulary and adds an opaque SHA256
+fingerprint for remaining unknown types. It exports no raw unknown name, event
+payload, reply text, IDs, URLs, tool arguments or account details. A fingerprint
+can be compared with future public candidate names offline, but might not
+identify the event. No private draft or raw stream upload is needed.
 
 The parser's accepted events and tool restrictions are unchanged. This is a
-diagnostic, not a claim that the failure is fixed. One fresh submission is needed
-to capture the missing metadata. The permit checks the same selected personal
+diagnostic, not a claim that the failure is fixed. The new capture supplies
+metadata the previous version discarded. The permit checks the same selected personal
 sign-in/model, local credit-off review, exact saved input and marked vault. The
 collector reads saved files without credentials or network requests.
 
 General tutoring remains gated. The header fix passed this run; completed output,
 editor insertion and real cancellation remain unverified. See
-[the second-failure analysis](PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312).
+[the returned diagnostic analysis](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).

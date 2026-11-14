@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { bytes, textHash } from '../src/core/canonical';
 import { prepareSubscriptionRequest, validateSubscriptionRequest } from '../src/core/subscription-request';
 import { CONTEXT_LIMITS, TUTOR_INSTRUCTIONS } from '../src/core/tutor-context';
 import { SubscriptionResponseClient, SubscriptionResponseFailure, SUBSCRIPTION_RESPONSES_ENDPOINT } from '../src/providers/subscription-responses';
 import type { SubscriptionResponseReceipt } from '../src/providers/subscription-responses';
-import { streamDiagnosticSchema } from '../src/providers/subscription-stream-diagnostic';
+import { diagnosticEventFingerprint, streamDiagnosticSchema } from '../src/providers/subscription-stream-diagnostic';
 import { SubscriptionResponseStream, SubscriptionSseDecoder, SUBSCRIPTION_RESPONSE_LIMITS } from '../src/providers/subscription-response-stream';
 import { FIXTURE_SUBSCRIPTION_POLICY, RESPONSE_MODEL, RESPONSE_TEXT, responseEvents, responseMetadata, responseSse, streamResponse } from './support/subscription-responses';
 
@@ -161,6 +162,12 @@ test('stream rejection diagnostics identify documented events/items without admi
   for (const [type, itemType, event, stage, item] of [
     ['response.output_text.annotation.added', null, 'response.output_text.annotation.added', 'event_type', null],
     ['response.web_search_call.in_progress', null, 'response.web_search_call.in_progress', 'event_type', null],
+    ['response.metadata', null, 'response.metadata', 'event_type', null],
+    ['codex.response.metadata', null, 'codex.response.metadata', 'event_type', null],
+    ['responsesapi.websocket_timing', null, 'responsesapi.websocket_timing', 'event_type', null],
+    ['response.steer.accepted', null, 'response.steer.accepted', 'event_type', null],
+    ['response.steer.failed', null, 'response.steer.failed', 'event_type', null],
+    ['response.steer.pending', null, 'response.steer.pending', 'event_type', null],
     ['response.private_learner_text', null, 'unknown', 'event_type', null],
     ['response.output_item.added', 'function_call', 'response.output_item.added', 'output_item', 'function_call'],
     ['response.output_item.added', 'private_learner_type', 'response.output_item.added', 'output_item', 'unknown'],
@@ -175,12 +182,44 @@ test('stream rejection diagnostics identify documented events/items without admi
     assert.equal(instance.requestCount, 1); assert.equal(receipts[0]!.completed, false);
     const trace = streamDiagnosticSchema.parse(receipts[0]!.stream);
     assert.deepEqual(trace, { eventsSeen: 7, eventsAccepted: 6, lastAcceptedEvent: 'response.output_text.delta',
-      rejectedEvent: event, rejectedItemType: item, rejectionStage: stage });
+      rejectedEvent: event, rejectedEventTypeSha256: event === 'unknown' ?
+        createHash('sha256').update('tutor.stream-event-name.v1\0' + type, 'utf8').digest('hex') : null,
+      rejectedItemType: item, rejectionStage: stage });
     assert.ok(!JSON.stringify(receipts).toLowerCase().includes('private'));
     assert.equal(streamDiagnosticSchema.safeParse({ ...trace, rejectedEvent: 'response.private_learner_text' }).success, false);
     assert.equal(streamDiagnosticSchema.safeParse({ ...trace, text: 'PRIVATE' }).success, false);
     assert.equal(streamDiagnosticSchema.safeParse({ ...trace, eventsAccepted: 8 }).success, false);
   }
+});
+
+test('unknown-event fingerprints permit offline name comparison without exporting names or hashing payloads', () => {
+  const name = 'response.generated_private_event';
+  const traces = ['PRIVATE_ONE', 'PRIVATE_TWO'].map(secret => {
+    const stream = new SubscriptionResponseStream(RESPONSE_MODEL);
+    for (const event of responseEvents().slice(0, 4)) stream.accept(event);
+    // Reproduce the observed count/stage, not the unknown owner's event or text.
+    for (let n = 4; n < 190; n++) stream.accept({ ...responseEvents()[4], sequence_number: n, delta: 'x' });
+    assert.throws(() => stream.accept({ type: name, sequence_number: 190, payload: secret, id: secret }), /subscription_unexpected_capability/);
+    const trace = streamDiagnosticSchema.parse(stream.diagnostic);
+    assert.equal(trace.eventsSeen, 191); assert.equal(trace.eventsAccepted, 190);
+    assert.equal(trace.rejectedEvent, 'unknown'); assert.equal(trace.rejectionStage, 'event_type');
+    assert.equal(trace.lastAcceptedEvent, 'response.output_text.delta'); assert.equal(trace.rejectedItemType, null);
+    assert.equal(stream.complete, false); assert.equal(stream.draft, 'x'.repeat(186));
+    assert.ok(!JSON.stringify(trace).includes(name) && !JSON.stringify(trace).includes(secret));
+    return trace;
+  });
+  assert.deepEqual(traces[0], traces[1]);
+  assert.equal(traces[0]!.rejectedEventTypeSha256,
+    createHash('sha256').update('tutor.stream-event-name.v1\0' + name, 'utf8').digest('hex'));
+  assert.notEqual(traces[0]!.rejectedEventTypeSha256, diagnosticEventFingerprint(name + '_different'));
+  for (const invalid of [null, {}, 123, '', 'x'.repeat(101)]) assert.equal(diagnosticEventFingerprint(invalid), null);
+  const trace = traces[0]!;
+  for (const change of [{ rejectedEvent: 'response.metadata' }, { rejectedEventTypeSha256: null },
+    { rejectedEventTypeSha256: name }, { rejectedEventTypeSha256: 'a'.repeat(65) }, { rawType: name }])
+    assert.equal(streamDiagnosticSchema.safeParse({ ...trace, ...change }).success, false);
+  // Historical evidence stays readable and is never assigned a synthetic digest.
+  const historical = { ...trace }; delete historical.rejectedEventTypeSha256;
+  assert.deepEqual(streamDiagnosticSchema.parse(historical), historical);
 });
 
 test('completion validates the existing tutor envelope and safe Markdown before any accepted output', async () => {

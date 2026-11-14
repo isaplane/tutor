@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase3.native-live-acceptance",
+  "observedAt": "2026-11-14T05:08:55.120Z",
+  "toolVersion": "0.3.12",
+  "nodeVersion": "v24.20.0",
+  "result": {
+    "report": {
+      "schemaVersion": 1,
+      "kind": "phase3.native-live-report",
+      "preparedAt": "2026-11-14T05:07:34.329Z",
+      "observedAt": "2026-11-14T05:08:45.466Z",
+      "preparedContext": {
+        "toolVersion": "0.3.12",
+        "platform": "win32",
+        "nodeVersion": "v20.18.2",
+        "electronVersion": "34.2.0",
+        "chromeVersion": "132.0.6834.196",
+        "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+        "learningRoot": "Learning",
+        "exactMarkerVerified": true
+      },
+      "context": {
+        "toolVersion": "0.3.12",
+        "platform": "win32",
+        "nodeVersion": "v20.18.2",
+        "electronVersion": "34.2.0",
+        "chromeVersion": "132.0.6834.196",
+        "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+        "learningRoot": "Learning",
+        "exactMarkerVerified": true
+      },
+      "lessonId": "861a9db5-2053-40f7-903a-4e722e106ac4",
+      "closed": true,
+      "requests": [
+        {
+          "number": 1,
+          "requestBytes": 908,
+          "durableBeforeHttp": true,
+          "deltaObserved": true,
+          "cancellationTriggered": false,
+          "settled": true,
+          "contentType": "missing",
+          "stream": {
+            "eventsSeen": 191,
+            "eventsAccepted": 190,
+            "lastAcceptedEvent": "response.output_text.delta",
+            "rejectedEvent": "unknown",
+            "rejectedItemType": null,
+            "rejectionStage": "event_type"
+          },
+          "httpStatus": 200,
+          "receivedBytes": 66433,
+          "completed": false,
+          "code": "subscription_unexpected_capability",
+          "remoteCode": null
+        }
+      ],
+      "requestLimit": 1,
+      "modelRequests": 1,
+      "disconnected": true,
+      "cleanupFailed": false,
+      "workSettled": true,
+      "recoveryRefusedResend": true,
+      "recoveryPreservedAuthoredText": true,
+      "recoverySentNothing": true,
+      "audit": {
+        "attempts": 1,
+        "exactRequestsAndSnapshots": true,
+        "committedEvidence": true,
+        "boundedContext": true,
+        "firstReplyInserted": false,
+        "secondCancelled": false,
+        "noCancelledReply": true
+      }
+    },
+    "checks": {
+      "nativeWindowsRuntime": true,
+      "sameContext": true,
+      "boundedWindow": true,
+      "twoBoundRequests": false,
+      "firstCompleted": false,
+      "secondCancelled": false,
+      "exactDurableRequests": false,
+      "validatedEditorReply": false,
+      "offlineRecovery": true,
+      "stoppedAndSettled": true
+    },
+    "passed": false,
+    "evidence": "Two explicit requests for one lesson: completed reply, cancellation on first text and fresh-service recovery without resend. Does not attest remote cancellation timing, process crashes, different accounts or general live readiness."
+  },
+  "preservation": {
+    "passed": true,
+    "originalFiles": 44,
+    "unchanged": 44,
+    "changed": 0,
+    "missing": 0,
+    "added": 15,
+    "capturedAt": "2026-11-14T05:06:24.087Z",
+    "evidence": "Original file-byte baseline comparison; new files allowed. Does not attest manual actions. Disable plugin before capture, then reload to start a fresh event segment."
+  },
+  "savedAudit": {
+    "attempts": 1,
+    "exactRequestsAndSnapshots": true,
+    "committedEvidence": true,
+    "boundedContext": true,
+    "firstReplyInserted": false,
+    "secondCancelled": false,
+    "noCancelledReply": true
+  },
+  "savedMatchesNative": true,
+  "passed": false,
+  "helperAuthenticationRequests": 0,
+  "helperModelRequests": 0,
+  "modelRequests": 1,
+  "liveReadiness": "blocked"
+}

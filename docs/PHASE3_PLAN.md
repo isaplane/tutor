@@ -55,6 +55,13 @@ The second0.3.11 run received text, then hit the capability guard; its exact
 rejected event/item is unknown. Version0.3.12 adds redacted event diagnostics and
 limits the next native check to one submission, with both prior lessons preserved.
 No parser capability is enabled; full acceptance stays open.
+The returned 0.3.12 diagnostic now validates exactly: unknown event type after
+190 accepted events,44 original files unchanged and no-resend recovery passed.
+Full false is expected. Version 0.3.13 expands only diagnostic public names and
+adds an unknown-type fingerprint for future offline matching. Preserve all
+three failed lessons; do not repeat 0.3.12. One updated fresh-lesson capture is
+prepared, with the same one-request restriction and no admission change.
+See [analysis](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).
 General inference stays gated; real different-account switching and simultaneous remote grants
 remain unverified, with no deliberate race or second-account test requested.
 

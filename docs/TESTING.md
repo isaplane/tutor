@@ -1,5 +1,47 @@
 # Validation and test boundaries
 
+## Reviewed unknown event and fingerprinted capture — 0.3.13
+
+November 14, 2026 (America/New_York), Linux x64 **Node 26.13.1/npm 12.2.2**:
+`npm run check` passed lint, strict typecheck, **259 tests, zero failures/skips**,
+and build. Log: `work/unknown-event-check.log`. One new test reproduces the
+observed 191/190 count/stage with a generated unknown name and verifies the
+fingerprint is independent of payload, matches the documented public-candidate
+algorithm, remains bounded, and never exports unknown strings/private values.
+Updated transport cases keep all six newly recognized diagnostic names rejected.
+Current report fields are required; old evidence is not assigned an invented
+digest. The native commands/editor/protected-session/collector fixture now runs
+the unknown-name path through copied JSON and saved-file auditing, with no resend,
+authored/draft preservation and full acceptance still false. Historical two-send
+fixtures remain covered but are not enabled in native 0.3.13.
+
+The [original 0.3.12 diagnostic](phase3-windows-native-live-unknown-event.json) was
+reviewed before implementation against the original source schema/evaluator.
+All ten checks reproduce exactly (five true/five false), saved audit agrees,
+preservation arithmetic and baseline/preparation/native/collector timestamp order
+pass. **3,850 bytes**, SHA256
+`af38275a843ba3d1a3bc5f2865a365f554f2c625420808c60b13170f3516769d`.
+Observed `2026-11-14T05:08:55.120Z` (November 14, 12:08 a.m. New York),
+plugin/helper 0.3.12, helper Node 24.20.0, embedded Node 20.18.2/Electron 34.2.0.
+One 908-byte exact durable request, HTTP200/missing MIME, 66,433 received bytes/text,
+then unexpected-capability refusal. Trace 191 seen / 190 accepted, last accepted
+output_text.delta, rejected event unknown, item null, stage event_type. No
+completion/insertion or second send. **44 original files unchanged, none changed/
+missing, 15 added**; cleanup and no-resend recovery passed. Helpers 0 calls, plugin 1.
+Full false is expected; the collector worked. Exact event and remote usage remain
+unknown. The archive compatibility case recomputes all three live reports.
+All 37 earlier raw archives are byte-identical; total 38.
+
+Read-only official-source comparison pinned Node SDK a0719fc and Codex 336b19a;
+all 59 SDK stream-union names were already in 0.3.12. The six extra names are
+diagnostic candidates only, not the known cause or approved events. See
+[source review](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).
+All auth/HTTP is generated; Windows metadata is synthetic; filesystem tests use
+fresh marked temporary files. No existing cloud vault/auth or real inference
+was accessed. No completed Windows/auth/Phase 1/2/performance/GPT smoke check was
+rerun. The [new 0.3.13 capture](PHASE3_NATIVE_LIVE.md) is ready; no result received.
+General tutoring remains blocked, and all three failed lessons stay preserved.
+
 ## Second live refusal and single-request diagnostic — 0.3.12
 
 November13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:

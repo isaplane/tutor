@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { bytes } from '../core/canonical';
 import { parseTutorOutput } from '../core/tutor-output';
-import { emptyStreamDiagnostic, diagnosticEventName, diagnosticItemType } from './subscription-stream-diagnostic';
+import { emptyStreamDiagnostic, diagnosticEventName, diagnosticEventFingerprint, diagnosticItemType } from './subscription-stream-diagnostic';
 
 export const SUBSCRIPTION_RESPONSE_LIMITS = Object.freeze({ headerMs: 15_000, idleMs: 30_000, totalMs: 120_000,
   eventBytes: 64 * 1024, streamBytes: 512 * 1024, errorBytes: 32 * 1024, events: 4096, outputBytes: 8192, items: 8 });
@@ -80,6 +80,7 @@ export class SubscriptionResponseStream {
       return delta;
     } catch (error) {
       this.#diagnostic.rejectedEvent = name;
+      this.#diagnostic.rejectedEventTypeSha256 = name === 'unknown' ? diagnosticEventFingerprint(fields.type) : null;
       const code = error instanceof SubscriptionStreamFailure ? error.code : 'subscription_stream_protocol';
       this.#diagnostic.rejectionStage = code === 'subscription_unexpected_capability' ?
         (name === 'response.output_item.added' ? 'output_item' : 'event_type') :

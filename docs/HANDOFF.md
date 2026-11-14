@@ -1,136 +1,109 @@
-# Second stream refusal; one-request diagnostic ready
+# Unknown event isolated; improved capture prepared
 
 Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 [the authorized plan](PHASE3_PLAN.md), [readiness](PHASE3_READINESS.md),
-[second-failure analysis](PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312)
-and [next-chat prompt](PHASE3_NEXT_CHAT_PROMPT.md). Inspect Git/files.
-**Phase3 is incomplete. The stream refusal is not yet diagnosed to a specific
-event/item. Tutor0.3.12 prepares one diagnostic request; general tutoring stays blocked.**
+[diagnostic analysis](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313)
+and [next-chat prompt](PHASE3_NEXT_CHAT_PROMPT.md). Inspect actual Git/files.
+**Phase 3 is incomplete. General tutoring stays blocked. Tutor 0.3.13 improves
+identification of stream refusals; it does not change parser acceptance.**
 
-## New-chat entry point
+## Reviewed owner evidence
 
-The owner requested this handoff to run the test and attach its result in a new
-chat. **No 0.3.12 Windows result has been received yet.** The next chat should
-review that attachment first, rather than request another run.
+The attached tutor 0.3.12 one-request diagnostic is now reviewed and archived
+unchanged as [the original report](phase3-windows-native-live-unknown-event.json):
+**3,850 bytes**, SHA256
+`af38275a843ba3d1a3bc5f2865a365f554f2c625420808c60b13170f3516769d`.
+Observed `2026-11-14T05:08:55.120Z` (November 14, 12:08 a.m. New York),
+plugin/helper 0.3.12, helper Node 24.20.0, embedded Node 20.18.2/Electron 34.2.0.
+Preserve those actual versions and the preferred Node 26.13.1/npm 12.2.2 toolchain.
 
-Published implementation: **a839954** (`Diagnose stream refusals with one bounded
-native request`), tutor **0.3.12**, on `phase3/gpt-subscription`. On November 14,
-HEAD, origin and the remote branch were verified aligned and the checkout clean
-before this documentation-only handoff update. Inspect actual Git again on pickup;
-this handoff adds no code change or version bump. The last implementation checks
-remain the 258-test/lint/typecheck/build pass recorded below; they were not rerun
-for these documentation edits.
+The original source schema accepts the report; all ten evaluator checks reproduce
+exactly (five true/five false). Saved audit agrees, preservation arithmetic and
+baseline/preparation/native/collector timestamp order pass. Full `passed: false`
+is expected for this one-request diagnostic, not a collector failure.
 
-For the incoming JSON, preserve its original bytes and actual runtime versions.
-Validate `result.report` with `nativeLiveReportSchema` and recompute
-`evaluateNativeLive`; compare its checks, saved audit, preservation counts and
-timestamp order. Inspect the first request's `code`, `contentType`, and `stream`
-fields: `rejectedEvent`, `rejectedItemType`, `rejectionStage`, `lastAcceptedEvent`
-and event counts. Current reports must have `requestLimit: 1` and at most one
-request. **Full `passed: false` is expected for this one-request diagnostic**, so
-do not interpret that alone as a collector failure or request a repeat.
+One **908-byte** exact request/snapshot/evidence was committed before HTTP200.
+Content-Type category `missing`, **66,433 received bytes** and text deltas precede
+`subscription_unexpected_capability`. The trace is **191 seen / 190 accepted**,
+last accepted `response.output_text.delta`, rejected event `unknown`, rejected
+item null, stage `event_type`. This establishes the event-type refusal branch,
+not a particular name, tool or harmless metadata event. No completed/inserted
+reply or second send. Remote generation/usage remains unknown.
 
-Use the observed rejection to investigate and reproduce the specific issue with
-generated fixtures. Check official semantics before any narrow compatibility
-change; the diagnostic vocabulary is not an event-admission list. `unknown`
-does not justify guessing or ignoring an event. If the request completed, review
-that evidence without treating the unrun second-request/cancellation check as
-passed. Keep general tutoring gated, both earlier failed lessons unchanged and
-all standing authorization/boundaries below. No automatic resend or old-turn replay.
+**44 original files unchanged, none changed/missing, 15 added.** Disconnect,
+settled cleanup and offline recovery pass without resend or authored-text change.
+Helpers made zero auth/model requests; the plugin made one model request. All
+37 prior raw archives are unchanged; total now 38. Preserve **all three** failed
+lessons, including both earlier MIME/stream failures. No private draft upload.
 
-## Scope and actual evidence
+## Implementation and actual validation
 
-The implementation milestone began at clean **0718b55** in `/workspace/tutor` on
-`phase3/gpt-subscription`. The owner submitted another report: first submission
-failed again, but tried to reply. Bounded Phase3 and standing check/commit/push
-permission remain active. No merges, resets, force pushes, new worktrees, optional
-providers or later phases. Preserve shared OneDrive source/plugin files and
-separate marked local vaults/settings/writers/auth on each PC. Never primary
-vaults, copied credentials or relocated HOME/CODEX_HOME. Uploads are evidence.
+Work started at clean `b041c4c` on the fetched `phase3/gpt-subscription` in the
+existing `/workspace/tutor` checkout. The resumed checkout initially had clean
+older `work`/Phase 0 content; its branch and existing local branches were retained.
+No worktree, reset, merge or force push. Native remote access succeeded. Inspect
+actual current HEAD/upstream/remote on pickup rather than assuming this baseline.
 
-[Second raw report](phase3-windows-native-live-stream-blocked.json): original
-**3,540 bytes**, SHA256
-`a21177cd5f2dbfbafc92f9eafd3d9e3cd3a0b7bca6f9a4f767970748c574e776`.
-Observed2026-11-14T04:42:44.893Z (November13,11:42p.m.NewYork), plugin/helper0.3.11,
-helperNode24.20.0, embeddedNode20.18.2/Electron34.2.0. Preserve actual versions and
-owner Node26.13.1/npm12.2.2 preference. All36 previous archives are unchanged,total37.
+Read-only comparison with pinned official Node SDK source found all **59** stream
+union names already covered by 0.3.12. Official server/Codex source has six further
+names outside that union. Tutor **0.3.13** adds those names to the diagnostic enum
+only; all still refuse. [Pinned sources and interpretation](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).
+Metadata can convey safety/model information; do not blindly ignore it.
 
-Ten checks recompute exactly: five true/five false. One957-byte exact request,
-snapshot and event were committed before HTTP. HTTP200, missing Content-Type,
-57,087 received bytes and text delta prove the header fix worked for this run.
-Then subscription_unexpected_capability stopped it before completion/insertion.
-No second send. Saved audit matches;29 prior files unchanged,0changed/missing,
-15added. Disconnect/cleanup and offline recovery passed without resend or
-authored-text changes. Helpers made0calls; plugin made ONE model request.
+An unknown rejected type now also records `rejectedEventTypeSha256`, a bounded,
+domain-separated hash of the type alone for future offline public-name comparison.
+No raw unknown type or event payload is exported. It cannot guarantee a name or
+establish semantics. Current reports require the field; old 0.3.12 retains its
+absent field without a fabricated hash. Earlier readers remain compatible.
+No accepted event, completion/output/tool rule, exact request, auth/usage gate,
+byte/time limit, durable recovery, dependency, engine or build target changes.
+The native permit remains **one request**, even after success. General/legacy
+inference and full two-request acceptance stay blocked.
 
-**Rejected event/item and remote generation/usage are unknown.** The code raises
-this refusal for an unsupported event or output-item type. Neither the old
-receipt nor saved text draft records its name; no zero-inference local read can
-recover it. Do not infer a tool, annotation or harmless lifecycle event. Keep both
-failed lessons untouched and never replay their uncertain turns. The earlier
-0.3.10 MIME report remains unchanged; its own unrecorded header/body stay unknown.
+**Linux x64 Node26.13.1/npm12.2.2: `npm run check` passed lint, strict typecheck,
+259 tests, zero failures/skips and build.** Log `work/unknown-event-check.log`.
+New/updated fixtures cover the observed 191/190 count/stage with a generated
+unknown name, payload-independent fingerprint/privacy/bounds, refusal of all six
+new diagnostic names, strict current/legacy reports, and native command/editor/
+protected-session/collector flow with no resend and matching saved audit. The
+fixture is not the owner's unknown event. All auth/HTTP is generated; Windows
+metadata is synthetic and filesystem cases use fresh marked temporary files.
+No real inference or existing cloud vault/authentication was accessed. No
+completed Windows/auth/Phase 1/2/performance/GPT smoke check was rerun.
 
-## Diagnostic implementation and validation
+## Next concrete action
 
-Current official streaming-event reference and Node SDK main-branch union were
-reviewed November13. A separate fixed diagnostic vocabulary records recognised
-event/item names; unknown strings become unknown. It does not admit events or
-enable tools. Receipts add eventsSeen/eventsAccepted, lastAcceptedEvent,
-rejectedEvent/rejectedItemType and fixed rejectionStage. No payload, IDs, text,
-URLs, tool names/arguments or credentials. Parser acceptance, tool refusal,
-completion, output, auth/usage, byte/time and durability checks are unchanged.
-
-Native0.3.12 is restricted to ONE request, enforced at operation-open and HTTP;
-its cancellation command refuses even after success. Historical two-send behavior
-remains fixture-covered, not enabled in the current native check. Current reports
-require requestLimit1 and stream diagnostics; historical0.3.10/0.3.11 reports
-remain readable without invented values. The collector keeps full two-request
-acceptance false for a one-request diagnostic, including after a valid reply.
-Plugin name tutor/installed ID and package adaptive-learning-foundation persist;
-settings/auth/learning schemas, request format, dependencies/engines/targets stay.
-
-**Linux x64 Node26.13.1/npm12.2.2: npm run check passed lint, strict typecheck,
-258 tests, zero failures/skips and build.** Log work/live-stream-diagnostic-check.log.
-Three added cases cover diagnostic privacy with unchanged refusal, one-request
-limits after success, and actual native commands/editor/protected-session/collector
-for a generated unsupported event after text. The latter preserves draft/authored
-files, refuses further submissions, collects precise redacted metadata, and
-independently audits saved files. Its event is illustrative, not the owner's known
-cause. Both raw reports recompute under current readers. All auth/SSE is generated,
-Windows metadata synthetic; only fresh marked temporary files used. No real
-inference or existing cloud vault/authentication was accessed.
-
-## Next owner action and limits
-
-The owner will perform this action before returning in the new chat. If the
-result is attached there, start with the review procedure above.
-
-Use [the six-step Windows diagnostic](PHASE3_NATIVE_LIVE.md): update/build/deploy
-0.3.12 and baseline; load/select existing personal sign-in; Renew if due once or
-Connect, choose visible model and confirm credit use off; Prepare a fresh lesson;
-submit ONCE; Finish/copy/save/close/collect regardless of success or failure.
-No duplicate or cancellation test. Command-first/report-last. Upload the report;
-passed:false is expected because full two-request acceptance remains open. On
-collector refusal, send its fixed message; no resends. No browser consent,
-private draft upload, manual timing or token-expiry wait.
+The 0.3.12 raw name was discarded, and old lessons store text, not SSE; there is
+no zero-request recovery of that name from the draft. **Do not rerun 0.3.12.**
+Use the updated [six-step 0.3.13 capture](PHASE3_NATIVE_LIVE.md) for one fresh
+lesson/request, then collect regardless of success/failure. No duplicate or
+cancellation step. Full false remains expected. Keep the command-first/report-last
+clipboard order. No browser consent, forced renewal, manual timing or private
+stream/draft upload is requested.
 https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_NATIVE_LIVE.md
 
-This diagnostic is not a claimed fix. Review the rejected metadata before any
-parser compatibility change or re-opening the two-send acceptance. The same
-Windows/Electron/exact-marker, selected validated registration/model, local
-credit-off, one fresh lesson/empty selected context and owned15-minute permit
-requirements apply. Failures/expiry/Disconnect/unload/settings/auth/model changes
-revoke it; no rearm/restore. General and legacy inference remain blocked. Owner
-personal Go/Plus/Pro,Tutor100%,app credit use OFF confirmations remain active;
-no repeated chat questions or remote-setting changes. No paid/provider fallback.
+If a new report is attached, review it first; do not request another capture.
+Preserve its original bytes/actual versions, validate `nativeLiveReportSchema`,
+recompute `evaluateNativeLive`, compare audit/preservation/timestamps and inspect
+the fixed event name or fingerprint. Match unknown hashes only against public
+candidate names offline before considering more live work. Even a known name
+requires official semantics and generated reproduction before admission changes.
+No 0.3.13 Windows result has been received yet.
 
-Completed real output/editor/rendering/cancellation remains unverified. Local
-abort does not prove remote stopping/refund. Different accounts/workspaces,
-simultaneous remote grants, full crashes and other pending-auth unload remain
-limits; do not manufacture races or require another account. All earlier accepted
-consent/catalog/auth, natural renewal, generated Windows ownership, pending-consent
-unload, returning identity, settings feedback/layout, utility/DPAPI/store,Phase1/2,
-waived performance and standalone GPT smoke are closed; no reruns. Cloud vault was
-/workspace/tutor-dev-vault-phase0: inspect actual path and exact43-byte marker
-"Disposable Adaptive Learning Phase 0 vault\n" before future writes. Use numbered,
-succinct instructions, optional context below and GitHub page links in chat.
+The same selected personal registration/model, credit-off review, exact marked
+Windows vault, empty selected context, durable pre-HTTP check and owned 15-minute
+permit apply. Errors/expiry/Disconnect/unload/settings/auth/model changes close
+it; no rearm or automatic restore. Owner personal Go/Plus/Pro, Tutor 100%, credits
+OFF confirmations remain active; no repeated chat questions or remote changes.
+Real completed output/editor/rendering/cancellation remains unverified; local
+abort cannot prove remote stopping/refund. Different accounts/workspaces, real
+simultaneous grants, crashes and other pending-auth unload remain scoped limits,
+not automatic extra owner tests. No second account or rotating-token races.
+
+Bounded Phase 3 and milestone check/commit/push authorization remain active;
+no main/review merge, later phase, optional provider, paid fallback or credential
+copy/relocation. Preserve shared OneDrive files and separate local vault/settings/
+writer/auth identities. Completed checks and failed lessons stay preserved.
+The historical cloud vault is `/workspace/tutor-dev-vault-phase0`; inspect the
+actual path and exact 43-byte marker before any future writes. It was untouched
+this milestone. Use concise numbered owner instructions and GitHub page links.
