@@ -11,13 +11,21 @@ append-only corrections. Generated checks pass. The new
 **not run**; real assessment output/desktop interaction remain unverified.
 Phase 4 is not closed. No Phase 5+, merge, release or completed acceptance rerun.
 
-**Latest owner feedback:** the owner creates a new test-vault folder for each
+**Latest owner feedback:** test instructions became too wordy. Use numbered
+top-level stages with short descriptions, then numbered substeps containing
+exactly one action each. Familiar setup and repeated reminders belong at the
+bottom or are omitted. The Phase 4 check now follows that format. This is a
+documentation-only revision; no runtime change or acceptance rerun.
+Documentation links, substep numbering and whitespace checks pass; all source
+files and archived JSON remain unchanged.
+
+The owner creates a new test-vault folder for each
 phase. Deployment to `D:\tutor\test_vaults\phase4` stopped with `ENOENT` for
 `.tutor-phase0-test-vault`, before any plugin-file copy. The instructions omitted
 preparation because they assumed an existing marked vault. They now prepare a
-missing/empty folder with the existing helper before deployment/Obsidian opening,
-preserve populated unmarked folders and earlier phase vaults, and explain fresh
-settings versus existing protected sign-ins. The reported shell used Node24.20.0;
+missing/empty folder with the existing helper before deployment, preserve populated
+unmarked folders and earlier phase vaults, and keep setup background in end notes.
+The reported shell used Node24.20.0;
 that is supported and did not cause the missing marker. No runtime/version change.
 The owner has not yet reported an assessment outcome.
 

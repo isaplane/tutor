@@ -82,4 +82,7 @@ Nested heading/Q/A redesign, optional providers, FSRS/planner/dashboard/Voice,
 Linux desktop certification, Phase 5+, merge and release remain excluded.
 Keep owning docs/handoff current; do not rerun passing suites for docs-only edits.
 Use concise progress updates and GitHub links for owner instructions.
+Test documents must use numbered top-level stage descriptions and numbered
+substeps with exactly one action each. Move familiar setup/background/reminders
+to the bottom or omit them; keep the main procedure concise.
 ```

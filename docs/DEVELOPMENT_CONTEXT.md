@@ -52,13 +52,15 @@ for the selected task. An entire old transcript is usually unnecessary.
 
 ## During a chat
 
-Owner instruction for Windows local tests (November 13, 2026, America/New_York):
-write clear **numbered steps**, not paragraph-based procedures. Keep the main
-sequence succinct: concrete actions, copy/paste commands, expected results and
-necessary stop conditions. Put optional background and justification **after the
-steps**, or link the owning technical document. Keep essential constraints beside
-the action they affect; do not bury them in the optional explanation. Apply this
-to future test documents and test instructions in chat. When sharing instructions
+Owner instruction for Windows local tests (clarified November 14, 2026): use
+**numbered top-level stages** with short bold labels describing what happens.
+Under each stage, use **numbered substeps with exactly one action per substep**.
+Split separate commands, clicks, selections and checks into separate substeps.
+Keep the main sequence concise. Familiar setup, background and repeated reminders
+(such as opening an Obsidian vault or retaining a Node version) belong at the
+bottom or can be omitted unless they differ for this test. Keep relevant new
+constraints beside the affected action. Apply this to future test documents and
+test instructions in chat. When sharing instructions
 in chat, use a **GitHub file-page link on the working branch**. For example:
 [settings feedback instructions](https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_SETTINGS_FEEDBACK.md).
 Keep repository-internal navigation relative where appropriate.
