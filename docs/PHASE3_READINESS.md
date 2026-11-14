@@ -1,7 +1,7 @@
 # Phase 3 provider readiness
 
-Reviewed November 13, 2026 (America/New_York). Plugin tutor 0.3.10 passed
-251 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
+Reviewed November 13, 2026 (America/New_York). Plugin tutor 0.3.11 passed
+255 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
 also passed. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
@@ -24,7 +24,7 @@ the preserved legacy Codex adapter retains its own gates.
 | Protected Windows storage | **Store and generated process-ownership exercises verified on one machine.** The [store report](phase3-windows-store-passed.json) passed its 15 checks on Node26.13.1. The new [process-ownership report](phase3-windows-auth-concurrency-passed.json) passed ten checks on Node24.20.0: three real processes/DPAPI/ACLs, lease refusal at the refresh checkpoint, rotated-record reopen/stale refusal, cancelled-pending replay refusal and cleanup; 2 original files unchanged, zero real auth/model calls. Real-account simultaneous refresh and crash/power-loss recovery remain unverified |
 | Included-only usage | **Documented personal-control path; owner configuration confirmed; local binding implemented.** See [investigation and conditions](PHASE3_INCLUDED_USAGE.md). The native adapter requires the selected registration's memory-only personal credit-use-off review; auth/model/Disconnect/reload changes invalidate it. This does not read or change the remote setting or open the independent inference gate; a catalog alone is not evidence of the controls |
 | Eligibility/auth lifecycle | **Consent/catalog, native auth and one-machine renewal verified within their report scopes.** [Consent/catalog](phase3-windows-consent-catalog-passed.json) covers ID-token/grant validation, eight visible models, protected read-back, Disconnect preservation and sign-out/revocation. [Native auth](phase3-windows-native-auth-passed.json) adds sign-in cancellation, model choice and separate-instance restore/Connect/sign-out. [Renewal](phase3-windows-native-renewal-passed.json) covers one naturally due native rotation. All had zero inference. [Pending-consent unload](phase3-windows-native-unload-passed.json) now passes eleven checks with owned listener/work cleanup and no automatic restore. [Returning identity](PHASE3_NATIVE_IDENTITY.md) now passes twelve checks for one selected personal registration and its protected read-back, with zero inference and 2 unchanged original files; no rerun. Different-account/workspace switching, simultaneous remote grants and other pending HTTP/refresh unload remain unverified |
-| Request isolation/compatibility | **Transport/durable/native-adapter fixtures passed; Windows v3 filesystem check accepted.** [V3 lessons/v2 manifests](PHASE3_DIRECT_LESSONS.md) bind exact wire bytes, sources, local registration/model and durable pre-HTTP intent/evidence. The [Windows report](phase3-windows-direct-lessons-passed.json) passes all seven checks/five synthetic requests, with zero auth/model requests and 2 original Learning files unchanged. Cancellation/recovery did not resend uncertain attempts. Native inference remains blocked outside the explicit 0.3.10 acceptance permit below; actual Responses/editor/teaching evidence is pending |
+| Request isolation/compatibility | **Transport/durable/native-adapter fixtures passed; Windows v3 filesystem check accepted.** [V3 lessons/v2 manifests](PHASE3_DIRECT_LESSONS.md) bind exact wire bytes, sources, local registration/model and durable pre-HTTP intent/evidence. The [Windows report](phase3-windows-direct-lessons-passed.json) passes all seven checks/five synthetic requests, with zero auth/model requests and 2 original Learning files unchanged. Cancellation/recovery did not resend uncertain attempts. Native inference remains blocked outside the explicit 0.3.10 acceptance permit below; first live attempt failed at the MIME prerequisite after HTTP200, without consuming body bytes. Version0.3.11 corrects streaming selection; actual Responses/editor/teaching success is pending |
 
 The primitive and [store reports](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result)
 accessed no real OAuth credentials. Both passed; no rerun is needed. The store
@@ -34,7 +34,7 @@ acceptance.
 The [OAuth authentication boundary](PHASE3_OAUTH.md) now implements official
 bounded HTTP/discovery/JWKS, maintained ID-token validation, owned loopback,
 protected per-machine sessions, checkpointed lease-held refresh, cancellation and
-sign-out. Full checks pass 251 tests, including real loopback sockets and a
+sign-out. Full checks pass 255 tests, including real loopback sockets and a
 separate synthetic contender process. The [v2 Windows check](PHASE3_WINDOWS_CONSENT_CHECK.md)
 passed on Node 26.13.1/tool 0.3.2 at `2026-11-12T20:50:36.172Z`. Its HTTP 200
 catalog contained 655,729 decoded bytes: larger than the old 256 KiB cap, within
@@ -123,10 +123,15 @@ the [small Windows visual check](PHASE3_SETTINGS_LAYOUT.md) passed by owner repo
 continued Phase 3 work.
 
 Plugin 0.3.10 now prepares the [bounded real Responses/editor check](PHASE3_NATIVE_LIVE.md)
-under the admission conditions below. Its Windows result and the owner's teaching/
-rendering feedback are pending. Code/fixture success is not real provider
-compatibility or teaching acceptance. The default policy remains blocked; only
-an explicitly prepared, memory-only test permit can admit its two requests.
+under the admission conditions below. The [first Windows result](phase3-windows-native-live-blocked.json)
+failed after one durably saved request: HTTP200, then MIME refusal before body
+consumption. The actual header/body are unknown; this is not compatibility or
+teaching acceptance. Preservation and offline recovery passed. Version0.3.11
+corrects the MIME prerequisite to follow the official SDK's stream selection and
+adds fixed header categories; strict event/completion/output checks remain. A
+fresh-lesson check is ready; leave the old failed attempt untouched. The default
+policy stays blocked outside the same explicit two-request permit. See
+[analysis and sources](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311).
 
 Different-account/workspace switching, simultaneous remote grants, crash/power-loss
 and pending refresh/HTTP during unload remain unverified evidence limits. Do not
@@ -188,7 +193,8 @@ bounded experiment, without opening general tutoring:
 
 **Still unverified:** actual direct route/model compatibility, first native tutor
 reply, its editor rendering/usefulness, and real stream cancellation/recovery.
-The new test collects that evidence; it is not already a pass. Cancellation can
+The first attempt failed at MIME selection; the corrected fresh-lesson test
+collects the remaining evidence and is not already a pass. Cancellation can
 only prove local stopping, not immediate remote cessation or a usage refund.
 Different-account/workspace switching, concurrent remote grants, process crashes
 and other pending-auth unload cases remain limits, not new automatic prerequisites.

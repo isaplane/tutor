@@ -710,13 +710,17 @@ test('native bounded live flow uses protected selection, exact editor capture, t
     const status = controls.status();
     return { registration: status.selected, model: status.model, ready: status.connected && !status.busy, reviewed: status.includedUseReviewed };
   }, Date.now, () => true);
-  const responses = new SubscriptionResponseClient(gate.fetch(async () => { sends++; return streamResponse(); }), gate, undefined, receipt => gate.observe(receipt));
+  const responses = new SubscriptionResponseClient(gate.fetch(async () => {
+    sends++; const response = streamResponse();
+    if (sends === 1) response.headers.set('content-type', 'application/json'); else response.headers.delete('content-type');
+    return response;
+  }), gate, undefined, receipt => gate.observe(receipt));
   const f = await fixture({ responses });
   const controls: SubscriptionControls = new SubscriptionControls(async () => f.sessions, f.browser, gate);
   const app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT); app.vault.adapter.getBasePath = () => vault;
-  const plugin = new FoundationPlugin(app.asApp(), { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.10', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true });
+  const plugin = new FoundationPlugin(app.asApp(), { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.11', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true });
   Object.defineProperty(plugin, 'subscription', { value: controls }); Object.defineProperty(plugin, 'liveCheck', { value: gate });
-  Object.defineProperty(plugin, 'authCheckContext', { value: () => ({ toolVersion: '0.3.10', platform: 'win32', nodeVersion: 'v20.18.2',
+  Object.defineProperty(plugin, 'authCheckContext', { value: () => ({ toolVersion: '0.3.11', platform: 'win32', nodeVersion: 'v20.18.2',
     electronVersion: '34.2.0', chromeVersion: '132.0.6834.196', vaultIdentity: hash(vault), learningRoot: 'Learning', exactMarkerVerified: true }) });
   const stub = plugin as unknown as PluginStub;
   const invoke = async (id: string) => { const command = stub.commands.find(c => c.id === id); assert.ok(command?.callback); command.callback(); await plugin.settled(); };
@@ -753,6 +757,7 @@ test('native bounded live flow uses protected selection, exact editor capture, t
     for (const privateValue of ['generated-access', 'generated-rotation', 'subject-A', 'oaiapp_test', 'Generated unsaved', 'Feedback α', controls.status().selected])
       assert.ok(!copied.includes(privateValue), privateValue);
     assert.equal(report.requests[1]!.code, 'subscription_cancelled'); assert.equal(report.modelRequests, 2);
+    assert.equal(report.requests[0]!.contentType, 'json'); assert.equal(report.requests[1]!.contentType, 'missing');
     assert.ok(!JSON.stringify(app.saved).includes('live')); assert.equal(controls.status().connected, false);
     // Simulate the owner's save/close before the collector reads actual files.
     app.io.files.set(path, editor.text); stub.unload(); await plugin.settled();

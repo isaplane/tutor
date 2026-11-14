@@ -1,12 +1,13 @@
 # Direct subscription lessons and accepted Windows durability check
 
-**Current 0.3.10 update:** the owner accepted the settings layout and renamed the
-plugin **tutor**. The [first bounded live check](PHASE3_NATIVE_LIVE.md) is ready
-under [explicit admission conditions](PHASE3_READINESS.md#bounded-live-check-admission--0310):
-one prepared lesson, two explicit requests, automatic second-response cancellation,
-exact durable request checks and recovery without resend. General tutoring remains
-blocked. Its Windows result is pending; earlier implementation/evidence below
-retains its original scope. Current checks: **251 tests**, lint/typecheck/build.
+**Current 0.3.11 update:** the first [Windows live report](phase3-windows-native-live-blocked.json)
+failed after one exact, durably saved request: HTTP200, Content-Type refusal before
+body consumption, no inserted reply. The response header/body were not recorded;
+do not infer their contents or zero remote usage. Original files and offline
+recovery passed. The streaming compatibility fix follows official SDK parsing and
+adds a fixed header category to reports. [A fresh bounded check](PHASE3_NATIVE_LIVE.md)
+is ready; preserve the failed lesson and never resend it. General tutoring stays
+blocked. See [failure analysis](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311).
 
 November 12, 2026 (America/New_York), plugin **0.3.4**. New v3 lessons/v2 context
 manifests are implemented behind the closed native inference policy. The native

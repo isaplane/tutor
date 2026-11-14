@@ -152,7 +152,11 @@ this layout with stacked descriptions and wrapping controls. Its [short visual
 check](PHASE3_SETTINGS_LAYOUT.md) passed by owner report (“Looks good”); do not
 repeat it. The owner requested the plugin display name **tutor** and continued
 Phase 3. Version 0.3.10 preserves the installed ID/settings and prepares the
-[first bounded live check](PHASE3_NATIVE_LIVE.md). Use succinct
+[first bounded live check](PHASE3_NATIVE_LIVE.md). That first run failed at the
+response MIME check after HTTP200, before body consumption. The raw failed report
+is preserved. Version0.3.11 corrects the extra header prerequisite, adds redacted
+header categories and prepares a fresh test lesson. Never resend the old failed
+attempt or infer its unrecorded response body. Use succinct
 numbered steps, optional context at the bottom and GitHub instruction-page links
 in chat. Keep the command-first/report-last clipboard sequence.
 

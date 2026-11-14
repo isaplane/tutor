@@ -40,7 +40,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 251 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 255 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -116,8 +116,15 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   fresh-service recovery without resend. Exact durable request/evidence checks
   precede HTTP. A 15-minute timer, Disconnect/unload/settings/auth changes close
   the memory-only permit. It cannot be rearmed in that instance. General live
-  tutoring and the legacy route stay blocked. The Windows live result is pending;
-  synthetic tests cannot promote it. See the dated readiness admission decision.
+  tutoring and the legacy route stay blocked. The [first Windows live report](docs/phase3-windows-native-live-blocked.json)
+  failed at a Content-Type check after HTTP200, one exact saved request and zero
+  body bytes consumed. No header/body value was recorded. Recovery/cleanup and
+  2 original files passed; 27 files were added. Preserve this failed attempt.
+  Version0.3.11 follows official SDK SSE selection independently of MIME while
+  retaining strict framing/completion/output checks and adds redacted media
+  categories. The corrected fresh-lesson check is ready; its real result is
+  pending. See [analysis](docs/PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311)
+  and the dated readiness admission decision. Synthetic tests cannot promote it.
   Names/emails/registration IDs never enter its report or synced settings.
   Outside that explicit permit, live inference remains blocked. Never force early renewal, replay an uncertain
   token or clear locks. Different-account switching and real simultaneous grants

@@ -4,6 +4,7 @@ import { bytes, textHash } from '../src/core/canonical';
 import { prepareSubscriptionRequest, validateSubscriptionRequest } from '../src/core/subscription-request';
 import { CONTEXT_LIMITS, TUTOR_INSTRUCTIONS } from '../src/core/tutor-context';
 import { SubscriptionResponseClient, SubscriptionResponseFailure, SUBSCRIPTION_RESPONSES_ENDPOINT } from '../src/providers/subscription-responses';
+import type { SubscriptionResponseReceipt } from '../src/providers/subscription-responses';
 import { SubscriptionResponseStream, SubscriptionSseDecoder, SUBSCRIPTION_RESPONSE_LIMITS } from '../src/providers/subscription-response-stream';
 import { FIXTURE_SUBSCRIPTION_POLICY, RESPONSE_MODEL, RESPONSE_TEXT, responseEvents, responseMetadata, responseSse, streamResponse } from './support/subscription-responses';
 
@@ -78,6 +79,45 @@ test('partial text, done events and premature EOF never count as completed infer
   await assert.rejects(client(async () => streamResponse(responseSse(altered))).respond(prepared(), 'generated', signal()), isFailure('subscription_stream_protocol', RESPONSE_TEXT));
 });
 
+test('stream:true decodes validated SSE with varied or absent media headers and reports only a fixed category', async () => {
+  for (const [header, category] of [
+    ['text/event-stream; charset=utf-8', 'event_stream'], ['TEXT/EVENT-STREAM ; charset=UTF-8', 'event_stream'],
+    ['application/json', 'json'], ['application/problem+json; private=PRIVATE', 'json'],
+    ['application/octet-stream', 'other'], ['text/html; private=PRIVATE', 'html'], ['PRIVATE', 'other'], [null, 'missing'],
+  ] as const) {
+    const receipts: SubscriptionResponseReceipt[] = []; let calls = 0;
+    const instance = new SubscriptionResponseClient(async () => {
+      calls++; const response = streamResponse(undefined, 7);
+      if (header === null) response.headers.delete('content-type'); else response.headers.set('content-type', header);
+      return response;
+    }, FIXTURE_SUBSCRIPTION_POLICY, undefined, receipt => receipts.push(receipt));
+    const result = await instance.respond(prepared(), 'generated-bearer', signal());
+    assert.deepEqual(result.output, JSON.parse(RESPONSE_TEXT)); assert.equal(result.diagnostic.contentType, category);
+    assert.equal(calls, 1); assert.equal(receipts.length, 1); assert.equal(receipts[0]!.completed, true);
+    assert.equal(receipts[0]!.contentType, category); assert.equal(receipts[0]!.httpStatus, 200);
+    assert.ok(!JSON.stringify(receipts).includes('PRIVATE'));
+  }
+});
+
+test('media headers never promote JSON, HTML, malformed events, tools or incomplete SSE into a completed reply', async () => {
+  const tools = responseEvents(); tools[2]!.item = { id: 'tool', type: 'function_call', name: 'PRIVATE', arguments: '{}' };
+  for (const header of ['application/json', 'text/html', null]) for (const text of [
+    '{"error":{"message":"PRIVATE"}}\n\n', '<html>PRIVATE</html>\n\n', 'data: {PRIVATE}\n\n',
+    responseSse(tools), responseSse(responseEvents().slice(0, 6)),
+  ]) {
+    const receipts: SubscriptionResponseReceipt[] = []; let calls = 0;
+    const instance = new SubscriptionResponseClient(async () => {
+      calls++; const response = streamResponse(text);
+      if (header === null) response.headers.delete('content-type'); else response.headers.set('content-type', header);
+      return response;
+    }, FIXTURE_SUBSCRIPTION_POLICY, undefined, receipt => receipts.push(receipt));
+    await assert.rejects(instance.respond(prepared(), 'generated-bearer', signal()), error =>
+      error instanceof SubscriptionResponseFailure && !JSON.stringify(error).includes('PRIVATE'));
+    assert.equal(calls, 1); assert.equal(receipts.length, 1); assert.equal(receipts[0]!.completed, false);
+    assert.ok(receipts[0]!.receivedBytes > 0); assert.ok(!JSON.stringify(receipts).includes('PRIVATE'));
+  }
+});
+
 test('quota/usage/terminal failures retain a private bounded draft without another request', async () => {
   for (const remote of ['subscription_sharing_usage_limit_exceeded', 'subscription_sharing_usage_unavailable', 'subscription_sharing_user_not_eligible']) {
     let calls = 0;
@@ -143,7 +183,7 @@ test('HTTP admission failures preserve only status/body category/known code and 
   }
 });
 
-test('redirects, wrong media, oversized headers/bodies, malformed frames and invalid UTF-8 stop owned reads', async () => {
+test('redirects, non-SSE bodies, oversized headers/bodies, malformed frames and invalid UTF-8 stop owned reads', async () => {
   for (const response of [
     () => { const r = streamResponse(); Object.defineProperty(r, 'url', { value: 'https://untrusted.invalid' }); return r; },
     () => new Response('PRIVATE-HTML', { headers: { 'content-type': 'text/html' } }),

@@ -227,7 +227,10 @@ it is closed. Plugin 0.3.9 fixes settings clipping; the [short visual
 check](PHASE3_SETTINGS_LAYOUT.md) passed by owner report. Plugin **tutor 0.3.10**
 prepares [one bounded live check](PHASE3_NATIVE_LIVE.md) with two explicit
 requests, automatic second-response cancellation and offline recovery. Its
-Windows result is pending; general inference remains gated.
+first Windows result failed at response MIME handling after HTTP200 and one
+request; prior files and no-resend recovery passed. Version0.3.11 aligns SSE
+selection with the official SDK and prepares a fresh-lesson check. Its result
+is pending; general inference remains gated.
 Direct inference/editor behavior, other pending
 HTTP/refresh unload, account changes and real-account simultaneous refresh remain
 unverified. Production inference stays gated.

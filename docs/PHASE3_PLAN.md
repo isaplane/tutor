@@ -48,6 +48,9 @@ descriptions and wrapping controls; its [short visual check](PHASE3_SETTINGS_LAY
 passed by owner report. Version 0.3.10 adopts the display name **tutor** and
 prepares [one bounded live check](PHASE3_NATIVE_LIVE.md): a completed reply and
 an automatically cancelled second request, with durable/editor/recovery checks.
+Its first live run failed at the response MIME check after HTTP200, before body
+consumption. [Version0.3.11 corrects that check](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311)
+and prepares a fresh-lesson test; the old failed attempt stays preserved.
 General inference stays gated; real different-account switching and simultaneous remote grants
 remain unverified, with no deliberate race or second-account test requested.
 

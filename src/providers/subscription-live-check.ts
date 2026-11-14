@@ -5,7 +5,7 @@ import { SubscriptionLessonFailure } from '../core/subscription-lesson';
 import type { SubscriptionLessonProvider } from '../core/subscription-lesson';
 import type { PreparedSubscriptionRequest } from '../core/subscription-request';
 import { validateSubscriptionRequest } from '../core/subscription-request';
-import { SUBSCRIPTION_RESPONSES_ENDPOINT } from './subscription-responses';
+import { SUBSCRIPTION_RESPONSES_ENDPOINT, RESPONSE_CONTENT_TYPES } from './subscription-responses';
 import type { SubscriptionInferencePolicy, SubscriptionResponseReceipt } from './subscription-responses';
 
 export const LIVE_CHECK_WINDOW_MS = 15 * 60_000;
@@ -14,9 +14,10 @@ function fail(code = 'subscription_live_check_required'): never { throw new Subs
 const codeSchema = z.string().regex(/^[a-z_]{1,100}$/).nullable();
 const requestSchema = z.strictObject({ number: z.number().int().min(1).max(2), requestBytes: z.number().int().min(1).max(16384),
   durableBeforeHttp: z.boolean(), deltaObserved: z.boolean(), cancellationTriggered: z.boolean(), settled: z.boolean(),
+  contentType: z.enum(RESPONSE_CONTENT_TYPES).nullable().optional(), // Absent in archived 0.3.10 reports.
   httpStatus: z.number().int().min(100).max(599).nullable(), receivedBytes: z.number().int().nonnegative().max(2 ** 24),
   completed: z.boolean(), code: codeSchema, remoteCode: codeSchema });
-export const liveCheckContextSchema = z.strictObject({ toolVersion: z.literal('0.3.10'),
+export const liveCheckContextSchema = z.strictObject({ toolVersion: z.enum(['0.3.10', '0.3.11']),
   platform: z.enum(['win32', 'linux', 'darwin']), nodeVersion: z.string().regex(/^v\d+\.\d+\.\d+$/),
   electronVersion: z.string().max(40).nullable(), chromeVersion: z.string().max(40).nullable(),
   vaultIdentity: z.string().regex(/^[a-f0-9]{64}$/), learningRoot: z.string().min(1).max(120), exactMarkerVerified: z.literal(true) });
@@ -28,7 +29,14 @@ export const nativeLiveReportSchema = z.strictObject({ schemaVersion: z.literal(
   lessonId: idSchema, closed: z.literal(true), requests: z.array(requestSchema).max(2),
   modelRequests: z.number().int().nonnegative().max(1024), disconnected: z.boolean(), cleanupFailed: z.boolean(),
   workSettled: z.boolean(), recoveryRefusedResend: z.boolean(), recoveryPreservedAuthoredText: z.boolean(),
-  recoverySentNothing: z.boolean(), audit: liveLessonAuditSchema });
+  recoverySentNothing: z.boolean(), audit: liveLessonAuditSchema }).superRefine((report, context) => {
+  if (report.context.toolVersion === '0.3.11' || report.preparedContext.toolVersion === '0.3.11') {
+    for (const [index, request] of report.requests.entries()) {
+      if (request.contentType === undefined || (request.httpStatus !== null && request.contentType === null))
+        context.addIssue({ code: 'custom', path: ['requests', index, 'contentType'], message: 'Response header category required' });
+    }
+  }
+});
 export type NativeLiveReport = z.infer<typeof nativeLiveReportSchema>;
 
 /** A one-instance, one-lesson acceptance permit, not a production enable flag.
@@ -121,7 +129,7 @@ export class SubscriptionLiveCheck implements SubscriptionInferencePolicy {
             const cancelling = this.#cancelNext;
             const pending = { body: request.body, used: false, row: { number: this.#requests.length + 1, requestBytes: request.requestBytes,
               durableBeforeHttp: false, deltaObserved: false, cancellationTriggered: false, settled: false,
-              httpStatus: null, receivedBytes: 0, completed: false, code: null, remoteCode: null } as z.infer<typeof requestSchema> };
+              httpStatus: null, contentType: null, receivedBytes: 0, completed: false, code: null, remoteCode: null } as z.infer<typeof requestSchema> };
             this.#pending = pending;
             try {
               await durable(id, request); this.assertLesson(id); run.assertActive(); pending.row.durableBeforeHttp = true;

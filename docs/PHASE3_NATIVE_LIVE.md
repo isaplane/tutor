@@ -1,8 +1,11 @@
 # Windows: first live tutoring check
 
-**tutor 0.3.10** · November 13, 2026 (America/New_York).
+**tutor 0.3.11** · November 13, 2026 (America/New_York).
 One new lesson, at most **two model requests** using your included ChatGPT usage.
 The second request cancels automatically when text arrives. Keep credit use off.
+The first 0.3.10 run failed at a response-header check. This update corrects that
+check. **Leave the failed lesson and its records unchanged; use the new lesson
+created in step 3.**
 
 1. **Update and capture the baseline.** Close Obsidian and let OneDrive sync.
    Avoid concurrent builds on the other PC. In PowerShell in your existing checkout:
@@ -26,7 +29,7 @@ The second request cancels automatically when text arrives. Keep credit use off.
    primary vault; adjust `Learning` if needed. Keep Node26.13.1/npm12.2.2.
 
 2. **Connect the saved personal sign-in.** Open that vault and confirm **tutor
-   0.3.10**. In settings, select **ChatGPT (bounded test)**, then **Load saved
+   0.3.11**. In settings, select **ChatGPT (bounded test)**, then **Load saved
    sign-ins** and your existing personal sign-in. If **Renew if due** is enabled,
    click it once; otherwise click **Connect**. Once connected, choose a visible
    model and click **Confirm credit use is off**. If connection fails, stop and
@@ -79,4 +82,5 @@ original-file preservation without accessing credentials or making requests.
 The report excludes account details and learning text. Local cancellation does
 not prove remote generation or included-usage consumption stopped immediately.
 General live tutoring remains gated until this result is reviewed. See
-[the readiness decision](PHASE3_READINESS.md#bounded-live-check-admission--0310).
+[the readiness decision](PHASE3_READINESS.md#bounded-live-check-admission--0310)
+and [the failed-run analysis](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311).

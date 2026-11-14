@@ -1,12 +1,13 @@
 # Direct subscription request and streaming boundary
 
-**Current 0.3.10 update:** the owner accepted the settings layout and renamed the
-plugin **tutor**. The [first bounded live check](PHASE3_NATIVE_LIVE.md) is ready
-under [explicit admission conditions](PHASE3_READINESS.md#bounded-live-check-admission--0310):
-one prepared lesson, two explicit requests, automatic second-response cancellation,
-exact durable request checks and recovery without resend. General tutoring remains
-blocked. Its Windows result is pending; earlier implementation/evidence below
-retains its original scope. Current checks: **251 tests**, lint/typecheck/build.
+**Current 0.3.11 update:** the first [Windows live report](phase3-windows-native-live-blocked.json)
+failed after one exact, durably saved request: HTTP200, Content-Type refusal before
+body consumption, no inserted reply. The response header/body were not recorded;
+do not infer their contents or zero remote usage. Original files and offline
+recovery passed. The streaming compatibility fix follows official SDK parsing and
+adds a fixed header category to reports. [A fresh bounded check](PHASE3_NATIVE_LIVE.md)
+is ready; preserve the failed lesson and never resend it. General tutoring stays
+blocked. See [failure analysis](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311).
 
 November 12, 2026 (America/New_York). The approved direct OAuth route now has a
 fixture-tested request/transport component and a protected-session seam.
@@ -15,6 +16,52 @@ with its default policy still refusing before protected reads/HTTP. Native
 authentication remains separate; its [Windows check](PHASE3_NATIVE_AUTH.md) is
 accepted. Old adapters/records and dependencies remain unchanged. No live request
 was sent in this milestone.
+
+## First native failure and streaming correction — 0.3.11
+
+The [original Windows report](phase3-windows-native-live-blocked.json), observed
+November13 at 11:15 p.m. New York (`2026-11-14T04:15:35.620Z`), is a **failed live
+check**, not completed provider/editor acceptance. Its ten evaluator checks were
+recomputed exactly: five true, five false. One 947-byte request was durably saved
+before HTTP, with exact committed snapshot/evidence and bounded context. HTTP200
+was followed by `subscription_http_content_refused`, with zero body bytes consumed,
+no delta and no completion. No second request ran. Disconnect/work cleanup and
+fresh-service recovery passed without resend or authored-text changes. The saved
+file audit matches the native report; 2 original files were unchanged, none
+changed/missing and 27 files added. Helper auth/model requests were zero; the
+plugin made **one** model request, whose remote generation/usage is unknown.
+
+The report used plugin/helper0.3.10, helperNode24.20.0, embeddedNode20.18.2/
+Electron34.2.0. Keep those actual versions and the preferred Node26.13.1/npm12.2.2.
+Original 3,498 bytes, SHA256
+`a59185c00470446f2b3df14ee12ab2c63a3da933e00d2843a197551c94b5374e`.
+No header value or response body was captured; **JSON, missing MIME, valid SSE,
+provider success and billing outcome cannot be inferred from this report**.
+
+Review on November13 found that tutor required `text/event-stream` before parsing.
+The official [Node SDK stream selector](https://github.com/openai/openai-node/blob/master/src/internal/parse.ts)
+and [SSE reader](https://github.com/openai/openai-node/blob/master/src/core/streaming.ts)
+select SSE from the requested streaming mode without requiring that header. The
+[current ChatGPT plan guide](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference)
+still requires the official public route, streaming/storage-off and an explicit
+terminal completion. These sources justify removing the extra MIME prerequisite;
+they do not prove what the failed response contained.
+
+Version0.3.11 therefore treats Content-Type as a diagnostic category while parsing
+HTTP200 bodies only as bounded SSE. Strict UTF-8/framing, event sequence, selected
+model/response/item identity, capability refusal, terminal completion and safe
+tutor output checks remain. JSON/HTML documents cannot become a successful reply;
+there is no format/provider fallback or retry. The same body/endpoint/time/byte,
+protected-session, included-use and two-request permit boundaries remain.
+
+New receipts include only `event_stream`, `json`, `html`, `other`, `missing`, or
+null before headers arrive. No raw header/parameter or learning text is exported.
+Current0.3.11 receipts require this category after an HTTP status. Archived0.3.10
+receipts remain readable with the field absent; absence is never relabeled as a
+missing server header. New fixture coverage includes native HTTPS and the complete
+native editor/cancellation/collector flow with varied headers. Real Windows
+success is still pending: follow [the corrected numbered steps](PHASE3_NATIVE_LIVE.md)
+for one fresh lesson, preserving the failed lesson and its records.
 
 ## Request bytes
 

@@ -291,3 +291,10 @@ it in `phase3.native-live-acceptance`, recomputes ten rules, independently audit
 the saved v3 lesson/ledger and compares original file bytes. Actual model-request
 counts are separate from the helper's zero auth/model calls. Failed evidence never
 opens general tutoring. See [the new check](PHASE3_NATIVE_LIVE.md).
+
+Version0.3.11 adds a fixed `contentType` category to live request receipts:
+`event_stream`, `json`, `html`, `other`, `missing`, or null before HTTP headers.
+It records no raw header/parameter. The strict report reader accepts historical
+0.3.10 receipts with this field absent and requires it for 0.3.11; it never invents
+a category for old evidence. Learning requests, manifests, settings and auth
+records do not change. The archived first live failure remains byte-identical.

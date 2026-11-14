@@ -4,6 +4,16 @@ import { SubscriptionResponseStream, SubscriptionSseDecoder, SubscriptionStreamF
   SUBSCRIPTION_RESPONSE_LIMITS, responseRemoteCode } from './subscription-response-stream';
 
 export const SUBSCRIPTION_RESPONSES_ENDPOINT = 'https://api.openai.com/v1/responses';
+export const RESPONSE_CONTENT_TYPES = ['event_stream', 'json', 'html', 'other', 'missing'] as const;
+type ResponseContentType = typeof RESPONSE_CONTENT_TYPES[number];
+function contentTypeCategory(value: string | null): ResponseContentType {
+  if (value === null) return 'missing';
+  const media = value.split(';')[0]!.trim().toLowerCase();
+  if (media === 'text/event-stream') return 'event_stream';
+  if (media === 'application/json' || /^application\/[a-z0-9!#$&^_.+-]+\+json$/.test(media)) return 'json';
+  if (media === 'text/html' || media === 'application/xhtml+xml') return 'html';
+  return 'other';
+}
 export interface SubscriptionInferencePolicy { assertReady(): void }
 /** The native lesson factory remains closed. Fixture policies do not
  * attest account controls, durable submission or desktop readiness. */
@@ -12,6 +22,7 @@ export const BLOCKED_SUBSCRIPTION_INFERENCE: SubscriptionInferencePolicy = Objec
 });
 export interface SubscriptionResponseDiagnostic {
   httpStatus: number | null;
+  contentType: ResponseContentType | null;
   requestId: string | null;
   responseId: string | null;
   receivedBytes: number;
@@ -19,6 +30,7 @@ export interface SubscriptionResponseDiagnostic {
 }
 export interface SubscriptionResponseReceipt {
   httpStatus: number | null; receivedBytes: number; completed: boolean;
+  contentType: ResponseContentType | null;
   code: string | null; remoteCode: string | null;
 }
 export class SubscriptionResponseFailure extends Error {
@@ -31,7 +43,7 @@ export class SubscriptionResponseFailure extends Error {
   get draft(): string { return this.#draft; }
 }
 interface Timeouts { headerMs: number; idleMs: number; totalMs: number }
-const emptyDiagnostic = (): SubscriptionResponseDiagnostic => ({ httpStatus: null, requestId: null, responseId: null, receivedBytes: 0, bodyShape: null });
+const emptyDiagnostic = (): SubscriptionResponseDiagnostic => ({ httpStatus: null, contentType: null, requestId: null, responseId: null, receivedBytes: 0, bodyShape: null });
 
 /** One explicit request to the pinned OAuth Responses endpoint, with no retry,
  * redirect, API-key fallback, remote continuation, tool dispatcher or file access. */
@@ -106,6 +118,7 @@ export class SubscriptionResponseClient {
         body: request.body, signal: controller.signal, redirect: 'error', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
       }).then(value => { if (controller.signal.aborted) void value.body?.cancel().catch(() => {}); return value; }), stopped]);
       responseBody = response.body; active(); diagnostic.httpStatus = response.status;
+      diagnostic.contentType = contentTypeCategory(response.headers.get('content-type'));
       const requestId = response.headers.get('x-request-id');
       diagnostic.requestId = requestId && /^[A-Za-z0-9_-]{1,128}$/.test(requestId) ? requestId : null;
       if (response.redirected || (response.url && response.url !== SUBSCRIPTION_RESPONSES_ENDPOINT)) throw new SubscriptionStreamFailure('subscription_http_redirect_refused');
@@ -113,8 +126,9 @@ export class SubscriptionResponseClient {
       const declared = response.headers.get('content-length');
       if (declared !== null && (!/^\d+$/.test(declared) || !Number.isSafeInteger(Number(declared)) || Number(declared) > cap))
         throw new SubscriptionStreamFailure('subscription_http_response_bounds');
-      if (response.status === 200 && !/^text\/event-stream(?:\s*;|$)/i.test(response.headers.get('content-type') ?? ''))
-        throw new SubscriptionStreamFailure('subscription_http_content_refused');
+      // Like the official SDK, stream:true selects SSE decoding independently of
+      // Content-Type. The header category is diagnostic only. JSON/HTML bodies
+      // cannot bypass strict framing, identity, completion or tutor validation.
       reader = response.body?.getReader(); resetIdle();
       if (!reader) throw new SubscriptionStreamFailure('subscription_http_empty');
       if (response.status !== 200) {
@@ -162,7 +176,7 @@ export class SubscriptionResponseClient {
       else void responseBody?.cancel().catch(() => {});
       this.#busy = false;
       if (sent) {
-        try { this.observe({ httpStatus: diagnostic.httpStatus, receivedBytes: diagnostic.receivedBytes, completed, code, remoteCode }); }
+        try { this.observe({ httpStatus: diagnostic.httpStatus, contentType: diagnostic.contentType, receivedBytes: diagnostic.receivedBytes, completed, code, remoteCode }); }
         catch { /* Diagnostic failure cannot replace cleanup or expose a private draft. */ }
       }
     }

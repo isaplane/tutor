@@ -6,11 +6,15 @@ import type { IncomingMessage, ClientRequest } from 'node:http';
 import type { request as HttpsRequest, RequestOptions } from 'node:https';
 import { subscriptionNativeFetch } from '../src/providers/subscription-native-http';
 import { SUBSCRIPTION_ENDPOINTS } from '../src/providers/subscription-http';
+import { SubscriptionResponseClient, SUBSCRIPTION_RESPONSES_ENDPOINT } from '../src/providers/subscription-responses';
+import { prepareSubscriptionRequest } from '../src/core/subscription-request';
+import { FIXTURE_SUBSCRIPTION_POLICY, RESPONSE_MODEL, RESPONSE_TEXT, responseSse } from './support/subscription-responses';
 
-function transport(options: { hold?: boolean; encoding?: string; status?: number; premature?: boolean } = {}) {
-  const chunks = [Buffer.from('first '), Buffer.from('α🙂')];
+function transport(options: { hold?: boolean; encoding?: string; status?: number; premature?: boolean; body?: string; contentType?: string | null } = {}) {
+  const chunks = options.body === undefined ? [Buffer.from('first '), Buffer.from('α🙂')] : [Buffer.from(options.body)];
   const incoming = Readable.from(chunks) as unknown as IncomingMessage;
-  incoming.headers = { 'content-type': 'application/json', 'set-cookie': ['not-retained'], ...(options.encoding ? { 'content-encoding': options.encoding } : {}) };
+  incoming.headers = { ...(options.contentType === null ? {} : { 'content-type': options.contentType ?? 'application/json' }),
+    'set-cookie': ['not-retained'], ...(options.encoding ? { 'content-encoding': options.encoding } : {}) };
   incoming.statusCode = options.status ?? 200; incoming.complete = !options.premature;
   let received: { url: string; options: RequestOptions; body?: unknown } | undefined, closed = false;
   const outgoing = new EventEmitter() as ClientRequest;
@@ -70,4 +74,16 @@ test('native HTTPS refuses unrequested compression, preserves refusal statuses a
   assert.equal(response.status, 302); await response.body!.cancel();
   const empty = transport({ status: 204 }), revoked = await empty.fetch(SUBSCRIPTION_ENDPOINTS.revoke, init());
   assert.equal(revoked.status, 204); assert.equal(await revoked.text(), ''); assert.equal(empty.closed(), true);
+});
+
+test('native HTTPS bridge passes SSE to the response validator even with JSON or absent Content-Type', async () => {
+  for (const contentType of ['application/json', null]) {
+    const native = transport({ body: responseSse(), contentType });
+    const client = new SubscriptionResponseClient(native.fetch, FIXTURE_SUBSCRIPTION_POLICY);
+    const request = prepareSubscriptionRequest(RESPONSE_MODEL, JSON.stringify({ question: 'Generated', answer: 'Generated' }));
+    const result = await client.respond(request, 'generated-bearer', new AbortController().signal);
+    assert.equal(native.received().url, SUBSCRIPTION_RESPONSES_ENDPOINT); assert.equal(native.received().body, request.body);
+    assert.equal(result.text, RESPONSE_TEXT); assert.equal(result.diagnostic.contentType, contentType === null ? 'missing' : 'json');
+    assert.equal(client.requestCount, 1); assert.ok(native.closed() || native.incoming.readableEnded);
+  }
 });

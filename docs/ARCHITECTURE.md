@@ -273,3 +273,10 @@ follow-ups while retaining a parent lesson conversation. This is not yet a
 threading model; keep durable identity independent of display choices, preserve
 old notes/recovery and do not infer routing from arbitrary heading edits. The
 bounded Phase 3 plan integrates a provider without implementing nested threading.
+
+Version0.3.11 fixes response media handling after the first native HTTP200 failed
+at the old MIME check. Streaming mode now selects the existing strict SSE decoder
+as in the official SDK; the declared media type is only a fixed diagnostic
+category. Bodies still need valid bounded events, matching identities, terminal
+completion and safe tutor output. No JSON/HTML fallback, automatic resend or
+inference expansion. [Failure and sources](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311).

@@ -63,7 +63,12 @@ since passed, as has [returning identity continuity](PHASE3_NATIVE_IDENTITY.md)
 for one selected personal registration. Its review flag was already false;
 the report does not attest a true-to-false transition or change remote settings.
 Live inference cancellation, other pending HTTP/refresh unload and tutoring
-evidence remain open. General live use remains disabled. Version 0.3.10 permits only the explicit
+evidence remain open. General live use remains disabled. Versions 0.3.10–0.3.11 permit only the explicit
 [bounded live check](PHASE3_NATIVE_LIVE.md), using this selected personal
 configuration and stopping on admission errors without fallback. The guidance was
 rechecked November 13. The usage questions and accepted diagnostics are not repeated.
+
+The first live run returned HTTP200 but failed tutor's response MIME check before
+reading body data. One model request was sent; zero consumed bytes does not prove
+zero remote generation or allowance use. Version0.3.11 changes streaming selection
+only, retaining these included-only controls and the same bounded permit.

@@ -318,3 +318,13 @@ A 15-minute owned timer, Disconnect/unload/settings/auth changes close the permi
 The permit is memory-only and cannot be rearmed in that instance. General tutoring
 and legacy Codex remain blocked. This creates evidence for compatibility/editor
 acceptance; it does not claim the still-pending result or unobserved auth cases.
+
+## Streaming selection after the first live failure (November 13, 2026, America/New_York)
+
+The first native report shows HTTP200 rejected by tutor's MIME prerequisite,
+before reading body bytes. It does not record the actual header/body. Match the
+official SDK's request-driven SSE selection while keeping strict event/terminal/
+output validation, pinned HTTPS, all limits and no retries. Report only a fixed
+Content-Type category, never raw header parameters. Preserve the failed report
+and uncertain attempt; any new acceptance uses a fresh prepared lesson. General
+live readiness stays blocked. See [the analysis and sources](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311).

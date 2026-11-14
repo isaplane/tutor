@@ -1,5 +1,39 @@
 # Validation and test boundaries
 
+## First live failure and streaming compatibility fix — 0.3.11
+
+November13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
+`npm run check` passed lint, strict typecheck, **255 tests, zero failures/skips**,
+and build. Log: `work/live-content-check.log`. Four new cases cover successful
+SSE under varied/missing media headers with fixed-category privacy, rejection of
+JSON/HTML/malformed/tool/incomplete bodies regardless of headers, the native HTTPS
+bridge with JSON/missing headers, and exact recomputation of the archived failed
+0.3.10 report without inventing its header. The existing native editor/controls/
+protected-session/collector fixture now completes its first response with a JSON
+header and cancels the second with no Content-Type header. Current receipts require
+the new category; old receipts remain readable. All network/auth content is
+generated; Windows metadata is explicitly synthetic. No real inference or existing
+cloud vault/authentication was used.
+
+The owner's [raw failed report](phase3-windows-native-live-blocked.json) is
+preserved byte-for-byte: **3,498 bytes**, SHA256
+`a59185c00470446f2b3df14ee12ab2c63a3da933e00d2843a197551c94b5374e`.
+Observed `2026-11-14T04:15:35.620Z` (November13, 11:15 p.m. New York), plugin/helper
+0.3.10, helperNode24.20.0, embeddedNode20.18.2/Electron34.2.0. All ten checks were
+recomputed exactly: five true, five false; saved audit matches. Its one947-byte
+request was durably committed, received HTTP200, then failed the MIME prerequisite
+with zero consumed body bytes. No delta/completed reply/second request. Prior
+files: 2 unchanged, none changed/missing, 27 added. Cleanup and recovery passed
+without resend/authored-text change. Zero helper calls are separate from the
+one plugin request. Header/body values and remote generation/usage are unknown.
+
+All **35** earlier JSON archives remain byte-identical; this report brings the
+total to **36**. No completed Windows diagnostic/auth/Phase1/2/performance/GPT
+smoke was rerun. [The corrected local check](PHASE3_NATIVE_LIVE.md) uses a fresh
+lesson and preserves the failed attempt. General readiness remains blocked until
+real output/editor/cancellation evidence is reviewed.
+
+
 ## Bounded live preparation and plugin rename — 0.3.10
 
 November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFile } from 'node:fs/promises';
 import { newId } from '../src/core/canonical';
 import { prepareSubscriptionRequest } from '../src/core/subscription-request';
 import { SubscriptionLiveCheck, LIVE_CHECK_WINDOW_MS, evaluateNativeLive, nativeLiveReportSchema } from '../src/providers/subscription-live-check';
@@ -94,4 +95,20 @@ test('live report evaluation rejects incomplete, unbound, unsettled, over-budget
     r => { r.audit.committedEvidence = false; }, r => { r.audit.noCancelledReply = false; }, r => { r.cleanupFailed = true; }, r => { r.disconnected = false; }];
   for (const mutate of mutations) { const next = structuredClone(report); mutate(next); assert.equal(evaluateNativeLive(next).passed, false); }
   assert.equal(nativeLiveReportSchema.safeParse({ ...report, email: 'PRIVATE' }).success, false);
+  const current = structuredClone(report);
+  current.context.toolVersion = current.preparedContext.toolVersion = '0.3.11';
+  assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
+  for (const row of current.requests) row.contentType = 'json';
+  assert.equal(evaluateNativeLive(current).passed, true);
+  current.requests[0]!.contentType = null; assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
+  assert.equal(nativeLiveReportSchema.safeParse({ ...current, requests: [{ ...current.requests[0], contentType: 'PRIVATE' }] }).success, false);
+});
+
+test('archived first live failure keeps its exact recomputed result without inventing the unrecorded media header', async () => {
+  const raw = JSON.parse(await readFile('docs/phase3-windows-native-live-blocked.json', 'utf8'));
+  assert.deepEqual(evaluateNativeLive(raw.result.report), raw.result);
+  assert.equal(raw.result.report.requests[0].code, 'subscription_http_content_refused');
+  assert.equal(raw.result.report.requests[0].contentType, undefined);
+  assert.equal(raw.result.report.requests[0].receivedBytes, 0);
+  assert.equal(raw.result.report.modelRequests, 1); assert.equal(raw.result.passed, false);
 });
