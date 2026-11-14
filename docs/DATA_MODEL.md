@@ -327,3 +327,12 @@ Earlier receipts retain absent counters without a backfill. No metadata payload,
 model header, Guardian ID, moderation presentation or buffering reason is stored
 in the report or lesson. The event can neither add output nor complete a response.
 Existing lesson/auth/settings/request schemas remain unchanged. [Current contract](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).
+
+Version 0.3.15 adds `phase3.native-cancellation-report`, with both contexts fixed
+to 0.3.15, requestLimit 1 and the current stream fields. Its audit alone adds
+`firstCancelled`, requiring one cancelled attempt with a nonempty draft and no
+validated output. `noCancelledReply` checks both turn 1 and turn 2 in this mode.
+The collector emits `phase3.native-cancellation-acceptance` and recomputes the
+saved audit; nine scoped checks can pass while liveReadiness remains blocked.
+Legacy report kinds retain their exact audit/evaluation and absent fields. No
+learning/settings/auth/request schema migration or private text export. [Evidence](PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315).

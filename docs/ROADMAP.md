@@ -1,5 +1,13 @@
 # Development roadmap and bounded phase plans
 
+**Current November 14 update:** first-reply Windows compatibility and saved native
+insertion are accepted from the 0.3.14 report; all 74 prior files unchanged. Do
+not repeat that check. Tutor 0.3.15 prepares one fresh cancellation-only request
+with its own draft/no-insertion, cleanup and no-resend recovery evaluation.
+Preserve the successful lesson and all four failed lessons. General inference
+remains blocked; separate evidence does not establish live two-turn continuity.
+[Current evidence and next check](PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315).
+
 Phase 0 research/design artifacts are prepared. Architecture approval, real
 inference and desktop runtime validation remain distinct milestones.
 

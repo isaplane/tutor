@@ -76,7 +76,7 @@ export default class FoundationPlugin extends Plugin {
     return { registration: status.selected, model: status.model, reviewed: status.includedUseReviewed,
       ready: this.running && this.settings?.provider === 'subscription' && status.connected && !status.busy && !status.cleanupFailed &&
         !status.error && row?.status === 'ready' && row.hasValidatedIdentity && row.accessReady };
-  }, undefined, undefined, 1);
+  }, undefined, undefined, 1, true);
   private liveContext: ReturnType<typeof liveCheckContextSchema.parse> | undefined;
   readonly subscription: SubscriptionControls = new SubscriptionControls(async signal => {
     assertAuthActive(signal); await requireDisposable(this.ledger.io); assertAuthActive(signal);
@@ -165,8 +165,8 @@ export default class FoundationPlugin extends Plugin {
       this.command('start-mock-language', 'Start a language mock lesson', () => this.startLesson('language'));
       this.command('start-statistics', 'Start a statistics lesson with selected provider', () => this.startSelectedLesson('statistics'));
       this.command('start-language', 'Start a language lesson with selected provider', () => this.startSelectedLesson('language'));
-      this.command('prepare-live-check', 'Prepare live tutoring check', () => this.prepareLiveCheck());
-      this.command('finish-live-check', 'Finish live tutoring check and copy report', () => this.finishLiveCheck());
+      this.command('prepare-live-check', 'Prepare live cancellation check', () => this.prepareLiveCheck());
+      this.command('finish-live-check', 'Finish live cancellation check and copy report', () => this.finishLiveCheck());
       this.command('provider-status', 'Inspect legacy Codex readiness and connection', async () => this.show('Legacy Codex readiness', { gates: PROVIDER_GATES, status: this.gpt.status() }));
       this.command('subscription-status', 'Copy ChatGPT authentication report (no inference)', async () => {
         const report = { schemaVersion: 1, kind: 'phase3.native-subscription-auth', observedAt: new Date().toISOString(),
@@ -255,9 +255,14 @@ export default class FoundationPlugin extends Plugin {
             try {
               if (id === 'submit-live-cancel') {
                 const state = (await this.lessons.store.load(entity.id))?.state;
-                if (entity.id !== this.liveCheck.lessonId || state?.schemaVersion !== 3 || state.attemptCount !== 1 ||
-                  state.attempt?.status !== 'inserted' || !state.dialog?.next) throw new Error('The live check needs its first saved reply and next question.');
-                this.liveCheck.cancelNextResponse(entity.id);
+                if (this.liveCheck.cancellationOnly) {
+                  if (entity.id !== this.liveCheck.lessonId || state?.schemaVersion !== 3 || state.attemptCount !== 0 || state.attempt)
+                    throw new Error('Use the fresh lesson prepared for this cancellation check; do not resend an existing attempt.');
+                } else {
+                  if (entity.id !== this.liveCheck.lessonId || state?.schemaVersion !== 3 || state.attemptCount !== 1 ||
+                    state.attempt?.status !== 'inserted' || !state.dialog?.next) throw new Error('The live check needs its first saved reply and next question.');
+                  this.liveCheck.cancelNextResponse(entity.id);
+                }
               }
               await this.lessons.submit(entity.id, source, fresh);
             }
@@ -357,7 +362,7 @@ export default class FoundationPlugin extends Plugin {
     if (!this.running || !this.ready || this.lessonTasks.size || this.liveCheck.prepared || this.subscription.lifecycleSnapshot().modelRequests)
       throw new Error('Live check preparation refused; finish existing work and retain its report.');
     const context = liveCheckContextSchema.parse(this.authCheckContext());
-    const session = { ...exampleSession('statistics'), name: 'Live tutoring check', mode: 'guided' as const };
+    const session = { ...exampleSession('statistics'), name: this.liveCheck.cancellationOnly ? 'Live cancellation check' : 'Live tutoring check', mode: 'guided' as const };
     this.liveCheck.prepare(session.id); this.liveContext = context;
     try {
       // Readiness/catalog checked before any example/lesson writes. This check
@@ -366,14 +371,16 @@ export default class FoundationPlugin extends Plugin {
       await this.initializeExamples(); this.liveCheck.assertReady();
       const path = await this.lessons.start(session, 'statistics', 'dialog', { provider: 'subscription', selection: { definitionIds: [], excerpts: [] } });
       await this.openPath(path);
-      new Notice('Stream diagnostic ready. Write below You 1, then Submit lesson answer once. Finish and copy the report afterward; expires in 15 minutes.', 10000);
+      new Notice(this.liveCheck.cancellationOnly ?
+        'Cancellation check ready. Write below You 1, then Submit live cancellation check once. It stops automatically on first text. Finish and copy the report afterward; expires in 15 minutes.' :
+        'Stream diagnostic ready. Write below You 1, then Submit lesson answer once. Finish and copy the report afterward; expires in 15 minutes.', 10000);
     } catch (error) { this.liveCheck.close(); throw error; }
   }
   liveCheckStatus(): string {
-    if (!this.liveCheck.prepared) return 'General tutoring is gated. Prepare live tutoring check opens one diagnostic lesson for a single request with no selected notes.';
+    if (!this.liveCheck.prepared) return 'General tutoring is gated. Prepare live cancellation check opens a fresh lesson for one request, cancelled automatically on first text, with no selected notes.';
     const count = `${this.liveCheck.requests}/${this.liveCheck.requestLimit}`;
     return this.liveCheck.active && this.liveCheck.requests < this.liveCheck.requestLimit ? `Live check ready: ${count} requests sent. Only its prepared lesson can send.` :
-      `Live check closed or request limit reached: ${count} requests sent. Finish live tutoring check and copy report collects the result.`;
+      `Live check closed or request limit reached: ${count} requests sent. Finish live cancellation check and copy report collects the result.`;
   }
   private async finishLiveCheck(): Promise<void> {
     const id = this.liveCheck.lessonId, preparedContext = this.liveContext;
@@ -391,15 +398,17 @@ export default class FoundationPlugin extends Plugin {
     finally { recovery.stop(); await recovery.settled(); }
     await Promise.allSettled([...this.lessonTasks]); await this.lessons.settled(); await this.ledger.settled();
     const after = await this.notes.io.read(path), status = this.subscription.status();
-    const report = nativeLiveReportSchema.parse({ schemaVersion: 1, kind: 'phase3.native-live-report', ...this.liveCheck.receipt(),
+    const report = nativeLiveReportSchema.parse({ schemaVersion: 1,
+      kind: this.liveCheck.cancellationOnly ? 'phase3.native-cancellation-report' : 'phase3.native-live-report', ...this.liveCheck.receipt(),
       preparedContext, context: this.authCheckContext(), observedAt: new Date().toISOString(),
       modelRequests: this.subscription.lifecycleSnapshot().modelRequests, disconnected: !status.connected,
       cleanupFailed: status.cleanupFailed, workSettled: this.lessonTasks.size === 0 && status.busy === null,
       recoveryRefusedResend, recoveryPreservedAuthoredText: !!entity && updateOwned(after, entity) === before,
       recoverySentNothing: beforeRequests === this.subscription.lifecycleSnapshot().modelRequests,
-      audit: await auditLiveLesson(this.lessons.store, this.ledger, id, after) });
+      audit: await auditLiveLesson(this.lessons.store, this.ledger, id, after, this.liveCheck.cancellationOnly) });
     if (!this.running) return;
-    const modal = new TextModal(this.app, 'Live tutoring check report', JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
+    const modal = new TextModal(this.app, this.liveCheck.cancellationOnly ? 'Live cancellation check report' : 'Live tutoring check report',
+      JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
     this.modals.add(modal); modal.open();
   }
   private authCheckContext() {

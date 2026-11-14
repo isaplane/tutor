@@ -40,12 +40,14 @@ try {
     if (copied.context.vaultIdentity !== baseline.vaultIdentity || copied.context.learningRoot !== baseline.root ||
       Date.parse(copied.preparedAt) < Date.parse(baseline.capturedAt) || Date.parse(copied.observedAt) > Date.now()) throw new Error();
     const result = evaluateNativeLive(copied);
-    const savedAudit = await auditSavedLiveLesson(vault, root, copied.lessonId);
+    const cancellationOnly = copied.kind === 'phase3.native-cancellation-report';
+    const savedAudit = await auditSavedLiveLesson(vault, root, copied.lessonId, cancellationOnly);
     const savedMatchesNative = JSON.stringify(savedAudit) === JSON.stringify(copied.audit);
     const modelRequests = copied.modelRequests;
     const afterAudit = compareBaseline(beforeAudit, await captureBaseline(vault, root));
     if (!afterAudit.passed || afterAudit.added) throw new Error();
-    const report = { schemaVersion: 1, kind: 'phase3.native-live-acceptance', observedAt: new Date().toISOString(), toolVersion: '0.3.14',
+    const report = { schemaVersion: 1, kind: cancellationOnly ? 'phase3.native-cancellation-acceptance' : 'phase3.native-live-acceptance',
+      observedAt: new Date().toISOString(), toolVersion: '0.3.15',
       nodeVersion: process.version, result, preservation, savedAudit, savedMatchesNative,
       passed: result.passed && preservation.passed && savedMatchesNative && afterAudit.passed,
       helperAuthenticationRequests: 0, helperModelRequests: 0, modelRequests, liveReadiness: 'blocked' };

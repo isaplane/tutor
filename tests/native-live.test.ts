@@ -82,6 +82,26 @@ test('single-request diagnostic permit refuses all second sends even after a val
   assert.ok(gate.receipt().requests[0]!.stream!.eventsSeen > 0); assert.equal(calls, 1); gate.close();
 });
 
+test('cancellation-only permit aborts its first request after saving the first delta and cannot send again', async () => {
+  const chosen = selection(), id = newId();
+  assert.throws(() => new SubscriptionLiveCheck(() => chosen, Date.now, () => true, 2, true).prepare(id), /preparation_refused/);
+  const gate = new SubscriptionLiveCheck(() => chosen, Date.now, () => true, 1, true), owner = new AbortController();
+  gate.prepare(id); let calls = 0, savedDeltas = 0, cancellations = 0;
+  const client = new SubscriptionResponseClient(gate.fetch(async () => { calls++; return streamResponse(); }), gate, undefined, receipt => gate.observe(receipt));
+  const provider = gate.wrap({ identity: () => ({ id: 'subscription', modelId: chosen.model, binding: 'a'.repeat(64), transport: 'subscription.responses.v1' }),
+    open: (_id, _identity, signal) => ({ signal, assertActive() {}, close() {}, respond: (request, delta) => client.respond(request, 'generated', signal, delta) }) },
+  async () => {}, cancelled => { assert.equal(cancelled, id); assert.equal(savedDeltas, 1); cancellations++; owner.abort(); });
+  const run = provider.open(id, provider.identity(id), owner.signal);
+  await assert.rejects(run.respond(request(), async () => { savedDeltas++; }), /subscription_cancelled/);
+  run.close(); assert.equal(calls, 1); assert.equal(savedDeltas, 1); assert.equal(cancellations, 1); assert.equal(gate.active, false);
+  const [row] = gate.receipt().requests;
+  assert.equal(row!.cancellationTriggered && row!.durableBeforeHttp && row!.settled, true);
+  assert.equal(row!.completed, false); assert.equal(row!.code, 'subscription_cancelled');
+  assert.throws(() => provider.identity(id), /live_check_required/);
+  assert.throws(() => gate.prepare(newId()), /preparation_refused/);
+  assert.equal(calls, 1);
+});
+
 test('closing the live permit aborts its owned in-flight HTTP and prevents a late response from completing', async () => {
   const chosen = selection(), gate = new SubscriptionLiveCheck(() => chosen, Date.now, () => true), id = newId(); gate.prepare(id);
   let entered!: () => void, release!: (value: Response) => void;
@@ -141,7 +161,7 @@ test('live report evaluation rejects incomplete, unbound, unsettled, over-budget
   assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
 });
 
-test('archived first live failure keeps its exact recomputed result without inventing the unrecorded media header', async () => {
+test('archived live reports retain their exact results and absent historical diagnostic fields', async () => {
   const raw = JSON.parse(await readFile('docs/phase3-windows-native-live-blocked.json', 'utf8'));
   assert.deepEqual(evaluateNativeLive(raw.result.report), raw.result);
   assert.equal(raw.result.report.requests[0].code, 'subscription_http_content_refused');
@@ -167,4 +187,44 @@ test('archived first live failure keeps its exact recomputed result without inve
   assert.equal(fourth.result.report.requests[0].stream.metadataEventsSeen, undefined);
   assert.equal(fourth.result.report.requests[0].stream.metadataEventsAccepted, undefined);
   assert.equal(fourth.result.passed, false); assert.deepEqual(fourth.savedAudit, fourth.result.report.audit);
+  const completed = JSON.parse(await readFile('docs/phase3-windows-native-live-completed.json', 'utf8'));
+  assert.deepEqual(evaluateNativeLive(completed.result.report), completed.result);
+  assert.equal(completed.result.checks.firstCompleted, true); assert.equal(completed.savedAudit.firstReplyInserted, true);
+  assert.equal(completed.result.report.requests[0].stream.metadataEventsAccepted, 1);
+  assert.equal(completed.result.passed, false); assert.equal(completed.result.report.audit.firstCancelled, undefined);
+  assert.deepEqual(completed.savedAudit, completed.result.report.audit);
+});
+
+test('cancellation-only evaluation requires its own one-request, draft, no-insertion and recovery evidence', () => {
+  const context = { toolVersion: '0.3.15', platform: 'win32', nodeVersion: 'v20.18.2', electronVersion: '34.2.0', chromeVersion: '132.0.6834.196',
+    vaultIdentity: 'a'.repeat(64), learningRoot: 'Learning', exactMarkerVerified: true };
+  const report = nativeLiveReportSchema.parse({ schemaVersion: 1, kind: 'phase3.native-cancellation-report', lessonId: newId(),
+    preparedAt: '2026-11-14T06:00:00Z', observedAt: '2026-11-14T06:02:00Z', context, preparedContext: context, closed: true, requestLimit: 1,
+    requests: [{ number: 1, requestBytes: 871, durableBeforeHttp: true, deltaObserved: true, cancellationTriggered: true, settled: true,
+      httpStatus: 200, contentType: 'missing', receivedBytes: 2000, completed: false, code: 'subscription_cancelled', remoteCode: null,
+      stream: { ...emptyStreamDiagnostic(), eventsSeen: 5, eventsAccepted: 5, lastAcceptedEvent: 'response.output_text.delta' } }],
+    modelRequests: 1, disconnected: true, cleanupFailed: false, workSettled: true, recoveryRefusedResend: true, recoveryPreservedAuthoredText: true, recoverySentNothing: true,
+    audit: { attempts: 1, exactRequestsAndSnapshots: true, committedEvidence: true, boundedContext: true, firstReplyInserted: false,
+      secondCancelled: false, noCancelledReply: true, firstCancelled: true } });
+  assert.equal(evaluateNativeLive(report).passed, true);
+  const mutations: ((r: typeof report) => void)[] = [
+    r => { r.modelRequests = 2; }, r => { r.requests = []; }, r => { r.requests[0]!.number = 2; },
+    r => { r.requests[0]!.durableBeforeHttp = false; }, r => { r.requests[0]!.settled = false; },
+    r => { r.requests[0]!.completed = true; }, r => { r.requests[0]!.cancellationTriggered = false; }, r => { r.requests[0]!.deltaObserved = false; },
+    r => { r.requests[0]!.code = 'subscription_stream_interrupted'; }, r => { r.requests[0]!.remoteCode = 'subscription_sharing_usage_limit_exceeded'; },
+    r => { r.requests[0]!.stream!.lastAcceptedEvent = 'response.metadata'; }, r => { r.audit.attempts = 2; },
+    r => { r.audit.firstCancelled = false; }, r => { r.audit.firstReplyInserted = true; }, r => { r.audit.secondCancelled = true; },
+    r => { r.audit.noCancelledReply = false; }, r => { r.audit.exactRequestsAndSnapshots = false; }, r => { r.audit.committedEvidence = false; },
+    r => { r.audit.boundedContext = false; }, r => { r.recoveryRefusedResend = false; }, r => { r.recoveryPreservedAuthoredText = false; },
+    r => { r.recoverySentNothing = false; }, r => { r.cleanupFailed = true; }, r => { r.disconnected = false; }, r => { r.workSettled = false; },
+    r => { r.context.vaultIdentity = 'b'.repeat(64); }, r => { r.context.platform = 'linux'; }, r => { r.observedAt = '2026-11-14T06:16:00Z'; },
+  ];
+  for (const mutate of mutations) { const next = structuredClone(report); mutate(next); assert.equal(evaluateNativeLive(next).passed, false); }
+  assert.equal(nativeLiveReportSchema.safeParse({ ...report, kind: 'phase3.native-live-report' }).success, false);
+  assert.equal(nativeLiveReportSchema.safeParse({ ...report, requestLimit: 2 }).success, false);
+  const missing = structuredClone(report); delete missing.audit.firstCancelled;
+  assert.equal(nativeLiveReportSchema.safeParse(missing).success, false);
+  const legacy = structuredClone(report); legacy.context.toolVersion = legacy.preparedContext.toolVersion = '0.3.14';
+  assert.equal(nativeLiveReportSchema.safeParse(legacy).success, false);
+  assert.equal(nativeLiveReportSchema.safeParse({ ...report, privateDraft: 'PRIVATE' }).success, false);
 });

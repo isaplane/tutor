@@ -1,12 +1,12 @@
 # Direct subscription lessons and accepted Windows durability check
 
-**Current 0.3.14 update:** the [returned diagnostic](phase3-windows-native-live-metadata-refused.json)
-identifies `response.metadata` after text, with 59 original files unchanged and
-no-resend recovery passed. Tutor now validates known metadata shapes and signals;
-terminal/editor validation and the one-request limit remain. General tutoring
-and full acceptance stay blocked. Preserve all four failed lessons. See
-[analysis](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314)
-and [the updated compatibility check](PHASE3_NATIVE_LIVE.md).
+**Current 0.3.15 update:** the [returned 0.3.14 report](phase3-windows-native-live-completed.json)
+confirms completed output and saved validated editor insertion; all 74 original
+files are unchanged. First-reply compatibility is accepted, with no repeat.
+Preserve the successful lesson and all four failed lessons. The next check uses
+one fresh automatically cancelled request and a separate saved audit; general
+tutoring stays blocked. [Evidence](PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315)
+and [cancellation instructions](PHASE3_NATIVE_LIVE.md).
 
 November 12, 2026 (America/New_York), plugin **0.3.4**. New v3 lessons/v2 context
 manifests are implemented behind the closed native inference policy. The native

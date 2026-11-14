@@ -305,3 +305,10 @@ records/reports. Buffering preserves terminal-only insertion and cannot trigger
 retry or a model change. Unknown events/shapes still refuse. Two bounded counters
 record metadata seen/accepted; historical receipts remain readable. Native testing
 is still one request, with general inference blocked. [Contract and evidence](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).
+
+Version 0.3.15 follows accepted first-reply Windows evidence with one separate
+cancellation-only request. The native permit arms its existing first-delta abort
+at preparation, so both submit paths stop after the draft checkpoint. A new
+report kind and read-only saved audit check a single cancelled attempt, no reply,
+exact durable evidence and recovery without resend. Historical combined checks
+are unchanged. No parser/auth/usage change or production enablement. [Scope](PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315).

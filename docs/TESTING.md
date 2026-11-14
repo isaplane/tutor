@@ -1,5 +1,47 @@
 # Validation and test boundaries
 
+## Accepted first reply and separate cancellation check — 0.3.15
+
+November 14, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
+`npm run check` passed lint, strict typecheck, **267 tests, zero failures/skips**,
+and build. Log: `work/cancellation-check.log`. Three additional cases cover the
+one-request cancellation permit (first draft checkpoint before owned abort,
+single callback/send and no rearm); the separate evaluator's positive/negative
+conditions; and actual native preparation/command/editor/protected-session/
+collector cancellation. The latter preserves a draft without editor insertion,
+blocks further submit/new/cancel commands, disconnects, refuses a fresh-service
+resend and passes a read-only saved audit. A changed native audit fails comparison
+with saved files. The default plugin permit is one request with cancellation
+armed; legacy two-send and one-request compatibility fixtures remain explicit.
+
+The [original 0.3.14 owner report](phase3-windows-native-live-completed.json) was
+reviewed before implementation against the pre-change schema/evaluator. All ten
+checks reproduce exactly (five true/five false), saved audit agrees, preservation
+arithmetic and baseline/preparation/native/collector timestamps agree. Original
+**3,918 bytes**, SHA256
+`a83f72d774791518512b14e745b7ecd05ce40a35c31a338f9a283d486e24ee1c`.
+Observed `2026-11-14T05:49:33.649Z` (November 14, 12:49 a.m. New York), plugin/
+helper0.3.14, helperNode24.20.0, embeddedNode20.18.2/Electron34.2.0. One 871-byte
+exact durable request, HTTP200/missing MIME, 70,409 bytes, 185 accepted events
+including one metadata event, explicit completion and saved validated reply.
+All **74 original files unchanged, zero changed/missing, 19 added**. Cleanup,
+authored-text preservation and no new recovery send pass. No uncertain attempt
+existed for recovery to refuse. Helpers made zero auth/model calls; plugin one.
+
+First-reply compatibility/insertion is accepted; the owner reports it worked.
+Its historical full false remains correct because two-send/cancellation groups
+were not exercised. All five live reports recompute exactly without adding
+fields to old receipts. All **39** previous raw archives remain unchanged; total
+**40**. Preserve the successful lesson and all four failed lessons. No repeat of
+completed Windows/auth/Phase1/2/performance/GPT smoke checks. Development auth/HTTP
+and Windows metadata are generated; filesystem fixtures use fresh marked temp
+files. No real inference or existing cloud vault/auth access occurred here.
+
+The [new one-request cancellation check](PHASE3_NATIVE_LIVE.md) has its own nine
+checks and can pass only that scope. No actual 0.3.15 Windows result yet. General
+inference remains blocked; separate reports do not attest live two-turn continuity,
+remote stopping/refunds or teaching quality. No parser/dependency/engine change.
+
 ## Identified metadata and bounded compatibility — 0.3.14
 
 November 14, 2026 (America/New_York), Linux x64 **Node 26.13.1/npm 12.2.2**:

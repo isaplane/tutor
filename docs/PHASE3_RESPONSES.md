@@ -1,12 +1,11 @@
 # Direct subscription request and streaming boundary
 
-**Current 0.3.14 update:** the [returned 0.3.13 report](phase3-windows-native-live-metadata-refused.json)
-identifies `response.metadata` as the rejected event. All 59 original files and
-no-resend recovery passed. Tutor 0.3.14 adds bounded handling for this known event,
-checks its identity/model/safety signals and still requires validated completion
-before insertion. Its actual payload was not recorded; live success is pending.
-[The one-request compatibility check](PHASE3_NATIVE_LIVE.md) is ready. Preserve
-all four failed lessons. General tutoring and full acceptance remain blocked.
+**Current 0.3.15 update:** the [returned 0.3.14 report](phase3-windows-native-live-completed.json)
+confirms first-reply compatibility: completed output, saved validated editor reply,
+one accepted metadata event and all 74 original files unchanged. Do not repeat
+that check. Tutor 0.3.15 prepares [one cancellation-only request](PHASE3_NATIVE_LIVE.md)
+in a fresh lesson, with its own report/evaluator. Preserve the successful lesson
+and all four failed lessons. General tutoring remains blocked pending review.
 
 November 12, 2026 (America/New_York). The approved direct OAuth route now has a
 fixture-tested request/transport component and a protected-session seam.
@@ -15,6 +14,69 @@ with its default policy still refusing before protected reads/HTTP. Native
 authentication remains separate; its [Windows check](PHASE3_NATIVE_AUTH.md) is
 accepted. Old adapters/records and dependencies remain unchanged. No live request
 was sent in this milestone.
+
+## Accepted first reply and cancellation-only check — 0.3.15
+
+The [original 0.3.14 result](phase3-windows-native-live-completed.json) is archived
+unchanged: **3,918 bytes**, SHA256
+`a83f72d774791518512b14e745b7ecd05ce40a35c31a338f9a283d486e24ee1c`.
+Observed `2026-11-14T05:49:33.649Z` (November 14, 12:49 a.m. New York), plugin/
+helper 0.3.14, helper Node24.20.0, embedded Node20.18.2/Electron34.2.0 and
+Chrome132.0.6834.196. Preserve actual evidence versions and the preferred
+Node26.13.1/npm12.2.2 development tooling.
+
+The pre-change schema/evaluator reproduces all ten checks exactly (five true,
+five false); saved audit, preservation arithmetic and baseline/preparation/native/
+collector timestamps agree. One **871-byte** exact durable request received
+HTTP200/missing Content-Type and **70,409 bytes**. All **185 events** were accepted,
+including **one metadata event**; the final event is `response.completed`, with
+no rejection, failure or remote code. `firstCompleted` and saved
+`audit.firstReplyInserted` are true. Exact request/snapshot, committed evidence
+and bounded-context audit fields are true. The owner reports “looks like it worked.”
+
+All **74 original files unchanged**, zero changed/missing, **19 added**; disconnect,
+settled work and cleanup pass. Recovery preserved authored text and sent nothing.
+`recoveryRefusedResend:false` is appropriate: there was no uncertain attempt to
+refuse. Helpers made zero auth/model calls; the plugin made one model request.
+The full `passed:false` stays unchanged because the historical evaluator requires
+two requests and cancellation; its grouped exact-durability/editor checks also
+depend on that second request. This does not contradict the positive saved audit.
+All 39 previous raw archives remain unchanged; total 40.
+
+**First-reply direct Responses compatibility and saved native insertion are now
+accepted for this selected Windows configuration.** Do not repeat them. Metadata
+payload values and remote usage were not exported; no universal metadata/model,
+teaching-quality or grading claim is made. Earlier unknown events stay unknown.
+Preserve the successful lesson and all four failed lessons; never replay them.
+
+Version 0.3.15 isolates the remaining local stream cancellation/recovery check:
+
+- The native permit still allows **one** request in one fresh, empty-context
+  lesson. Preparation arms automatic cancellation on first text, after its draft
+  checkpoint. Both the dedicated cancellation command and ordinary Submit use
+  that armed permit. No completed first reply or second request is required.
+- The existing owned lesson controller aborts HTTP, preserves an incomplete
+  draft and closes the permit. General inference, old lessons and rearming stay
+  blocked. Expiry, disconnect, unload and selection changes still revoke it.
+- A distinct `phase3.native-cancellation-report` requires 0.3.15 contexts and a
+  `firstCancelled` audit field. The read-only collector recomputes that field and
+  verifies no reply at turn 1 or 2, exactly one attempt, exact durable request/
+  evidence, first-text cancellation, settled cleanup and fresh-service no-resend
+  recovery. Nine checks must pass for this separate scope.
+- The collector emits `phase3.native-cancellation-acceptance`; it can legitimately
+  pass while `liveReadiness` stays blocked. Historical two-request and diagnostic
+  reports keep their exact evaluator and absent fields. No historical false is
+  rewritten; separate reports are not evidence of live two-turn continuity.
+
+No parser, metadata, model, output, auth, usage, request or learning-record schema
+changes. Only the temporary test mode, redacted report/audit and commands change;
+no new browser consent, forced renewal, remote setting change or existing-vault
+access occurs during development. [Validation](TESTING.md).
+
+Next: [one fresh cancellation-only check](PHASE3_NATIVE_LIVE.md), then review its
+actual evidence. No manual timing, second submit, private draft/raw stream upload
+or completed-test rerun. A local abort cannot prove remote stopping/refund.
+General and legacy tutoring stay gated; Phase 3 is not complete.
 
 ## Identified metadata event and bounded compatibility — 0.3.14
 

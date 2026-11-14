@@ -22,11 +22,12 @@ export async function verifyLiveCheckpoint(store: LessonStore, ledger: EvidenceL
 
 /** Read-only checks shared by the native receipt and saved-file collector.
  * Returns comparisons/counts only, never the question, answer, reply or model. */
-export async function auditLiveLesson(store: LessonStore, ledger: EvidenceLedger, id: string, source: string) {
+export async function auditLiveLesson(store: LessonStore, ledger: EvidenceLedger, id: string, source: string, cancellationOnly = false) {
   const attempts = new Map<string, LessonState>();
   const history = await store.history(id), last = history.at(-1)?.state;
   const checks = { attempts: 0, exactRequestsAndSnapshots: false, committedEvidence: false, boundedContext: false,
-    firstReplyInserted: false, secondCancelled: false, noCancelledReply: false };
+    firstReplyInserted: false, secondCancelled: false, noCancelledReply: false,
+    ...(cancellationOnly ? { firstCancelled: false } : {}) };
   if (!last || last.schemaVersion !== 3 || entityFromNote(source)?.id !== id) return checks;
   for (const { state } of history) if (state.attempt) attempts.set(state.attempt.snapshot.id, state);
   const rows = [...attempts.values()]; checks.attempts = rows.length;
@@ -50,5 +51,9 @@ export async function auditLiveLesson(store: LessonStore, ledger: EvidenceLedger
   }
   checks.secondCancelled = !!second && second.attempt?.status === 'cancelled' && !!second.attempt.draft && !('output' in second);
   checks.noCancelledReply = !hasDialogReply(source, 2);
+  if (cancellationOnly) {
+    checks.firstCancelled = rows.length === 1 && first?.attempt?.status === 'cancelled' && !!first.attempt.draft && !('output' in first);
+    checks.noCancelledReply &&= !hasDialogReply(source, 1);
+  }
   return checks;
 }

@@ -1,5 +1,13 @@
 # Authorized bounded Phase 3: GPT subscription tutoring
 
+**Current November 14 update:** first-reply Windows compatibility and saved native
+insertion are accepted from the 0.3.14 report; all 74 prior files unchanged. Do
+not repeat that check. Tutor 0.3.15 prepares one fresh cancellation-only request
+with its own draft/no-insertion, cleanup and no-resend recovery evaluation.
+Preserve the successful lesson and all four failed lessons. General inference
+remains blocked; separate evidence does not establish live two-turn continuity.
+[Current evidence and next check](PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315).
+
 November 12, 2026 (America/New_York) revision: the owner approved the
 [app-specific ChatGPT plan OAuth/direct Responses design](PHASE3_ROUTE_PROPOSAL.md).
 For new primary-route work this supersedes the app-server/official-client-owned

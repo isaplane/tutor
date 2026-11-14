@@ -8,7 +8,7 @@ import { readOnlyRecords } from '../phase1/acceptance-run';
 
 /** No credential/network API; the pre-captured selected-root bounds and NodeIO
  * symlink guards apply. All authoritative writes are refused. */
-export async function auditSavedLiveLesson(vault: string, root: string, id: string) {
+export async function auditSavedLiveLesson(vault: string, root: string, id: string, cancellationOnly = false) {
   const io = new NodeIO(vault, root), records = readOnlyRecords(io, root), index = new CatalogIndex();
   const refuse = async (): Promise<never> => { throw new Error('live_audit_write_refused'); };
   await index.rebuild({ read: path => io.read(path), create: refuse, process: refuse,
@@ -18,5 +18,5 @@ export async function auditSavedLiveLesson(vault: string, root: string, id: stri
   const ledger = new EvidenceLedger(records, root, newId(), hash('native-live-read-only-audit'));
   await ledger.rebuild();
   if (ledger.diagnostics().length) throw new Error('live_evidence_conflicting');
-  return auditLiveLesson(new LessonStore(records, root), ledger, id, await io.read(path));
+  return auditLiveLesson(new LessonStore(records, root), ledger, id, await io.read(path), cancellationOnly);
 }

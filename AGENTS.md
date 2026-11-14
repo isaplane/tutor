@@ -40,7 +40,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 264 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 267 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -154,6 +154,22 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   unknown. See [analysis](docs/PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314)
   and the updated one-request compatibility check. No old-turn resend/private
   draft upload. Synthetic tests cannot promote live readiness.
+  The [returned 0.3.14 report](docs/phase3-windows-native-live-completed.json)
+  now confirms first-reply compatibility: one 871-byte request, HTTP200/missing
+  MIME, 70,409 bytes, 185 accepted events including one metadata event, explicit
+  completion and saved validated editor insertion. All 74 original files
+  unchanged, 19 added; cleanup and authored-text preservation pass, recovery
+  sent nothing. Full false remains expected from the original two-send evaluator;
+  there was no uncertain attempt for recovery to refuse. Accept this first-reply
+  check; do not repeat it. Preserve the successful lesson and all FOUR failed
+  lessons. Version 0.3.15 prepares one fresh cancellation-only request, armed on
+  preparation to abort after its first saved text delta. No second request or
+  rearming; ordinary Submit cannot bypass cancellation. Its distinct report and
+  collector require one cancelled draft, no inserted reply, exact durable saves,
+  cleanup and fresh-service no-resend recovery. Historical reports/evaluator stay
+  unchanged. General inference remains blocked; separate evidence does not prove
+  live two-turn continuity or remote stopping/refunds. See [accepted evidence](docs/PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315)
+  and [the cancellation-only instructions](docs/PHASE3_NATIVE_LIVE.md).
   Names/emails/registration IDs never enter its report or synced settings.
   Outside that explicit permit, live inference remains blocked. Never force early renewal, replay an uncertain
   token or clear locks. Different-account switching and real simultaneous grants

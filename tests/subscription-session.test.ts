@@ -779,16 +779,17 @@ test('native bounded live flow uses protected selection, exact editor capture, t
   }
 });
 
-for (const completed of [false, true]) test(`native single-request metadata compatibility ${completed ? 'completes' : 'refuses unknown events'} without replay or private metadata and the collector agrees`, async () => {
+for (const outcome of ['unknown', 'completed', 'cancelled'] as const) test(`native single-request ${outcome} flow preserves data without replay or private metadata and the collector agrees`, async () => {
+  const completed = outcome === 'completed', cancellationOnly = outcome === 'cancelled', version = cancellationOnly ? '0.3.15' : '0.3.14';
   const vault = await mkdtemp(join(tmpdir(), 'tutor-stream-diagnostic-')), outputs: string[] = [];
   let sends = 0;
   const gate: SubscriptionLiveCheck = new SubscriptionLiveCheck(() => {
     const status = controls.status();
     return { registration: status.selected, model: status.model, ready: status.connected && !status.busy, reviewed: status.includedUseReviewed };
-  }, Date.now, () => true, 1);
-  const events = completed ? responseEvents() : responseEvents().slice(0, 6);
+  }, Date.now, () => true, 1, cancellationOnly);
+  const events = outcome !== 'unknown' ? responseEvents() : responseEvents().slice(0, 6);
   // Public-source metadata shape; the owner's payload was not recorded.
-  events.splice(6, 0, completed ? { type: 'response.metadata', response_id: 'resp_fixture',
+  events.splice(6, 0, outcome !== 'unknown' ? { type: 'response.metadata', response_id: 'resp_fixture',
     metadata: { openai_chatgpt_moderation_metadata: { presentation: 'inline', opaque: 'PRIVATE_PRESENTATION' },
       guardian: { item_id: 'msg_fixture', requires_review: false } } } :
     { type: 'response.generated_private_event', item_id: 'PRIVATE_ID', annotation: { url: 'PRIVATE_URL' } });
@@ -798,10 +799,11 @@ for (const completed of [false, true]) test(`native single-request metadata comp
   const f = await fixture({ responses });
   const controls: SubscriptionControls = new SubscriptionControls(async () => f.sessions, f.browser, gate);
   const app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT); app.vault.adapter.getBasePath = () => vault;
-  const plugin = new FoundationPlugin(app.asApp(), { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.14', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true });
+  const plugin = new FoundationPlugin(app.asApp(), { id: 'adaptive-learning-foundation', name: 'tutor', version, minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true });
   assert.equal((plugin as unknown as { liveCheck: SubscriptionLiveCheck }).liveCheck.requestLimit, 1);
+  assert.equal((plugin as unknown as { liveCheck: SubscriptionLiveCheck }).liveCheck.cancellationOnly, true);
   Object.defineProperty(plugin, 'subscription', { value: controls }); Object.defineProperty(plugin, 'liveCheck', { value: gate });
-  Object.defineProperty(plugin, 'authCheckContext', { value: () => ({ toolVersion: '0.3.14', platform: 'win32', nodeVersion: 'v20.18.2',
+  Object.defineProperty(plugin, 'authCheckContext', { value: () => ({ toolVersion: version, platform: 'win32', nodeVersion: 'v20.18.2',
     electronVersion: '34.2.0', chromeVersion: '132.0.6834.196', vaultIdentity: hash(vault), learningRoot: 'Learning', exactMarkerVerified: true }) });
   const stub = plugin as unknown as PluginStub;
   const invoke = async (id: string) => { const command = stub.commands.find(c => c.id === id); assert.ok(command?.callback); command.callback(); await plugin.settled(); };
@@ -817,33 +819,50 @@ for (const completed of [false, true]) test(`native single-request metadata comp
     const file = app.vault.getAbstractFileByPath(path); assert.ok(file);
     const editor = new EditorStub(app.io.files.get(path)!.replace('### You 1\n\n', '### You 1\nGenerated private answer.\n'));
     app.workspace.active = file; app.workspace.view = new MarkdownView(file, editor);
-    await invoke('submit-answer'); assert.equal(sends, 1); assert.equal(editor.edits, completed ? 1 : 0);
+    await invoke(cancellationOnly ? 'submit-live-cancel' : 'submit-answer'); assert.equal(sends, 1); assert.equal(editor.edits, completed ? 1 : 0);
     assert.equal(gate.active, completed); assert.ok((await plugin.lessons.store.load(id))!.state.attempt!.draft);
+    if (cancellationOnly) {
+      assert.equal((await plugin.lessons.store.load(id))!.state.attempt!.status, 'cancelled');
+      assert.ok(!editor.text.includes('### Tutor reply 1'));
+    }
     const before = new Map(app.io.files);
     for (const command of ['submit-answer', 'new-attempt', 'submit-live-cancel']) await invoke(command);
     assert.equal(sends, 1); assert.deepEqual(app.io.files, before);
     await invoke('finish-live-check');
     const copied = Modal.shown.at(-1)!.contentEl.children.find(el => el.tag === 'pre')?.text; assert.ok(copied, Notice.messages.slice(-5).join('\n'));
     const report = nativeLiveReportSchema.parse(JSON.parse(copied));
-    assert.equal(report.requestLimit, 1); assert.equal(report.requests[0]!.stream!.rejectedEvent, completed ? null : 'unknown');
-    if (!completed) assert.match(report.requests[0]!.stream!.rejectedEventTypeSha256!, /^[a-f0-9]{64}$/);
+    assert.equal(report.requestLimit, 1); assert.equal(report.requests[0]!.stream!.rejectedEvent, outcome === 'unknown' ? 'unknown' : null);
+    if (outcome === 'unknown') assert.match(report.requests[0]!.stream!.rejectedEventTypeSha256!, /^[a-f0-9]{64}$/);
     assert.equal(report.requests[0]!.stream!.metadataEventsSeen, completed ? 1 : 0);
     assert.equal(report.requests[0]!.stream!.metadataEventsAccepted, completed ? 1 : 0);
     assert.equal(report.requests[0]!.stream!.lastAcceptedEvent, completed ? 'response.completed' : 'response.output_text.delta');
     assert.equal(report.recoverySentNothing && report.recoveryPreservedAuthoredText, true);
     if (!completed) assert.equal(report.recoveryRefusedResend, true);
-    assert.equal(evaluateNativeLive(report).checks.firstCompleted, completed);
+    const evaluated = evaluateNativeLive(report);
+    if (cancellationOnly) {
+      assert.equal(report.kind, 'phase3.native-cancellation-report'); assert.equal(report.audit.firstCancelled, true);
+      assert.equal(report.audit.noCancelledReply, true); assert.ok('cancelledOnFirstText' in evaluated.checks);
+      assert.equal(evaluated.checks.cancelledOnFirstText, true);
+    } else { assert.ok('firstCompleted' in evaluated.checks); assert.equal(evaluated.checks.firstCompleted, completed); }
     assert.equal(report.audit.firstReplyInserted, completed);
-    assert.equal(evaluateNativeLive(report).passed, false); // One diagnostic never closes two-request acceptance.
+    assert.equal(evaluateNativeLive(report).passed, cancellationOnly); // Separate cancellation acceptance; legacy two-request results remain unchanged.
     for (const secret of ['PRIVATE', 'response.generated_private_event', 'Generated private', 'Feedback α', 'generated-access', controls.status().selected]) assert.ok(!copied.includes(secret));
     app.io.files.set(path, editor.text); stub.unload(); await plugin.settled();
     for (const [name, value] of app.io.files) { await mkdir(dirname(join(vault, name)), { recursive: true }); await writeFile(join(vault, name), value); }
-    const result = helper(['--after', 'Learning', baseline], copied); assert.equal(result.status, 1);
+    const result = helper(['--after', 'Learning', baseline], copied); assert.equal(result.status, cancellationOnly ? 0 : 1, result.stderr + result.stdout);
     const output = result.stdout.match(/Report saved: ([^\r\n]+)/)?.[1]; assert.ok(output, result.stderr); outputs.push(output);
     const saved = JSON.parse(await readFile(output, 'utf8'));
     assert.deepEqual(saved.result.report.requests[0].stream, report.requests[0]!.stream);
-    assert.equal(saved.passed, false); assert.equal(saved.savedMatchesNative, true); assert.equal(saved.preservation.unchanged, 1);
+    assert.equal(saved.passed, cancellationOnly); assert.equal(saved.savedMatchesNative, true); assert.equal(saved.preservation.unchanged, 1);
     assert.equal(saved.modelRequests, 1); assert.equal(saved.helperModelRequests, 0); assert.deepEqual(await readFile(join(vault, 'Learning/kept.bin')), original);
+    if (cancellationOnly) {
+      assert.equal(saved.kind, 'phase3.native-cancellation-acceptance'); assert.equal(saved.liveReadiness, 'blocked');
+      const changed = structuredClone(report); changed.audit.firstCancelled = false;
+      const negative = helper(['--after', 'Learning', baseline], JSON.stringify(changed)); assert.equal(negative.status, 1);
+      const negativePath = negative.stdout.match(/Report saved: ([^\r\n]+)/)?.[1]; assert.ok(negativePath); outputs.push(negativePath);
+      const rejected = JSON.parse(await readFile(negativePath, 'utf8'));
+      assert.equal(rejected.passed, false); assert.equal(rejected.savedMatchesNative, false);
+    }
   } finally {
     stub.unload(); await plugin.settled(); await f.sessions.disconnect(); await f.remove();
     for (const output of outputs) await rm(output, { force: true }); await rm(vault, { recursive: true, force: true });

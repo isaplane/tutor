@@ -374,3 +374,19 @@ reviewed. General tutoring and full two-send acceptance remain blocked. Add only
 metadata count diagnostics and keep legacy receipts unchanged. Preserve all four
 uncertain lessons; no old-turn replay, raw payload upload or completed-test rerun.
 [Evidence, sources and next check](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).
+
+## Accept first-reply evidence and isolate remaining cancellation (November 14, 2026)
+
+The 0.3.14 Windows report proves one completed reply, saved validated insertion
+and accepted metadata, with all 74 prior files unchanged. Accept that bounded
+check without repeating it. Preserve its full false result: the old evaluator
+requires a second cancelled request, which this diagnostic intentionally omitted.
+
+Version 0.3.15 keeps the one-request limit and prepares a fresh cancellation-only
+lesson, armed to abort automatically after the first saved text delta. Use a
+distinct report kind/evaluator and saved audit for the remaining local abort,
+draft/no-insertion, cleanup and no-resend recovery evidence. Do not require another
+completed reply or rearm an existing lesson. No general inference promotion or
+claim of live two-turn continuity from separate runs. Preserve all four failures
+and the successful lesson; no completed-test rerun or remote cancellation/refund
+claim. [Decision and evidence](PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315).
