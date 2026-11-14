@@ -1,38 +1,45 @@
-# Phase 4 explained mastery complete
+# Phase 4 native assessment boundary complete; interface next
 
 Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
-[Phase 3 closeout](PHASE3_CLOSEOUT.md), [Phase 4 plan](PHASE4_PLAN.md) and
-[the validation contract](PHASE4_ASSESSMENT_VALIDATION.md) and
-[durable assessments](PHASE4_DURABLE_ASSESSMENTS.md) and
-[explained mastery](PHASE4_MASTERY.md).
-Use the [new next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md); the old Phase 3 prompt
-is historical. Inspect actual Git/files rather than treating this page as runtime proof.
+[Phase 3 closeout](PHASE3_CLOSEOUT.md), [Phase 4 plan](PHASE4_PLAN.md),
+[durable assessments](PHASE4_DURABLE_ASSESSMENTS.md), [mastery](PHASE4_MASTERY.md)
+and [native boundary 4a](PHASE4_NATIVE_BOUNDARY.md). Use the
+[next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md). Inspect actual Git/files.
 
-**Bounded Phase 3 is complete with documented deferrals. The owner authorizes
-Phase 4 assessment, mastery and evidence correction, and explicitly defers the
-post-fix Obsidian math-rendering check to a future test. Nothing further is needed
-from the owner to close Phase 3.** Phase 4 milestones 1–3 are now implemented
-and fixture-validated. Native assessment/correction integration is next. No merge or
-release is authorized, and no new local owner test is needed yet.
+**Phase 3 is complete with documented deferrals; Phase 4 is authorized.**
+Milestones 1–3 and native integration part 4a are implemented and fixture-validated.
+Part 4b remains: native capture/results/corrections and user-facing learning
+settings. The complete native workflow is not activated or ready for owner testing.
+No merge, release, Phase 5+ or repeated completed acceptance is authorized.
+
+## Latest owner requirement
+
+Expose learning settings in the plugin, with general defaults and subject overrides:
+required successful independent answers, minimum elapsed spacing, sessions/contexts
+and successes after a contradiction. The owner explicitly agreed to this behavior
+and allowed later scheduling if already planned. It was not assigned a settings
+milestone; it is now explicitly in Phase 4b. [Requirement](PRD.md#user-facing-learning-settings).
+
+Current v1 mastery supports counts/conditions but has no spacing rule or settings UI.
+Add compatible versioned spacing semantics before offering the control. Use capture/
+submission times rather than grading latency. Preserve historical interpretation,
+show exclusions and recompute from saved evidence without deleting observations or
+regrading through the model. Review scheduling/reminders remain separate future work.
 
 ## Git and runtime baseline
 
-- Existing checkout: `/workspace/tutor`. This milestone continued clean from
-  **f839ccb3b52aa4e0e65359f895f973e4dc4e331d**, the durable-attempt milestone,
-  on `phase4/assessment-mastery`. Phase 3 closeout is **12e4ae7**. The original
-  local branches, including `work` at `bee802c`, remain preserved. No reset,
-  worktree, merge or force push occurred.
-- Working branch is **phase4/assessment-mastery**. Preserve
-  `phase3/gpt-subscription` and all prior work. Inspect actual HEAD/upstream;
-  milestone commits and the closeout are recorded in Git history.
-- Runtime/package version stays **0.3.17**, baseline runtime commit
-  **7a5438fa843d0d6fb22d6e47546153d2ce14a3a7**. New assessment service/storage and
-  event commitment are not connected to native plugin controls or real assessment
-  transport. Existing Responses protocol code is shared behind separate strict
-  output validators. No existing vault, credential or remote setting was accessed.
-- Standing milestone checks/commit/push authorization remains active. Preserve
-  unrelated work and exclude authentication files, logs, fixtures and caches from
-  commits except intentionally generated repository test fixtures.
+- This work continued clean from **1e73de09fe653dd2e57667b767d00f964c8e8089** in
+  `/workspace/tutor`, branch **phase4/assessment-mastery**. Milestone1 is35d5338;
+  milestone2 isf839ccb; milestone3 is1e73de0. Phase3 closeout remains12e4ae7.
+  Preserve all existing branches, including `work` at `bee802c`; no reset/worktree/
+  merge/force push. Actual milestone commit/upstream are recorded in Git history.
+- Package/runtime stays **0.3.17**, Phase3 runtime baseline7a5438f. `main.ts`, native
+  controls and settings are unchanged. Assessment HTTP has a separate default-blocked
+  policy even when teaching inference is enabled. No native assessment command,
+  learning-setting control or real assessment request is enabled by this milestone.
+- Standing milestone checks/commit/push authorization remains active. Exclude auth
+  files, local logs, dependency caches and generated execution artifacts from Git.
+  Only intentional generated repository test fixtures belong in source control.
 
 ## What Phase 3 established
 
@@ -62,143 +69,112 @@ are validated, and old output is not rewritten. Actual post-fix model adherence
 and Obsidian rendering are **owner-deferred**, not passed. Include an observation
 in an appropriate future interaction if useful; no standalone math test now.
 
-## Validation and remaining limits
+## Validation and preservation
 
-`npm run check` passed on Linux x64 Node26.13.1/npm12.2.2: **339 tests, zero
-failures/skips, lint, strict typecheck and build**. Log: `work/phase4-mastery-check.log`.
-The 26 new cases cover explicit rules/stages, independent and assisted evidence,
-repeated prompts, conditions, contradictions and repair, corrections/invalidation,
-conflicts, definition/policy changes, bounded slices/dependencies, withheld records,
-fresh-service reconstruction, concurrent changes and targeted reads. Old schema/
-hash/lesson/provider/native/report regressions pass. All new inputs are generated
-in memory; positive native-condition assertions do not attest real capture,
-grading quality or learner mastery. [Actual validation](TESTING.md).
+`npm run check` passed **359 tests (20 new), zero failures/skips, lint, strict
+typecheck and build**. [Testing record](TESTING.md), log
+`work/phase4-native-boundary-check.log`. New cases exercise separate assessment
+admission, exact requests/checkpoints, HTTP/lease cleanup, cancellation and restart,
+selection/model/revision/catalog bindings and atomic desktop creation. Two actual
+child processes compete for one Start path. New filesystem cases use fresh marked
+Linux fixtures and preserve an original generated note. OAuth/model output and
+native-condition assertions are generated; no real credentials, HTTP/model request,
+existing vault or Windows desktop acceptance is accessed or claimed.
 
-Preferred exact Node26.13.1/npm12.2.2 remain under ignored `work/toolchain`;
-project engines, dependencies and lockfile are unchanged. In this checkout use
+Exact Node26.13.1/npm12.2.2 remain in ignored `work/toolchain`; use
 `export PATH="$PWD/work/toolchain/node_modules/.bin:$PATH"` before npm commands.
-The only changed existing runtime file is `src/storage/ledger.ts`: an additive
-bounded query and opt-in dependency limits/data capture. Old query contracts,
-v1 schemas/hashes/replay, lessons, exact tutor prompts, assessment durability,
-HTTP/auth/native gates and all 41 documentation JSON files remain preserved.
-No completed standalone acceptance command, Windows/auth/GPT smoke check or waived
-benchmark was repeated. No existing vault, auth or model access occurred.
-Preservation audit against `f839ccb` confirms all 41 documentation JSON files
-and 170 other existing source/test/toolchain files are byte-exact. All 335 local
-links and 48 anchors across 13 affected Markdown files and Git whitespace pass.
-No full test rerun is needed for final documentation-only changes.
+Dependencies/engines/lockfile/package version remain unchanged. No completed
+Windows/auth/GPT/Phase1/2/3 acceptance command or waived benchmark was repeated.
+Old v1 schemas/hashes/prompts/replay/assessment attempts and all 41 docs JSON files
+remain preserved. Existing source changes are the shared Responses HTTP client,
+protected-session response helper, native admission wrapper and one provider-port
+comment. New behavior uses distinct assessment entry points; teaching validation
+and defaults remain compatible. Documentation/preservation checks are recorded
+separately, without rerunning passing code checks for documentation-only edits.
+The audit against `1e73de0` preserves all 41 docs JSON files and 174 existing
+source/test/toolchain files, with the four reviewed source/comment changes excluded.
+All 365 local links and 54 anchors across 15 affected Markdown files and Git whitespace
+pass; details are in `work/phase4-native-boundary-preservation-and-links.json`.
 
-Broader account/workspace, real simultaneous-grant, full crash/exit, every
-pending-auth unload, live teaching-quality and remote stopping/refund evidence
-remain scoped limits. Primary vaults, Linux desktop, optional providers, Phase 5+,
-planner/FSRS/dashboard/Voice, release and merge remain excluded. Earlier waived
-performance work and provisional bounds stay deferred. Do not force renewal,
-require a second account or exhaust quota to manufacture evidence.
+Broader accounts, real simultaneous grants, full crash/exit, all pending-auth unload,
+teaching quality and remote-stop/refund claims remain outside established evidence.
+Primary vaults, Linux desktop certification, optional providers, Phase5+, planner/
+FSRS/dashboard/Voice, release and merge remain excluded. Do not force refresh,
+require another account or exhaust quota to manufacture evidence.
 
-## Completed Phase 4 milestone 1
+## Completed Phase 4 foundations
 
-`src/core/assessment-proposal.ts` pins one explicitly chosen indexed target and
-validates complete bounded JSON, every rubric criterion, exact response spans,
-snapshot/target hashes, assistance and confidence. It refuses duplicate keys,
-unknown/authority fields and mismatched output. It creates no events or scores.
+[Milestone1](PHASE4_ASSESSMENT_VALIDATION.md) validates exact bounded proposals,
+pinned rubrics and source spans; educational eligibility is separate from technical
+replay. Old teaching independent/native_text fields and manual/generated/legacy
+records cannot establish new independent mastery.
 
-`src/core/assessment-eligibility.ts` layers an explained single-observation
-decision over unchanged technical replay. App-owned explicit capture is required;
-manual/generated/legacy evidence cannot qualify through native_text or independent
-labels alone. Hinted/guided/solution-shown work remains distinct. Provisional
-accepted confidence is configurable (default moderate/high), with a policy hash.
-Independent failures are evidence too; eligibility does not award mastery.
-Changed/missing targets, corrections and conflicts remain exclusions. Capture
-fields alone do not grant native/terminal authority. [Details](PHASE4_ASSESSMENT_VALIDATION.md).
+[Milestone2](PHASE4_DURABLE_ASSESSMENTS.md) saves exact capture/request/model/operation
+and writer/owner binding before dispatch. Only the fresh successful exclusive Start
+invocation may send. Terminal-only opaque completion, exact accumulated output and
+an active operation precede the validated intent commit point. Later cancellation
+may finish that accepted local commit; earlier cancellation/late output cannot
+create evidence. Duplicate/reopen/uncertain recovery never resends. Records retain
+bounded immutable history, private drafts and idempotent v1 event identity.
 
-## Completed Phase 4 milestone 2
+[Milestone3](PHASE4_MASTERY.md) has explicit provisional policies and explained
+results, including contributions, exclusions and contradictions. Example rules use
+3 whole-rubric independent successes across 2 sessions/both contexts; 2 strictly later
+same-condition successes repair a contradiction. Repeated prompt/exercise/turn
+identities cannot inflate evidence. Current definitions must match. Queries use
+32/max64 seed assessments plus 256 bounded dependencies; a favorable slice cannot
+assert reliability. Completeness means current local indexed target, not lifetime/
+unsynced history. No persistent mastery cache; vault-change notifications remain
+required. Corrections/invalidation recompute without changing historical evidence.
 
-`assessment-request.ts`, `assessment-attempt.ts`, `assessments.ts` and the new
-storage module now persist one explicitly captured attempt per action ID. Exact
-question/answer, target/rubric, assistance basis, origin, provider/model binding,
-prompt/evaluator versions, operation and request bytes/hashes are saved before
-transport. Snapshot/submission are committed and read back before dispatch.
-Atomic exclusive initial creation grants the fresh invocation's only permission
-to send; reopening, duplicate calls or failed saves cannot restore it.
+## Completed native integration part 4a
 
-The separate assessment stream validates terminal completion through the existing
-strict protocol and returns an operation-bound single-use token. Full JSON drafts
-alone cannot qualify. Once terminal output and the active operation are checked,
-the validated durable intent is the commit point; cancellation during that save
-may finish the accepted local commit. Earlier cancellation, missing completion or
-late output never creates assessment evidence. App-assigned v1 event ID equals
-the action ID; interrupted commits reuse it and exact bytes without resending.
-Generated captures remain generated and excluded from independent mastery.
+[Native boundary contract](PHASE4_NATIVE_BOUNDARY.md) owns details. New
+`ObsidianAssessmentIO` provides true wx creation under canonical marked desktop
+paths, with symlink/path/size checks, write/sync/close and no overwrite. New
+`verifyAssessmentCheckpoint` rechecks exact dispatch state, owner, request/source,
+current target and committed submission before HTTP; it cannot recreate fresh send
+permission or recover a saved attempt.
 
-Records are bounded to 32 revisions/128 KiB each, with 32 KiB requests, 16 KiB
-proposals and the existing 32 KiB event limit. Draft checkpoints normally save
-every additional 2 KiB, plus the last bounded draft on handled failure. Torn
-final copies require a complete matching intent; unknown/corrupt/forked histories
-refuse. No source overwrite or deletion. [Full contract and limitations](PHASE4_DURABLE_ASSESSMENTS.md).
+`SubscriptionAssessments`, `SubscriptionSessions.assess` and
+`SubscriptionResponseClient.assess` preserve explicit selection/review,
+purpose/session/vault/model binding, fresh catalog/protected revision, one lease
+and owned cancellation. HTTP completion waits for body cleanup (2-second bound),
+then session lease cleanup; either failure withholds assessment evidence. The
+assessment policy is independently default-blocked. `wrapAssessment` shares the
+native teaching owner and exact single-body gate. No auth/renewal/retry/fallback.
 
-There is no native assessment provider/HTTP/auth wiring or UI. The default provider
-refuses before new persistence/inference. Native integration still needs an
-Obsidian adapter with real atomic exclusive creation and the accepted personal
-selection/credit-off/protected revision/catalog/lease/HTTP/cancellation guards.
-Offline independent sync writers are not certified as globally exactly-once.
+These pieces are not yet composed in `main.ts`. Native activation must additionally
+recheck the exact disposable marker before HTTP, wire actual native fetch/storage,
+selected personal account/model and memory credit-off review, and close/drain owned
+work on Disconnect/unload/settings changes. Generated tests do not certify Windows
+filesystem/power-loss/OneDrive races or real grading.
 
-## Completed Phase 4 milestone 3
+## Next task: Phase 4b
 
-`mastery-policy.ts`, `mastery.ts`, `mastery-evidence.ts` and `mastery-service.ts`
-add explicit versioned rules, a deterministic explained stage and a bounded reader.
-`domain-packs/mastery-policies.ts` supplies opt-in statistics/language examples:
-3 distinct whole-rubric successes, 2 sessions, both named contexts and moderate/high
-confidence; 2 strictly later successes in the same condition resolve a contradiction.
-Rules are provisional and pinned to exact definitions. Confidence is not probability.
+Implement user-facing learning settings and the native assessment/correction workflow.
+Start with compatible versioned learning preferences/spacing rules and their native
+settings controls; persist validated defaults/subject overrides, disclose rule
+changes and recalculate without model requests or history edits. Keep old v1 policy
+interpretations intact. Then compose the 4a boundaries into explicit native actions:
+chosen competency/condition, assistance declaration and a fresh exact answer capture.
+Make the additional model request clear; ordinary Submit/editing must retain teaching
+behavior and never backfill assessments from old lessons.
 
-Only matching validated durable native attempts, committed event/submission/snapshot
-and educational eligibility can contribute independent performance. Assisted work
-can show introduction; manual/generated/legacy evidence stays excluded. Repeated
-exercise/turn identities and exact questions cannot inflate successes. All failures
-and their repair evidence remain visible. Corrections and invalidation use existing
-append-only replay; changed definitions require a newly bound explicit policy and
-never silently validate old targets. Missing/changed policy definitions yield no
-stage (`null`), with reasons. [Full semantics and limits](PHASE4_MASTERY.md).
+Show rubric results/source evidence and explained state/coverage with minimal controls.
+Corrections append replacement/supersession records; edited answers require a fresh
+snapshot and explicit reassessment. Share owned lifecycle with teaching; enforce
+marker/selection/credit-off/revision/catalog/lease/HTTP and exact durable admission.
+Preserve separate known prompt versions and no-resend recovery. No model-assigned
+competency/provenance or silent definition changes.
 
-The additive ledger query reads a default32/max64 assessment seed plus bounded
-256-record dependencies. It reports selected/included/omitted/withheld evidence,
-time range and diagnostics; a recent slice cannot assert reliability even if it
-contains enough successes. Completeness means current local indexed target, never
-lifetime/unsynced history. Histories beyond the window remain partial. The service
-rechecks the bounded ledger after reading attempt folders and refuses concurrent
-changes. It uses no persistent mastery cache, provider, recovery or source writes.
-Existing vault-change notifications remain required; no routine history scan.
+When the complete workflow is ready, prepare one focused new Windows check for the
+assessment/settings/correction behavior. The owner-deferred math observation can
+join a suitable future interaction; no standalone math or completed acceptance rerun.
+No local owner test is requested now.
 
-## Next Phase 4 task
-
-Implement [milestone 4](PHASE4_PLAN.md#bounded-implementation-sequence), native
-assessment and correction workflow. Start with an explicit assessment action on a
-newly captured answer and explicitly selected target, assistance basis and meaningful
-condition. Make the separate model request clear. Add real atomic exclusive creation
-to the Obsidian attempt adapter; reuse native selected personal sign-in/model,
-credit-off review, protected revision/catalog/lease, exact pre-HTTP persistence,
-strict assessment parser, HTTP bounds and owned cancellation. Do not bypass those
-guards through a valid capture object or teaching admission.
-
-Show criterion results, exact evidence and the derived state/limitations using
-minimal controls. Corrections append replacement/supersession records; edited
-answers require a fresh snapshot and explicit reassessment. Preserve all old
-lessons, failed attempts, versioned request bytes and no-resend recovery. Ordinary
-teaching/editing must not grade or backfill history automatically.
-
-Continue with generated checks first. When the complete new native workflow is
-ready, prepare one focused Windows assessment/correction check. No owner test is
-needed for this core-only milestone. The deferred math observation may join a
-suitable future interaction; do not repeat completed acceptance. No FSRS/planner
-or separately deferred heading work. Do not infer platform or grading quality
-from generated positive native-condition cases.
-
-The owner's complete [lesson heading/Q/A hierarchy](PRD.md#lesson-organization-for-a-future-phase)
-is separately tracked future interaction work. Do not add nested threading or
-relabel old notes merely because the phase number changed.
-
-Preserve shared OneDrive source/plugin files and separate local vault/settings/
-writer/auth identities. Use only marked disposable fixtures/vaults and inspect
-actual path/exact marker before writes; never a primary vault. No credential
-copies or HOME/CODEX_HOME changes. Use concise numbered Windows steps and GitHub
-links when a genuinely new workflow is ready for owner testing.
+The full [Lesson/Conversation/Notes and nested Q/A hierarchy](PRD.md#lesson-organization-for-a-future-phase)
+is separate future work. Preserve OneDrive shared source/plugin files and separate
+local vault/settings/writer/auth identities. Inspect actual path/exact marker before
+writes; never a primary vault or credential copies/HOME/CODEX_HOME changes. Use
+concise numbered Windows steps and GitHub links when the new workflow is testable.

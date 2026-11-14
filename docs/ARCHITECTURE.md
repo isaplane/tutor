@@ -65,7 +65,13 @@ An additive ledger window exposes omitted/withheld evidence and expands bounded
 dependencies without using sliced cache labels as completeness. The reader checks
 the ledger again after attempt reads and has no persistent mastery cache. Current
 definitions, named conditions, confidence, repeated prompts and contradictions
-remain explicit; native workflow integration is next.
+remain explicit. The [native assessment boundary](PHASE4_NATIVE_BOUNDARY.md) now
+adds a desktop atomic-create adapter, exact durable checkpoint and separate
+assessment provider/HTTP/session entry points. The existing private transport and
+protected-session lease paths are shared; assessment inference remains independently
+default-blocked. The native admission wrappers share one operation owner. Native
+capture/results/correction controls and user-facing learning settings are next,
+including a compatible elapsed-spacing policy; the plugin factory is not wired yet.
 
 ## Boundaries
 

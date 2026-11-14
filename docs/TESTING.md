@@ -1,5 +1,44 @@
 # Validation and test boundaries
 
+## Phase 4 native assessment boundary (4a)
+
+November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed lint, strict typecheck, **359 tests, zero failures/skips**,
+and build. Log: `work/phase4-native-boundary-check.log`. The **20 new cases** cover
+[the native boundary](PHASE4_NATIVE_BOUNDARY.md): separate default-blocked assessment
+HTTP, exact request/terminal token, owned stream cleanup and its timeout/failure,
+cancellation during headers/drafts/cleanup, model/tool/output/HTTP refusals,
+protected lease/revision/catalog/session/vault bindings, exact checkpoint and source/
+definition changes, reviewed Windows selection and shared native operation ownership.
+Failed protected cleanup cannot commit a completed assessment. Duplicate/reopened
+or cancelled attempts recover without inference. An active run copies selected
+values so mutating a shared caller object cannot change its account mid-operation.
+
+Filesystem cases use the new desktop adapter in fresh marked Linux fixtures,
+preserve an original generated note, reopen durable evidence, refuse arbitrary
+paths/bounds/symlinks/torn targets and run two actual child processes competing for
+one Start. Marker and path checks precede assessment creation. These are no real
+Windows/Obsidian, DPAPI/ACL, hardware power-loss or offline OneDrive certifications.
+The protected-store fixtures contain only generated credentials; auth and model
+HTTP are fake. No existing vault or real credential/model/remote setting is accessed.
+
+The initial focused 16 cases passed, followed by the expanded 358-test full run.
+Final review added the shared-selection mutation guard and its regression; the
+359-test run above verifies the final implementation. Existing teaching, auth,
+native controls, report evaluation, exact prompts, mastery and no-resend recovery
+regressions all pass. Package/runtime0.3.17, dependencies/lockfile and toolchain
+versions remain unchanged. No completed standalone Windows/auth/GPT/Phase1/2/3
+acceptance command or waived benchmark was repeated. The plugin assessment factory
+and controls remain unwired. User learning settings and versioned elapsed spacing
+are explicitly scheduled for 4b; neither is available yet. No new owner test now.
+Documentation/preservation checks run separately after code verification.
+
+The audit against `1e73de0` confirms all 41 documentation JSON files and 174 existing
+source/test/toolchain files are byte-exact. Only the four reviewed existing files
+(three provider modules and a provider-port comment) are excluded from that set.
+All 365 local links and 54 anchors across 15 affected Markdown files and Git whitespace
+pass. Details: `work/phase4-native-boundary-preservation-and-links.json`.
+
 ## Phase 4 explained mastery
 
 November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:

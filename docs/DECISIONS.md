@@ -544,3 +544,42 @@ simulated native conditions; no real grading/native capture is attested. No
 completed acceptance rerun or existing vault/auth/model access. Next is the
 already authorized native assessment/correction workflow, then one focused new
 Windows integration check when the complete workflow is ready.
+
+## November 14 owner clarification: editable learning settings
+
+The owner agrees that learning settings must be exposed in the plugin, with
+general defaults and subject overrides: successful independent answers, elapsed
+spacing, sessions/contexts and recovery after a contradiction. Source-code-only
+example configuration is not the final interface. Explicitly schedule the controls
+with Phase 4 native UI (4b); prior planning had not assigned them a settings milestone.
+Current v1 policy has no elapsed-time rule. Add compatible versioned semantics and
+explanations before exposing spacing; do not interpret distinct sessions as elapsed
+time. Changing settings recomputes from existing observations without grading again
+or deleting history. Review scheduling/reminders remain separate later-phase work.
+[Accepted requirement](PRD.md#user-facing-learning-settings).
+
+## November 14 Phase 4 native-boundary milestone 4a
+
+Split the native integration into 4a storage/transport and 4b complete user workflow.
+Milestone 4a implements native fs exclusive attempt creation, exact read-only
+checkpoint verification and separate assessment provider, protected-session and
+HTTP entry points. Share existing strict protocol/HTTP/session lease machinery
+without allowing teaching admission to enable assessment. Both native wrappers
+share one owner/exact-body gate. Native assessment factory/commands remain unwired;
+this is not completion of milestone4 or a newly admitted Windows workflow.
+
+The new desktop adapter requires a canonical marked test-vault root, refuses
+symlinks/arbitrary paths/existing targets, uses wx plus write/sync/close and retains
+uncertain files. Assessment HTTP waits for owned body cleanup (2-second bound),
+withholds completion and blocks client reuse on failure. Protected lease cleanup
+must also finish before the token reaches the durable service. Independent gate,
+selection/review, purpose/session/vault/model binding, revision/catalog/access and
+owned cancellation remain required. No auth/renewal/retry/fallback or changed
+persisted schema/prompt/hash. Native UI must recheck the exact marker before HTTP,
+wire lifecycle cleanup and preserve ordinary teaching. [Contract](PHASE4_NATIVE_BOUNDARY.md).
+
+Generated Linux validation uses fake OAuth/model data, fresh marked storage and
+actual competing child processes for atomic create; it certifies no real Windows,
+credential or grading behavior. No completed acceptance rerun or existing vault
+access. Next is 4b's native assessment/correction controls and learning settings,
+then one focused new Windows check when the complete workflow is ready.

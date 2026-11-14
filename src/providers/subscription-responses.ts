@@ -1,5 +1,11 @@
 import { validateSubscriptionRequest } from '../core/subscription-request';
 import type { PreparedSubscriptionRequest } from '../core/subscription-request';
+import { validateAssessmentRequest } from '../core/assessment-request';
+import type { PreparedAssessmentRequest } from '../core/assessment-request';
+import type { Snapshot } from '../core/schemas';
+import type { AssessmentTarget } from '../core/assessment-proposal';
+import { AssessmentResponseStream } from './assessment-response-stream';
+import type { SubscriptionTextResponseStream } from './subscription-response-stream';
 import { SubscriptionResponseStream, SubscriptionSseDecoder, SubscriptionStreamFailure,
   SUBSCRIPTION_RESPONSE_LIMITS, responseRemoteCode } from './subscription-response-stream';
 import type { StreamDiagnostic } from './subscription-stream-diagnostic';
@@ -55,8 +61,10 @@ export class SubscriptionResponseClient {
   #timeouts: Timeouts;
   #busy = false;
   #requests = 0;
+  #cleanupFailed = false;
   constructor(fetcher: typeof fetch = fetch, policy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE,
-    timeouts: Timeouts = SUBSCRIPTION_RESPONSE_LIMITS, private observe: (receipt: SubscriptionResponseReceipt) => void = () => {}) {
+    timeouts: Timeouts = SUBSCRIPTION_RESPONSE_LIMITS, private observe: (receipt: SubscriptionResponseReceipt) => void = () => {},
+    private assessmentPolicy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE) {
     for (const name of ['headerMs', 'idleMs', 'totalMs'] as const) {
       if (!Number.isInteger(timeouts[name]) || timeouts[name] < 1 || timeouts[name] > SUBSCRIPTION_RESPONSE_LIMITS[name]) throw new Error('subscription_http_options_refused');
     }
@@ -64,6 +72,10 @@ export class SubscriptionResponseClient {
   }
   assertReady(): void {
     try { this.#policy.assertReady(); }
+    catch { throw new SubscriptionResponseFailure('subscription_inference_blocked', emptyDiagnostic(), ''); }
+  }
+  assertAssessmentReady(): void {
+    try { this.assessmentPolicy.assertReady(); }
     catch { throw new SubscriptionResponseFailure('subscription_inference_blocked', emptyDiagnostic(), ''); }
   }
   get requestCount(): number { return this.#requests; }
@@ -74,12 +86,31 @@ export class SubscriptionResponseClient {
     let request: PreparedSubscriptionRequest;
     try { request = validateSubscriptionRequest(prepared); }
     catch { throw new SubscriptionResponseFailure('subscription_request_refused', diagnostic, ''); }
+    return this.exchange(request, new SubscriptionResponseStream(request.model), accessToken, signal, onDelta, () => this.assertReady());
+  }
+  /** Separate explicit assessment admission. Teaching configuration never enables
+   * this purpose. No arbitrary prompt/stream validator is accepted by callers. */
+  async assess(operationId: string, prepared: PreparedAssessmentRequest, snapshot: Snapshot, target: AssessmentTarget,
+    accessToken: string, signal: AbortSignal, onDelta: (text: string, signal: AbortSignal) => void | Promise<void> = () => {}) {
+    this.assertAssessmentReady();
+    let request: PreparedAssessmentRequest, stream: AssessmentResponseStream;
+    try { request = validateAssessmentRequest(prepared, snapshot, target); stream = new AssessmentResponseStream(operationId, request, snapshot, target); }
+    catch { throw new SubscriptionResponseFailure('subscription_request_refused', emptyDiagnostic(), ''); }
+    const result = await this.exchange(request, stream, accessToken, signal, onDelta, () => this.assertAssessmentReady(), true);
+    if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text);
+    return { ...result, completion: stream.completion };
+  }
+  private async exchange<Output extends object>(request: { body: string; requestHash: string }, stream: SubscriptionTextResponseStream<Output>,
+    accessToken: string, signal: AbortSignal, onDelta: (text: string, signal: AbortSignal) => void | Promise<void>,
+    ready: () => void, awaitCleanup = false) {
+    const diagnostic = emptyDiagnostic();
+    if (this.#cleanupFailed) throw new SubscriptionResponseFailure('subscription_cleanup_failed', diagnostic, '');
     if (this.#busy) throw new SubscriptionResponseFailure('subscription_request_in_progress', diagnostic, '');
     if (process.env.NODE_TLS_REJECT_UNAUTHORIZED === '0') throw new SubscriptionResponseFailure('subscription_tls_required', diagnostic, '');
     if (typeof accessToken !== 'string' || !/^[^\s\x00-\x1f\x7f]{1,32768}$/.test(accessToken)) throw new SubscriptionResponseFailure('subscription_credential_refused', diagnostic, '');
     if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', diagnostic, '');
     this.#busy = true;
-    const controller = new AbortController(), stream = new SubscriptionResponseStream(request.model), decoder = new SubscriptionSseDecoder();
+    const controller = new AbortController(), decoder = new SubscriptionSseDecoder();
     let sent = false, completed = false, code: string | null = null, remoteCode: string | null = null;
     let failure = 'subscription_cancelled', reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
     let responseBody: ReadableStream<Uint8Array> | null | undefined;
@@ -112,7 +143,7 @@ export class SubscriptionResponseClient {
       if (signal.aborted) cancel(); active();
       // Recheck the policy at the actual send boundary. It never supplies a
       // different account, model or billing route if the current one refuses.
-      this.assertReady();
+      ready();
       this.#requests++;
       sent = true;
       const response = await Promise.race([this.#fetch(SUBSCRIPTION_RESPONSES_ENDPOINT, {
@@ -174,15 +205,25 @@ export class SubscriptionResponseClient {
       diagnostic.responseId = stream.responseId ?? null;
       throw new SubscriptionResponseFailure(code, diagnostic, stream.draft, remoteCode);
     } finally {
-      clearTimeout(overall); clearTimeout(idle); signal.removeEventListener('abort', cancel); controller.abort();
-      if (reader) void reader.cancel().catch(() => {});
-      else void responseBody?.cancel().catch(() => {});
+      clearTimeout(overall); clearTimeout(idle); signal.removeEventListener('abort', cancel);
+      if (!awaitCleanup) controller.abort();
+      const cleanup = reader ? reader.cancel() : responseBody?.cancel();
+      if (awaitCleanup && cleanup) {
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        try { await Promise.race([cleanup, new Promise<never>((_, reject) => {
+          timer = setTimeout(() => reject(new Error('subscription_cleanup_failed')), 2000);
+        })]); }
+        catch { this.#cleanupFailed = true; completed = false; code = 'subscription_cleanup_failed'; }
+        finally { clearTimeout(timer); }
+      } else void cleanup?.catch(() => {});
+      controller.abort();
       this.#busy = false;
       if (sent) {
         try { this.observe({ httpStatus: diagnostic.httpStatus, contentType: diagnostic.contentType, receivedBytes: diagnostic.receivedBytes,
           completed, code, remoteCode, stream: stream.diagnostic }); }
         catch { /* Diagnostic failure cannot replace cleanup or expose a private draft. */ }
       }
+      if (this.#cleanupFailed) throw new SubscriptionResponseFailure('subscription_cleanup_failed', diagnostic, stream.draft);
     }
   }
 }

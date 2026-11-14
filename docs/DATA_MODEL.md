@@ -52,6 +52,13 @@ Corrections/invalidation/policy changes recompute on every targeted read; no new
 mastery cache or authoritative note property is stored. Native controls remain
 unwired. The example rules are provisional, not calibrated teaching standards.
 
+[Native boundary 4a](PHASE4_NATIVE_BOUNDARY.md) adds atomic exclusive desktop attempt
+creation and separate assessment-purpose transport/session binding without changing
+persisted schemas, hashes or prompts. The owner requires [learning settings](PRD.md#user-facing-learning-settings)
+with repetitions/spacing and subject overrides. These are scheduled for 4b; current
+v1 policies have no elapsed-time semantics. Version the added rule and preserve old
+interpretations. Setting changes recompute from observations without regrading.
+
 ## Machine-local authentication records
 
 The [OAuth boundary](PHASE3_OAUTH.md) uses version-1 encrypted

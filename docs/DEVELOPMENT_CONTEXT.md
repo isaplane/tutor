@@ -8,8 +8,10 @@ Phase 3 closeout branch and all prior lessons/reports. No completed acceptance
 rerun, uncertain replay, merge or release. The first [assessment-validation core](PHASE4_ASSESSMENT_VALIDATION.md)
 milestone and [durable assessment attempts](PHASE4_DURABLE_ASSESSMENTS.md) are
 complete, as is [explained mastery](PHASE4_MASTERY.md). Native assessment and
-correction integration is next. Current ordinary regression checks pass 339
-tests/lint/typecheck/build; native grading is unwired.
+correction integration is in progress. [Native boundary 4a](PHASE4_NATIVE_BOUNDARY.md)
+is implemented; native controls and owner-required learning settings are next in
+4b. Settings must expose repetitions and elapsed spacing with subject overrides;
+current v1 policies/settings do not implement spacing. Native grading is unwired.
 
 
 Use repository documents as the durable project wiki. Chat is the working

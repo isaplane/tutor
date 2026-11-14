@@ -159,3 +159,14 @@ Milestone 3 is now complete: [explained mastery](PHASE4_MASTERY.md), with 26 new
 generated cases and 339 tests/lint/typecheck/build passed. Native assessment and
 correction integration is next; the historical milestone 2 evidence above remains
 unchanged. No new local owner test is requested yet.
+
+## Native integration and learning-settings follow-up
+
+[Milestone 4a](PHASE4_NATIVE_BOUNDARY.md) implements atomic desktop attempt creation
+and separately gated assessment transport/session/provider boundaries. Native
+plugin controls remain unwired. Next is 4b, including the owner's explicitly
+required learning settings: repetition counts, minimum elapsed spacing, sessions/
+contexts and contradiction recovery, with general defaults and subject overrides.
+Current v1 mastery has no elapsed-time rule; add compatible versioned semantics
+before exposing spacing. Setting changes must recompute from saved evidence without
+editing history or asking the model to grade again. No local owner test yet.

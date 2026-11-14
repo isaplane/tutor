@@ -3,7 +3,7 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: Phase 3 complete with deferrals; Phase 4 explained mastery core implemented.**
+**Status: Phase 3 complete with deferrals; Phase 4 native assessment integration in progress.**
 The runtime remains tutor0.3.17. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
 [Phase 4 plan](docs/PHASE4_PLAN.md) and [current handoff](docs/HANDOFF.md).
 The selected personal subscription route has accepted Windows authentication,
@@ -36,8 +36,10 @@ generated data. [Durable attempts](docs/PHASE4_DURABLE_ASSESSMENTS.md) now save 
 requests, require completed validated output and recover local evidence without
 resending. [Explained mastery](docs/PHASE4_MASTERY.md) now derives a versioned state
 with explicit provisional rules, evidence, contradictions and bounded coverage.
-Native assessment/correction and mastery controls are next; nothing new needs
-local testing yet.
+[Native storage/transport boundaries](docs/PHASE4_NATIVE_BOUNDARY.md) are implemented;
+assessment/correction controls and user-facing learning settings are next. Settings
+will expose repetitions and spacing with subject overrides; the spacing rule and
+settings UI are not implemented yet. Nothing new needs local testing yet.
 Phase 1/2 remain complete with documented deferrals; performance limits remain
 provisional. Separate real reply/cancellation checks and generated continued-turn
 coverage do not certify teaching quality, remote stopping/refunds, other accounts

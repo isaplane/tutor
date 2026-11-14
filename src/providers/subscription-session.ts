@@ -12,6 +12,11 @@ import { bindSubscriptionLoopback } from './subscription-loopback';
 import type { OAuthLoopback } from './subscription-loopback';
 import { validateSubscriptionRequest } from '../core/subscription-request';
 import type { PreparedSubscriptionRequest } from '../core/subscription-request';
+import { validateAssessmentRequest } from '../core/assessment-request';
+import type { PreparedAssessmentRequest } from '../core/assessment-request';
+import type { AssessmentTarget } from '../core/assessment-proposal';
+import type { Snapshot } from '../core/schemas';
+import type { SubscriptionResponseDiagnostic } from './subscription-responses';
 import { SubscriptionResponseClient, SubscriptionResponseFailure } from './subscription-responses';
 import { hashSchema, idSchema } from '../core/schemas';
 
@@ -99,6 +104,16 @@ export class SubscriptionSessions {
     this.selectedCatalog(id, model);
     return createHmac('sha256', this.#store.hostIdentifier).update(JSON.stringify([
       'tutor.subscription-lesson.v1', vaultScope, lessonId, id, model,
+    ])).digest('hex');
+  }
+  /** Separate purpose digest; never exposes protected registration identifiers. */
+  assessmentBinding(id: string, vaultScope: string, sessionId: string, model: string): string {
+    this.#responses.assertAssessmentReady();
+    if (!idSchema.safeParse(id).success || !idSchema.safeParse(sessionId).success || !hashSchema.safeParse(vaultScope).success)
+      authFailure('oauth_assessment_binding_refused');
+    this.selectedCatalog(id, model);
+    return createHmac('sha256', this.#store.hostIdentifier).update(JSON.stringify([
+      'tutor.subscription-assessment.v1', vaultScope, sessionId, id, model,
     ])).digest('hex');
   }
   // Only set after this attempt successfully writes its owned checkpoint. Never
@@ -299,15 +314,26 @@ export class SubscriptionSessions {
     onDelta?: (text: string, signal: AbortSignal) => void | Promise<void>) {
     this.#responses.assertReady();
     const request = validateSubscriptionRequest(supplied);
+    return this.withResponse(id, request.model, signal, (token, owned) => this.#responses.respond(request, token, owned, onDelta));
+  }
+  async assess(id: string, operationId: string, supplied: PreparedAssessmentRequest, snapshot: Snapshot, target: AssessmentTarget,
+    signal: AbortSignal, onDelta?: (text: string, signal: AbortSignal) => void | Promise<void>) {
+    this.#responses.assertAssessmentReady(); idSchema.parse(operationId);
+    const request = validateAssessmentRequest(supplied, snapshot, target);
+    return this.withResponse(id, request.model, signal,
+      (token, owned) => this.#responses.assess(operationId, request, snapshot, target, token, owned, onDelta));
+  }
+  private async withResponse<Result extends { text: string; diagnostic: Readonly<SubscriptionResponseDiagnostic> }>(
+    id: string, model: string, signal: AbortSignal, send: (accessToken: string, owned: AbortSignal) => Promise<Result>) {
     return this.run(async owned => {
-      const catalog = this.selectedCatalog(id, request.model);
-      let result: Awaited<ReturnType<SubscriptionResponseClient['respond']>> | undefined;
+      const catalog = this.selectedCatalog(id, model);
+      let result: Result | undefined;
       let failure: SubscriptionResponseFailure | undefined;
       try {
         await this.transaction(id, catalog.revision, async tx => {
           assertAuthActive(owned); const record = this.decode(tx.value, id);
           if (!this.summary(id, tx.revision, record).accessReady || !record.tokens) authFailure('oauth_access_expired');
-          try { result = await this.#responses.respond(request, record.tokens.accessToken, owned, onDelta); }
+          try { result = await send(record.tokens.accessToken, owned); }
           catch (error) {
             if (error instanceof SubscriptionResponseFailure) failure = error;
             else authFailure('oauth_response_failed');

@@ -5,8 +5,9 @@ import type { AssessmentTarget } from './assessment-proposal';
 import type { AssessmentCompletion } from '../providers/assessment-response-stream';
 
 /** Adapter responsibility: native selection/credit-off review, protected revision,
- * catalog/lease/HTTP guards and cleanup before returning a completion. The actual
- * native adapter is intentionally absent until the dedicated integration milestone. */
+ * catalog/lease/HTTP guards and cleanup before returning a completion. Native
+ * integration must explicitly compose the provider with its marked-vault checkpoint;
+ * the default provider and plugin assessment commands remain disabled. */
 export interface AssessmentRun {
   readonly signal: AbortSignal;
   assertActive(): void;

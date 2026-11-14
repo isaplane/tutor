@@ -112,6 +112,22 @@ permitting paid/provider fallback or rewriting existing attempts.
 - Bound and disclose model context; protect credentials and user-authored notes;
   support recovery, schema versioning, idempotent imports and sync-conflict detection.
 
+## User-facing learning settings
+
+Owner requirement, November 14, 2026: expose learning rules in plugin settings;
+users must not need to edit source code to tune required successful independent
+answers, minimum time between counted repetitions, minimum sessions/contexts and
+successes required after a contradictory result. Provide general defaults with
+subject-specific overrides. Changing a rule recomputes explained progress from
+saved evidence without deleting history or asking the model to grade again.
+
+Schedule these controls with Phase 4's native assessment/mastery interface. The
+current core accepts explicit configuration, but its example values are in code
+and it has no elapsed-time rule or settings UI yet. Add versioned spacing semantics
+and compatibility before exposing that control; different session IDs alone do
+not demonstrate elapsed time. Review scheduling/reminders remain separate later
+work; allowing a later phase for settings does not authorize Phase 5+ implementation.
+
 ## Development boundaries
 
 Bounded Phase 2 mock lessons, explicit submission and durable session lifecycle

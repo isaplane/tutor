@@ -150,3 +150,14 @@ mastery explanations. Capture target, assistance and meaningful conditions expli
 Corrections append records; edited answers need a fresh snapshot and explicit action.
 Never regrade teaching history or replay an uncertain attempt. Then prepare one
 focused Windows check for the new workflow; no completed acceptance rerun.
+
+## Native integration and learning-settings follow-up
+
+[Milestone 4a](PHASE4_NATIVE_BOUNDARY.md) implements atomic desktop attempt creation
+and separately gated assessment transport/session/provider boundaries. Native
+plugin controls remain unwired. Next is 4b, including the owner's explicitly
+required learning settings: repetition counts, minimum elapsed spacing, sessions/
+contexts and contradiction recovery, with general defaults and subject overrides.
+Current v1 mastery has no elapsed-time rule; add compatible versioned semantics
+before exposing spacing. Setting changes must recompute from saved evidence without
+editing history or asking the model to grade again. No local owner test yet.

@@ -22,7 +22,20 @@ plugin0.3.17 and old teaching/learning contracts are preserved.
 Milestone 3 is now complete: [explained mastery](PHASE4_MASTERY.md), with explicit
 provisional rules, durable eligibility, contradictions/corrections and bounded
 coverage. Checks pass 339 tests (26 new), lint/typecheck/build. Continue with
-milestone 4, native assessment and correction integration.
+milestone 4, native assessment and correction integration. [Milestone 4a](PHASE4_NATIVE_BOUNDARY.md)
+is now implemented: atomic desktop attempt creation, exact checkpoint and separately
+gated assessment HTTP/provider/session boundaries. 4b remains: native workflow and
+user-facing learning settings, including compatible spacing semantics.
+
+Owner clarification November 14: learning rules must be user-adjustable in plugin
+settings, including successful repetitions and elapsed spacing. This is explicitly
+scheduled with milestone 4's interface, with general defaults and subject overrides;
+see [the requirement](PRD.md#user-facing-learning-settings). Existing policies have
+no elapsed-time rule: add a compatible versioned rule before offering spacing.
+The integration is split into 4a (atomic native storage and guarded assessment
+transport) and 4b (native capture/results/corrections and learning settings).
+Milestone 4 is complete only after both; native activation and its focused new
+Windows check wait for the complete workflow. This does not add review scheduling.
 
 ## Outcome and accepted requirements
 
@@ -94,6 +107,9 @@ Do not infer thresholds from rubric label order or invent a universal percentage
    evidence and derived state using minimal native controls. Corrections append
    replacement/supersession records; edited answers require a fresh snapshot for
    reassessment. No model-selected competency, provenance or silent rubric change.
+   Expose user-adjustable learning settings, general defaults and subject overrides,
+   including repetitions, elapsed spacing, sessions/contexts and contradiction
+   recovery. Version policy changes and recompute from unchanged observations.
 5. **Validation and focused integration.** Cover malformed/injected proposals,
    omitted/duplicate criteria, source mismatch, assistance, duplicate submissions,
    cancellation, late output, interrupted commits, corrections/conflicts and

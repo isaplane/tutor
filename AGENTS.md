@@ -22,12 +22,19 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   The second [durable assessment-attempt milestone](docs/PHASE4_DURABLE_ASSESSMENTS.md)
   is also complete with 24 new cases and 313 tests/lint/typecheck/build passed.
   It adds exact saved requests, terminal-only events and no-resend recovery using
-  generated providers. Native assessment/auth/HTTP controls remain unwired;
-  an atomic-create Obsidian adapter is still required. The third [explained mastery
+  generated providers. Native plugin assessment controls remain unwired. The third [explained mastery
   milestone](docs/PHASE4_MASTERY.md) is complete with 26 new cases and 339 tests,
   lint/typecheck/build passed. Its explicit provisional rules disclose coverage,
   contributions, exclusions and contradictions. No persistent mastery cache or
-  automatic old-history grading. Next is native assessment/correction integration.
+  automatic old-history grading. [Milestone 4a](docs/PHASE4_NATIVE_BOUNDARY.md) now
+  adds atomic desktop creation and separate guarded assessment HTTP/session/provider
+  boundaries; 359 tests (20 new), lint/typecheck/build pass. Teaching admission
+  cannot enable assessment. Native controls are
+  still unwired. Next is 4b: capture/results/corrections and user-facing learning
+  settings. The owner explicitly requires editable repetition counts, elapsed
+  spacing, sessions/contexts and contradiction recovery, with general defaults
+  and subject overrides. Add compatible versioned spacing semantics; v1 has none.
+  No inference or history edits on setting changes, and no review scheduler yet.
   Teaching snapshots currently hardcode independent assistance; do not promote
   old tutoring or fixture/manual evidence into mastery from those fields.
   Preserve known prompt/version pairs, old hashes and no-resend recovery.
