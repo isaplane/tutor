@@ -17,6 +17,10 @@ export interface SubscriptionResponseDiagnostic {
   receivedBytes: number;
   bodyShape: 'stream' | 'error' | 'detail' | 'other' | 'non_json' | null;
 }
+export interface SubscriptionResponseReceipt {
+  httpStatus: number | null; receivedBytes: number; completed: boolean;
+  code: string | null; remoteCode: string | null;
+}
 export class SubscriptionResponseFailure extends Error {
   #draft: string;
   readonly diagnostic: Readonly<SubscriptionResponseDiagnostic>;
@@ -38,7 +42,7 @@ export class SubscriptionResponseClient {
   #busy = false;
   #requests = 0;
   constructor(fetcher: typeof fetch = fetch, policy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE,
-    timeouts: Timeouts = SUBSCRIPTION_RESPONSE_LIMITS) {
+    timeouts: Timeouts = SUBSCRIPTION_RESPONSE_LIMITS, private observe: (receipt: SubscriptionResponseReceipt) => void = () => {}) {
     for (const name of ['headerMs', 'idleMs', 'totalMs'] as const) {
       if (!Number.isInteger(timeouts[name]) || timeouts[name] < 1 || timeouts[name] > SUBSCRIPTION_RESPONSE_LIMITS[name]) throw new Error('subscription_http_options_refused');
     }
@@ -62,6 +66,7 @@ export class SubscriptionResponseClient {
     if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', diagnostic, '');
     this.#busy = true;
     const controller = new AbortController(), stream = new SubscriptionResponseStream(request.model), decoder = new SubscriptionSseDecoder();
+    let sent = false, completed = false, code: string | null = null, remoteCode: string | null = null;
     let failure = 'subscription_cancelled', reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
     let responseBody: ReadableStream<Uint8Array> | null | undefined;
     const stop = (code: string) => { if (!controller.signal.aborted) { failure = code; controller.abort(); } };
@@ -95,6 +100,7 @@ export class SubscriptionResponseClient {
       // different account, model or billing route if the current one refuses.
       this.assertReady();
       this.#requests++;
+      sent = true;
       const response = await Promise.race([this.#fetch(SUBSCRIPTION_RESPONSES_ENDPOINT, {
         method: 'POST', headers: { authorization: `Bearer ${accessToken}`, 'content-type': 'application/json', accept: 'text/event-stream' },
         body: request.body, signal: controller.signal, redirect: 'error', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
@@ -143,10 +149,11 @@ export class SubscriptionResponseClient {
         }
       }
       active();
+      completed = true;
       return { requestHash: request.requestHash, text: stream.draft, output: stream.output!, diagnostic: Object.freeze({ ...diagnostic }) };
     } catch (error) {
-      const code = controller.signal.aborted ? failure : error instanceof SubscriptionStreamFailure || error instanceof SubscriptionResponseFailure ? error.code : 'subscription_http_failed';
-      const remoteCode = error instanceof SubscriptionStreamFailure ? error.remoteCode : null;
+      code = controller.signal.aborted ? failure : error instanceof SubscriptionStreamFailure || error instanceof SubscriptionResponseFailure ? error.code : 'subscription_http_failed';
+      remoteCode = error instanceof SubscriptionStreamFailure ? error.remoteCode : null;
       diagnostic.responseId = stream.responseId ?? null;
       throw new SubscriptionResponseFailure(code, diagnostic, stream.draft, remoteCode);
     } finally {
@@ -154,6 +161,10 @@ export class SubscriptionResponseClient {
       if (reader) void reader.cancel().catch(() => {});
       else void responseBody?.cancel().catch(() => {});
       this.#busy = false;
+      if (sent) {
+        try { this.observe({ httpStatus: diagnostic.httpStatus, receivedBytes: diagnostic.receivedBytes, completed, code, remoteCode }); }
+        catch { /* Diagnostic failure cannot replace cleanup or expose a private draft. */ }
+      }
     }
   }
 }

@@ -1,5 +1,13 @@
 # Direct subscription lessons and accepted Windows durability check
 
+**Current 0.3.10 update:** the owner accepted the settings layout and renamed the
+plugin **tutor**. The [first bounded live check](PHASE3_NATIVE_LIVE.md) is ready
+under [explicit admission conditions](PHASE3_READINESS.md#bounded-live-check-admission--0310):
+one prepared lesson, two explicit requests, automatic second-response cancellation,
+exact durable request checks and recovery without resend. General tutoring remains
+blocked. Its Windows result is pending; earlier implementation/evidence below
+retains its original scope. Current checks: **251 tests**, lint/typecheck/build.
+
 November 12, 2026 (America/New_York), plugin **0.3.4**. New v3 lessons/v2 context
 manifests are implemented behind the closed native inference policy. The native
 authentication check remains accepted; no repeat is requested. This milestone

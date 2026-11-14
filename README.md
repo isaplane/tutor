@@ -1,4 +1,4 @@
-# Adaptive Learning for Obsidian
+# tutor for Obsidian
 
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.

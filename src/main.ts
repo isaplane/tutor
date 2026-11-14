@@ -11,7 +11,7 @@ import { ObsidianNoteIO, ObsidianRecordIO } from './obsidian/adapters';
 import { requireDisposable } from './obsidian/disposable';
 import { EvidenceLedger } from './storage/ledger';
 import { safeFixturePath, safeRoot } from './storage/io';
-import { entityFromNote } from './core/catalog';
+import { entityFromNote, updateOwned } from './core/catalog';
 import { LessonService } from './core/lessons';
 import { LessonStore } from './storage/lessons';
 import { MockProvider } from './providers/mock';
@@ -32,6 +32,8 @@ import { subscriptionNativeFetch } from './providers/subscription-native-http';
 import { SubscriptionResponseClient } from './providers/subscription-responses';
 import { buildSubscriptionContext } from './core/subscription-context';
 import { NativeUnloadJournal } from './obsidian/subscription-unload';
+import { SubscriptionLiveCheck, liveCheckContextSchema, nativeLiveReportSchema } from './providers/subscription-live-check';
+import { auditLiveLesson, verifyLiveCheckpoint } from './core/subscription-live-audit';
 
 const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema,
   provider: z.enum(['mock', 'codex', 'subscription']).default('mock'), modelId: z.string().max(101).default(''),
@@ -69,12 +71,19 @@ export default class FoundationPlugin extends Plugin {
   notes!: CatalogRepository;
   lessons!: LessonService;
   readonly gpt = new CodexProvider(productionCodexFactory(() => this.settings?.codexEntry ?? '', () => this.vaultPath()));
-  readonly subscription = new SubscriptionControls(async signal => {
+  private readonly liveCheck: SubscriptionLiveCheck = new SubscriptionLiveCheck(() => {
+    const status = this.subscription.status(), row = status.registrations.find(r => r.id === status.selected);
+    return { registration: status.selected, model: status.model, reviewed: status.includedUseReviewed,
+      ready: this.running && this.settings?.provider === 'subscription' && status.connected && !status.busy && !status.cleanupFailed &&
+        !status.error && row?.status === 'ready' && row.hasValidatedIdentity && row.accessReady };
+  });
+  private liveContext: ReturnType<typeof liveCheckContextSchema.parse> | undefined;
+  readonly subscription: SubscriptionControls = new SubscriptionControls(async signal => {
     assertAuthActive(signal); await requireDisposable(this.ledger.io); assertAuthActive(signal);
     const store = await openWindowsSubscriptionStore([this.vaultPath()]); assertAuthActive(signal);
     return new SubscriptionSessions(store, new SubscriptionHttpClient(subscriptionNativeFetch()), undefined, undefined,
-      new SubscriptionResponseClient(subscriptionNativeFetch()));
-  }, openWindowsSubscriptionBrowser);
+      new SubscriptionResponseClient(this.liveCheck.fetch(subscriptionNativeFetch()), this.liveCheck, undefined, receipt => this.liveCheck.observe(receipt)));
+  }, openWindowsSubscriptionBrowser, this.liveCheck);
   private draftNotice: Notice | undefined;
   private lessonSubmissions = new Set<string>();
   private lessonTasks = new Set<Promise<unknown>>();
@@ -114,10 +123,10 @@ export default class FoundationPlugin extends Plugin {
             if (!this.draftNotice) this.draftNotice = new Notice(text, 0);
             else this.draftNotice.setMessage(text);
           } else { this.draftNotice?.hide(); this.draftNotice = undefined; new Notice(text, 5000); }
-        }, this.gpt, {
+        }, this.gpt, this.liveCheck.wrap({
           identity: id => this.subscription.forLessons(hash(resolve(this.vaultPath()))).identity(id),
           open: (id, identity, signal) => this.subscription.forLessons(hash(resolve(this.vaultPath()))).open(id, identity, signal),
-        });
+        }, (id, request) => verifyLiveCheckpoint(this.lessons.store, this.ledger, id, request), id => this.lessons.cancel(id)));
       await this.saveData(this.settings);
       this.ready = true;
       this.registerEvent(this.app.vault.on('create', file => this.changed(file, false)));
@@ -156,6 +165,8 @@ export default class FoundationPlugin extends Plugin {
       this.command('start-mock-language', 'Start a language mock lesson', () => this.startLesson('language'));
       this.command('start-statistics', 'Start a statistics lesson with selected provider', () => this.startSelectedLesson('statistics'));
       this.command('start-language', 'Start a language lesson with selected provider', () => this.startSelectedLesson('language'));
+      this.command('prepare-live-check', 'Prepare live tutoring check', () => this.prepareLiveCheck());
+      this.command('finish-live-check', 'Finish live tutoring check and copy report', () => this.finishLiveCheck());
       this.command('provider-status', 'Inspect legacy Codex readiness and connection', async () => this.show('Legacy Codex readiness', { gates: PROVIDER_GATES, status: this.gpt.status() }));
       this.command('subscription-status', 'Copy ChatGPT authentication report (no inference)', async () => {
         const report = { schemaVersion: 1, kind: 'phase3.native-subscription-auth', observedAt: new Date().toISOString(),
@@ -230,17 +241,26 @@ export default class FoundationPlugin extends Plugin {
         ['submit-mock-answer', 'Submit mock lesson answer', false],
         ['new-mock-attempt', 'Submit as new mock attempt', true],
         ['submit-answer', 'Submit lesson answer', false],
+        ['submit-live-cancel', 'Submit live cancellation check', false],
         ['new-attempt', 'Submit as new attempt (may send GPT again)', true],
       ] as const) this.addCommand({ id, name, callback: () => {
         const view = this.app.workspace.getActiveViewOfType(MarkdownView), source = view?.editor.getValue();
         try {
           const entity = source === undefined ? undefined : entityFromNote(source);
           if (entity?.kind !== 'session' || !view?.file || this.catalog.path(entity.id) !== view.file.path)
-            throw new Error('Open the unique mock lesson in an editable Markdown view');
+            throw new Error('Open the unique lesson in an editable Markdown view');
           if (this.lessonSubmissions.has(entity.id)) { new Notice('Tutor is already replying. No second answer was submitted.'); return; }
           this.lessonSubmissions.add(entity.id);
           this.lessonTask(async () => {
-            try { await this.lessons.submit(entity.id, source, fresh); }
+            try {
+              if (id === 'submit-live-cancel') {
+                const state = (await this.lessons.store.load(entity.id))?.state;
+                if (entity.id !== this.liveCheck.lessonId || state?.schemaVersion !== 3 || state.attemptCount !== 1 ||
+                  state.attempt?.status !== 'inserted' || !state.dialog?.next) throw new Error('The live check needs its first saved reply and next question.');
+                this.liveCheck.cancelNextResponse(entity.id);
+              }
+              await this.lessons.submit(entity.id, source, fresh);
+            }
             finally { this.lessonSubmissions.delete(entity.id); }
           });
         } catch (error) { new Notice(String(error)); }
@@ -270,10 +290,11 @@ export default class FoundationPlugin extends Plugin {
       });
       if (this.ledger.diagnostics().length || this.catalog.diagnostics().length) this.reportDiagnostics();
     } catch (error) {
-      if (this.running) new Notice(`Adaptive Learning Foundation: ${error instanceof Error ? error.message : String(error)}`, 10000);
+      if (this.running) new Notice(`${this.manifest.name}: ${error instanceof Error ? error.message : String(error)}`, 10000);
     }
   }
   onunload(): void {
+    this.liveCheck.close();
     try { this.unloadJournal.begin(this.unloadSnapshot()); }
     catch { new Notice('Unload report could not be recorded. Provider cleanup will still run.', 10000); }
     this.running = false; this.ready = false;
@@ -320,11 +341,7 @@ export default class FoundationPlugin extends Plugin {
   private async startSelectedLesson(pack: 'statistics' | 'language'): Promise<void> {
     if (this.settings.provider === 'mock') return this.startLesson(pack);
     if (this.settings.provider === 'subscription') {
-      const session = { ...exampleSession(pack), name: `${pack} lesson`, mode: 'guided' as const };
-      this.subscription.forLessons(hash(resolve(this.vaultPath()))).identity(session.id);
-      await this.initializeExamples();
-      await this.openPath(await this.lessons.start(session, pack, 'dialog', { provider: 'subscription', selection: this.settings.contextSelection }));
-      return;
+      throw new Error('General ChatGPT tutoring is blocked. Use Prepare live tutoring check for the bounded test.');
     }
     this.gpt.assertReady(this.settings.modelId);
     await this.initializeExamples();
@@ -334,6 +351,55 @@ export default class FoundationPlugin extends Plugin {
   private vaultPath(): string {
     if (!(this.app.vault.adapter instanceof FileSystemAdapter)) throw new Error('Desktop filesystem adapter required');
     return this.app.vault.adapter.getBasePath();
+  }
+  private async prepareLiveCheck(): Promise<void> {
+    await requireDisposable(this.ledger.io);
+    if (!this.running || !this.ready || this.lessonTasks.size || this.liveCheck.prepared || this.subscription.lifecycleSnapshot().modelRequests)
+      throw new Error('Live check preparation refused; finish existing work and retain its report.');
+    const context = liveCheckContextSchema.parse(this.authCheckContext());
+    const session = { ...exampleSession('statistics'), name: 'Live tutoring check', mode: 'guided' as const };
+    this.liveCheck.prepare(session.id); this.liveContext = context;
+    try {
+      // Readiness/catalog checked before any example/lesson writes. This check
+      // uses only the visible question, typed answer and at most one prior turn.
+      this.subscription.forLessons(hash(resolve(this.vaultPath()))).identity(session.id);
+      await this.initializeExamples(); this.liveCheck.assertReady();
+      const path = await this.lessons.start(session, 'statistics', 'dialog', { provider: 'subscription', selection: { definitionIds: [], excerpts: [] } });
+      await this.openPath(path);
+      new Notice('Live check ready. Write below You 1, then Submit lesson answer. At most two requests; expires in 15 minutes.', 10000);
+    } catch (error) { this.liveCheck.close(); throw error; }
+  }
+  liveCheckStatus(): string {
+    if (!this.liveCheck.prepared) return 'General tutoring is gated. Prepare live tutoring check opens one test lesson with at most two explicit requests and no selected notes.';
+    return this.liveCheck.active ? `Live check ready: ${this.liveCheck.requests}/2 requests sent. Only its prepared lesson can send.` :
+      `Live check closed: ${this.liveCheck.requests}/2 requests sent. Finish live tutoring check and copy report collects the result.`;
+  }
+  private async finishLiveCheck(): Promise<void> {
+    const id = this.liveCheck.lessonId, preparedContext = this.liveContext;
+    if (!id || !preparedContext) throw new Error('No live check was prepared in this plugin instance.');
+    this.liveCheck.close();
+    await this.subscriptionControl('disconnect'); await this.lessons.settled(); await this.ledger.settled();
+    const path = this.catalog.path(id);
+    if (!path) throw new Error('Live check lesson missing; retain its records.');
+    const before = await this.notes.io.read(path), entity = entityFromNote(before);
+    const beforeRequests = this.subscription.lifecycleSnapshot().modelRequests;
+    const recovery = new LessonService(this.lessons.store, this.ledger, this.notes);
+    let recoveryRefusedResend = false;
+    try { await recovery.resume(id); }
+    catch (error) { recoveryRefusedResend = error instanceof Error && error.message.startsWith('GPT delivery may be uncertain.'); }
+    finally { recovery.stop(); await recovery.settled(); }
+    await Promise.allSettled([...this.lessonTasks]); await this.lessons.settled(); await this.ledger.settled();
+    const after = await this.notes.io.read(path), status = this.subscription.status();
+    const report = nativeLiveReportSchema.parse({ schemaVersion: 1, kind: 'phase3.native-live-report', ...this.liveCheck.receipt(),
+      preparedContext, context: this.authCheckContext(), observedAt: new Date().toISOString(),
+      modelRequests: this.subscription.lifecycleSnapshot().modelRequests, disconnected: !status.connected,
+      cleanupFailed: status.cleanupFailed, workSettled: this.lessonTasks.size === 0 && status.busy === null,
+      recoveryRefusedResend, recoveryPreservedAuthoredText: !!entity && updateOwned(after, entity) === before,
+      recoverySentNothing: beforeRequests === this.subscription.lifecycleSnapshot().modelRequests,
+      audit: await auditLiveLesson(this.lessons.store, this.ledger, id, after) });
+    if (!this.running) return;
+    const modal = new TextModal(this.app, 'Live tutoring check report', JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
+    this.modals.add(modal); modal.open();
   }
   private authCheckContext() {
     return { toolVersion: this.manifest.version, platform: process.platform, nodeVersion: process.version,
@@ -351,6 +417,7 @@ export default class FoundationPlugin extends Plugin {
     if (this.running) this.show('GPT installation', { ...result, gates: PROVIDER_GATES });
   }
   private async stopProviderTasks(): Promise<void> {
+    this.liveCheck.close();
     this.lessons?.cancelSubscription();
     const results = await Promise.allSettled([this.installationCheck.cancel(), this.gpt.disconnect(), this.subscription.disconnect(), this.lessons?.settled()]);
     for (const result of results) if (result.status === 'rejected') throw result.reason;
@@ -358,6 +425,7 @@ export default class FoundationPlugin extends Plugin {
   async updateProviderSettings(changes: Partial<Pick<Settings, 'provider' | 'modelId' | 'codexEntry' | 'contextSelection'>>): Promise<void> {
     await requireDisposable(this.ledger.io);
     if (!this.running) return;
+    this.liveCheck.close(); this.lessons?.cancelSubscription();
     const next = settingsSchema.parse({ ...this.settings, ...changes });
     if (changes.provider !== undefined && changes.provider !== this.settings.provider || changes.codexEntry !== undefined && changes.codexEntry !== this.settings.codexEntry)
       await this.stopProviderTasks();
@@ -375,6 +443,7 @@ export default class FoundationPlugin extends Plugin {
   }
   async subscriptionControl(action: SubscriptionControlAction | 'disconnect' | 'select' | 'model' | 'review_included', value = '', signal?: AbortSignal): Promise<void> {
     const task = (async () => {
+      if (action !== 'review_included') this.liveCheck.close();
       if (action !== 'review_included') this.lessons?.cancelSubscription();
       if (action === 'disconnect') {
         const results = await Promise.allSettled([this.subscription.disconnect(), this.lessons?.settled()]);
@@ -418,7 +487,7 @@ export default class FoundationPlugin extends Plugin {
         if (this.running) await operation();
       }
     }).catch(error => {
-      if (this.running) new Notice(`Foundation: ${error instanceof Error ? error.message : String(error)}`, 10000);
+      if (this.running) new Notice(`${this.manifest.name}: ${error instanceof Error ? error.message : String(error)}`, 10000);
     });
   }
   private command(id: string, name: string, callback: () => Promise<void>): void {
@@ -516,6 +585,7 @@ export default class FoundationPlugin extends Plugin {
   async changeRoot(value: string): Promise<void> {
     await requireDisposable(new ObsidianRecordIO(this.app.vault.adapter));
     if (!this.running) return;
+    await this.stopProviderTasks();
     const root = safeRoot(value);
     await this.saveData({ ...this.settings, learningRoot: root });
     new Notice('Learning folder saved. Disable and enable the plugin to use it. Existing records remain at their original path.');
@@ -580,7 +650,7 @@ class FoundationSettings extends PluginSettingTab {
   display(): void {
     if (this.disposed) return;
     this.containerEl.empty();
-    this.containerEl.createEl('h2', { text: 'Adaptive Learning Foundation' });
+    this.containerEl.createEl('h2', { text: this.plugin.manifest.name });
     this.statusEl = this.containerEl.createEl('p', { attr: { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' } });
     this.statusEl.style.cssText = 'position: sticky; top: 0; z-index: 1; background: var(--background-primary); padding: 8px 0;';
     this.body = this.containerEl.createEl('div', { attr: { class: 'tutor-settings' } }); this.render();
@@ -596,11 +666,11 @@ class FoundationSettings extends PluginSettingTab {
       .addText(text => text.setValue(value).setDisabled(busy).onChange(next => { value = next; }))
       .addButton(button => button.setButtonText('Save').setDisabled(busy).onClick(() => run('root', () => this.plugin.changeRoot(value))));
     new Setting(container).setName('Tutor').setDesc('New lessons use this choice. Saved lessons keep their original provider.')
-      .addDropdown(dropdown => dropdown.addOption('mock', 'Mock').addOption('subscription', 'ChatGPT (tutoring gated)')
+      .addDropdown(dropdown => dropdown.addOption('mock', 'Mock').addOption('subscription', 'ChatGPT (bounded test)')
         .addOption('codex', 'Legacy Codex (blocked)').setValue(this.plugin.settings.provider).setDisabled(busy)
         .onChange(provider => run('provider', () => this.plugin.updateProviderSettings({ provider: provider as Settings['provider'] }))));
     const selected = subscription.registrations.find(row => row.id === subscription.selected);
-    container.createEl('p', { text: 'ChatGPT authentication is available. Tutoring remains blocked pending the remaining integration checks.' });
+    container.createEl('p', { text: this.plugin.liveCheckStatus() });
     new Setting(container).setName('ChatGPT').setDesc(`${subscription.busy ?? (subscription.connected ? 'Connected' : 'Disconnected')}${subscription.error ? ` · ${subscription.error}` : ''}${subscription.connected && selected ? ` · ${selected.label}` : ''}`)
       .addButton(button => button.setButtonText('Load saved sign-ins').setDisabled(busy).onClick(() => run('load', signal => this.plugin.subscriptionControl('load', '', signal))))
       .addButton(button => button.setButtonText('Disconnect').setDisabled(!this.canDisconnect('disconnect')).onClick(() => run('disconnect', () => this.plugin.subscriptionControl('disconnect'))));
@@ -627,8 +697,8 @@ class FoundationSettings extends PluginSettingTab {
       .addButton(button => button.setButtonText('Renew if due').setDisabled(busy || !selected?.refreshDue).onClick(() => run('renew', signal => this.plugin.subscriptionControl('renew', '', signal))));
     container.createEl('p', { text: 'Remaining allowance is unavailable here. Personal included-only use depends on app credit use staying off in ChatGPT Settings → Usage. No credit setting is changed by this plugin.' });
     new Setting(container).setName('Included usage').setDesc(subscription.includedUseReviewed ?
-      'Personal credit-use-off configuration confirmed for this selected sign-in. This local review clears on Disconnect, authentication or model changes. Tutoring is still gated.' :
-      'For the selected personal ChatGPT sign-in, confirm that apps cannot use credits after included usage runs out. This does not change the ChatGPT setting or enable tutoring.')
+      'Personal credit-use-off configuration confirmed for this selected sign-in. This review clears on Disconnect, authentication or model changes. Only the prepared live check can send.' :
+      'For the selected personal ChatGPT sign-in, confirm that apps cannot use credits after included usage runs out. This does not change the ChatGPT setting or enable general tutoring.')
       .addButton(button => button.setButtonText('Confirm credit use is off').setDisabled(busy || !subscription.connected || !subscription.model)
         .onClick(() => run('review_included', signal => this.plugin.subscriptionControl('review_included', '', signal))));
     if (this.plugin.settings.provider === 'codex') {

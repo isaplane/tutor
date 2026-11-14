@@ -44,9 +44,11 @@ closed. Plugin 0.3.8 supplies stable account labels, protected display metadata 
 returning identity/revision read-back. Its [identity check](PHASE3_NATIVE_IDENTITY.md)
 now passes all twelve checks, zero inference and 2 unchanged original files;
 no rerun. Plugin 0.3.9 fixes the reported settings clipping with stacked
-descriptions and wrapping controls; a [short visual check](PHASE3_SETTINGS_LAYOUT.md)
-is ready. Next implementation is the bounded real Responses/editor flow. Inference
-stays gated; real different-account switching and simultaneous remote grants
+descriptions and wrapping controls; its [short visual check](PHASE3_SETTINGS_LAYOUT.md)
+passed by owner report. Version 0.3.10 adopts the display name **tutor** and
+prepares [one bounded live check](PHASE3_NATIVE_LIVE.md): a completed reply and
+an automatically cancelled second request, with durable/editor/recovery checks.
+General inference stays gated; real different-account switching and simultaneous remote grants
 remain unverified, with no deliberate race or second-account test requested.
 
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation

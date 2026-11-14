@@ -1,7 +1,7 @@
 {
   "id": "adaptive-learning-foundation",
-  "name": "Adaptive Learning Foundation",
-  "version": "0.3.9",
+  "name": "tutor",
+  "version": "0.3.10",
   "minAppVersion": "1.11.4",
   "description": "Explicit-submit Markdown lessons, inspectable bounded context and gated GPT subscription controls. No automatic grading.",
   "author": "isaplane",

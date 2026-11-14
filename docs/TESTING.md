@@ -1,5 +1,42 @@
 # Validation and test boundaries
 
+## Bounded live preparation and plugin rename — 0.3.10
+
+November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
+`npm run check` passed lint, strict typecheck, **251 tests, zero failures/skips**,
+and build. Log: `work/native-live-check.log`. The six added cases cover native/
+review refusal, expiry/clock rollback/selection invalidation, lesson/exact-body
+ownership, pre-HTTP durable checks, closed-permit cancellation with late body
+cleanup, strict report negatives, and the full native command/editor/collector
+flow. An initial focused run exposed a collector path assumption; the collector
+now scans the actual selected-root note folders, with read-only adapters.
+
+The full native fixture uses generated OAuth/ID-token/protected records and SSE,
+the actual controls, session lease, lesson engine, editor adapter and commands.
+It proves unsaved editor capture, exact saves before HTTP, one validated insertion,
+duplicate refusal, second-request refusal outside its explicit cancellation step,
+automatic first-text cancellation, third-request refusal, fresh-service recovery
+without resend and a redacted report. The real read-only CLI then audits generated
+files in a fresh marked temporary vault, preserving an original binary file and
+refusing malformed/private input. Synthetic Windows runtime metadata is explicit;
+this is **not** a real Windows/account/Responses test. All generated scratch and
+helper outputs were removed. No existing cloud vault or authentication was used.
+
+The plugin display name is now **tutor**. The installed ID/package name, marker,
+authentication locations, settings and historical records remain stable. No
+schema/dependency/engine/runtime-target migration. Build outputs include the
+existing scoped stylesheet. The owner reported **“Looks good”** for the 0.3.9
+layout; that check is closed without a JSON report or another sign-in.
+
+[The first Windows live check](PHASE3_NATIVE_LIVE.md) is ready under the dated
+[admission decision](PHASE3_READINESS.md#bounded-live-check-admission--0310).
+It allows one lesson, two explicit requests and an owned 15-minute permit. The
+second response cancels automatically on text; Finish disconnects and checks
+recovery. Its real result/rendering/usefulness remain pending. General tutoring
+is blocked, and no completed Windows diagnostic/acceptance, performance work or
+standalone GPT smoke was rerun. All 35 existing raw JSON archives are unchanged.
+
+
 ## Accepted returning identity and settings layout fix — 0.3.9
 
 November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
@@ -18,7 +55,8 @@ three saved/account/long-label states × widths **280/360/620/900 px** × normal
 enlarged text (**14/20 px**). All controls stayed within the pane, descriptions
 retained width and controls sat below descriptions. Normal/narrow screenshots
 were visually inspected. This is not the owner's actual Obsidian theme or Windows
-runtime; the [three-step visual check](PHASE3_SETTINGS_LAYOUT.md) is ready.
+runtime; the [three-step visual check](PHASE3_SETTINGS_LAYOUT.md) was prepared
+at that milestone and is now accepted by owner report.
 Ignored artifacts: `work/settings-layout-browser.json` and generated screenshots.
 
 Build/deployment in a newly generated marked fixture copied byte-identical

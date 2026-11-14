@@ -224,8 +224,10 @@ Plugin 0.3.8 adds stable sign-in labels, protected validated display metadata an
 returning identity/revision read-back. Its [identity check](PHASE3_NATIVE_IDENTITY.md)
 now passes all twelve checks with zero inference and 2 unchanged original files;
 it is closed. Plugin 0.3.9 fixes settings clipping; the [short visual
-check](PHASE3_SETTINGS_LAYOUT.md) is ready without another sign-in. The next
-implementation milestone is a bounded real Responses/editor acceptance flow.
+check](PHASE3_SETTINGS_LAYOUT.md) passed by owner report. Plugin **tutor 0.3.10**
+prepares [one bounded live check](PHASE3_NATIVE_LIVE.md) with two explicit
+requests, automatic second-response cancellation and offline recovery. Its
+Windows result is pending; general inference remains gated.
 Direct inference/editor behavior, other pending
 HTTP/refresh unload, account changes and real-account simultaneous refresh remain
 unverified. Production inference stays gated.

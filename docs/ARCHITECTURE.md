@@ -130,6 +130,17 @@ settings body: descriptions precede wrapping controls, and long dropdown/input
 labels stay within the pane. Build/deploy include `styles.css`; destination
 symlink checks precede every copy, and existing plugin settings remain intact.
 
+The owner accepted the 0.3.9 layout. Plugin **tutor 0.3.10** adds
+`SubscriptionLiveCheck`, a memory-only policy/provider/HTTPS boundary for one
+explicit Windows acceptance lesson. A 15-minute owned timer and lifecycle changes
+revoke it; only two exact-body sends can pass after rechecking durable evidence.
+The first uses ordinary Submit; the second uses a dedicated command that cancels
+through the lesson controller on its first text delta. A redacted transport receipt
+and shared read-only lesson audit support native/saved-file comparison. Finish
+closes the permit and uses a fresh lesson service with no provider to verify
+uncertain-resend refusal. General tutoring remains blocked. See
+[admission conditions](PHASE3_READINESS.md#bounded-live-check-admission--0310).
+
 The active note must be read from the editor to capture unsaved edits. Use editor
 transactions for targeted changes in that active buffer and `Vault.process` for
 closed-file updates. Do not mix whole-file disk replacement with a live editor

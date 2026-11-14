@@ -149,7 +149,10 @@ one selected saved sign-in. Its Windows report now passes all twelve checks,
 zero inference and 2 unchanged original files. It is closed. The owner's
 screenshots exposed squeezed descriptions/clipped buttons; plugin 0.3.9 fixes
 this layout with stacked descriptions and wrapping controls. Its [short visual
-check](PHASE3_SETTINGS_LAYOUT.md) requires no browser sign-in or renewal. Use succinct
+check](PHASE3_SETTINGS_LAYOUT.md) passed by owner report (“Looks good”); do not
+repeat it. The owner requested the plugin display name **tutor** and continued
+Phase 3. Version 0.3.10 preserves the installed ID/settings and prepares the
+[first bounded live check](PHASE3_NATIVE_LIVE.md). Use succinct
 numbered steps, optional context at the bottom and GitHub instruction-page links
 in chat. Keep the command-first/report-last clipboard sequence.
 

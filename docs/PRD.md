@@ -7,6 +7,7 @@ architecture. Accepted decisions are recorded in [DECISIONS.md](DECISIONS.md).
 
 ## Product
 
+The plugin is named **tutor** (owner request, November 13, 2026).
 A TypeScript Obsidian desktop plugin for a self-directed adult learning multiple
 subjects. Windows is the initial target; Linux is deferred. Tutor interaction occurs in
 ordinary Markdown session notes with explicit answer submission. Learning history

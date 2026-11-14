@@ -300,3 +300,21 @@ Source inventory confirms per-layer agent-role reads precede role merging even
 with multi-agent disabled. An empty merged table or final CLI override does not
 prevent those earlier reads. Do not substitute three file-path overrides for a
 complete startup policy. See [the source audit](PHASE3_STARTUP_AUDIT.md).
+
+## Plugin name and bounded live acceptance (November 13, 2026, America/New_York)
+
+The owner accepted the settings layout, requested the plugin name **tutor**, and
+authorized continued Phase 3 work. The display name/settings heading/notice prefix
+now use tutor. The installed ID `adaptive-learning-foundation`, package name,
+marker bytes, saved records and machine-local auth locations stay stable so this
+is an update of the existing installation, not a migration or new registration.
+
+After reviewing accepted authentication evidence and current official guidance,
+0.3.10 admits only [one bounded Windows live check](PHASE3_NATIVE_LIVE.md). It is
+limited to one fresh lesson, the explicitly selected personal registration/model,
+the local credit-use-off review and two explicit requests. The second cancels on
+its first text. Exact durable checkpoints precede HTTP; errors never retry.
+A 15-minute owned timer, Disconnect/unload/settings/auth changes close the permit.
+The permit is memory-only and cannot be rearmed in that instance. General tutoring
+and legacy Codex remain blocked. This creates evidence for compatibility/editor
+acceptance; it does not claim the still-pending result or unobserved auth cases.

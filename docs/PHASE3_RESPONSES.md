@@ -1,5 +1,13 @@
 # Direct subscription request and streaming boundary
 
+**Current 0.3.10 update:** the owner accepted the settings layout and renamed the
+plugin **tutor**. The [first bounded live check](PHASE3_NATIVE_LIVE.md) is ready
+under [explicit admission conditions](PHASE3_READINESS.md#bounded-live-check-admission--0310):
+one prepared lesson, two explicit requests, automatic second-response cancellation,
+exact durable request checks and recovery without resend. General tutoring remains
+blocked. Its Windows result is pending; earlier implementation/evidence below
+retains its original scope. Current checks: **251 tests**, lint/typecheck/build.
+
 November 12, 2026 (America/New_York). The approved direct OAuth route now has a
 fixture-tested request/transport component and a protected-session seam.
 Plugin **0.3.4** adds [v3 lesson/v2 manifest and native adapter wiring](PHASE3_DIRECT_LESSONS.md),

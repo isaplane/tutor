@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtemp, mkdir, readFile, readdir, rm } from 'node:fs/promises';
-import { join } from 'node:path';
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { build } from 'esbuild';
 import { LocalCredentialStore } from '../src/providers/credential-store';
 import type { CredentialStoreFault } from '../src/providers/credential-store';
@@ -19,11 +19,12 @@ import { prepareSubscriptionRequest } from '../src/core/subscription-request';
 import { SubscriptionControls } from '../src/providers/subscription-controls';
 import { responseEvents, responseSse, FIXTURE_SUBSCRIPTION_POLICY, streamResponse, RESPONSE_TEXT } from './support/subscription-responses';
 import FoundationPlugin from '../src/main';
-import { AppStub, Modal, Notice, Plugin as PluginStub } from './support/obsidian';
+import { AppStub, EditorStub, MarkdownView, Modal, Notice, Plugin as PluginStub } from './support/obsidian';
 import { NativeUnloadJournal, evaluateNativeUnload } from '../src/obsidian/subscription-unload';
 import { VAULT_MARKER, VAULT_MARKER_TEXT } from '../src/obsidian/disposable';
 import { hash, newId } from '../src/core/canonical';
 import { evaluateNativeIdentity } from '../src/providers/subscription-identity';
+import { SubscriptionLiveCheck, evaluateNativeLive, nativeLiveReportSchema } from '../src/providers/subscription-live-check';
 
 async function fixture(options: { fault?: CredentialStoreFault; realListener?: boolean; responses?: SubscriptionResponseClient; earliestRefreshAt?: number } = {}) {
   const local = await mkdtemp(join(tmpdir(), 'tutor-oauth-')), root = join(local, 'Tutor/SubscriptionAuth');
@@ -698,5 +699,77 @@ test('uncertain returning sign-in read-back cannot activate the session or claim
       f.store.read = originalRead;
       assert.equal((await f.sessions.registrations())[0]!.status, 'ready'); // Committed tokens are retained, never replayed.
     } finally { await f.sessions.disconnect(); await f.remove(); }
+  }
+});
+
+test('native bounded live flow uses protected selection, exact editor capture, two fixture sends, deterministic cancellation and read-only saved audit', async () => {
+  const vault = await mkdtemp(join(tmpdir(), 'tutor-native-live-')), outputs: string[] = [];
+  let sends = 0;
+  // Generated Windows metadata only. No native Windows/real provider attestation.
+  const gate: SubscriptionLiveCheck = new SubscriptionLiveCheck(() => {
+    const status = controls.status();
+    return { registration: status.selected, model: status.model, ready: status.connected && !status.busy, reviewed: status.includedUseReviewed };
+  }, Date.now, () => true);
+  const responses = new SubscriptionResponseClient(gate.fetch(async () => { sends++; return streamResponse(); }), gate, undefined, receipt => gate.observe(receipt));
+  const f = await fixture({ responses });
+  const controls: SubscriptionControls = new SubscriptionControls(async () => f.sessions, f.browser, gate);
+  const app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT); app.vault.adapter.getBasePath = () => vault;
+  const plugin = new FoundationPlugin(app.asApp(), { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.10', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true });
+  Object.defineProperty(plugin, 'subscription', { value: controls }); Object.defineProperty(plugin, 'liveCheck', { value: gate });
+  Object.defineProperty(plugin, 'authCheckContext', { value: () => ({ toolVersion: '0.3.10', platform: 'win32', nodeVersion: 'v20.18.2',
+    electronVersion: '34.2.0', chromeVersion: '132.0.6834.196', vaultIdentity: hash(vault), learningRoot: 'Learning', exactMarkerVerified: true }) });
+  const stub = plugin as unknown as PluginStub;
+  const invoke = async (id: string) => { const command = stub.commands.find(c => c.id === id); assert.ok(command?.callback); command.callback(); await plugin.settled(); };
+  const helper = (args: string[], input = '') => spawnSync(process.execPath, ['tools/phase3/native-live.mjs', vault, ...args], { input, encoding: 'utf8', timeout: 20000 });
+  const collect = async (text: string) => {
+    const path = text.match(/Report saved: ([^\r\n]+)/)?.[1]; assert.ok(path, text); outputs.push(path); return JSON.parse(await readFile(path, 'utf8'));
+  };
+  try {
+    assert.equal(helper(['--before', 'Learning']).status, 1);
+    await writeFile(join(vault, VAULT_MARKER), VAULT_MARKER_TEXT); await mkdir(join(vault, 'Learning'));
+    const original = Buffer.from([0xff, 0, 13, 10]); await writeFile(join(vault, 'Learning/kept.bin'), original);
+    const baselineResult = helper(['--before', 'Learning']); assert.equal(baselineResult.status, 0, baselineResult.stderr);
+    const baseline: string = JSON.parse(baselineResult.stdout).baselineFile; outputs.push(baseline);
+    await plugin.onload(); await plugin.updateProviderSettings({ provider: 'subscription' });
+    await plugin.subscriptionControl('sign_in'); await plugin.subscriptionControl('model', 'fixture-model'); await plugin.subscriptionControl('review_included');
+    await invoke('prepare-live-check'); const id = gate.lessonId; assert.ok(id); const path = plugin.catalog.path(id); assert.ok(path);
+    const file = app.vault.getAbstractFileByPath(path); assert.ok(file);
+    const initial = app.io.files.get(path)!, editor = new EditorStub(initial.replace('### You 1\n\n', '### You 1\nGenerated unsaved first answer α🙂.\n'));
+    app.workspace.active = file; app.workspace.view = new MarkdownView(file, editor);
+    await invoke('submit-answer'); assert.equal(sends, 1); assert.equal(editor.edits, 1);
+    assert.ok(editor.text.includes('Feedback α🙂.')); assert.equal(app.io.files.get(path), initial);
+    assert.equal((await plugin.lessons.store.load(id))!.state.attempt!.snapshot.responseText, 'Generated unsaved first answer α🙂.\n');
+    await invoke('submit-answer'); assert.equal(sends, 1);
+    editor.text = editor.text.replace('### You 2\n\n', '### You 2\nGenerated cancellation answer.\n');
+    // Ordinary Submit cannot spend the second request; its explicit cancel step owns it.
+    await invoke('submit-answer'); assert.equal(sends, 1); assert.equal((await plugin.lessons.store.load(id))!.state.attemptCount, 1);
+    await invoke('submit-live-cancel'); assert.equal(sends, 2); assert.equal(gate.active, false);
+    const cancelled = (await plugin.lessons.store.load(id))!.state;
+    assert.equal(cancelled.attempt?.status, 'cancelled'); assert.ok(cancelled.attempt!.draft); assert.ok(!editor.text.includes('### Tutor reply 2'));
+    const beforeThird = new Map(app.io.files); await invoke('new-attempt'); assert.equal(sends, 2); assert.deepEqual(app.io.files, beforeThird);
+    await invoke('finish-live-check');
+    const modal = Modal.shown.at(-1)!; const copied = modal.contentEl.children.find(el => el.tag === 'pre')?.text; assert.ok(copied, Notice.messages.slice(-5).join('\n'));
+    const report = nativeLiveReportSchema.parse(JSON.parse(copied)); assert.equal(evaluateNativeLive(report).passed, true, copied);
+    for (const privateValue of ['generated-access', 'generated-rotation', 'subject-A', 'oaiapp_test', 'Generated unsaved', 'Feedback α', controls.status().selected])
+      assert.ok(!copied.includes(privateValue), privateValue);
+    assert.equal(report.requests[1]!.code, 'subscription_cancelled'); assert.equal(report.modelRequests, 2);
+    assert.ok(!JSON.stringify(app.saved).includes('live')); assert.equal(controls.status().connected, false);
+    // Simulate the owner's save/close before the collector reads actual files.
+    app.io.files.set(path, editor.text); stub.unload(); await plugin.settled();
+    for (const [name, value] of app.io.files) { await mkdir(dirname(join(vault, name)), { recursive: true }); await writeFile(join(vault, name), value); }
+    const result = helper(['--after', 'Learning', baseline], copied); assert.equal(result.status, 0, result.stderr + result.stdout);
+    const accepted = await collect(result.stdout); assert.equal(accepted.passed, true); assert.equal(accepted.savedMatchesNative, true);
+    assert.equal(accepted.preservation.unchanged, 1); assert.equal(accepted.helperModelRequests, 0); assert.equal(accepted.modelRequests, 2);
+    assert.deepEqual(await readFile(join(vault, 'Learning/kept.bin')), original);
+    const failed = structuredClone(report); failed.requests[1]!.cancellationTriggered = false;
+    const negative = helper(['--after', 'Learning', baseline], JSON.stringify(failed)); assert.equal(negative.status, 1); assert.equal((await collect(negative.stdout)).passed, false);
+    for (const privateInput of [JSON.stringify({ ...report, email: 'PRIVATE' }), 'PRIVATE'.repeat(6000)]) {
+      const refused = helper(['--after', 'Learning', baseline], privateInput); assert.equal(refused.status, 1); assert.match(refused.stderr, /native_live_check_refused/);
+      assert.ok(!refused.stdout.includes('PRIVATE') && !refused.stderr.includes('PRIVATE'));
+    }
+    assert.equal((await readdir('work')).some(name => name.startsWith('native-live-helper-')), false);
+  } finally {
+    stub.unload(); await plugin.settled(); await f.sessions.disconnect(); await f.remove();
+    for (const output of outputs) await rm(output, { force: true }); await rm(vault, { recursive: true, force: true });
   }
 });

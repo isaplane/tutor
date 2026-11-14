@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { newId } from '../src/core/canonical';
+import { prepareSubscriptionRequest } from '../src/core/subscription-request';
+import { SubscriptionLiveCheck, LIVE_CHECK_WINDOW_MS, evaluateNativeLive, nativeLiveReportSchema } from '../src/providers/subscription-live-check';
+import { SubscriptionResponseClient, SUBSCRIPTION_RESPONSES_ENDPOINT } from '../src/providers/subscription-responses';
+import { streamResponse } from './support/subscription-responses';
+
+const selection = () => ({ registration: newId(), model: 'fixture-model', ready: true, reviewed: true });
+const request = () => prepareSubscriptionRequest('fixture-model', JSON.stringify({ question: 'Generated question', answer: 'Generated answer', definitions: [], excerpts: [], recent: [] }));
+
+test('live permit refuses non-native or unreviewed use; expiry, clock rollback, selection change and close cannot revive it', async () => {
+  const id = newId(); let chosen = selection(), now = 10000;
+  const native = () => new SubscriptionLiveCheck(() => chosen, () => now, () => true);
+  assert.throws(() => new SubscriptionLiveCheck(() => chosen, () => now, () => false).prepare(id), /preparation_refused/);
+  for (const key of ['ready', 'reviewed'] as const) { chosen[key] = false; assert.throws(() => native().prepare(id), /selection_required/); chosen[key] = true; }
+  const unset = native(); assert.throws(() => unset.assertReady(), /live_check_required/);
+  await assert.rejects(unset.fetch(async () => { throw new Error('must not reach HTTP'); })(SUBSCRIPTION_RESPONSES_ENDPOINT), /live_check_required/);
+  for (const change of [() => { now--; }, () => { now += LIVE_CHECK_WINDOW_MS + 1; }, () => { chosen = selection(); }, () => { chosen.reviewed = false; }]) {
+    chosen = selection(); now = 10000; const permit = native(); permit.prepare(id); permit.assertReady(); change();
+    assert.throws(() => permit.assertReady(), /expired_or_changed/);
+    chosen.reviewed = true; now = 10000; assert.throws(() => permit.assertReady(), /live_check_required/);
+    assert.throws(() => permit.prepare(id), /preparation_refused/);
+  }
+  chosen = selection(); const closed = native(); closed.prepare(id); closed.close(); assert.equal(closed.active, false);
+});
+
+test('live HTTP permit requires its bound lesson and completed durable check; altered, repeated and unowned bodies never send', async () => {
+  const chosen = selection(), gate = new SubscriptionLiveCheck(() => chosen, Date.now, () => true), id = newId(); gate.prepare(id);
+  let sends = 0, entered!: () => void, release!: () => void;
+  const waiting = new Promise<void>(resolve => { entered = resolve; }), checkpoint = new Promise<void>(resolve => { release = resolve; });
+  const fetcher = gate.fetch(async () => { sends++; return streamResponse(); });
+  const client = new SubscriptionResponseClient(fetcher, gate, undefined, receipt => gate.observe(receipt));
+  const provider = gate.wrap({ identity: () => ({ id: 'subscription', modelId: chosen.model, binding: 'a'.repeat(64), transport: 'subscription.responses.v1' }),
+    open: (_id, _identity, signal) => ({ signal, assertActive() {}, close() {}, respond: (request, delta) => client.respond(request, 'generated-bearer', signal, delta) }) },
+  async () => { entered(); await checkpoint; }, () => {});
+  assert.throws(() => provider.identity(newId()), /lesson_refused/);
+  const payload = request(), run = provider.open(id, provider.identity(id), new AbortController().signal);
+  const response = run.respond(payload, async () => {}); await waiting;
+  const init = { method: 'POST', body: payload.body };
+  await assert.rejects(fetcher(SUBSCRIPTION_RESPONSES_ENDPOINT, init), /request_refused/); assert.equal(sends, 0);
+  release(); await response; assert.equal(sends, 1);
+  await assert.rejects(fetcher(SUBSCRIPTION_RESPONSES_ENDPOINT, { ...init, body: payload.body + ' ' }), /request_refused/);
+  await assert.rejects(fetcher(SUBSCRIPTION_RESPONSES_ENDPOINT, init), /request_refused/);
+  assert.throws(() => provider.open(id, provider.identity(id), new AbortController().signal), /cancel_step_required/);
+  assert.equal(gate.receipt().requests[0]!.durableBeforeHttp, true);
+  assert.equal(gate.receipt().requests[0]!.completed, true);
+  assert.ok(!JSON.stringify(gate.receipt()).includes(chosen.registration));
+  run.close(); gate.close();
+});
+
+test('a failed durable checkpoint consumes no network request and closes its live permit', async () => {
+  const chosen = selection();
+  // Keep the generated selection stable across checks.
+  const stable = new SubscriptionLiveCheck(() => chosen, Date.now, () => true), id = newId(); stable.prepare(id);
+  let called = false;
+  const provider = stable.wrap({ identity: () => ({ id: 'subscription', modelId: chosen.model, binding: 'a'.repeat(64), transport: 'subscription.responses.v1' }),
+    open: (_id, _identity, signal) => ({ signal, assertActive() {}, close() {}, respond: async () => { called = true; throw new Error(); } }) },
+  async () => { throw new Error('generated storage refusal'); }, () => {});
+  const run = provider.open(id, provider.identity(id), new AbortController().signal);
+  await assert.rejects(run.respond(request(), async () => {}), /storage refusal/);
+  assert.equal(called, false); assert.equal(stable.requests, 0); assert.equal(stable.active, false);
+  run.close();
+});
+
+test('closing the live permit aborts its owned in-flight HTTP and prevents a late response from completing', async () => {
+  const chosen = selection(), gate = new SubscriptionLiveCheck(() => chosen, Date.now, () => true), id = newId(); gate.prepare(id);
+  let entered!: () => void, release!: (value: Response) => void;
+  const started = new Promise<void>(resolve => { entered = resolve; });
+  const client = new SubscriptionResponseClient(gate.fetch(async () => { entered(); return new Promise(resolve => { release = resolve; }); }), gate, undefined, receipt => gate.observe(receipt));
+  const provider = gate.wrap({ identity: () => ({ id: 'subscription', modelId: chosen.model, binding: 'a'.repeat(64), transport: 'subscription.responses.v1' }),
+    open: (_id, _identity, signal) => ({ signal, assertActive() {}, close() {}, respond: (request, delta) => client.respond(request, 'generated-bearer', signal, delta) }) }, async () => {}, () => {});
+  const run = provider.open(id, provider.identity(id), new AbortController().signal), result = run.respond(request(), async () => { assert.fail('Late delta'); });
+  await started; gate.close(); await assert.rejects(result, /subscription_cancelled/); assert.equal(run.signal.aborted, true);
+  let cleaned = false; release(new Response(new ReadableStream({ cancel() { cleaned = true; } }), { headers: { 'content-type': 'text/event-stream' } }));
+  await new Promise(resolve => setImmediate(resolve)); assert.equal(cleaned, true);
+  assert.equal(gate.receipt().requests[0]!.completed, false); assert.equal(gate.requests, 1); run.close();
+});
+
+test('live report evaluation rejects incomplete, unbound, unsettled, over-budget, modified or private evidence', () => {
+  const context = { toolVersion: '0.3.10', platform: 'win32', nodeVersion: 'v20.18.2', electronVersion: '34.2.0', chromeVersion: '132.0.6834.196',
+    vaultIdentity: 'a'.repeat(64), learningRoot: 'Learning', exactMarkerVerified: true };
+  const row = { number: 1, requestBytes: 1000, durableBeforeHttp: true, deltaObserved: true, cancellationTriggered: false, settled: true,
+    httpStatus: 200, receivedBytes: 2000, completed: true, code: null, remoteCode: null };
+  const report = nativeLiveReportSchema.parse({ schemaVersion: 1, kind: 'phase3.native-live-report', lessonId: newId(), preparedAt: '2026-11-14T04:00:00Z', observedAt: '2026-11-14T04:02:00Z',
+    context, preparedContext: context, closed: true, requests: [row, { ...row, number: 2, cancellationTriggered: true, completed: false, code: 'subscription_cancelled' }],
+    modelRequests: 2, disconnected: true, cleanupFailed: false, workSettled: true, recoveryRefusedResend: true, recoveryPreservedAuthoredText: true, recoverySentNothing: true,
+    audit: { attempts: 2, exactRequestsAndSnapshots: true, committedEvidence: true, boundedContext: true, firstReplyInserted: true, secondCancelled: true, noCancelledReply: true } });
+  assert.equal(evaluateNativeLive(report).passed, true);
+  const mutations: ((r: typeof report) => void)[] = [r => { r.modelRequests = 3; }, r => { r.requests.pop(); }, r => { r.context.platform = 'linux'; },
+    r => { r.context.vaultIdentity = 'b'.repeat(64); }, r => { r.requests[0]!.durableBeforeHttp = false; }, r => { r.requests[0]!.settled = false; },
+    r => { r.requests[0]!.completed = false; }, r => { r.requests[1]!.cancellationTriggered = false; }, r => { r.requests[1]!.deltaObserved = false; },
+    r => { r.observedAt = '2026-11-14T04:16:00Z'; }, r => { r.recoverySentNothing = false; }, r => { r.audit.firstReplyInserted = false; },
+    r => { r.audit.committedEvidence = false; }, r => { r.audit.noCancelledReply = false; }, r => { r.cleanupFailed = true; }, r => { r.disconnected = false; }];
+  for (const mutate of mutations) { const next = structuredClone(report); mutate(next); assert.equal(evaluateNativeLive(next).passed, false); }
+  assert.equal(nativeLiveReportSchema.safeParse({ ...report, email: 'PRIVATE' }).success, false);
+});

@@ -279,3 +279,15 @@ Draft writes honor abort signals and drain before intent-based recovery. Unknown
 schema versions remain read-only; v1/v2 records are not rewritten. The native
 factory still refuses before lesson writes. See [the contract and new fixture
 check](PHASE3_DIRECT_LESSONS.md) for limits and evidence boundaries.
+
+## Bounded live acceptance receipt (0.3.10)
+
+The explicit live-check permit is memory-only; it is never part of plugin settings,
+auth records, lessons or synced authorization. Existing schemas are unchanged.
+A user-copied `phase3.native-live-report` carries runtime/context, one generated
+lesson ID, redacted request counters/outcomes and comparison booleans. It includes
+no account identifiers, credentials or learning text. The read-only helper wraps
+it in `phase3.native-live-acceptance`, recomputes ten rules, independently audits
+the saved v3 lesson/ledger and compares original file bytes. Actual model-request
+counts are separate from the helper's zero auth/model calls. Failed evidence never
+opens general tutoring. See [the new check](PHASE3_NATIVE_LIVE.md).

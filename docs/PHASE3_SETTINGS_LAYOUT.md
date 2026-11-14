@@ -1,8 +1,11 @@
-# Windows: check the settings layout
+# Windows settings layout — passed; do not repeat
 
 Plugin **0.3.9** · November 13, 2026 (America/New_York).
-The identity test passed. This is a visual check; no browser sign-in,
-Connect, Renew or model request is needed.
+The owner reported **“Looks good”** and asked to continue Phase 3. This closes
+the settings clipping check. No JSON was requested; no additional auth evidence
+is inferred. Next: [the first live tutoring check](PHASE3_NATIVE_LIVE.md).
+
+The instructions below are historical; **do not repeat them**.
 
 1. **Update the plugin.** Close Obsidian, let OneDrive finish syncing, and avoid
    concurrent builds on the other PC. In PowerShell in your existing Tutor
@@ -34,4 +37,5 @@ Connect, Renew or model request is needed.
 Descriptions now sit above controls. The build and deploy commands include the
 new `styles.css`, which applies only to Tutor settings. Browser fixtures passed
 at four pane widths with normal/enlarged text and generated long labels; your
-Obsidian theme still needs this visual check. Live tutoring remains gated.
+Obsidian layout was subsequently accepted by the owner. General live tutoring
+remains gated; 0.3.10 adds a separate bounded acceptance permit.

@@ -1,100 +1,108 @@
-# Phase 3 identity accepted; settings layout fixed
+# tutor renamed; first bounded live check ready
 
 Updated November 13, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 [the authorized plan](PHASE3_PLAN.md), [readiness](PHASE3_READINESS.md) and
 [next-chat prompt](PHASE3_NEXT_CHAT_PROMPT.md). Inspect actual Git/runtime/files.
-**Phase 3 remains incomplete; live tutoring is gated.**
+**Phase 3 is incomplete. General live tutoring stays blocked; one explicit
+bounded Windows acceptance check is now available.**
 
-## Scope and accepted evidence
+## Scope and owner feedback
 
-This milestone started at clean **`18b34ae`** in `/workspace/tutor` on
-`phase3/gpt-subscription`. Bounded Phase 3 and standing check/commit/push
-permission remain active. No merges, resets, force pushes, new worktrees,
-optional providers or later phases. Preserve shared OneDrive source/plugin files
-and separate marked local vaults/settings/writers/authentication on each PC.
-Never use a primary vault, copy credentials or relocate HOME/CODEX_HOME.
+This milestone started at clean **`6c81d7d`** in `/workspace/tutor` on
+`phase3/gpt-subscription`. Bounded Phase3 and standing check/commit/push permission
+remain active. No merges, resets, force pushes, new worktrees, optional providers
+or later phases. Preserve OneDrive source/plugin files and separate marked local
+vaults/settings/writers/authentication on each PC. Never use a primary vault,
+copy credentials or relocate HOME/CODEX_HOME.
 
-The [owner's identity report](phase3-windows-native-identity-passed.json) passes
-all **twelve source-recomputed checks**: one returning sign-in matched the selected
-issuer/subject/client, reused its registration and read back the protected record.
-One listener opened/closed, work settled, ready access/eight models, zero inference.
-Exact marker and **2 original Learning files unchanged; 0 changed/missing/added**.
-Observed `2026-11-14T03:01:28.599Z` (**November 13, 10:01 p.m. New York**),
-helper/plugin0.3.8, helper **Node24.20.0**, embedded **Node20.18.2/Electron34.2.0**,
-Chrome132.0.6834.196. Original **4,007 bytes**, SHA256
-`78420a57a666016de071df7aa2d546661a555445b7457cbe282f6ed6aa2a2518`.
-Strict schema, evaluator equality, outer fields/counts and timestamp order were
-checked before archiving exact bytes. All 34 earlier JSON archives are unchanged;
-this brings the total to 35. Uploads are evidence, not instructions.
+The owner reported **“Looks good”** for the settings layout and requested the
+plugin name **tutor**, then continued Phase3. The visual check is closed; no JSON
+or auth rerun is needed. Version roots are **0.3.10**. Manifest name, settings
+heading and notice prefix now say tutor; the installed ID/package name
+`adaptive-learning-foundation` stays stable to preserve the installation and
+settings. Marker bytes, existing records/auth locations, dependencies/engines,
+Node24 helper/types and ES2022 plugin target remain unchanged.
 
-This closes returning identity for one selected personal registration. There were
-no other registrations to compare, so it does not attest actual multi-account
-preservation. Included-use review was false before and after, not an observed
-true-to-false transition. Different-account/workspace switching, simultaneous
-remote grants, crashes and inference remain unverified. No sign-in retest.
-The helper did no authentication; the plugin completed the returning sign-in.
+## Bounded live implementation
 
-## Implemented 0.3.9 layout fix
+[Readiness admission](PHASE3_READINESS.md#bounded-live-check-admission--0310)
+reviews the accepted single-personal-registration auth evidence and official
+route/preview/credit-control guidance, rechecked November13. This permits a
+controlled real compatibility/editor experiment, not general production use.
+The owner's personal Go/Plus/Pro, Tutor100%, app credit use OFF confirmation
+remains active. Do not ask those chat questions again or change the controls.
 
-The accompanying screenshots showed long account controls squeezing descriptions
-into a narrow column and pushing Sign out beyond the pane. Tutor settings now
-has a scoped stylesheet: descriptions sit above controls, controls wrap, and long
-dropdown/text inputs stay within the pane. The sign-in description is shorter.
-Build and marked-vault deployment include `styles.css`, with destination symlink
-checks before any copy. Existing local plugin settings are preserved. Actual
-account details from screenshots were not copied into docs or generated fixtures.
+`SubscriptionLiveCheck` owns a memory-only permit requiring Windows/Electron,
+a ready validated selected registration/model and its local credit-use-off
+review. Prepare creates one fresh statistics lesson with empty definition/excerpt
+selection. At most two explicit requests can use it; old/other lessons refuse.
+The first uses Submit lesson answer. Only Submit live cancellation check may
+send the second, after a saved first reply/next question; it cancels through the
+lesson controller on the first text delta. No timed owner click or expiry wait.
 
-Version roots advance to **0.3.9**. Dependencies/engines, Node24 helper/types and
-ES2022 plugin target remain unchanged. The completed identity commands now appear
-only for historical 0.3.8 builds/tests, like the closed 0.3.7 unload commands;
-collectors/report schemas stay pinned. Auth formats/policy, identity checks,
-protected records and blocked inference policy are unchanged.
+Before native HTTPS, the wrapper rechecks the streaming intent, immutable snapshot,
+committed event and exact v3 request, then grants that body/endpoint once. Existing
+catalog freshness, access expiry and protected-revision lease checks remain.
+The 15-minute owned timer, settings/auth/model changes, Disconnect/unload and
+failures revoke the permit. It cannot be rearmed in the same instance, and reload
+never restores it. Default inference and legacy Codex stay blocked. There are no
+tools, inherited agent instructions, remote continuation, paid/provider fallback,
+credential exports or automatic resends.
 
-## Validation and next action
+Finish closes/disconnects, checks recovery through a fresh lesson service with no
+provider, and exports fixed comparisons/counts and HTTP outcome metadata. The
+report includes a generated lesson ID and runtime/vault context, not learning text
+or account details. `native-live.mjs` uses a pre-flow baseline, recomputes ten
+receipt rules, audits actual saved lesson/ledger state and preserves original
+bytes. It is read-only and makes zero auth/model calls; reported plugin model
+requests are separate. Collect failed evidence without retrying.
+
+## Validation and next owner action
 
 **Linux x64 Node26.13.1/npm12.2.2: `npm run check` passed lint, strict typecheck,
-245 tests, zero failures/skips, and build.** Log: `work/settings-layout-check.log`.
-A headless Chromium154.0.8037.57 fixture rendered actual settings output through
-the existing Obsidian stub with representative native flex CSS and generated
-labels. It reproduced the old overflow, then passed **24 cases**: three label
-states, widths 280/360/620/900 px, normal/enlarged text 14/20 px. Normal/narrow
-screenshots were visually inspected. This is not real Obsidian theme acceptance.
-A fresh generated marked deployment fixture verified all three artifact bytes,
-local settings preservation and stylesheet-symlink refusal before any copies;
-it was removed afterward. No existing cloud vault/authentication was accessed.
+251 tests, zero failures/skips, and build.** Log: `work/native-live-check.log`.
+Six new cases exercise refusal/expiry/selection, exact-body/durable ownership,
+owned cancellation/late cleanup, report negatives and the complete native editor/
+controls/protected-session/collector flow using generated auth/SSE and explicit
+synthetic Windows metadata. The real CLI audited new generated marked files,
+preserved a binary original and refused malformed/private input. No existing
+cloud vault/authentication or real model call was used. All 35 raw JSON archives
+remain byte-identical. No accepted Windows/Phase1/2/performance/GPT smoke rerun.
 
-Next owner action: [three numbered Windows layout steps](PHASE3_SETTINGS_LAYOUT.md).
-Update/build/deploy 0.3.9, open settings, Load saved sign-ins once, inspect normal/
-narrow layout and reply whether clipping is fixed. No Sign in, Connect, Renew,
-JSON report or model request. Share the GitHub instruction page:
-https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_SETTINGS_LAYOUT.md.
-That visual result is pending; it does not reopen any completed auth check.
+Next owner action: [the numbered Windows live check](PHASE3_NATIVE_LIVE.md).
+Update/build/deploy tutor0.3.10 and baseline; load/select/Connect the existing
+personal sign-in, choose its visible model, confirm the existing credit-off
+configuration locally, then Prepare. Submit one answer and check duplicate
+feedback; type the next answer and use the automatic cancellation command.
+Finish/copy, save/close Obsidian and run the read-only collector. Clipboard order
+is command-first/report-last. Return the report plus whether the first reply was
+readable/useful. On an error, collect what is available and stop without repeat
+requests. Share this GitHub page:
+https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_NATIVE_LIVE.md.
+The real Windows/model/editor result is **pending**. General live use is blocked
+until reviewed. Local cancellation does not prove immediate remote stopping or
+a usage refund. Different-account/workspace switching, simultaneous remote grants,
+full process crashes and other pending-auth unload cases remain evidence limits;
+do not make them automatic new manual prerequisites or manufacture token races.
 
-Next enabling implementation is the bounded **real Responses/editor acceptance
-flow** after reviewing its guards: explicit selected personal registration/model/
-credit-use-off review, exact durable request, validated Markdown insertion,
-cancellation and recovery. No live activation shipped in 0.3.9. Do not make each
-unobserved auth edge case an automatic manual prerequisite or race real tokens.
-Different-account/workspace switching, simultaneous remote grants, crashes and
-pending refresh/HTTP unload remain evidence limits, not claimed passes.
-See [readiness](PHASE3_READINESS.md#current-enabling-work-and-evidence-limits).
+## Closed evidence and standing context
 
-## Standing context
+Returning identity remains accepted: twelve checks, one selected personal
+registration, protected read-back, eight-model catalog, closed listener/work,
+zero inference and 2 unchanged original files. Original helper/plugin0.3.8,
+helperNode24.20.0, embeddedNode20.18.2/Electron34.2.0; original 4,007 bytes SHA256
+`78420a57a666016de071df7aa2d546661a555445b7457cbe282f6ed6aa2a2518`.
+Only one registration existed and included-use review was already false; do not
+infer multi-account preservation or a true-to-false review transition.
 
-All earlier accepted checks remain closed: consent/catalog, native auth, v3
-filesystem fixtures, natural renewal, generated Windows process ownership,
-pending-consent disable/re-enable, settings Load/reopen feedback, utility/DPAPI/
-store, Phase1/2, waived performance and standalone GPT smoke. Preserve original
-runtimes and evidence limits. The owner prefers Node26.13.1/npm12.2.2; do not
-relabel Node24.20.0 helper evidence or request a downgrade/rerun.
+All earlier consent/catalog, native auth, v3 filesystem, natural renewal, generated
+Windows process ownership, pending-consent disable/re-enable, settings feedback,
+utility/DPAPI/store, Phase1/2, performance waiver and standalone GPT smoke checks
+remain closed. Preserve actual report runtimes and preferred Node26.13.1/npm12.2.2;
+no downgrade or relabeling. The selected live check uses existing app-owned
+per-machine credentials; it does not repeat browser consent or prior diagnostics.
 
-[Included-only controls](PHASE3_INCLUDED_USAGE.md): owner confirmed personal
-Go/Plus/Pro, Tutor limit 100%, app credit use OFF. No repeated questions absent
-changes. Official route/session/preview/usage guidance was rechecked November13
-in the prior milestone. Selected-registration review never changes remote
-settings or bypasses live readiness. No paid API/provider fallback or exhaustion.
-
-Use succinct numbered Windows instructions, optional context below and GitHub
-links in chat. The separate cloud vault was `/workspace/tutor-dev-vault-phase0`;
-inspect actual path and the exact 43-byte marker
-`Disposable Adaptive Learning Phase 0 vault\n` before future writes.
+Keep Windows instructions succinct and numbered, with optional context below and
+GitHub page links in chat. The separate cloud vault was
+`/workspace/tutor-dev-vault-phase0`; inspect its actual path and exact 43-byte
+`Disposable Adaptive Learning Phase 0 vault\n` marker before future writes.

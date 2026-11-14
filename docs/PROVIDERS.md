@@ -70,10 +70,10 @@ protected-session/model binding. Plugin 0.3.3 wires [native auth controls](PHASE
 and native HTTPS; the zero-inference Windows check passed and is accepted, with
 no rerun requested. All ten report checks recompute true, prior Learning bytes
 are preserved (one new file is counted), and sign-out/revocation completed.
-Plugin 0.3.9 now passes 245 tests/lint/typecheck/build. Version 0.3.4 added [v3 durable lessons
+Plugin tutor 0.3.10 now passes 251 tests/lint/typecheck/build. Version 0.3.4 added [v3 durable lessons
 and gated native inference wiring](PHASE3_DIRECT_LESSONS.md), including selected
 registration/usage binding and abort-aware drafts/insertion. The production
-policy still refuses before model HTTP. The [Windows v3 filesystem report](phase3-windows-direct-lessons-passed.json)
+policy refuses before model HTTP outside the explicit bounded permit described below. The [Windows v3 filesystem report](phase3-windows-direct-lessons-passed.json)
 is accepted: seven passed checks, five synthetic requests, zero auth/model calls,
 2 original files unchanged. No rerun is requested. The [native renewal
 check](PHASE3_NATIVE_RENEWAL.md) now passed: all eight checks, one naturally due
@@ -94,9 +94,10 @@ account labels and protected returning-identity read-back. The new
 [identity continuity check](PHASE3_NATIVE_IDENTITY.md) now passes all twelve checks
 for one selected personal registration, zero inference and 2 unchanged original
 files. No rerun. Plugin 0.3.9 fixes settings clipping without changing auth or
-inference policy; its [visual check](PHASE3_SETTINGS_LAYOUT.md) is ready. Next
-implementation is the bounded real Responses/editor acceptance flow. The live
-gate remains closed.
+inference policy; its [visual check](PHASE3_SETTINGS_LAYOUT.md) passed by owner
+report. Version 0.3.10 adds the [bounded live check](PHASE3_NATIVE_LIVE.md): one
+lesson and two explicit requests under an expiring, selected-registration permit.
+The Windows result is pending; general live tutoring remains blocked.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 
