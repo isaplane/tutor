@@ -10,9 +10,17 @@ The owner approved [a new primary subscription transport](PHASE3_ROUTE_PROPOSAL.
 on November 12, 2026 (America/New_York). Plugin 0.3.4 implements
 [v3 lessons/v2 request manifests](PHASE3_DIRECT_LESSONS.md) that identify and hash
 the actual direct-route request without relabeling old Codex v2 bytes. Native
-inference remains blocked; v1/v2 schemas, hashes and uncertain-delivery recovery
+inference was blocked at that milestone; v1/v2 schemas, hashes and uncertain-delivery recovery
 remain supported. Credential records are
 separate protected machine-local state, never learning records or synced plugin data.
+
+Current status: [Phase 3 closed](PHASE3_CLOSEOUT.md) with admitted marked-Windows
+lessons, and [Phase 4 is authorized](PHASE4_PLAN.md). No schema change occurs in
+this handoff. Phase 4 must preserve existing records, add explicit assessment
+attempt/context authority and distinguish technical applicability from educational
+eligibility. Ordinary teaching snapshots hardcode assistance as independent;
+that field and native_text provenance alone do not establish eligible independent
+assessment evidence. Do not backfill mastery from old tutoring or generated data.
 
 ## Machine-local authentication records
 

@@ -1,11 +1,12 @@
 # Current product requirements
 
-November 14, 2026 implementation status: tutor 0.3.17 adds Obsidian math
-instructions to the normal explicit-submit ChatGPT lessons admitted in the marked
-Windows test vault in 0.3.16 after accepted native reply/cancellation and
-authentication evidence. [Scope and limits](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
-remain binding; primary-vault use, later phases, optional providers and release/
-merge are not included. No completed acceptance check is repeated.
+November 14, 2026 status: **Phase 3 is complete with documented deferrals** at
+tutor0.3.17, and the owner authorizes **Phase 4 assessment/mastery/evidence
+correction**. [Closeout](PHASE3_CLOSEOUT.md) and [Phase 4 plan](PHASE4_PLAN.md).
+The owner explicitly defers checking post-fix Obsidian math rendering to a future
+test. Existing marked-Windows subscription admission remains binding; primary
+vaults, Phase 5+, optional providers and release/merge are excluded. No completed
+acceptance check is repeated and the heading redesign remains separately deferred.
 
 Updated following the owner’s Phase 0 review. This is the concise product baseline. The original
 [handoff specification](reference/ORIGINAL_HANDOFF.md) preserves full detail;
@@ -118,13 +119,13 @@ are complete with documented deferrals; see [the implemented contract](PHASE2_LE
 The owner finds the revised mock satisfactory. The
 [corrected v2 Windows audit](phase2-windows-dialog-passed.json) passed saved-data
 and preservation checks, closing the historical-attempt audit discrepancy.
-No further Phase 2 acceptance is requested. The owner explicitly authorized the
-bounded [Phase 3 plan](PHASE3_PLAN.md): GPT subscription controls, inspectable
-context and exact-submit/recovery integration. Independent 0.3.2 pieces include
-the gated native launcher, cancellable owned checks/connections and zero-auth/model installation diagnostic. Separate
-[connection/inference gates](PHASE3_READINESS.md) remain open, so the shipped
-factory cannot launch app-server. This authorizes neither automatic grading/mastery,
-later phases, optional providers nor a merge.
+No further Phase 2 acceptance is requested. Bounded [Phase 3](PHASE3_CLOSEOUT.md)
+is also complete: native GPT subscription controls, bounded inspectable context,
+exact-submit/recovery integration and the accepted scoped Windows evidence.
+The legacy Codex factory remains blocked independently of the admitted direct
+route. The owner now authorizes [Phase 4](PHASE4_PLAN.md) validated assessment,
+versioned explained mastery and evidence correction. This is development
+authorization, not a claim that those features are already implemented.
 
 Work in small, buildable, tested phases. Architecture/checklist A–H is approved and the Windows GPT subscription smoke
 test passed. The bounded Phase 1 foundation is implemented and cloud-checked.
@@ -134,9 +135,10 @@ attachment is unavailable, so no Windows numeric scale report is verified.
 The requested Phase 1 verification is complete with documented deferrals.
 Manual app performance/limit
 review was waived, with measurements unverified and limits provisional.
-Production provider gates remain outstanding. Phase 1
-builds the reliable storage/data core; Phase 2 proves editable lessons with a mock;
-Phase 3 implements the required real subscription integration. See [ROADMAP.md](ROADMAP.md).
+Broader account/platform/release evidence remains limited as recorded in the
+closeout. Phase 1 supplies the storage/data core; Phase 2 proves editable lessons
+with a mock; Phase 3 supplies the scoped real subscription integration. Phase 4
+builds validated assessment and mastery on that base. See [ROADMAP.md](ROADMAP.md).
 
 Initial non-goals include mobile, native speech, classrooms, cloud databases,
 advanced knowledge tracing/vector search and integrated subject-specific execution

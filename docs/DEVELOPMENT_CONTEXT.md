@@ -1,13 +1,11 @@
 # Development context and fresh-chat handoffs
 
-**Current November 14 update:** Windows first-reply insertion and cancellation/
-recovery are accepted; the latter passed all nine checks with 93 prior files
-unchanged. No rerun. Tutor 0.3.16 enables normal explicit-submit lessons in the
-existing marked Windows test vault with native selection, credit-off review,
-exact durability and existing request/output/recovery guards. Both accepted
-lessons and all four failures stay intact. No new JSON report or later phase.
-[Admission and limits](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
-and [normal use](PHASE3_WINDOWS_USE.md).
+**Current November 14 status:** [Phase 3 is closed with documented deferrals](PHASE3_CLOSEOUT.md).
+The owner defers the post-fix math check and authorizes [Phase 4](PHASE4_PLAN.md).
+Use the [Phase 4 next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md) and current handoff.
+Work on `phase4/assessment-mastery` in the existing checkout, preserving the
+Phase 3 closeout branch and all prior lessons/reports. No completed test rerun,
+uncertain replay, merge or release. This handoff changes documentation only.
 
 
 Use repository documents as the durable project wiki. Chat is the working
@@ -25,7 +23,8 @@ old transcript. Recheck facts that depend on runtime or external services.
 | `docs/DECISIONS.md` | Accepted/proposed/superseded decisions and rationale |
 | `docs/ARCHITECTURE.md`, `DATA_MODEL.md`, `PROVIDERS.md` | Detailed design and relevant evidence |
 | `docs/ROADMAP.md` | Milestone scope, acceptance criteria and progress |
-| `docs/PHASE2_PLAN.md`, `PHASE3_PLAN.md` | Bounded phase scope and copyable authorization prompts; a plan alone is not authorization |
+| `docs/PHASE2_PLAN.md`, `PHASE3_PLAN.md`, `PHASE4_PLAN.md` | Bounded phase scope and recorded explicit authorization; a plan alone is not authorization |
+| `docs/PHASE3_CLOSEOUT.md`, `PHASE4_NEXT_CHAT_PROMPT.md` | Phase 3 completion/deferrals and the current Phase 4 continuation |
 | `docs/TESTING.md` | Reproducible checks and limits of what they demonstrate |
 | `docs/END_CHAT_PROMPT.md` | Copyable instruction to update the handoff before switching chats |
 | `docs/GPT_SUBSCRIPTION_FEASIBILITY.md` | Official transport findings, local probe instructions and safe diagnostics |
@@ -112,9 +111,9 @@ selected sources and session history, as described in `ARCHITECTURE.md`. These
 development documents guide coding agents; they should not automatically become
 the tutor's instructions or be sent with every lesson.
 
-## Current Phase 3 pickup
+## Historical Phase 3 pickup
 
-The current [copyable continuation prompt](PHASE3_NEXT_CHAT_PROMPT.md) records the
+The historical [Phase 3 continuation prompt](PHASE3_NEXT_CHAT_PROMPT.md) records the
 completed app-specific authentication implementation/consent diagnostic milestone
 and the current direct request/durable integration milestone. The Windows
 utility, DPAPI primitive, generated-record store and [v2 consent/catalog check](PHASE3_WINDOWS_CONSENT_CHECK.md)

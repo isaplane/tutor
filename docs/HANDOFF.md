@@ -1,134 +1,105 @@
-# Normal-use feedback and Obsidian math instructions
+# Phase 3 closed; Phase 4 authorized
 
 Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
-[the plan](PHASE3_PLAN.md), [dated admission](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
-and [next-chat prompt](PHASE3_NEXT_CHAT_PROMPT.md). Inspect actual Git/files.
-**Tutor 0.3.17 adds explicit Obsidian math instructions to the normal lessons
-admitted in 0.3.16. The owner reports answering questions and receiving reasonable
-responses. No additional submission/report is needed.** The accepted Windows
-reply/cancellation checks stay closed. No later phase, release or merge.
+[Phase 3 closeout](PHASE3_CLOSEOUT.md) and [Phase 4 plan](PHASE4_PLAN.md).
+Use the [new next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md); the old Phase 3 prompt
+is historical. Inspect actual Git/files rather than treating this page as runtime proof.
 
-## Latest feedback and fix — 0.3.17
+**Bounded Phase 3 is complete with documented deferrals. The owner authorizes
+Phase 4 assessment, mastery and evidence correction, and explicitly defers the
+post-fix Obsidian math-rendering check to a future test. Nothing further is needed
+from the owner to close Phase 3.** No merge or release is authorized.
 
-Started clean at **871d960** on `phase3/gpt-subscription`. The owner reported
-non-rendering bracket-style math delimiters. New direct requests use prompt
-`tutor.v2`, specifying `$...$` inline, `$$` on separate lines for display math,
-and valid JSON escaping in both replyMarkdown and nextQuestion. Saved v1 request
-bytes remain readable, with strict instruction/manifest-version pairing. Existing
-normal lessons use v2 on the next explicit new submission; no request or output
-is migrated, transformed or replayed. The old Codex context, transport/lesson
-versions, output validator, dialog parser and recovery engine are unchanged.
+## Git and runtime baseline
 
-The owner's [complete lesson hierarchy](PRD.md#lesson-organization-for-a-future-phase)
-is recorded in the PRD/plan/roadmap: level 1 Lesson/Conversation/Notes, level 2
-concept titles/explanations, level 3 Q/A/feedback and nested clarification at the
-next level. No numbering. Full parent/turn ownership, context and compatible
-recovery require future interaction work; do not implement it by implication.
-User permission to defer this work is explicit in the feedback.
+- Existing checkout: `/workspace/tutor`. This transition started clean on
+  `phase3/gpt-subscription` at **7a5438fa843d0d6fb22d6e47546153d2ce14a3a7**, aligned
+  with GitHub. That is the **tutor0.3.17 runtime baseline**.
+- Preserve `phase3/gpt-subscription` with this documentation closeout. The next
+  working branch is **phase4/assessment-mastery**, created from the closeout in
+  this same checkout. No worktree, merge, reset or force push. Inspect current
+  HEAD/upstream and working-tree state; the closeout commit is in Git history.
+- This handoff changes documentation only. Runtime/package version stays 0.3.17;
+  no Phase 4 feature or new assessment event is shipped yet. No existing vault,
+  credential, model request or remote account setting was accessed for the handoff.
+- Standing milestone checks/commit/push authorization remains active. Preserve
+  unrelated work and exclude authentication files, logs, fixtures and caches from
+  commits except intentionally generated repository test fixtures.
 
-The usability feedback is owner-reported, with no exact turn count or independent
-quality audit. Post-fix model adherence and actual Obsidian rendering are not
-observed here; no new test/report is requested. All 41 raw archives remain exact.
+## What Phase 3 established
 
-**0.3.17 validation:** Node26.13.1/npm12.2.2 `npm run check` passed lint, strict
-typecheck, **272 tests, zero failures/skips**, and build. Log:
-`work/obsidian-math-check-final.log`. The changed exact-submit test inserts the
-owner's math example and a math next question through generated JSON/SSE with
-CRLF note preservation. A new compatibility test seeds generated v1 completed
-and failed revision chains, reopens/resumes without resend or record/body change,
-then explicitly submits a new v2 turn while keeping old revisions exact. A
-mismatched prompt version refuses. No real provider request, credential access
-or completed Windows check was performed here.
+The required app-specific subscription OAuth/Responses path works through native
+Windows controls in the existing marked test vault. Selected personal sign-in/
+model, credit-off review, protected revision/lease/catalog checks, exact durable
+pre-HTTP request/snapshot/evidence, strict stream/model/output validation and
+owned cancellation remain enforced. No paid fallback, arbitrary tools/vault reads,
+automatic authentication on load or automatic uncertain resend. Normal Start
+sends nothing; explicit Submit continues lessons. Legacy Codex stays blocked.
 
-## Accepted report
+Native first-reply insertion and separate cancellation/recovery checks are
+accepted. The owner reports ordinary questions/answers with reasonable responses.
+The [closeout matrix](PHASE3_CLOSEOUT.md#completion-review) links the accepted
+storage/authentication/renewal/identity/usage/editor evidence and distinguishes
+fixtures from native evidence. No completed Windows check is repeated.
 
-The original [0.3.15 cancellation report](phase3-windows-native-cancellation-passed.json)
-is unchanged: **4,006 bytes**, SHA256
-`216f798a19f3fe57446bcbbe008ce2e9784c7df1705f68d45bff801e170b33f0`.
-Observed `2026-11-14T12:42:31.899Z` (November 14, 7:42 a.m. New York), helper/
-plugin0.3.15, helperNode24.20.0, embeddedNode20.18.2/Electron34.2.0,
-Chrome132.0.6834.196. Preserve those actual versions and preferred
-Node26.13.1/npm12.2.2 development tools.
+Preserve all **41 raw report archives**, all **four failed lessons**, the accepted
+completed and cancelled lessons, and subsequent normal lessons/private drafts.
+Historical diagnostic full false stays false; do not invent a combined live
+two-turn pass. No old request replay, raw draft upload or remote-stop/refund claim.
 
-Reviewed first with the pre-change schema/evaluator. All **nine checks true**,
-full true, exact saved audit, consistent preservation arithmetic and ordered
-baseline/preparation/native/collector timestamps. One **871-byte** exact durable
-request, HTTP200/missing MIME, **11,071 bytes**, **seven accepted events**, last
-output_text.delta, zero metadata, no rejection, subscription_cancelled. First-text
-local cancellation retained a cancelled draft, inserted no reply and settled
-cleanup. Fresh-service recovery refused resend, preserved authored text and sent
-nothing. **93 prior files unchanged, none changed/missing, 15 added.** Helpers
-zero auth/model calls; plugin one. All 40 older raw archives unchanged; total 41.
-The retained draft is proved after settled cancellation, not a disk checkpoint
-for every small delta. Remote stopping/refund is not attested.
+Version0.3.17 adds Obsidian `$...$` / display `$$` instructions as `tutor.v2` for
+new explicit submissions. Exact v1 requests remain readable, prompt/version pairs
+are validated, and old output is not rewritten. Actual post-fix model adherence
+and Obsidian rendering are **owner-deferred**, not passed. Include an observation
+in an appropriate future interaction if useful; no standalone math test now.
 
-The [0.3.14 completed reply](phase3-windows-native-live-completed.json) remains
-accepted: one exact request, 185 accepted events including metadata, validated
-completion/saved insertion, 74 original files unchanged. Its historical full
-false is correct for the two-request evaluator. Preserve both accepted lessons,
-all four failed lessons and private drafts. No uncertain replay or raw upload.
-Separate runs do not establish live two-turn continuity or teaching quality.
+## Validation and remaining limits
 
-## Admission and implementation
+The last runtime `npm run check` passed on Node26.13.1/npm12.2.2: **272 tests,
+zero failures/skips, lint, strict typecheck and build**. Log:
+`work/obsidian-math-check-final.log`. Generated tests cover exact math JSON/SSE/
+CRLF insertion, strict prompt-version pairing, old v1 completed/failed histories,
+no-resend recovery and a new v2 turn retaining old records. All native/stream/
+request and earlier regression coverage passed. No actual new Windows rendering
+result is inferred.
 
-The preceding 0.3.16 milestone started clean at **f8d6c81** in `/workspace/tutor`, `phase3/gpt-subscription`,
-HEAD/upstream/remote aligned. Existing work/branches preserved. No worktree,
-reset, merge, force push, real inference or existing cloud vault/auth access.
+This documentation-only closeout reuses that result; no full suite was rerun.
+Checks cover local Markdown targets/anchors, Git whitespace, unchanged runtime/
+tests/package/tool files and all raw JSON archives. [Validation record](TESTING.md).
 
-The dated assessment admits normal marked-Windows explicit-submit use from
-accepted storage/OS-process, consent/catalog, native auth/renewal/identity,
-usage-control, first-reply and cancellation evidence. Other accounts/workspaces,
-real simultaneous grants, crashes and other pending-auth unload remain scoped
-limits, not automatic extra tests. Personal Go/Plus/Pro, Tutor100%, credits OFF
-confirmations remain active; do not ask again or change remote settings.
+Broader account/workspace, real simultaneous-grant, full crash/exit, every
+pending-auth unload, live teaching-quality and remote stopping/refund evidence
+remain scoped limits. Primary vaults, Linux desktop, optional providers, Phase 5+,
+planner/FSRS/dashboard/Voice, release and merge remain excluded. Earlier waived
+performance work and provisional bounds stay deferred. Do not force renewal,
+require a second account or exhaust quota to manufacture evidence.
 
-NativeSubscriptionAdmission now guards normal creation/submission: ready selected
-validated sign-in/model, memory-only credit-off review, one owned operation,
-revocation generation and exact pending body after marked-vault/durable checks.
-Existing SubscriptionLessons/Sessions retain host/vault/registration/model binding,
-fresh catalog, protected revision, access expiry and lease. Changes/disconnect/
-unload abort old work; reconnect cannot revive it. Normal Start sends nothing;
-Submit can continue dialogs, Cancel retains incomplete drafts and Resume/duplicate
-Submit cannot resend uncertain attempts. Explicit new-attempt lineage is unchanged.
+## First Phase 4 task
 
-The existing eight-attempt, 16 KiB request, selected-source/two-recent-turn,
-8 KiB output and stream/time bounds remain. No parser/model/metadata/safety/wire/
-learning/auth/settings/dependency/engine/target migration. No persisted allow flag.
-Unconfigured clients and legacy Codex stay blocked. Historical diagnostic commands
-are available only for their known old versions/tests; current builds hide them.
-Collectors/readers retain exact historical versions/results. Copied current status
-uses explicit_submit_gated, without claiming a permanently blocked factory.
+Implement [milestone 1](PHASE4_PLAN.md#bounded-implementation-sequence): a strict,
+bounded assessment-proposal validator and educational eligibility boundary for
+one explicitly selected competency and pinned rubric, using generated fixtures.
+Inspect `src/core/schemas.ts`, `src/core/replay.ts`, `src/core/lessons.ts`,
+`src/storage/ledger.ts` and the existing request/output contracts first.
 
-**Linux x64 Node26.13.1/npm12.2.2: npm run check passed lint, strict typecheck,
-271 tests, zero failures/skips, and build.** Log `work/native-admission-check.log`.
-Four added cases cover native/selection refusal, exact checkpoint/body ownership,
-revocation/late HTTP cleanup and normal command/editor/session integration.
-The generated native flow completes two turns with selected context, cancels a
-third during a draft Intent checkpoint, inserts no third reply, disconnects,
-refuses recovery/duplicate resend and reloads without auth/model work. Six raw
-live reports recompute exactly. All development auth/HTTP and native availability
-are generated/injected, using fresh marked fixtures/temp stores. No actual Windows
-0.3.16 continued-turn or teaching-quality result is claimed.
+Model output cannot assign trusted IDs/provenance or mastery. Existing replay
+checks technical applicability only. Teaching snapshots currently hardcode
+assistance as independent; that cannot retroactively prove unaided performance.
+Do not backfill grades/mastery from old tutoring or fixture/manual data merely
+because those fields exist. Preserve old schema/hash/read paths and no-resend
+recovery. This first core milestone needs no real model or existing vault access.
 
-No completed Windows/auth/Phase1/2/performance/GPT smoke test was rerun. All limits
-and separate-run evidence remain explicit; this is not primary-vault/release or
-other-account certification.
+The authorized following work is durable assessment attempts, versioned explained
+mastery, correction and explicit native assessment controls, then focused testing
+of the new behavior. Keep thresholds explicit, provisional and configurable;
+confidence is not a calibrated mastery probability. [Detailed plan](PHASE4_PLAN.md).
 
-## Next action
+The owner's complete [lesson heading/Q/A hierarchy](PRD.md#lesson-organization-for-a-future-phase)
+is separately tracked future interaction work. Do not add nested threading or
+relabel old notes merely because the phase number changed.
 
-Use [the normal four-step instructions](PHASE3_WINDOWS_USE.md): update/build/deploy,
-connect the existing personal sign-in, select a model/review credit-off, start or
-continue a normal statistics/language lesson and use explicit Submit. No baseline, collector,
-new consent, forced renewal or manual cancellation timing is required. Keep all
-prior lessons. Normal use/feedback or a specific error is the next input, not
-another acceptance checklist.
-https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_WINDOWS_USE.md
-
-If new evidence or feedback arrives, review it first without replaying the old
-attempt. Record actual scope/versions and preserve bytes. Address concrete Phase 3
-issues; do not start grading/mastery, optional providers or later phases, and do
-not merge/release without instruction. Standing milestone checks/commit/push
-permission remains active. Preserve OneDrive source/plugin sharing and separate
-local vault/settings/writer/auth identities. The historical cloud vault
-`/workspace/tutor-dev-vault-phase0` remains untouched; inspect path/exact marker
-before any future writes. Use concise owner steps and GitHub links.
+Preserve shared OneDrive source/plugin files and separate local vault/settings/
+writer/auth identities. Use only marked disposable fixtures/vaults and inspect
+actual path/exact marker before writes; never a primary vault. No credential
+copies or HOME/CODEX_HOME changes. Use concise numbered Windows steps and GitHub
+links when a genuinely new workflow is ready for owner testing.

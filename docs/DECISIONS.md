@@ -430,3 +430,28 @@ with level 1 Lesson/Conversation/Notes, level 2 concepts, unnumbered Q/A and nes
 clarifications. Record it as the future interaction requirement. It changes turn
 ownership/context/recovery, so the full design belongs in a later authorized
 phase. No partial relabeling or old-note migration is included in 0.3.17.
+
+## November 14 Phase 3 closeout and Phase 4 authorization
+
+The owner explicitly defers the 0.3.17 Obsidian math-rendering observation to a
+future test and asks to prepare a handoff and move to Phase 4 if Phase 3 is done.
+The [deliverable review](PHASE3_CLOSEOUT.md) finds the bounded Phase 3 integration
+complete with recorded deferrals: supported selected personal native route,
+controls, exact bounded context, accepted reply/cancellation and durable recovery,
+plus owner-reported normal use. No further Phase 3 request or report is needed.
+No broader account/crash/quality/platform claim is inferred.
+
+Authorize the existing roadmap's [Phase 4 assessment/mastery/correction scope](PHASE4_PLAN.md)
+and create `phase4/assessment-mastery` from the closeout in the existing checkout,
+preserving `phase3/gpt-subscription`. No merge, reset, worktree or release.
+Standing milestone checks/commit/push authorization continues. The handoff changes
+documentation only; runtime0.3.17 and the prior 272-test result remain the baseline.
+
+The first implementation milestone is a bounded proposal/eligibility core with
+generated fixtures. Existing replay provides technical applicability, not mastery;
+ordinary lesson snapshots' independent-assistance default must not retroactively
+certify unaided performance. New assessment requests need versioned exact context,
+pinned rubrics and app-assigned provenance, preserving old bytes/no-resend rules.
+Numeric policy thresholds remain explicit provisional implementation choices.
+The full nested heading redesign stays separately deferred; Phase 5+, optional
+providers and primary-vault use are not authorized by this transition.

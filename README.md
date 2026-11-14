@@ -3,15 +3,18 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: bounded Windows ChatGPT lessons available in tutor 0.3.17.**
+**Status: Phase 3 complete with documented deferrals; Phase 4 authorized.**
+The runtime remains tutor0.3.17. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
+[Phase 4 plan](docs/PHASE4_PLAN.md) and [current handoff](docs/HANDOFF.md).
 The selected personal subscription route has accepted Windows authentication,
 first-reply insertion and local cancellation/recovery evidence. Normal lesson
 commands now work in the existing marked local test vault, with explicit Submit,
 credit-off review, exact durable requests, strict output validation and no automatic
 retry. See [normal use](docs/PHASE3_WINDOWS_USE.md) and [readiness/limits](docs/PHASE3_READINESS.md).
 No completed acceptance rerun or new report is requested.
-The owner reports ordinary lessons are working. This update adds explicit
-Obsidian math instructions for future responses. The requested
+The owner reports ordinary lessons are working. Version0.3.17 adds explicit
+Obsidian math instructions; the owner defers checking rendering to a future test.
+The requested
 [concept/Q/A heading hierarchy](docs/PRD.md#lesson-organization-for-a-future-phase)
 is recorded for a future phase.
 
@@ -26,7 +29,9 @@ No paid API fallback or credential copying is used.
 
 Scope remains the marked Windows test vault and explicitly selected personal
 registration/model with app credit use off. Primary-vault use, Linux desktop
-acceptance, later phases, optional providers, release and merge are excluded.
+acceptance, Phase 5+, optional providers, release and merge are excluded.
+Phase 4 adds validated assessment, explained mastery and evidence correction;
+its implementation is the next work, with no grading feature shipped by this handoff.
 Phase 1/2 remain complete with documented deferrals; performance limits remain
 provisional. Separate real reply/cancellation checks and generated continued-turn
 coverage do not certify teaching quality, remote stopping/refunds, other accounts

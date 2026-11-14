@@ -1,5 +1,13 @@
 # Authorized bounded Phase 3: GPT subscription tutoring
 
+**Closed November 14, 2026:** bounded Phase 3 is complete with documented
+deferrals at tutor0.3.17. The owner defers the math-rendering check and authorizes
+Phase 4. [Deliverable review and remaining limits](PHASE3_CLOSEOUT.md),
+[Phase 4 plan](PHASE4_PLAN.md), [current handoff](HANDOFF.md).
+The earlier dated implementation status and prompts below are retained as history;
+their "Phase 3 is not complete" and later-phase exclusions are superseded by this
+closeout and the new authorization. No completed acceptance is rerun.
+
 **Current November 14 update:** Windows first-reply insertion and cancellation/
 recovery are accepted; the latter passed all nine checks with 93 prior files
 unchanged. No rerun. Tutor 0.3.16 enables normal explicit-submit lessons in the
@@ -85,7 +93,8 @@ Authorized October 17, 2026 (America/New_York) by the owner's explicit continuat
 instruction, superseding earlier documents' authorization status. No merge is
 authorized. Independent 0.3.1 implementation is described in
 [the contract](PHASE3_INTEGRATION.md); [readiness](PHASE3_READINESS.md) records
-remaining live blockers. Phase 3 is not complete.
+remaining live blockers at that historical milestone. The [current closeout](PHASE3_CLOSEOUT.md)
+records the completed bounded scope and the remaining deferrals.
 
 The [gated launcher and diagnostic](PHASE3_LAUNCHER.md) now exist. Connection
 requires startup isolation; inference additionally requires eligibility, turn

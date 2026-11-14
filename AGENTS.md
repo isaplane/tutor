@@ -7,10 +7,20 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - GPT through supported ChatGPT subscription integration is the required primary
   path. Claude Code subscription integration and Ollama are optional. A mock or
   local-provider success cannot satisfy primary subscription feasibility.
-- The owner now authorizes bounded Phase 3 in `docs/PHASE3_PLAN.md`, explicitly
-  superseding older authorization status. Work on `phase3/gpt-subscription` from
-  completed Phase 2 tip `ad3d1ae`; preserve branch/local work. No main/review merges,
-  resets, force pushes, new worktrees, optional providers or later phases.
+- Current authorization (November 14, 2026): bounded Phase 3 is complete with
+  [documented deferrals](docs/PHASE3_CLOSEOUT.md). The owner explicitly defers the
+  post-fix Obsidian math check to a future test and authorizes **Phase 4** in
+  [the new plan](docs/PHASE4_PLAN.md): validated assessment, explained versioned
+  mastery and evidence correction. Continue on `phase4/assessment-mastery` in
+  this checkout from the Phase 3 closeout; preserve `phase3/gpt-subscription` and
+  all existing work. No main/review merge, reset, force push, worktree, optional
+  provider, Phase 5+ or release. Earlier milestone exclusions of Phase 4 below
+  are historical and superseded only by this explicit authorization.
+- First Phase 4 implementation milestone: assessment-proposal validation and
+  educational eligibility using generated fixtures, before live integration.
+  Teaching snapshots currently hardcode independent assistance; do not promote
+  old tutoring or fixture/manual evidence into mastery from those fields.
+  Preserve known prompt/version pairs, old hashes and no-resend recovery.
 - Phase 3 includes supported GPT subscription tutoring, native controls, bounded
   inspectable context and exact-submit/durable recovery integration. Required
   eligibility/isolation/authentication evidence is scoped below. Unconfigured
@@ -206,8 +216,10 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   Never rewrite or replay saved attempts to change formatting. The owner's
   [full heading rules](docs/PRD.md#lesson-organization-for-a-future-phase) use
   level 1 Lesson/Conversation/Notes, level 2 concepts, unnumbered Q/A and nested
-  clarifications. Record them for a future phase; full nested threading, grading/
-  mastery, later phases and old-note relabeling remain outside this scope.
+  clarifications. Keep the full nested redesign separately deferred; it is not
+  implicitly added to Phase 4. Assessment/mastery is now authorized by the plan
+  above; Phase 5+ and old-note relabeling remain outside scope. The owner has
+  explicitly deferred checking the new math rendering; no standalone rerun.
 - Write Windows local test instructions as clear, succinct numbered steps. Put
   optional background/justification at the bottom; keep essential constraints
   beside the affected step. In chat, link instruction pages on GitHub using the

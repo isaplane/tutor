@@ -1,5 +1,20 @@
 # Validation and test boundaries
 
+## Phase 3 closeout and Phase 4 handoff
+
+November 14, 2026 (America/New_York): documentation-only transition from runtime
+commit `7a5438f` (tutor0.3.17). Review the [closeout](PHASE3_CLOSEOUT.md) and
+[Phase 4 plan](PHASE4_PLAN.md). The owner explicitly defers actual post-fix math
+rendering to a future test. No new acceptance report, live request or completed
+Windows/auth/Phase1/2/3/performance/GPT smoke check is requested or performed.
+
+The unchanged runtime's last full result remains **272 tests, zero failures/skips,
+lint/typecheck/build passed** on Node26.13.1/npm12.2.2. It was not rerun for this
+documentation change. Handoff validation checks changed Markdown links/anchors,
+Git whitespace, unchanged tracked runtime/toolchain/package/test files and all
+41 original JSON archives. No Phase 4 implementation or model-quality result is
+claimed. Phase 4's genuinely new validation is defined in its implementation plan.
+
 ## Obsidian math prompt and existing lessons — 0.3.17
 
 November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:

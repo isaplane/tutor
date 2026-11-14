@@ -1,5 +1,10 @@
 # Continue bounded Windows tutoring from accepted live checks
 
+**Historical prompt — Phase 3 closed November 14, 2026.** The owner now
+authorizes Phase 4 and defers the math-rendering check. Use the
+[Phase 4 continuation](PHASE4_NEXT_CHAT_PROMPT.md) and [current handoff](HANDOFF.md).
+The old copyable prompt below is retained for history, not the current task.
+
 Updated November 14, 2026 (America/New_York). Tutor 0.3.17 adds Obsidian math
 instructions to normal ChatGPT lessons in the existing marked Windows test vault.
 The requested reply/cancellation checks are closed; no new report is requested.

@@ -1,0 +1,112 @@
+# Authorized Phase 4: assessment, mastery and evidence correction
+
+Authorized November 14, 2026 (America/New_York): after reviewing Phase 3, the
+owner asked to prepare a handoff and move to Phase 4, with the math-rendering
+check deferred. [Phase 3 is complete with documented deferrals](PHASE3_CLOSEOUT.md).
+This authorizes implementation of the existing roadmap's Phase 4 scope; it does
+not authorize later phases, optional providers, primary-vault use, merge or release.
+
+Work in the existing checkout on `phase4/assessment-mastery`, from the Phase 3
+closeout. Keep the source/runtime baseline 0.3.17 and all old records intact until
+the first implementation milestone. Standing milestone checks/commit/push
+authorization remains active. This plan establishes the next work; the handoff
+itself changes no runtime and performs no new real model request.
+
+## Outcome and accepted requirements
+
+The model proposes an assessment of an explicitly submitted answer. Application
+code validates the proposal against the exact snapshot and pinned rubric,
+assigns trusted identifiers/provenance, commits evidence and derives an explained
+competency state. Corrections and invalidations remain append-only and replayable.
+
+The [PRD](PRD.md), [data model](DATA_MODEL.md#observation-and-correction-semantics)
+and accepted architecture require:
+
+- Criterion-level, source-linked evidence tied to the exact answer and rubric.
+  A model cannot grant its own eligibility, write trusted events or award mastery.
+- Independent, hinted, guided and solution-shown work remain distinct. Exposure
+  and one favorable grade do not establish reliable performance.
+- A deterministic, versioned policy derives `not_introduced`, `introduced`,
+  `developing` or `reliable_under_tested_conditions`, with supporting evidence,
+  reasons and limitations. Confidence categories are not calibrated probabilities.
+- Preserve original evidence through edits, corrections, restarts and conflicts.
+  Changed/missing rubrics or incomplete evidence cannot silently count as success.
+- Reuse bounded indexes and targeted reads. No routine whole-vault/history scan,
+  automatic paid fallback or hidden extra request on note edits/reload/recovery.
+
+Numeric mastery thresholds, domain configuration and detailed UI are implementation
+choices to document and validate during this phase, not already accepted facts.
+Do not infer thresholds from rubric label order or invent a universal percentage.
+
+## Existing seams and gaps
+
+| Existing component | Phase 4 implication |
+| --- | --- |
+| `src/core/schemas.ts` | Already validates assessment events, rubric criteria/levels, assistance, confidence, native/manual provenance, supersession and invalidation. It is not a model-output admission or mastery policy. Preserve v1 readers. |
+| `src/core/replay.ts` | Resolves technical applicability, conflicts, corrections and invalidations under `effective-evidence.v1`. It intentionally produces no mastery scores/stages. Layer educational eligibility separately. |
+| `src/storage/ledger.ts` | Provides committed evidence, recovery and bounded observations with coverage labels. Do not treat a recent/sliced result as complete lifetime evidence; preserve dependencies and revision invalidation. |
+| `src/core/lessons.ts` | Teaching snapshots currently set assistance to `independent`; that is not proof of unaided work. New assessment captures need explicit trustworthy assistance/context handling. Never retroactively promote teaching history or generated fixtures. |
+| `src/core/subscription-request.ts`, `subscription-context.ts` | Exact known tutor.v1/v2 instructions and prompt/version pairs are validated. An assessment purpose needs its own explicit versioned contract and budget; do not accept arbitrary prompts or rewrite saved bytes. |
+| `src/core/tutor-output.ts`, provider Responses client | Teaching accepts only replyMarkdown/nextQuestion. Add a separate validated assessment proposal path without loosening the existing tutor envelope or stream/model/safety checks. |
+| Native admission/session controls | Preserve marked Windows scope, selected sign-in/model, credit-off review, lease/revision/catalog checks, owned cancellation, exact durable pre-HTTP authority and no-resend recovery. Reuse the guarantees for any assessment request. |
+
+## Bounded implementation sequence
+
+1. **Assessment proposal and eligibility core.** Start with one explicitly chosen
+   competency and its pinned domain/rubric. Define a strict bounded proposal
+   without trusted IDs/provenance. Validate exactly one result per criterion,
+   known dimensions/levels, source excerpts, snapshot identity/hash, assistance
+   and confidence. Refuse unknown/incomplete/mismatched output. Use generated
+   statistics/language fixtures first; no provider or vault access is needed for
+   this first milestone. Document technical applicability versus educational
+   eligibility and how legacy/fixture evidence is excluded from new claims.
+2. **Durable assessment attempts.** Add an explicit compatible attempt/context
+   record that pins snapshot, target/rubric hash, request bytes, prompt/evaluator/
+   model version and owned operation. Save before HTTP; keep incomplete proposals
+   private; accept an event only after validated terminal completion. Reopen,
+   duplicate actions, cancellation and uncertain delivery must never auto-resend
+   or create duplicate assessments. Prefer additive records; if new event fields
+   are required, version them explicitly and retain old readers/hashes.
+3. **Mastery policy.** Define versioned, inspectable provisional domain rules for
+   independent observations, acceptable confidence, context/condition coverage and
+   contradictory evidence. Return contributing/excluded evidence and reasons,
+   definition/policy revisions and window/coverage limits. A single failure does
+   not erase earlier success; missing required coverage cannot assert reliability.
+   Corrections, invalidation and policy/rubric changes must deterministically
+   update the result without changing historical observations. Do not add FSRS,
+   planner or calibrated probability claims.
+4. **Native assessment and correction workflow.** Start with an explicit
+   assessment action on a newly captured answer and selected target, making the
+   additional model request clear. Ordinary teaching and editing retain their
+   current behavior. No automatic backfill of old lessons. Show the rubric result,
+   evidence and derived state using minimal native controls. Corrections append
+   replacement/supersession records; edited answers require a fresh snapshot for
+   reassessment. No model-selected competency, provenance or silent rubric change.
+5. **Validation and focused integration.** Cover malformed/injected proposals,
+   omitted/duplicate criteria, source mismatch, assistance, duplicate submissions,
+   cancellation, late output, interrupted commits, corrections/conflicts and
+   deterministic replay across event order. Test bounded queries, coverage and
+   cache invalidation. Keep old lessons, tutor prompts and all reports readable.
+   When a complete new workflow is ready, prepare one focused Windows assessment
+   check for the genuinely new behavior. The deferred math rendering observation
+   can join an appropriate future interaction; no standalone math/Phase 3 rerun.
+
+The sequence and explicit initial assessment action are implementation defaults
+within the authorized scope. They do not redefine the owner's pedagogical policy
+or imply that arbitrary generated test grades establish real teaching quality.
+
+## Completion boundary
+
+Appropriate lint/typecheck/tests/build pass. A newly authorized assessment goes
+from exact saved answer/rubric through validated proposal to one committed event
+and a reproducible explained state. Edits/corrections affect eligibility through
+new evidence; old content remains intact. Failure/recovery cannot manufacture a
+successful assessment or replay an uncertain request. New native behavior has
+scoped evidence distinct from fixtures; limitations and provisional policy are
+documented. Existing tutoring remains usable.
+
+Do not repeat Phase 1/2/3 Windows/auth/GPT smoke checks, waived performance work or
+uncertain submissions. The [heading/Q/A redesign](PRD.md#lesson-organization-for-a-future-phase)
+remains separately tracked future interaction work; phase numbering alone does
+not add nested threading to this plan. Phase 5+, optional providers, primary
+vaults, Linux desktop certification, release and merge remain excluded.

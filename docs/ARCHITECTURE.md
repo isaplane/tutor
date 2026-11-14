@@ -7,21 +7,19 @@ the owner finds the refined mock satisfactory, and the
 [corrected v2 Windows audit](phase2-windows-dialog-passed.json) passed both groups,
 including legacy history, a two-turn Markdown dialog and preservation of 215 files.
 Bounded Phase 2 is complete with documented deferrals.
-The owner explicitly authorized bounded [Phase 3](PHASE3_PLAN.md). Its independent
-[implementation](PHASE3_INTEGRATION.md) adds a context builder, strict output
-validation, version-2 lesson integration and a gated Codex adapter/native launcher.
-The legacy Codex factory refuses before process creation while startup isolation
-is unverified; additional [gates](PHASE3_READINESS.md) block inference. Public
-version/schema utilities run independently without app-server/auth startup. See
-[the launcher boundary](PHASE3_LAUNCHER.md). Phase 3 is incomplete; only the mock
-can tutor in the shipped plugin.
+Bounded [Phase 3 is complete with documented deferrals](PHASE3_CLOSEOUT.md) at
+tutor0.3.17. The direct native subscription route can tutor under its accepted
+marked-Windows admission; the preserved Codex factory remains blocked separately.
+The owner authorizes [Phase 4](PHASE4_PLAN.md): assessment validation, explained
+versioned mastery and evidence correction. The handoff adds no runtime behavior.
 See [the implementation contract](PHASE1_FOUNDATION.md).
 
 GPT through supported ChatGPT subscription integration is the primary path.
 Claude Code subscription integration and Ollama are optional. The Windows GPT
 transport smoke test passed; the approved new direction is app-specific OAuth/direct
 Responses, with the earlier Codex path preserved.
-Production controls and usage suitability remain unverified. See [PROVIDERS.md](PROVIDERS.md).
+Controls and usage admission are scoped to the selected personal Windows
+configuration; broader evidence limits remain in [PROVIDERS.md](PROVIDERS.md).
 
 The approved [app-specific route revision](PHASE3_ROUTE_PROPOSAL.md) governs new
 primary work. Its [direct request/stream boundary](PHASE3_RESPONSES.md) now uses a
@@ -32,8 +30,18 @@ protected revision under a lease. Plugin 0.3.3 adds [native authentication contr
 and pinned Node HTTPS for Electron. Plugin 0.3.4 adds [v3 lessons/v2 manifests and
 gated native inference wiring](PHASE3_DIRECT_LESSONS.md): exact pre-HTTP intent,
 registration/model/vault binding and cancellation spanning durable writes and
-insertion. The production inference policy stays blocked. [Included-use controls](PHASE3_INCLUDED_USAGE.md)
-have a documented personal-account path; that result does not finish integration.
+insertion. At that historical milestone inference stayed blocked; the later
+[0.3.16 admission](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
+opened normal bounded lessons after the required scoped evidence. [Included-use controls](PHASE3_INCLUDED_USAGE.md)
+remain the documented personal-account path.
+
+Phase 4 separates model assessment proposals, app-assigned trusted events and
+deterministic mastery policy. The existing replay engine establishes technical
+applicability only. New assessment captures must establish assistance/context
+explicitly: current teaching snapshots' hardcoded `independent` field cannot
+establish unaided performance retrospectively. Preserve strict teaching envelopes
+and add a versioned assessment purpose with exact durable admission. Detailed
+milestones are in the [Phase 4 plan](PHASE4_PLAN.md#bounded-implementation-sequence).
 
 ## Boundaries
 

@@ -1,5 +1,10 @@
 # Phase 3 bounded implementation contract
 
+Current status: [Phase 3 closed with documented deferrals](PHASE3_CLOSEOUT.md)
+at tutor0.3.17 on November 14, 2026. This page retains the older Codex contract;
+its blocked/incomplete status does not describe the accepted direct native route.
+See [direct Responses](PHASE3_RESPONSES.md) and the [Phase 4 plan](PHASE4_PLAN.md).
+
 Preserved Codex contract (0.3.2), November 12, 2026 (America/New_York). Phase 3 is authorized and in
 progress. **Independent implementation is delivered; primary live integration is
 not complete.** [Readiness](PHASE3_READINESS.md) owns the enabling blockers.

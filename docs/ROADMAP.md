@@ -1,13 +1,11 @@
 # Development roadmap and bounded phase plans
 
-**Current November 14 update:** Windows first-reply insertion and cancellation/
-recovery are accepted; the latter passed all nine checks with 93 prior files
-unchanged. No rerun. Tutor 0.3.16 enables normal explicit-submit lessons in the
-existing marked Windows test vault with native selection, credit-off review,
-exact durability and existing request/output/recovery guards. Both accepted
-lessons and all four failures stay intact. No new JSON report or later phase.
-[Admission and limits](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
-and [normal use](PHASE3_WINDOWS_USE.md).
+**Current November 14 status:** [Phase 3 is complete with documented deferrals](PHASE3_CLOSEOUT.md)
+at tutor0.3.17. The owner defers the math-rendering check and authorizes
+[Phase 4: assessment, mastery and evidence correction](PHASE4_PLAN.md).
+Continue on `phase4/assessment-mastery` from the Phase 3 closeout in the same
+checkout. No completed check rerun, uncertain replay, merge or release.
+[Current handoff](HANDOFF.md) and [next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md).
 
 
 Phase 0 research/design artifacts are prepared. Architecture approval, real
@@ -129,8 +127,8 @@ and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferr
 | Phase | Outcome | Dependencies |
 | --- | --- | --- |
 | 2 | Explicit-submit Markdown lesson with deterministic mock, resume and completion | Foundation and provider seam |
-| 3 | Required GPT/ChatGPT subscription integration and controls; bounded context, streaming/cancellation; optional providers deferred in the bounded plan | Completed Phase 2; explicit authorization; supported usage, lifecycle/isolation gates and desktop tests |
-| 4 | Validated automatic assessment, mastery policy, evidence correction | Reliable observations and versioned rubrics |
+| 3 | Complete with documented deferrals: required GPT subscription controls, bounded context, streaming/cancellation and durable native lessons | [Accepted scope and evidence](PHASE3_CLOSEOUT.md) |
+| 4 | Authorized next: validated automatic assessment, mastery policy, evidence correction | Completed bounded Phase 3; [implementation plan](PHASE4_PLAN.md), reliable observations and versioned rubrics |
 | 5 | Goals, prerequisites, candidate planner and explanations | Trustworthy mastery and graph validation |
 | 6 | `ts-fsrs`, cards, due queues and linked review evidence | Separate review-item and competency states |
 | 7 | Dashboard, standard Bases, external Voice import | Complete underlying learning loop |
@@ -178,8 +176,9 @@ gated native launcher, cancellable owned installation/connection checks, pre-flo
 version-2 exact-submit/recovery integration. See
 [the contract](PHASE3_INTEGRATION.md) for ownership and provisional limits.
 
-**Phase 3 is not complete.** [Eligibility, production isolation and real
-Windows authentication lifecycle](PHASE3_READINESS.md) remain unverified.
+At the historical 0.3.2 milestone, **Phase 3 was not complete**: [eligibility,
+production isolation and real Windows authentication lifecycle](PHASE3_READINESS.md)
+were unverified. The later [closeout](PHASE3_CLOSEOUT.md) supersedes that status.
 Connect/Sign in refuse before app-server startup; inference has separate gates.
 The [launcher diagnostic](PHASE3_LAUNCHER.md) can check version/schemas without
 auth/model requests. Diagnostic v2 adds selected-root preservation; the

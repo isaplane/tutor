@@ -7,6 +7,8 @@ lessons in the existing marked test vault. Keep the successful lesson, cancelled
 lesson and all four failed lessons intact. The owner reports normal lessons are
 working; no additional submission/report is needed. This update requests correct
 Obsidian math syntax in future replies/questions and leaves saved text intact.
+The owner has deferred checking that rendering to a future test; no standalone
+math check is requested. [Phase 3 closeout](PHASE3_CLOSEOUT.md).
 
 1. **Update and deploy.** Close Obsidian, let OneDrive sync and avoid concurrent
    builds on the other PC. In PowerShell in the existing checkout:
@@ -55,8 +57,9 @@ Obsidian math syntax in future replies/questions and leaves saved text intact.
 ## Scope and limits
 
 This enables the accepted app-specific subscription path in the marked Windows
-vault. Primary-vault use, Linux desktop acceptance, optional providers, later
-phases and release/merge remain outside the authorization. The legacy Codex route
+vault. Primary-vault use, Linux desktop acceptance, optional providers, Phase 5+
+and release/merge remain outside the authorization. [Phase 4 development](PHASE4_PLAN.md)
+is now authorized separately; this build still provides tutoring only. The legacy Codex route
 stays blocked. Selected personal usage controls are owner-reported, not read or
 changed remotely; remaining allowance is unavailable and is never unlimited.
 

@@ -26,4 +26,5 @@ Finish with a copyable prompt for the next chat.
 ```
 
 For the next chat's startup prompt, see [DEVELOPMENT_CONTEXT.md](DEVELOPMENT_CONTEXT.md).
-The current bounded Phase 3 continuation is [ready to copy](PHASE3_NEXT_CHAT_PROMPT.md).
+The current authorized Phase 4 continuation is [ready to copy](PHASE4_NEXT_CHAT_PROMPT.md).
+Phase 3's [closeout](PHASE3_CLOSEOUT.md) preserves its accepted scope and deferrals.

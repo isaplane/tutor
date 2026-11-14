@@ -1,5 +1,11 @@
 # Phase 3 provider readiness
 
+**Closeout November 14, 2026:** the accepted admission below satisfies the bounded
+Phase 3 integration scope. [Phase 3 is complete with documented deferrals](PHASE3_CLOSEOUT.md);
+the owner defers post-fix math rendering and authorizes [Phase 4](PHASE4_PLAN.md).
+No new provider gate is claimed passed and no accepted check is repeated. Earlier
+dated exclusions of later phases are superseded only for this Phase 4 scope.
+
 Reviewed November 14, 2026 (America/New_York). First-reply insertion and local
 cancellation/recovery are accepted on the selected Windows configuration. The
 requested live checks are closed; do not repeat them. **Tutor 0.3.16 enables
