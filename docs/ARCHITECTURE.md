@@ -70,8 +70,12 @@ adds a desktop atomic-create adapter, exact durable checkpoint and separate
 assessment provider/HTTP/session entry points. The existing private transport and
 protected-session lease paths are shared; assessment inference remains independently
 default-blocked. The native admission wrappers share one operation owner. Native
-capture/results/correction controls and user-facing learning settings are next,
-including a compatible elapsed-spacing policy; the plugin factory is not wired yet.
+capture/results/correction controls and the assessment factory are not wired yet.
+[Learning settings](PHASE4_LEARNING_SETTINGS.md) now persist versioned defaults and
+partial subject overrides. A separate v2 policy/projector uses submission-time
+spacing and configurable context coverage; v1 remains intact. The read-only v2
+query reuses bounded evidence checks. Settings changes neither write evidence nor
+open a provider; native progress still needs to consume the current preferences.
 
 ## Boundaries
 

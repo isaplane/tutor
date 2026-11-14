@@ -9,9 +9,10 @@ rerun, uncertain replay, merge or release. The first [assessment-validation core
 milestone and [durable assessment attempts](PHASE4_DURABLE_ASSESSMENTS.md) are
 complete, as is [explained mastery](PHASE4_MASTERY.md). Native assessment and
 correction integration is in progress. [Native boundary 4a](PHASE4_NATIVE_BOUNDARY.md)
-is implemented; native controls and owner-required learning settings are next in
-4b. Settings must expose repetitions and elapsed spacing with subject overrides;
-current v1 policies/settings do not implement spacing. Native grading is unwired.
+is implemented. The [settings portion of 4b](PHASE4_LEARNING_SETTINGS.md) now exposes
+repetitions and elapsed spacing with subject overrides in 0.3.18, using separate v2
+semantics and preserving v1. Native capture/results/corrections and connecting the
+saved rules to native progress remain next. Native grading is unwired.
 
 
 Use repository documents as the durable project wiki. Chat is the working

@@ -24,18 +24,21 @@ provisional rules, durable eligibility, contradictions/corrections and bounded
 coverage. Checks pass 339 tests (26 new), lint/typecheck/build. Continue with
 milestone 4, native assessment and correction integration. [Milestone 4a](PHASE4_NATIVE_BOUNDARY.md)
 is now implemented: atomic desktop attempt creation, exact checkpoint and separately
-gated assessment HTTP/provider/session boundaries. 4b remains: native workflow and
-user-facing learning settings, including compatible spacing semantics.
+gated assessment HTTP/provider/session boundaries. The [settings portion of 4b](PHASE4_LEARNING_SETTINGS.md)
+is now implemented in 0.3.18: validated general defaults/subject overrides and
+separate v2 submission-time spacing. Native capture/results/corrections and
+connecting the current rules to native progress remain next.
 
 Owner clarification November 14: learning rules must be user-adjustable in plugin
 settings, including successful repetitions and elapsed spacing. This is explicitly
 scheduled with milestone 4's interface, with general defaults and subject overrides;
-see [the requirement](PRD.md#user-facing-learning-settings). Existing policies have
-no elapsed-time rule: add a compatible versioned rule before offering spacing.
+see [the requirement](PRD.md#user-facing-learning-settings). V1 policies have
+no elapsed-time rule; the new controls explicitly opt into compatible v2 semantics.
 The integration is split into 4a (atomic native storage and guarded assessment
 transport) and 4b (native capture/results/corrections and learning settings).
 Milestone 4 is complete only after both; native activation and its focused new
 Windows check wait for the complete workflow. This does not add review scheduling.
+Settings implementation is complete as a bounded submilestone; it does not close 4b.
 
 ## Outcome and accepted requirements
 

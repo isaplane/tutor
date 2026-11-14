@@ -4,7 +4,7 @@ A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
 **Status: Phase 3 complete with deferrals; Phase 4 native assessment integration in progress.**
-The runtime remains tutor0.3.17. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
+The runtime is tutor 0.3.18, with editable learning rules. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
 [Phase 4 plan](docs/PHASE4_PLAN.md) and [current handoff](docs/HANDOFF.md).
 The selected personal subscription route has accepted Windows authentication,
 first-reply insertion and local cancellation/recovery evidence. Normal lesson
@@ -37,9 +37,11 @@ requests, require completed validated output and recover local evidence without
 resending. [Explained mastery](docs/PHASE4_MASTERY.md) now derives a versioned state
 with explicit provisional rules, evidence, contradictions and bounded coverage.
 [Native storage/transport boundaries](docs/PHASE4_NATIVE_BOUNDARY.md) are implemented;
-assessment/correction controls and user-facing learning settings are next. Settings
-will expose repetitions and spacing with subject overrides; the spacing rule and
-settings UI are not implemented yet. Nothing new needs local testing yet.
+[learning settings and versioned spacing](docs/PHASE4_LEARNING_SETTINGS.md) are now
+implemented. Settings → tutor → Learning rules exposes general defaults and
+subject overrides; the initial gap is 0 (set 24 for a day or 168 for a week).
+Native assessment/results/correction controls and their progress integration are
+next. No new local acceptance check is requested until that workflow is ready.
 Phase 1/2 remain complete with documented deferrals; performance limits remain
 provisional. Separate real reply/cancellation checks and generated continued-turn
 coverage do not certify teaching quality, remote stopping/refunds, other accounts

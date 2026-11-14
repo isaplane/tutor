@@ -128,7 +128,7 @@ and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferr
 | --- | --- | --- |
 | 2 | Explicit-submit Markdown lesson with deterministic mock, resume and completion | Foundation and provider seam |
 | 3 | Complete with documented deferrals: required GPT subscription controls, bounded context, streaming/cancellation and durable native lessons | [Accepted scope and evidence](PHASE3_CLOSEOUT.md) |
-| 4 | In progress: [validation core](PHASE4_ASSESSMENT_VALIDATION.md), [durable attempts](PHASE4_DURABLE_ASSESSMENTS.md) and [explained mastery](PHASE4_MASTERY.md) complete; [native boundary 4a](PHASE4_NATIVE_BOUNDARY.md) implemented, controls/corrections and learning settings next | Completed bounded Phase 3; [implementation plan](PHASE4_PLAN.md), reliable observations and versioned rubrics |
+| 4 | In progress: [validation core](PHASE4_ASSESSMENT_VALIDATION.md), [durable attempts](PHASE4_DURABLE_ASSESSMENTS.md), [explained mastery](PHASE4_MASTERY.md), [native boundary 4a](PHASE4_NATIVE_BOUNDARY.md) and [learning settings](PHASE4_LEARNING_SETTINGS.md) implemented; native capture/results/corrections and progress integration next | Completed bounded Phase 3; [implementation plan](PHASE4_PLAN.md), reliable observations and versioned rubrics |
 | 5 | Goals, prerequisites, candidate planner and explanations | Trustworthy mastery and graph validation |
 | 6 | `ts-fsrs`, cards, due queues and linked review evidence | Separate review-item and competency states |
 | 7 | Dashboard, standard Bases, external Voice import | Complete underlying learning loop |
@@ -140,10 +140,10 @@ without bringing the polished dashboard forward.
 
 Owner clarification November 14: Phase 4's native interface includes user-facing
 learning settings for repetitions, minimum elapsed spacing, sessions/contexts and
-contradiction recovery, with general defaults and subject overrides. The current
-core has configuration but no settings UI or spacing rule. This requirement is
-tracked in [PRD](PRD.md#user-facing-learning-settings); review scheduling remains
-in the later review phase.
+contradiction recovery, with general defaults and subject overrides. These controls
+and compatible v2 spacing are now [implemented](PHASE4_LEARNING_SETTINGS.md).
+The requirement is tracked in [PRD](PRD.md#user-facing-learning-settings); review
+scheduling remains in the later review phase.
 
 Future interaction work must include the owner's November 14
 [lesson heading rules](PRD.md#lesson-organization-for-a-future-phase): level 1

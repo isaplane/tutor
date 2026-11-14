@@ -583,3 +583,38 @@ actual competing child processes for atomic create; it certifies no real Windows
 credential or grading behavior. No completed acceptance rerun or existing vault
 access. Next is 4b's native assessment/correction controls and learning settings,
 then one focused new Windows check when the complete workflow is ready.
+
+## November 14 Phase 4b learning settings and versioned spacing — 0.3.18
+
+Implement the owner's editable learning settings now as a bounded part of 4b.
+General defaults and partial subject-ID overrides control successful answers,
+whole-hour gaps, sessions, contexts, answers/context and contradiction repair.
+Blank subject fields inherit current defaults. Save/reset is explicit; invalid
+or failed saves retain the previous active rules and editable drafts. Serialized
+settings writes preserve concurrent provider/context/folder changes and a folder
+pending reload. Missing learning settings receive defaults; malformed/future
+settings refuse without reset. No evidence write or provider action on rule saves.
+
+Keep `mastery-policy.v1` and `explained-mastery.v1` source/semantics unchanged.
+Separate v2 semantics use immutable submission time, earliest eligible successes
+at least the configured gap apart across contexts, and a configurable number of
+satisfied conditions. The initial gap is 0 to retain prior default counts without
+claiming distinct sessions establish elapsed time. Values remain provisional,
+with explicit bounds. A too-close answer remains visible and reserves its prompt
+identity without advancing the counted-success clock. Failures remain visible
+even within the gap or on repeated prompts. Repair requires counted, same-condition
+successes strictly later and at least the configured gap after the failed capture.
+
+Preferences combine with an explicit pinned rubric/context mapping; neither
+rubric label order nor a requested count can create accepted levels/contexts.
+Unsupported context counts refuse instead of being silently reduced. The existing
+bounded fresh reader is shared via an explicit `querySpaced` entry point, with no
+provider/cache/recovery/history write. Changed rules recompute on the next query.
+The local submission clock is not independently attested; no scheduling/retention
+algorithm is introduced. [Contract](PHASE4_LEARNING_SETTINGS.md).
+
+Checks pass 380 tests (21 new), lint/typecheck/build with generated data only.
+Native assessment/results/corrections still need composition with 4a and current
+preferences, including protection against a stale rules display during reads.
+This does not close 4b or activate assessment HTTP. One focused new Windows check
+waits for the complete workflow; no completed acceptance or math rerun now.

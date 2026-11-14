@@ -36,11 +36,14 @@ import { SubscriptionLiveCheck, liveCheckContextSchema, nativeLiveReportSchema }
 import { NativeSubscriptionAdmission } from './providers/subscription-native-admission';
 import type { SubscriptionLessonProvider } from './core/subscription-lesson';
 import { auditLiveLesson, verifyLiveCheckpoint, verifySubscriptionCheckpoint } from './core/subscription-live-audit';
+import { defaultLearningPreferences, learningPreferencesSchema, parseLearningPreferences } from './core/learning-preferences';
+import { LearningSettingsEditor } from './obsidian/learning-settings';
 
 const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema,
   provider: z.enum(['mock', 'codex', 'subscription']).default('mock'), modelId: z.string().max(101).default(''),
   codexEntry: z.string().max(4096).default(''),
   contextSelection: contextSelectionSchema.default({ definitionIds: [], excerpts: [] }),
+  learning: learningPreferencesSchema.default(defaultLearningPreferences),
 });
 type Settings = z.infer<typeof settingsSchema>;
 
@@ -107,6 +110,8 @@ export default class FoundationPlugin extends Plugin {
   private refreshQueued = false;
   private installationCheck = new OwnedOperation('installation_check_in_progress');
   private settingsTab: FoundationSettings | undefined;
+  private settingsWrites: Promise<void> = Promise.resolve();
+  private persistedSettings: Settings | undefined;
   private readonly unloadJournal = new NativeUnloadJournal();
   async onload(): Promise<void> {
     this.running = true;
@@ -150,6 +155,7 @@ export default class FoundationPlugin extends Plugin {
           open: (...args) => (this.liveCheck.prepared ? diagnostic : admitted).open(...args),
         });
       await this.saveData(this.settings);
+      this.persistedSettings = this.settings;
       this.ready = true;
       this.registerEvent(this.app.vault.on('create', file => this.changed(file, false)));
       this.registerEvent(this.app.vault.on('modify', file => this.changed(file, false)));
@@ -353,6 +359,7 @@ export default class FoundationPlugin extends Plugin {
     if (this.ledger) await this.ledger.settled();
     await Promise.allSettled([...this.lessonTasks]);
     if (this.lessons) await this.lessons.settled();
+    await this.settingsWrites;
   }
   private lessonTask(operation: () => Promise<void>): void {
     const task = (async () => {
@@ -472,14 +479,33 @@ export default class FoundationPlugin extends Plugin {
     for (const result of results) if (result.status === 'rejected') throw result.reason;
   }
   async updateProviderSettings(changes: Partial<Pick<Settings, 'provider' | 'modelId' | 'codexEntry' | 'contextSelection'>>): Promise<void> {
-    await requireDisposable(this.ledger.io);
-    if (!this.running) return;
-    this.liveCheck.close(); this.nativeAdmission.close(); this.lessons?.cancelSubscription();
-    const next = settingsSchema.parse({ ...this.settings, ...changes });
-    if (changes.provider !== undefined && changes.provider !== this.settings.provider || changes.codexEntry !== undefined && changes.codexEntry !== this.settings.codexEntry)
-      await this.stopProviderTasks();
-    if (changes.modelId !== undefined) this.gpt.selectModel(changes.modelId);
-    await this.saveData(next); this.settings = next;
+    await this.writeSettings(async current => {
+      this.liveCheck.close(); this.nativeAdmission.close(); this.lessons?.cancelSubscription();
+      const next = settingsSchema.parse({ ...current, ...changes });
+      if (changes.provider !== undefined && changes.provider !== current.provider || changes.codexEntry !== undefined && changes.codexEntry !== current.codexEntry)
+        await this.stopProviderTasks();
+      if (changes.modelId !== undefined) this.gpt.selectModel(changes.modelId);
+      return next;
+    });
+  }
+  async updateLearningSettings(value: unknown): Promise<void> {
+    const learning = parseLearningPreferences(value);
+    await this.writeSettings(current => ({ ...current, learning }));
+  }
+  /** Serialize local settings writes so provider/context/folder saves cannot
+   * discard learning rules. A pending folder change still needs a reload. */
+  private writeSettings(update: (current: Settings) => Settings | Promise<Settings>): Promise<void> {
+    const task = this.settingsWrites.then(async () => {
+      if (!this.running || !this.ready) throw new Error('settings_unavailable');
+      await requireDisposable(this.ledger.io);
+      if (!this.running) throw new Error('settings_unavailable');
+      const next = settingsSchema.parse(await update(this.persistedSettings ?? this.settings));
+      if (!this.running) throw new Error('settings_unavailable');
+      await this.saveData(next); this.persistedSettings = next;
+      if (this.running) this.settings = { ...next, learningRoot: this.settings.learningRoot };
+    });
+    this.settingsWrites = task.catch(() => {});
+    return task;
   }
   async providerControl(action: 'connect' | 'sign_in' | 'disconnect', signal?: AbortSignal): Promise<void> {
     await requireDisposable(this.ledger.io);
@@ -632,16 +658,14 @@ export default class FoundationPlugin extends Plugin {
     new Notice(`Exported ${fixtures.length} bounded fixture files under Records/Exports.`);
   }
   async changeRoot(value: string): Promise<void> {
-    await requireDisposable(new ObsidianRecordIO(this.app.vault.adapter));
-    if (!this.running) return;
-    await this.stopProviderTasks();
     const root = safeRoot(value);
-    await this.saveData({ ...this.settings, learningRoot: root });
-    new Notice('Learning folder saved. Disable and enable the plugin to use it. Existing records remain at their original path.');
+    await this.writeSettings(async current => { await this.stopProviderTasks(); return { ...current, learningRoot: root }; });
+    if (this.running) new Notice('Learning folder saved. Disable and enable the plugin to use it. Existing records remain at their original path.');
   }
 }
 
 const SETTINGS_FEEDBACK = {
+  learning: ['Saving learning rules…', 'Learning rules saved. Progress uses them on its next calculation.', 'settings'],
   root: ['Saving learning folder…', 'Learning folder saved. Reload the plugin to use it.', 'settings'],
   provider: ['Saving tutor choice…', 'Tutor choice saved.', 'settings'],
   load: ['Loading saved sign-ins…', 'Saved sign-ins loaded.', 'subscription'],
@@ -670,6 +694,9 @@ class FoundationSettings extends PluginSettingTab {
   private message = 'Ready.';
   private disposed = false;
   private pending: { action: SettingsAction; controller: AbortController; promise: Promise<void> } | undefined;
+  private readonly learning = new LearningSettingsEditor(() => this.plugin.settings.learning,
+    () => this.plugin.catalog.entities().filter(entity => entity.kind === 'domain').map(entity => ({ id: entity.id, name: entity.name })),
+    (value, saved) => this.run('learning', async () => { await this.plugin.updateLearningSettings(value); saved(); }), () => this.render());
   constructor(app: App, private plugin: FoundationPlugin) { super(app, plugin); }
   hide(): void { this.body = undefined; this.statusEl = undefined; }
   dispose(): void { this.disposed = true; this.pending?.controller.abort(); this.pending = undefined; this.hide(); }
@@ -690,6 +717,7 @@ class FoundationSettings extends PluginSettingTab {
       if (this.pending === active) this.message = SETTINGS_FEEDBACK[action][1];
     }, error => {
       if (this.pending !== active) return;
+      if (action === 'learning') { this.message = 'Learning rules could not be saved. Previous rules are still active; your edits are kept here.'; return; }
       const code = subscriptionFailureCode(error);
       this.message = code === 'oauth_cancelled' ? 'Action cancelled.' : `Action failed (${code}).`;
     }).finally(() => {
@@ -714,6 +742,7 @@ class FoundationSettings extends PluginSettingTab {
     new Setting(container).setName('Learning folder').setDesc('Visible vault-relative folder. Reload after saving; this does not move records.')
       .addText(text => text.setValue(value).setDisabled(busy).onChange(next => { value = next; }))
       .addButton(button => button.setButtonText('Save').setDisabled(busy).onClick(() => run('root', () => this.plugin.changeRoot(value))));
+    this.learning.render(container, busy);
     new Setting(container).setName('Tutor').setDesc('New lessons use this choice. Saved lessons keep their original provider.')
       .addDropdown(dropdown => dropdown.addOption('mock', 'Mock').addOption('subscription', 'ChatGPT')
         .addOption('codex', 'Legacy Codex (blocked)').setValue(this.plugin.settings.provider).setDisabled(busy)

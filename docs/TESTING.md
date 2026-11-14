@@ -1,5 +1,53 @@
 # Validation and test boundaries
 
+## Phase 4b learning settings and elapsed spacing
+
+November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed lint, strict typecheck, **380 tests, zero failures/skips**,
+and build. Log: `work/phase4-learning-settings-check.log`. The **21 new cases**
+cover [learning preferences, native settings handlers and separate v2 mastery](PHASE4_LEARNING_SETTINGS.md).
+The focused 21-case run passed before the complete project check.
+
+- Old settings gain defaults while preserving writer/provider/folder/context;
+  unknown versions and invalid values refuse without reset or overwrite.
+- Partial subject overrides inherit current defaults; invalid combinations,
+  bounds, duplicate subjects and unknown fields refuse.
+- Native settings handlers retain unsaved drafts, show immediate feedback,
+  suppress duplicate saves and preserve edits after failure. Saves/reload retain
+  the values with zero provider openings or evidence writes.
+- Queued provider/folder/learning writes preserve each other; pending folder
+  changes survive later saves while the active ledger keeps its root. The exact
+  marker is rechecked and unload refuses work still waiting at that boundary.
+- V2 uses immutable submission times despite grading delays/order, checks exact
+  hour boundaries and equal-time ties, explains too-close answers and preserves
+  duplicate/assistance exclusions. Context thresholds count only spaced successes.
+- Contradictions survive short gaps/repeats; repair needs later same-condition
+  counted success sufficiently far from the failure. Zero-gap equal-time repair
+  is refused. Corrections/invalidation recompute identities and spacing anchors.
+- Existing v1 results/hashes, generated-evidence exclusions, definition binding,
+  corruption/conflicts, bounded completeness and concurrent-read checks remain.
+
+New fixtures are memory-only with generated provider output and simulated native
+conditions; no real assessment/model/authentication/Windows UI behavior is claimed.
+The full ordinary suite also checks existing teaching/auth/protocol/storage/report
+and recovery regressions. No completed standalone Windows/auth/GPT/Phase1/2/3
+acceptance command, waived benchmark or deferred math check was repeated. No real
+credentials, existing vault or model endpoint was accessed. Plugin/package/lock
+root versions advance to **0.3.18**; dependencies and toolchain remain unchanged.
+Native capture/results/corrections and their progress integration are next;
+no new owner acceptance test until that complete workflow is ready.
+
+Documentation/preservation checks run separately after the passing code suite.
+The audit against `da0f381` is recorded in
+`work/phase4-learning-settings-preservation-and-links.json`; all 41 archived
+documentation JSON files remain byte-exact. V1 policy/projector files, learning
+schemas/hashes, providers, exact prompts and old tests remain intact except the
+test helper's explicitly optional grading delay. Four existing source/helper
+files and three package version files have reviewed changes.
+The audit confirms 178 preserved existing source/test/tooling files, 379 local
+links and 54 anchors across 15 changed Markdown files, with zero errors; Git
+whitespace validation also passes.
+
 ## Phase 4 native assessment boundary (4a)
 
 November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:

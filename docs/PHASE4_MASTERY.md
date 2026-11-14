@@ -7,6 +7,10 @@ This adds a deterministic policy and bounded reader over the existing
 and mastery controls are still unwired. Package/runtime stays **0.3.17**.
 No new owner test is needed until the complete native workflow is ready.
 
+Follow-up: [0.3.18 learning settings](PHASE4_LEARNING_SETTINGS.md) now add separate
+v2 submission-time spacing and configurable context coverage. This page remains
+the historical v1 contract; v1 files/interpretation and the results below are intact.
+
 ## Explicit provisional rules
 
 `src/core/mastery-policy.ts` defines strict `mastery-policy.v1` configuration.

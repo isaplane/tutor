@@ -8,6 +8,10 @@ milestone 4b. **No assessment command is activated in the plugin yet**, and ther
 is no new owner test until that complete workflow is ready. Package/runtime remains
 0.3.17; existing native teaching admission is unchanged.
 
+Follow-up: [the learning-settings portion of 4b](PHASE4_LEARNING_SETTINGS.md) is now
+implemented in 0.3.18 with separate v2 elapsed-spacing semantics. The settings
+requirements below record the 4a boundary; native assessment workflow remains next.
+
 ## User-facing learning settings are required
 
 The owner explicitly agreed that learning rules must be editable in plugin settings,
@@ -128,9 +132,11 @@ zero failures/skips, on Linux x64 Node26.13.1/npm12.2.2. No real credentials, re
 OAuth/model HTTP, existing vault or completed Windows/
 auth/GPT acceptance is accessed or repeated. [Actual check results](TESTING.md).
 
-Next is **4b: the native workflow and user learning settings**. Add explicit exact
+The [learning settings portion of 4b](PHASE4_LEARNING_SETTINGS.md) is now implemented
+in 0.3.18, including separate v2 spacing and validated subject overrides. The next
+task is **4b's native workflow**. Add explicit exact
 answer capture, chosen target/assistance/conditions, visible separate request,
 criterion evidence and bounded mastery explanations, append-only corrections and
-edited-answer reassessment. Implement compatible spacing and settings persistence
-with general defaults/subject overrides and no inference on setting changes.
+edited-answer reassessment. Connect current saved learning preferences to the
+v2 progress query and refresh a display if its rules change during the read.
 Prepare one focused new Windows check when the complete workflow is ready.

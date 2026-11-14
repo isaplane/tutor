@@ -30,11 +30,15 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   adds atomic desktop creation and separate guarded assessment HTTP/session/provider
   boundaries; 359 tests (20 new), lint/typecheck/build pass. Teaching admission
   cannot enable assessment. Native controls are
-  still unwired. Next is 4b: capture/results/corrections and user-facing learning
-  settings. The owner explicitly requires editable repetition counts, elapsed
-  spacing, sessions/contexts and contradiction recovery, with general defaults
-  and subject overrides. Add compatible versioned spacing semantics; v1 has none.
-  No inference or history edits on setting changes, and no review scheduler yet.
+  still unwired. The settings portion of 4b is now implemented in **0.3.18**:
+  [learning settings and v2 spacing](docs/PHASE4_LEARNING_SETTINGS.md), with
+  defaults and partial subject overrides for repetitions, elapsed hours, sessions,
+  contexts and contradiction recovery. Initial gap 0 preserves prior defaults;
+  v2 uses submission times, while v1 policy/projector files remain unchanged.
+  Checks pass 380 tests (21 new), lint/typecheck/build.
+  Next is native capture/results/corrections and connecting current preferences
+  to the explained progress view. No inference/history edits on setting changes,
+  and no review scheduler yet. No new owner acceptance test until integration.
   Teaching snapshots currently hardcode independent assistance; do not promote
   old tutoring or fixture/manual evidence into mastery from those fields.
   Preserve known prompt/version pairs, old hashes and no-resend recovery.

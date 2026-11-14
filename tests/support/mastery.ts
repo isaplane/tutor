@@ -24,8 +24,8 @@ export async function masteryFixture(pack: 'statistics' | 'language' = 'statisti
   const policy = createMasteryPolicy(f.catalog, f.target.competency.id, rules);
   const mastery = new MasteryService(f.ledger, f.store, f.catalog);
   let sequence = 0;
-  const add = async (options: Partial<AssessmentSubmission> & { failure?: boolean; confidence?: 'low' | 'moderate' | 'high'; time?: string } = {}) => {
-    const { failure = false, confidence = 'moderate', time, ...overrides } = options;
+  const add = async (options: Partial<AssessmentSubmission> & { failure?: boolean; confidence?: 'low' | 'moderate' | 'high'; time?: string; gradedAt?: string } = {}) => {
+    const { failure = false, confidence = 'moderate', time, gradedAt, ...overrides } = options;
     const index = ++sequence;
     const now = time ?? new Date(Date.parse('2026-11-14T18:00:00.000Z') + index * 60000).toISOString();
     f.provider.response = (snapshot, target) => {
@@ -34,7 +34,9 @@ export async function masteryFixture(pack: 'statistics' | 'language' = 'statisti
         level: r.criterionId === 'reason' ? (failure ? 'unsupported' : 'supported') : 'demonstrated' }));
       return streamResponse(responseSse(responseEvents(JSON.stringify(proposal))), 200);
     };
-    const service = new AssessmentService(f.store, f.ledger, f.catalog, f.provider, () => now);
+    let clock = now;
+    f.provider.afterTerminal = async () => { clock = gradedAt ?? now; };
+    const service = new AssessmentService(f.store, f.ledger, f.catalog, f.provider, () => clock);
     return (await service.start({ ...f.input, actionId: newId(), turnId: newId(), exerciseId: newId(),
       exerciseText: `Generated distinct question ${index}`, contextKey: 'a', ...overrides })).attempt.state;
   };

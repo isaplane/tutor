@@ -55,9 +55,14 @@ unwired. The example rules are provisional, not calibrated teaching standards.
 [Native boundary 4a](PHASE4_NATIVE_BOUNDARY.md) adds atomic exclusive desktop attempt
 creation and separate assessment-purpose transport/session binding without changing
 persisted schemas, hashes or prompts. The owner requires [learning settings](PRD.md#user-facing-learning-settings)
-with repetitions/spacing and subject overrides. These are scheduled for 4b; current
-v1 policies have no elapsed-time semantics. Version the added rule and preserve old
-interpretations. Setting changes recompute from observations without regrading.
+with repetitions/spacing and subject overrides. [Implemented in 0.3.18](PHASE4_LEARNING_SETTINGS.md):
+the existing plugin settings envelope gains `learning-preferences.v1`, including
+general defaults and up to 64 partial stable-domain-ID overrides. Missing settings
+gain defaults; invalid/future values refuse without resetting. No observation is
+rewritten. `mastery-policy.v2` / `explained-mastery.v2` use the exact saved submission
+time for spacing and require a configured number of satisfied contexts. V1 files
+and interpretation are unchanged. `querySpaced` recalculates from the same bounded
+observations with changed rules; native progress integration remains next.
 
 ## Machine-local authentication records
 

@@ -1,15 +1,18 @@
-# Phase 4 native assessment boundary complete; interface next
+# Phase 4 learning settings implemented; native assessment workflow next
 
 Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [Phase 3 closeout](PHASE3_CLOSEOUT.md), [Phase 4 plan](PHASE4_PLAN.md),
 [durable assessments](PHASE4_DURABLE_ASSESSMENTS.md), [mastery](PHASE4_MASTERY.md)
-and [native boundary 4a](PHASE4_NATIVE_BOUNDARY.md). Use the
+and [native boundary 4a](PHASE4_NATIVE_BOUNDARY.md), then
+[learning settings](PHASE4_LEARNING_SETTINGS.md). Use the
 [next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md). Inspect actual Git/files.
 
 **Phase 3 is complete with documented deferrals; Phase 4 is authorized.**
-Milestones 1–3 and native integration part 4a are implemented and fixture-validated.
-Part 4b remains: native capture/results/corrections and user-facing learning
-settings. The complete native workflow is not activated or ready for owner testing.
+Milestones 1–3, native boundary 4a and 4b's learning-settings portion are implemented
+and fixture-validated. Plugin **0.3.18** exposes editable rules and subject overrides.
+Part 4b still needs native capture/results/corrections and using the current rules
+in its progress view. The complete native workflow is not activated or ready for
+owner acceptance testing.
 No merge, release, Phase 5+ or repeated completed acceptance is authorized.
 
 ## Latest owner requirement
@@ -20,23 +23,32 @@ and successes after a contradiction. The owner explicitly agreed to this behavio
 and allowed later scheduling if already planned. It was not assigned a settings
 milestone; it is now explicitly in Phase 4b. [Requirement](PRD.md#user-facing-learning-settings).
 
-Current v1 mastery supports counts/conditions but has no spacing rule or settings UI.
-Add compatible versioned spacing semantics before offering the control. Use capture/
-submission times rather than grading latency. Preserve historical interpretation,
-show exclusions and recompute from saved evidence without deleting observations or
-regrading through the model. Review scheduling/reminders remain separate future work.
+This requirement is now implemented under **Settings → tutor → Learning rules**.
+Strict `learning-preferences.v1` stores general defaults and partial domain-ID
+overrides. Blank subject fields inherit current defaults; saving is explicit and
+failed/invalid saves retain editable drafts. Initial values are 3 successes,
+0 elapsed hours, 2 sessions, 2 contexts, 1 answer/context and 2 contradiction-repair
+successes. Counts and whole-hour gaps have visible validated bounds. A positive
+gap must be selected to enable elapsed spacing (24 hours = 1 day).
+
+Separate `mastery-policy.v2` / `explained-mastery.v2` use immutable submission times,
+explain too-close answers and recompute from saved observations without edits or
+regrading. V1 policy/projector source and interpretation remain unchanged.
+Review scheduling/reminders remain separate future work. See the
+[full contract](PHASE4_LEARNING_SETTINGS.md).
 
 ## Git and runtime baseline
 
-- This work continued clean from **1e73de09fe653dd2e57667b767d00f964c8e8089** in
+- This work continued clean from **da0f3818d13b1205b06860ecf8c1a6320917c90b** in
   `/workspace/tutor`, branch **phase4/assessment-mastery**. Milestone1 is35d5338;
-  milestone2 isf839ccb; milestone3 is1e73de0. Phase3 closeout remains12e4ae7.
+  milestone2 isf839ccb; milestone3 is1e73de0; native 4a is da0f381. Phase3 closeout remains12e4ae7.
   Preserve all existing branches, including `work` at `bee802c`; no reset/worktree/
   merge/force push. Actual milestone commit/upstream are recorded in Git history.
-- Package/runtime stays **0.3.17**, Phase3 runtime baseline7a5438f. `main.ts`, native
-  controls and settings are unchanged. Assessment HTTP has a separate default-blocked
-  policy even when teaching inference is enabled. No native assessment command,
-  learning-setting control or real assessment request is enabled by this milestone.
+- Package/runtime is **0.3.18**, with only version changes in package/lock/manifest;
+  Phase3 runtime baseline remains7a5438f/0.3.17. `main.ts` adds learning controls and
+  serializes settings writes; teaching/auth/protocol contracts remain unchanged.
+  Assessment HTTP has a separate default-blocked policy even when teaching is
+  enabled. No native assessment command or real assessment request is enabled.
 - Standing milestone checks/commit/push authorization remains active. Exclude auth
   files, local logs, dependency caches and generated execution artifacts from Git.
   Only intentional generated repository test fixtures belong in source control.
@@ -71,30 +83,33 @@ in an appropriate future interaction if useful; no standalone math test now.
 
 ## Validation and preservation
 
-`npm run check` passed **359 tests (20 new), zero failures/skips, lint, strict
+`npm run check` passed **380 tests (21 new), zero failures/skips, lint, strict
 typecheck and build**. [Testing record](TESTING.md), log
-`work/phase4-native-boundary-check.log`. New cases exercise separate assessment
-admission, exact requests/checkpoints, HTTP/lease cleanup, cancellation and restart,
-selection/model/revision/catalog bindings and atomic desktop creation. Two actual
-child processes compete for one Start path. New filesystem cases use fresh marked
-Linux fixtures and preserve an original generated note. OAuth/model output and
-native-condition assertions are generated; no real credentials, HTTP/model request,
-existing vault or Windows desktop acceptance is accessed or claimed.
+`work/phase4-learning-settings-check.log`. The 21 new cases exercise preference
+validation/migration, default/subject inheritance, native settings handlers,
+failed/pending saves, marker/unload/concurrent-write behavior, elapsed boundaries,
+grading latency, duplicates, context coverage, contradiction repair, correction/
+invalidation and v1 compatibility. All new data/provider/native-condition assertions
+are generated in memory. No real credentials, HTTP/model request, existing vault
+or Windows desktop acceptance is accessed or claimed. Existing synthetic desktop,
+teaching/auth/transport/storage/report and no-resend regressions also pass.
 
 Exact Node26.13.1/npm12.2.2 remain in ignored `work/toolchain`; use
 `export PATH="$PWD/work/toolchain/node_modules/.bin:$PATH"` before npm commands.
-Dependencies/engines/lockfile/package version remain unchanged. No completed
+Dependencies/engines/toolchain remain unchanged; package/manifest/lock root versions
+only advance to 0.3.18. No completed
 Windows/auth/GPT/Phase1/2/3 acceptance command or waived benchmark was repeated.
 Old v1 schemas/hashes/prompts/replay/assessment attempts and all 41 docs JSON files
-remain preserved. Existing source changes are the shared Responses HTTP client,
-protected-session response helper, native admission wrapper and one provider-port
-comment. New behavior uses distinct assessment entry points; teaching validation
-and defaults remain compatible. Documentation/preservation checks are recorded
-separately, without rerunning passing code checks for documentation-only edits.
-The audit against `1e73de0` preserves all 41 docs JSON files and 174 existing
-source/test/toolchain files, with the four reviewed source/comment changes excluded.
-All 365 local links and 54 anchors across 15 affected Markdown files and Git whitespace
-pass; details are in `work/phase4-native-boundary-preservation-and-links.json`.
+remain preserved. Existing code changes are `main.ts`, the shared bounded mastery
+reader, an explicit example-policy v2 helper and a test fixture's optional grading
+delay. V1 policy/projector, persisted evidence schemas, providers and exact prompts
+are unchanged. Documentation/preservation checks are recorded separately in
+`work/phase4-learning-settings-preservation-and-links.json`, without rerunning
+passing code checks for documentation-only edits.
+The audit preserves all 41 archived JSON files and 178 existing source/test/tooling
+files, excluding only the seven reviewed code/helper/package-version files. All
+379 local links and 54 anchors across 15 changed Markdown files pass, as does
+Git whitespace validation.
 
 Broader accounts, real simultaneous grants, full crash/exit, all pending-auth unload,
 teaching quality and remote-stop/refund claims remain outside established evidence.
@@ -147,21 +162,40 @@ native teaching owner and exact single-body gate. No auth/renewal/retry/fallback
 These pieces are not yet composed in `main.ts`. Native activation must additionally
 recheck the exact disposable marker before HTTP, wire actual native fetch/storage,
 selected personal account/model and memory credit-off review, and close/drain owned
-work on Disconnect/unload/settings changes. Generated tests do not certify Windows
+work on Disconnect/unload/provider, context or folder changes. Generated tests do not certify Windows
 filesystem/power-loss/OneDrive races or real grading.
 
-## Next task: Phase 4b
+## Completed learning-settings portion of 4b
 
-Implement user-facing learning settings and the native assessment/correction workflow.
-Start with compatible versioned learning preferences/spacing rules and their native
-settings controls; persist validated defaults/subject overrides, disclose rule
-changes and recalculate without model requests or history edits. Keep old v1 policy
-interpretations intact. Then compose the 4a boundaries into explicit native actions:
+`LearningSettingsEditor` renders six bounded controls, defaults/subject selection,
+explicit save/reset and feedback. Existing settings gain an additive `learning`
+field; malformed/future settings fail without reset. Settings writes serialize,
+preserve a folder pending reload and refuse work waiting on unload. Learning-rule
+changes do not open/close providers or write evidence; provider/context/folder
+settings retain their cancellation responsibilities.
+
+`configuredMasteryPolicy` combines effective preferences with a separately pinned
+explicit rubric/context mapping. It refuses more required contexts than configured;
+it never invents levels or clamps counts. `MasteryService.querySpaced` uses the same
+fresh bounded reader with separate v2 aggregation. Count earliest eligible captures
+at least the selected gap apart, across contexts. Too-close answers stay visible
+without advancing the clock; failures remain contradictions. Repair needs counted
+same-condition successes strictly later and at least the gap after the failure.
+The local submission clock is not independently verified. V1 `query` remains intact.
+
+## Next task: finish Phase 4b's native workflow
+
+Compose the 4a boundaries into explicit native actions:
 chosen competency/condition, assistance declaration and a fresh exact answer capture.
 Make the additional model request clear; ordinary Submit/editing must retain teaching
 behavior and never backfill assessments from old lessons.
 
 Show rubric results/source evidence and explained state/coverage with minimal controls.
+Build the current configured v2 policy from saved learning preferences and use
+`querySpaced`; show the actual rules. Refresh/refuse a stale display if preferences
+change during an asynchronous read. The settings UI is already implemented, but
+native assessment/progress views are not yet connected; do not redo settings or
+claim the full workflow complete. Custom rubric/context mappings remain explicit.
 Corrections append replacement/supersession records; edited answers require a fresh
 snapshot and explicit reassessment. Share owned lifecycle with teaching; enforce
 marker/selection/credit-off/revision/catalog/lease/HTTP and exact durable admission.

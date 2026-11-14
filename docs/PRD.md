@@ -121,12 +121,13 @@ successes required after a contradictory result. Provide general defaults with
 subject-specific overrides. Changing a rule recomputes explained progress from
 saved evidence without deleting history or asking the model to grade again.
 
-Schedule these controls with Phase 4's native assessment/mastery interface. The
-current core accepts explicit configuration, but its example values are in code
-and it has no elapsed-time rule or settings UI yet. Add versioned spacing semantics
-and compatibility before exposing that control; different session IDs alone do
-not demonstrate elapsed time. Review scheduling/reminders remain separate later
-work; allowing a later phase for settings does not authorize Phase 5+ implementation.
+The [settings portion of Phase 4b](PHASE4_LEARNING_SETTINGS.md) is implemented in
+0.3.18: validated defaults/partial subject overrides and a separate v2 rule based
+on immutable submission times. It preserves v1 interpretation and saved evidence.
+Native assessment/results/correction integration remains next, including using
+the current saved rules in its progress view. Different session IDs alone do not
+demonstrate elapsed time. Review scheduling/reminders remain separate later work;
+allowing a later phase for settings does not authorize Phase 5+ implementation.
 
 ## Development boundaries
 

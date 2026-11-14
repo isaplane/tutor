@@ -1,5 +1,6 @@
 import type { CatalogIndex } from '../core/catalog';
 import { createMasteryPolicy } from '../core/mastery-policy';
+import { configuredMasteryPolicy } from '../core/mastery-policy-v2';
 import { seedId } from './examples';
 
 /** Inspectable provisional examples, never auto-applied to imported definitions.
@@ -15,4 +16,9 @@ export function exampleMasteryPolicy(catalog: CatalogIndex, pack: 'statistics' |
     conditions: contexts.map(contextKey => ({ contextKey, exerciseType: 'explanation', minimumSuccesses: 1 })),
     contradictionRecoverySuccesses: 2,
   });
+}
+
+/** New calculations explicitly opt into v2; old v1 callers retain their rules. */
+export function configuredExampleMasteryPolicy(catalog: CatalogIndex, pack: 'statistics' | 'language', preferences: unknown) {
+  return configuredMasteryPolicy(exampleMasteryPolicy(catalog, pack), preferences);
 }
