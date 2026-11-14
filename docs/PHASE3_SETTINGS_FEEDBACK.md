@@ -1,7 +1,13 @@
-# Windows: check settings feedback
+# Windows settings feedback — passed; do not repeat
 
 Plugin **0.3.6** · November 13, 2026 (America/New_York).
-The renewal test passed; do not repeat it. This check only loads local sign-ins.
+The owner reported **“It worked”** for this check and asked to continue Phase 3.
+This closes the requested Load/reopen settings feedback check without a JSON
+report. It does not attest unexercised cancellation or pending-work unload.
+The next new check is [refresh process ownership](PHASE3_AUTH_CONCURRENCY.md).
+
+The instructions below are retained as history; **do not rerun them**.
+The renewal test also passed. This check only loaded local sign-ins.
 Keep Node **26.13.1/npm 12.2.2** and use your existing marked local test vault.
 
 1. **Update the plugin.** Close Obsidian and let OneDrive finish syncing. Avoid

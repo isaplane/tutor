@@ -1,24 +1,49 @@
-# Continue Phase 3 after native renewal; settings feedback pending
+# Continue Phase 3 after settings feedback; process-ownership check ready
 
-Updated November 13, 2026 (America/New_York). The native renewal test passed.
-Plugin 0.3.6 adds the requested settings feedback; its short Windows UI check is
-prepared. Inspect actual Git/files and preserve work.
+Updated November 13, 2026 (America/New_York). Native renewal and settings feedback
+checks passed. The new Windows process-ownership helper is ready, with its result
+pending. Inspect actual Git/files and preserve work.
 
 ```text
 Continue isaplane/tutor in the existing checkout on phase3/gpt-subscription.
 Bounded Phase3 and standing milestone check/commit/push authorization remain active.
 Read AGENTS.md, docs/HANDOFF.md, docs/PRD.md, docs/ROADMAP.md and docs/PHASE3_PLAN.md,
-then docs/PHASE3_SETTINGS_FEEDBACK.md, docs/PHASE3_READINESS.md and relevant
+then docs/PHASE3_AUTH_CONCURRENCY.md, docs/PHASE3_READINESS.md and relevant
 OAuth/provider/durable integration/test guidance. No merges, resets, force pushes,
 new worktrees, optional providers or later phases. Preserve shared OneDrive
 source/plugin files and separate local marked vaults/settings/writers/auth on
 both Windows PCs. Never use a primary vault or copy/move credentials or HOME.
 
-This milestone started at clean 41ae6b7. Inspect HEAD/upstream. Plugin 0.3.6 passed
-npm run check on Linux Node26.13.1/npm12.2.2: lint/typecheck, 227 tests with zero
+This milestone started at clean 114a6b9. Inspect HEAD/upstream. Plugin 0.3.6 passed
+npm run check on Linux Node26.13.1/npm12.2.2: lint/typecheck, 232 tests with zero
 failures/skips, build. Preserve the owner's upgrade, dependency graph/engines,
-Node24 helper/type and ES2022 plugin targets. All 31 earlier raw JSON reports
-remain unchanged; the new renewal archive brings the total to 32.
+Node24 helper/type and ES2022 plugin targets. All 32 archived raw JSON reports
+remain unchanged. No production code/version/dependency change in this milestone.
+
+The owner said "It worked" for the short 0.3.6 settings feedback check and asked
+to continue. Accept that Load/reopen check as an owner-reported pass, no JSON
+requested. Do not infer unexercised cancellation or pending-work unload. Do not
+repeat that UI check or any earlier accepted diagnostic.
+
+The new helper is check:phase3-auth-concurrency. It creates fresh generated OAuth
+records only in a new owned ProtectionProbes directory, never SubscriptionAuth.
+Windows DPAPI/ACLs and three real child processes exercise: refusal while the
+parent owns a durable refresh checkpoint, reopening a successful rotation with
+early/stale refusal, and reopening a cancelled pending renewal without replay or
+late replacement. Browser/callback/HTTP and clock are fake, so no real credentials,
+auth/model calls or expiry wait. Private bounded stdin and a generated challenge
+restrict child access; broken transport/unknown cleanup retains the new directory.
+The parent waits for child close. Six progress messages and a three-minute
+operation deadline bound the check. No plugin build/deployment is required.
+
+Five new Linux tests passed: complete generated three-process lifecycle using a
+fixture cipher; normal-auth-path/wrong-challenge refusal before decryption;
+unknown cleanup retention even after checkpoint error normalization; pre-HTTP
+failure without hanging; Linux wrapper refusal with byte preservation. The actual
+CLI also refused with windows_protection_required on a fresh marked Linux fixture.
+Log work/auth-concurrency-check.log. No existing vault/credentials were used.
+These tests do not certify Windows DPAPI/ACLs, real-account simultaneous refresh,
+process-crash/power-loss recovery, Obsidian unload or live inference.
 
 The owner requested status messages in settings so a button click is visibly
 acknowledged. Settings now shows immediate progress and persistent completion,
@@ -29,7 +54,7 @@ Hiding/reopening settings retains results; unload suppresses late UI work. An
 abort signal checked after the vault-marker read/lesson settling prevents a
 cancelled click from starting auth later. No auto-auth/renewal/retry/inference,
 new report fields, protected record formats or refresh policy changes. Three new
-DOM-stub tests cover these cases; real Windows rendering is still unverified.
+DOM-stub tests cover these cases; the bounded owner-reported UI pass is separate.
 
 The owner's phase3-windows-native-renewal-passed.json is accepted. All eight
 source-recomputed checks pass: same native Windows instance/vault/runtime,
@@ -53,13 +78,13 @@ auth/consent/catalog, v3 Windows durability, utility, DPAPI/generated store,
 Phase1/2, waived performance and GPT smoke also remain closed. Preserve prior
 failed reports and their original evidence limits.
 
-The next owner check is PHASE3_SETTINGS_FEEDBACK.md: update/build/deploy 0.3.6,
-Load saved sign-ins once, confirm progress/result and retained feedback when
-settings reopens. No new consent, renewal, connection or JSON report is needed.
+The next owner check is PHASE3_AUTH_CONCURRENCY.md: close Obsidian, update/run
+the one-command helper against the existing marked local vault, upload its JSON.
+Its Windows result is pending. If it refuses, retain files and diagnose the fixed
+code; never clear unknown locks or repeat an uncertain real renewal.
 Windows instructions must use succinct numbered steps; optional background goes
 at the bottom. Share instruction pages in chat as GitHub file-page links on the
-working branch, such as https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_SETTINGS_FEEDBACK.md.
-Do not invent a Windows UI pass from the automated fixtures.
+working branch: https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_AUTH_CONCURRENCY.md.
 
 Owner confirmed personal Go/Plus/Pro, Tutor limit 100%, app credit use OFF. Official
 personal controls provide the included-only path while that holds; don't repeat
@@ -71,8 +96,9 @@ Intent before HTTP, protected machine/registration/vault/model binding, abort-aw
 writes, private drafts and validated offline insertion. Legacy schemas/readers
 remain; uncertain attempts never auto-resend or switch providers. Production
 inference stays blocked. Account changes, Windows multi-process refresh, pending
-work unload and real Responses/editor/teaching remain unverified. Continue bounded
-work after specific UI feedback; do not promote gates on fixture evidence.
+work unload and real Responses/editor/teaching remain unverified. Review the new
+Windows report before choosing the next bounded lifecycle/compatibility step;
+do not promote live gates on generated fixture evidence.
 
 The separate cloud vault was /workspace/tutor-dev-vault-phase0; inspect actual path
 and exact 43-byte marker "Disposable Adaptive Learning Phase 0 vault\n" before any

@@ -145,7 +145,7 @@ component](PHASE3_RESPONSES.md) now passes fixtures. V3 lessons/v2 manifests and
 gated native inference wiring were implemented in 0.3.4; the [Windows synthetic
 durability check](PHASE3_DIRECT_LESSONS.md) is now accepted. Live tutoring stays
 blocked pending remaining desktop/direct inference and multi-process evidence.
-Current full checks pass 227 tests; the 187-test authentication baseline above
+Current full checks pass 232 tests; the 187-test authentication baseline above
 retains its original scope. Plugin 0.3.3 now adds an internal selected-session/model
 request seam and explicit native authentication controls with pinned Node HTTPS;
 the [zero-inference desktop check](PHASE3_NATIVE_AUTH.md) now passed all ten
@@ -183,8 +183,23 @@ actions and preserves Disconnect cancellation. Its per-click signal is checked
 after marker reads/lesson settling so cancellation before auth starts cannot
 launch it later. No automatic auth, token retry, protected-format or refresh
 timing change is introduced. Late/cancelled actions cannot overwrite a newer
-UI result or update an unloaded plugin. The new [UI check](PHASE3_SETTINGS_FEEDBACK.md)
-only loads local sign-ins; actual Windows rendering remains unverified.
+UI result or update an unloaded plugin. The [UI check](PHASE3_SETTINGS_FEEDBACK.md)
+passed by owner report: Load/reopen feedback, with no JSON or inference. It does
+not establish unexercised cancellation/unload behavior.
+
+The next [Windows process-ownership check](PHASE3_AUTH_CONCURRENCY.md) is prepared.
+It uses a new generated store, real child processes and the existing DPAPI/ACL
+backend. The parent pauses under its lease after the durable refresh checkpoint,
+before fixture HTTP, so child startup does not consume the HTTP deadline. A child
+must refuse before decrypting/requesting. Separate children then verify rotated
+read-back/early and stale refusal, and refusal of a cancelled pending renewal
+after a late fake response. A private generated clock avoids waiting for real
+expiry. Child input is bounded private stdin; only the generated probe path and
+its parent challenge are accepted. Broken child transport/uncertain cleanup
+retains the owned directory, including when the store normalizes an error after
+a checkpoint. The helper has a three-minute operation deadline and fixed reports.
+Its Windows result is pending; neither generated HTTP nor this helper establishes
+real-account concurrent refresh, crash recovery, desktop unload or live tutoring.
 
 ## Official sources checked November 12
 

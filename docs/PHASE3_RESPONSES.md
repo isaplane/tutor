@@ -73,9 +73,10 @@ local usage/registration binding, cancellation/recovery and filesystem-helper ca
 Its Windows v3 filesystem check is now accepted, with 2 original files unchanged
 and zero auth/model calls. The separate [native renewal check](PHASE3_NATIVE_RENEWAL.md)
 now passed all eight checks, including one naturally due Renew and zero inference.
-Current 0.3.6 settings feedback changes pass **227 tests**; direct request/stream
-code and inference gates remain unchanged. The next [small UI
-check](PHASE3_SETTINGS_FEEDBACK.md) only loads local sign-ins.
+Current checks pass **232 tests**; direct request/stream code and inference gates
+remain unchanged. The [small UI check](PHASE3_SETTINGS_FEEDBACK.md) passed by owner
+report. The next [process-ownership check](PHASE3_AUTH_CONCURRENCY.md) uses generated
+records/fake HTTP and is awaiting its Windows result.
 Twelve new cases use generated bearer strings and fixture HTTP only. They cover
 exact serialization/restoration, default blocking, UTF-8/chunk/line endings,
 reasoning exclusion, completion/identity/order checks, quota/admission errors,
@@ -96,8 +97,9 @@ Cancellation spans file writes and insertion after HTTP; uncertain drafts never
 resend automatically. The native production inference policy remains blocked.
 See [the implemented lesson contract and new Windows fixture check](PHASE3_DIRECT_LESSONS.md).
 The accepted [native authentication check](PHASE3_NATIVE_AUTH.md) is not repeated.
-Real refresh, inference cancellation, pending-work desktop unload and direct
-tutoring behavior remain unverified.
+One-machine naturally due renewal has separately passed. Real-account concurrent
+refresh, account changes, inference cancellation, pending-work desktop unload and
+direct tutoring behavior remain unverified.
 
 ## Official sources reviewed
 

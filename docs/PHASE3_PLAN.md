@@ -33,7 +33,11 @@ Plugin 0.3.5 displays the next check's local date/time so the owner can close
 Obsidian and return later before the saved checkpoint. Only the brief checkpoint/
 Renew/report sequence must share an instance; the refresh policy is unchanged.
 Plugin 0.3.6 adds the owner's requested immediate/persistent settings feedback.
-The next [short UI check](PHASE3_SETTINGS_FEEDBACK.md) only loads local sign-ins.
+The [short UI check](PHASE3_SETTINGS_FEEDBACK.md) passed by owner report on
+November 13; no rerun is requested. The next [Windows process-ownership
+check](PHASE3_AUTH_CONCURRENCY.md) uses generated records, three child processes
+and fake HTTP/clock with no real authentication or inference. It is prepared,
+not yet Windows evidence, and does not open the production inference gate.
 
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation
 instruction, superseding earlier documents' authorization status. No merge is

@@ -40,7 +40,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 227 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 232 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -80,7 +80,13 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   Preserve those actual versions; no rerun or toolchain downgrade is requested.
   Plugin 0.3.6 adds immediate/persistent settings progress/results, duplicate
   suppression and cancellation through pre-auth work. Its separate
-  [small UI check](docs/PHASE3_SETTINGS_FEEDBACK.md) only loads local sign-ins.
+  [small UI check](docs/PHASE3_SETTINGS_FEEDBACK.md) passed by owner report; it
+  only loaded local sign-ins and reopened settings. No JSON was requested and
+  no unexercised cancellation/unload case is inferred. Do not repeat it.
+  The new [Windows process-ownership check](docs/PHASE3_AUTH_CONCURRENCY.md) is
+  prepared: fresh generated records, actual child processes/DPAPI/ACLs, fake
+  HTTP and clock, zero real auth/model calls. Never open the normal auth store.
+  Its Windows result is pending; Linux fixture success cannot promote live gates.
   Pending-work desktop unload and real inference remain separate unverified
   boundaries. Never force early renewal, replay an uncertain token or clear locks.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows

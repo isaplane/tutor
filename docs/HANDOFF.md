@@ -1,4 +1,4 @@
-# Phase 3 native renewal accepted; settings feedback ready
+# Phase 3 settings feedback accepted; process-ownership check ready
 
 Updated November 13, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 [the authorized plan](PHASE3_PLAN.md), [readiness](PHASE3_READINESS.md) and
@@ -7,50 +7,56 @@ Updated November 13, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 
 ## Scope and current milestone
 
-The 0.3.6 implementation began at clean **`41ae6b7`** in `/workspace/tutor` on
+This milestone began at clean **`114a6b9`** in `/workspace/tutor` on
 `phase3/gpt-subscription`. Bounded Phase 3 and standing check/commit/push
 permission remain active. No merges, resets, force pushes, new worktrees,
 optional providers or later phases. Preserve shared OneDrive source/plugin files
 and separate marked local vaults/settings/writers/authentication on each PC.
 Never use a primary vault, copy credentials or relocate HOME/CODEX_HOME.
 
-Documentation follow-up from **`3689074`**: the owner requests GitHub page links
-for instructions shared in chat. This preference is now in the wiki guidance,
-`AGENTS.md` and continuation prompt. Documentation/link checks passed; no runtime
-change or application-test rerun was needed.
+The owner reported **“It worked”** for the [0.3.6 settings feedback
+check](PHASE3_SETTINGS_FEEDBACK.md) and asked to continue Phase 3. That check is
+closed by owner report: Load/reopen feedback, no JSON requested. Do not infer
+unexercised cancellation or pending-work unload. No rerun is requested.
 
-The owner returned the native renewal report and requested visible settings
-feedback because clicks appeared to do nothing. Plugin **0.3.6** now shows an
-immediate progress message, then a persistent completion/cancellation/fixed-error
-message. The status line stays visible while scrolling. It covers auth controls,
-local settings saves, context choices and preserved legacy controls. Conflicting
-controls disable while pending; the relevant Disconnect remains available.
-Duplicate/stale handlers cannot dispatch a second action or overwrite a newer
-Disconnect result. Closing settings keeps the outcome for reopening; plugin
-unload prevents late UI updates.
+The new [Windows process-ownership check](PHASE3_AUTH_CONCURRENCY.md) is ready.
+`npm run check:phase3-auth-concurrency -- "marked local vault" Learning` creates
+fresh generated OAuth sessions in an owned ProtectionProbes directory and uses
+the real store/session controller with DPAPI/ACLs and three child processes. It
+never opens the normal SubscriptionAuth directory. Browser/callback/HTTP and
+time are fixtures; no real authentication, model request or expiry wait occurs.
 
-The settings action's abort signal is checked after the vault marker read and
-lesson settling, so cancelling before auth begins cannot start it later. Existing
-provider cancellation still owns network/cleanup. No startup credential read,
-automatic renewal, retry or model request was added. Refresh rules, protected
-record formats and live gates are unchanged. Versions advance together to 0.3.6;
-dependencies/engines and Node24 helper/type/ES2022 plugin targets are unchanged.
-The completed renewal collector remains pinned to matching 0.3.4/0.3.5 reports.
+The parent pauses after its durable refresh checkpoint while retaining the lease.
+A contender must refuse before decrypting or requesting. Another process must
+read the successful rotation and refuse early renewal/stale callbacks. A final
+process must reopen a cancelled pending renewal, reject renewal/catalog requests
+and find no late replacement. The parent waits for child close, checks for owned
+pending files and cleans its new directory. Broken child transport or uncertain
+cleanup retains that directory, including errors normalized after a checkpoint.
+Private bounded stdin and a generated marker/challenge restrict child access;
+only fixed result metadata enters the report. Six progress messages, per-child
+limits and a three-minute operation deadline keep the owner check bounded.
+
+No production plugin/auth behavior changed. Plugin/package stay **0.3.6**;
+dependencies, engines, Node24 helper/type and ES2022 plugin targets are unchanged.
+No build/deployment is required for this new helper check. The completed renewal
+collector remains pinned to matching 0.3.4/0.3.5 reports.
 
 ## Validation
 
 **Linux x64 Node26.13.1/npm12.2.2: `npm run check` passed lint, strict typecheck,
-227 tests, zero failures/skips, and build.** Three new settings fixtures exercise
-button handlers with a DOM stub: immediate progress, duplicate suppression,
-completion/fixed failure/cancellation, local save feedback, hide/reopen, ignored
-late updates after unload, and Disconnect during the pre-auth marker read with
-no credential factory opened. They do not establish real Windows rendering.
-See [TESTING](TESTING.md) for the preceding 224/223/221/209-test milestones.
+232 tests, zero failures/skips, and build.** Five new fixtures exercise three real
+processes with a generated AES fixture key, normal-auth-path/challenge refusal
+before decryption, retained probe on uncertain child cleanup, failed pre-HTTP
+checkpoint without an indefinite wait, and Linux refusal with byte preservation.
+They do not establish Windows DPAPI/process behavior or real-account concurrency.
+Log: ignored `work/auth-concurrency-check.log`. The actual new CLI also refused
+on Linux as `windows_protection_required`, with exact marker preservation and
+zero auth/model calls in a newly created marked fixture.
 
 No existing cloud vault or credentials were accessed. No old Windows acceptance,
-waived performance work or passed GPT smoke was rerun. All 31 earlier raw JSON
-reports remain byte-identical; the new archive contains 32. A short
-[settings feedback check](PHASE3_SETTINGS_FEEDBACK.md) is prepared, not yet run.
+waived performance work or passed GPT smoke was rerun. All 32 archived raw JSON
+reports remain unchanged. See [TESTING](TESTING.md) for prior milestone evidence.
 
 ## Accepted Windows native renewal
 
@@ -81,18 +87,21 @@ The historical [renewal instructions](PHASE3_NATIVE_RENEWAL.md) are now closed.
 
 ## Next action and remaining blockers
 
-The only new owner check is [settings feedback](PHASE3_SETTINGS_FEEDBACK.md):
-update/build/deploy 0.3.6 in the existing marked local vault, click Load once and
-confirm the progress/result remains visible, including after reopening settings.
-No new consent, renewal, connection, model selection or JSON report is requested.
-If it fails, obtain the displayed message; never repeat an uncertain renewal.
+The only new owner action is the four-step [Windows process-ownership
+check](PHASE3_AUTH_CONCURRENCY.md): close Obsidian, update/run the helper against
+the marked local vault, wait for its report and upload that JSON. No clipboard,
+deployment, browser sign-in or real renewal is needed. Share the GitHub page link
+on `phase3/gpt-subscription`. On failure retain files and diagnose the fixed code;
+never clear unknown locks or repeat uncertain real refreshes.
 
 Actual Windows multi-process refresh, account/workspace changes and identity
 continuity, pending-work desktop unload, and direct Responses/editor/teaching
 behavior remain unverified. The production inference factory stays blocked.
-Legacy Codex gates remain separate. A UI fixture or this renewal pass cannot
-promote those gates. Continue the remaining bounded work after specific feedback;
-do not reopen completed acceptance or introduce paid/provider fallback.
+Legacy Codex gates remain separate. The new helper tests generated records under
+actual OS processes; it does not establish real-account concurrent grants, process
+crash/power-loss recovery or Obsidian unload. Its Windows result is pending.
+Review that evidence before choosing the next bounded lifecycle/compatibility
+step. Do not reopen completed acceptance or introduce paid/provider fallback.
 
 ## Existing implementation and closed checks
 

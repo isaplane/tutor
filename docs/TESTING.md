@@ -1,5 +1,35 @@
 # Validation and test boundaries
 
+## Generated process ownership and accepted settings feedback — November 13
+
+Linux x64 **Node26.13.1/npm12.2.2**: `npm run check` passed lint, strict typecheck,
+**232 tests, zero failures/skips**, and build. Five new cases exercise the new
+helper's full generated lifecycle across three actual Node child processes,
+normal-auth-path/challenge refusal before decryption, retained probe on unknown
+child cleanup even after a committed checkpoint, failed pre-HTTP cancellation
+checkpoint without waiting forever, and Linux wrapper refusal with marked-root
+byte preservation. Fixture AES/access policies do not certify Windows DPAPI/ACLs.
+The helper imports explicit generated auth fixtures and never uses a real HTTP
+transport. The production Windows child has no fixture-key/access-policy option.
+
+The actual CLI produced an ignored `work/phase3-auth-concurrency-….json` report
+on a newly created marked Linux fixture: `windows_protection_required`, exact
+marker/absent selected-root preservation, zero real auth/model requests, no
+probe allocation. A preliminary temporary fixture with an incorrect marker was
+also refused before the helper ran; it was removed. No existing vault/auth store
+was used. Full-check log: `work/auth-concurrency-check.log`. All 32 archived JSON
+reports remain unchanged. Plugin/package0.3.6 and dependencies/engines are unchanged.
+
+The [new Windows check](PHASE3_AUTH_CONCURRENCY.md) is **prepared, not run**.
+It uses real DPAPI/ACLs and child processes with generated sessions/fake HTTP and
+clock. Its result will not certify real-account simultaneous refresh, crash or
+power-loss recovery, Obsidian pending-work unload or live Responses/teaching.
+
+The owner separately reported **“It worked”** for the [0.3.6 settings feedback
+check](PHASE3_SETTINGS_FEEDBACK.md). Accept the requested Load/reopen feedback
+check as passed without a JSON report; do not infer unexercised cancellation or
+unload. No settings/renewal/earlier Windows acceptance rerun is requested.
+
 ## Settings feedback and accepted native renewal — 0.3.6
 
 November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
@@ -9,8 +39,8 @@ stub: immediate pending feedback, duplicate suppression, completion/fixed failur
 cancellation, local save feedback, a stable status region, hide/reopen, unload
 ignoring late updates, and Disconnect during the pre-auth vault-marker read.
 That last case verifies no credential factory opens after cancellation. These
-fixtures use generated/deferred operations; real Windows rendering is unverified.
-The [short UI check](PHASE3_SETTINGS_FEEDBACK.md) loads local sign-ins only.
+fixtures use generated/deferred operations. The separate owner-reported Windows
+Load/reopen pass is now recorded above; it is not inferred from those fixtures.
 
 The [owner's native renewal report](phase3-windows-native-renewal-passed.json)
 was accepted separately: all eight checks recompute true, one successful Renew,

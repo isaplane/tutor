@@ -24,7 +24,8 @@
     "check:phase3-consent": "node tools/phase3/oauth-check.mjs",
     "check:phase3-native-auth": "node tools/phase3/native-auth.mjs",
     "check:phase3-direct-lessons": "node tools/phase3/direct-lessons-check.mjs",
-    "check:phase3-native-renewal": "node tools/phase3/native-renewal.mjs"
+    "check:phase3-native-renewal": "node tools/phase3/native-renewal.mjs",
+    "check:phase3-auth-concurrency": "node tools/phase3/auth-concurrency.mjs"
   },
   "dependencies": {
     "jose": "6.2.17",

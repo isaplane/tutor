@@ -1,7 +1,7 @@
 # Phase 3 provider readiness
 
 Reviewed November 13, 2026 (America/New_York). Plugin 0.3.6 passed
-227 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
+232 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
 also passed. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
@@ -34,7 +34,7 @@ acceptance.
 The [OAuth authentication boundary](PHASE3_OAUTH.md) now implements official
 bounded HTTP/discovery/JWKS, maintained ID-token validation, owned loopback,
 protected per-machine sessions, checkpointed lease-held refresh, cancellation and
-sign-out. Full checks pass 227 tests, including real loopback sockets and a
+sign-out. Full checks pass 232 tests, including real loopback sockets and a
 separate synthetic contender process. The [v2 Windows check](PHASE3_WINDOWS_CONSENT_CHECK.md)
 passed on Node 26.13.1/tool 0.3.2 at `2026-11-12T20:50:36.172Z`. Its HTTP 200
 catalog contained 655,729 decoded bytes: larger than the old 256 KiB cap, within
@@ -74,8 +74,20 @@ real Responses/editor/teaching behavior. Live tutoring remains disabled.
 
 Plugin 0.3.6 adds the requested visible settings progress/results with duplicate
 suppression and cancellation during pre-auth preparation. The [short UI
-check](PHASE3_SETTINGS_FEEDBACK.md) loads local sign-ins only. Its real Windows
-rendering remains unverified; the UI change does not alter the inference gate.
+check](PHASE3_SETTINGS_FEEDBACK.md) passed by owner report on November 13:
+Load/reopen feedback, no JSON and no inference. Unexercised cancellation/unload
+cases are not inferred from that result.
+
+The new [Windows process-ownership check](PHASE3_AUTH_CONCURRENCY.md) is prepared,
+not yet run on Windows. It uses real child processes and Windows DPAPI/ACLs on
+fresh generated sessions, with fake HTTP and a private clock. It checks lease
+contention at the durable refresh checkpoint, rotated-record reopen/stale refusal
+and interrupted-refresh refusal after cancellation. Five new Linux fixtures
+include three actual processes with a fixture cipher, path/challenge refusal,
+uncertain child cleanup retention, pre-HTTP failure without a hanging wait, and
+Linux refusal before allocation. Those fixtures do not establish Windows or
+real-account concurrency. Production inference and the separate legacy gates
+remain unchanged.
 
 ## Gate ledger
 

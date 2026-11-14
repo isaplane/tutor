@@ -4,8 +4,7 @@ import type { LocalDataProtector } from '../../src/providers/local-protection';
 import type { CredentialFileAccess } from '../../src/providers/credential-file-access';
 
 /** Explicit fixture cipher/access policy. Neither can certify Windows DPAPI/ACLs. */
-export function fixtureProtector(): LocalDataProtector {
-  const key = randomBytes(32);
+export function fixtureProtector(key = randomBytes(32)): LocalDataProtector {
   return {
     async protect(data, entropy) {
       const iv = randomBytes(12), cipher = createCipheriv('aes-256-gcm', key, iv); cipher.setAAD(entropy);

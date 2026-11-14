@@ -26,9 +26,10 @@ Its observation timestamp is the helper's start timestamp, not a duration measur
 This closes the v3 filesystem check, with no rerun requested. It establishes the
 reported synthetic direct-stream/saved-record/recovery flow on that Windows run,
 not Obsidian editor behavior, real process crashes, live Responses, renewal,
-account continuity or multiple processes. The next separate preparation is the
-[naturally due native renewal check](PHASE3_NATIVE_RENEWAL.md); it keeps inference
-blocked and does not repeat this or earlier accepted checks.
+account continuity or multiple processes. The separate [naturally due native
+renewal check](PHASE3_NATIVE_RENEWAL.md) has since passed and is closed. The next
+[process-ownership check](PHASE3_AUTH_CONCURRENCY.md) uses generated records only;
+inference remains blocked and no accepted check is repeated.
 
 ## Persisted contract
 
@@ -102,8 +103,8 @@ writes. The app-specific Node HTTPS transport is wired for both auth and future
 Responses, with no renderer fetch, tools, paid API or provider fallback.
 
 The accepted Windows authentication report proves its bounded consent/cancel/
-reload/Connect/sign-out flow only. Real naturally due renewal/rotation, Windows
-multi-process refresh, account/workspace changes, pending-work desktop unload,
+reload/Connect/sign-out flow only. A separate report now closes one-machine
+naturally due renewal/rotation. Windows multi-process refresh, account/workspace changes, pending-work desktop unload,
 direct inference and real editor/teaching behavior remain unverified. Fixture
 success does not close those gates. Do not force early renewal, break locks,
 deliberately exhaust usage or rerun accepted diagnostics to manufacture evidence.
