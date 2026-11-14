@@ -1,5 +1,44 @@
 # Validation and test boundaries
 
+## Phase 4 durable assessment attempts
+
+November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed lint, strict typecheck, **313 tests, zero failures/skips**,
+and build. Log: `work/phase4-attempts-check.log`. The exact local toolchain remains
+under ignored `work/toolchain/node_modules/.bin`, with project dependencies,
+engines and lockfile unchanged. An early static check found an empty-array
+inference issue in the new store's missing-folder handler; it was corrected
+before running the focused 19-case suite and final expanded 24-case coverage.
+Final review tightened cancellation through the store’s asynchronous history reads
+before the first validated-intent write; the added regression passes in that full run.
+
+The **24 new cases** cover [the durable contract](PHASE4_DURABLE_ASSESSMENTS.md):
+separate known request/prompt versions, exact answer/rubric/model bytes and budget,
+operation-bound single-use terminal tokens, shared stream refusals, pre-transport
+source/request persistence, duplicate/reopen/new-action behavior, full but
+unterminated drafts, cancellation/Disconnect/stop, pending draft writes and late
+uncooperative output, the validated commit point, competing exclusive starts,
+unconfirmed/torn records, failed pre-dispatch/validated checkpoints, interrupted
+ledger commits, source/owner/definition mismatches, schema/fork bounds and a fresh
+marked Linux filesystem restart. The latter checks the exact marker before
+records are written and preserves an original generated note through restart.
+All new provider/SSE output and data are generated; there is no real HTTP/auth
+or model call, native Obsidian operation or existing vault access.
+
+The full existing suite also passes: old teaching output limits and tutor.v1/v2
+requests, provider safety/metadata, lessons/recovery, v1 hashes/replay and archived
+report evaluation. The shared stream reducer is the only changed old runtime
+component, with a fixed additional assessment diagnostic stage; the teaching
+validator and admission remain unchanged. All 41 documentation JSON files stay
+byte-exact. No completed Windows/auth/GPT/Phase1/2/3 acceptance command or waived
+benchmark was run. Native assessment controls and atomic-create Obsidian storage
+still need integration; no new owner test is requested. Documentation links and
+preservation passed separately without repeating the suite: 338 local links and
+48 anchors across 13 affected Markdown files; all 41 documentation JSON files and
+162 existing source/test/toolchain files are byte-exact against `35d5338`, with
+only the two reviewed shared-stream files excluded from that unchanged set.
+Git whitespace also passes. Details: `work/phase4-attempts-preservation-and-links.json`.
+
 ## Phase 4 assessment-validation core
 
 November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:

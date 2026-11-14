@@ -480,3 +480,33 @@ Linux generated checks pass 289 tests (17 new), lint/typecheck/build on
 Node26.13.1/npm12.2.2. Existing runtime/package/provider contracts and all raw
 archives stay unchanged. No actual vault/auth/model or completed acceptance
 rerun; next is durable assessment attempts within the already authorized phase.
+
+## November 14 Phase 4 durable-attempt milestone
+
+Implement milestone 2 as an additive service/store and a separate exact
+`assessment.responses.v1` / `assessment.v1` / `assessment-validator.v1` contract.
+Fresh explicit actions use app IDs and an exclusive initial write; persisted
+prepared/uncertain records cannot authorize another send. Bound each attempt to
+its snapshot, target, assistance declaration, origin, model/provider binding,
+writer/owner and operation. Ordinary loads are targeted to one bounded folder.
+
+Reuse the existing strict Responses protocol through a shared reducer, with
+separate teaching (8 KiB) and assessment (16 KiB) output validators. Only validated
+terminal completion creates a single-use in-memory token. After it agrees with
+the accumulated output and the operation is active, persist the validated
+checkpoint and commit one existing-schema event with the action ID. A complete
+validated intent is the local commit point: later cancellation may finish that
+accepted commit, while earlier cancellation/late output cannot create evidence.
+Torn final copies and interrupted ledger commits recover without a new request
+or event identity. Raw drafts alone are never recovery authority for grading.
+
+Keep the native assessment factory/commands/HTTP/authentication unwired. The
+Obsidian adapter still needs true atomic exclusive creation; independent offline
+sync machines are not certified as globally exactly-once. No dependency/engine,
+v1 learning schema/hash, old request or lesson migration; no native version bump.
+The confidence and eligibility rules from milestone 1 remain separate from
+commitment and mastery. [Contract, bounds and limitations](PHASE4_DURABLE_ASSESSMENTS.md).
+
+Linux generated checks pass 313 tests (24 new), lint/typecheck/build, including a
+fresh marked filesystem restart. No existing vault/auth/model access or completed
+acceptance rerun. Next is the already authorized explained mastery policy.

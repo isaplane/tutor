@@ -18,7 +18,7 @@ Current status: [Phase 3 closed](PHASE3_CLOSEOUT.md) with admitted marked-Window
 lessons, and [Phase 4 is authorized](PHASE4_PLAN.md). Its first [assessment-validation
 milestone](PHASE4_ASSESSMENT_VALIDATION.md) adds separate proposal, pinned-target
 and in-memory capture contracts without changing v1 learning schemas or hashes.
-Durable attempt/context authority remains the next task. Technical applicability
+Additive durable attempt/context authority is now implemented separately below. Technical applicability
 and educational eligibility are distinct. Ordinary teaching snapshots hardcode assistance as independent;
 that field and native_text provenance alone do not establish eligible independent
 assessment evidence. Do not backfill mastery from old tutoring or generated data.
@@ -30,6 +30,18 @@ current definitions; manual/generated/legacy evidence cannot gain eligibility
 from native_text/independent labels alone. Its single-observation policy returns
 exclusions/version/configuration hash, never an aggregate stage. Capture JSON is
 not persisted authority or proof of terminal completion. [Contract and bounds](PHASE4_ASSESSMENT_VALIDATION.md).
+
+The [durable-attempt contract](PHASE4_DURABLE_ASSESSMENTS.md) now adds
+`assessment.attempt` v1 records under `Records/Assessments/<action-id>`, with an
+exclusive start and linked content-addressed intent/final revisions. It pins the
+capture, provider/model binding, snapshot/target, exact assessment request and
+prompt/evaluator versions. Only validated terminal output can create a v1
+assessment event; the action ID is its event ID for bounded direct lookup.
+Committed source and event bytes are rechecked; uncertain or cancelled drafts
+cannot be promoted on reopening. This is additive: v1 event/snapshot hashes and
+`effective-evidence.v1` replay are unchanged. Generated origin persists, so stored
+fixtures cannot establish independent mastery. Native capture/transport remains
+unwired; a capture object alone is not a dispatch/completion capability.
 
 ## Machine-local authentication records
 

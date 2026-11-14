@@ -11,9 +11,9 @@ const envelope = z.object({ type: z.string().min(1).max(100), sequence_number: z
 const response = z.object({ id: identifier, status: z.string().max(32), model: z.string().min(1).max(200),
   store: z.boolean().optional(), tools: z.array(z.unknown()).max(0).optional(),
   output: z.array(z.unknown()).max(SUBSCRIPTION_RESPONSE_LIMITS.items), error: z.unknown().optional() });
-const message = z.object({ id: identifier, type: z.literal('message'), role: z.literal('assistant'),
+const message = (outputBytes: number) => z.object({ id: identifier, type: z.literal('message'), role: z.literal('assistant'),
   status: z.enum(['in_progress', 'completed']), content: z.array(z.object({ type: z.literal('output_text'),
-    text: z.string().max(SUBSCRIPTION_RESPONSE_LIMITS.outputBytes), annotations: z.array(z.unknown()).max(0) })).max(1) });
+    text: z.string().max(outputBytes), annotations: z.array(z.unknown()).max(0) })).max(1) });
 const itemShape = z.object({ id: identifier, type: z.string().max(80) });
 const located = z.object({ item_id: identifier, output_index: index });
 const metadataStrings = z.array(z.string().min(1).max(200)).max(64);
@@ -47,9 +47,9 @@ export class SubscriptionStreamFailure extends Error {
 function refuse(code = 'subscription_stream_protocol'): never { throw new SubscriptionStreamFailure(code); }
 interface Item { id: string; type: 'message' | 'reasoning'; done: boolean }
 
-/** One text-only tutor response. All output items must be accounted for; tool,
+/** Shared text protocol. All output items must be accounted for; tool,
  * refusal, annotation and unknown event output cannot masquerade as success. */
-export class SubscriptionResponseStream {
+export abstract class SubscriptionTextResponseStream<Output extends object> {
   #model: string;
   #lastSequence = -1;
   #id: string | undefined;
@@ -59,12 +59,14 @@ export class SubscriptionResponseStream {
   #textDone = false;
   #partDone = false;
   #complete = false;
-  #output: ReturnType<typeof parseTutorOutput> | undefined;
+  #output: Output | undefined;
   #diagnostic = emptyStreamDiagnostic();
-  constructor(model: string) { this.#model = model; }
+  protected constructor(model: string, private readonly outputBytes: number,
+    private readonly outputStage: 'tutor_output' | 'assessment_output') { this.#model = model; }
+  protected abstract validateOutput(text: string): Output;
   get draft(): string { return this.#text; }
   get complete(): boolean { return this.#complete; }
-  get output(): ReturnType<typeof parseTutorOutput> | undefined { return this.#output && { ...this.#output }; }
+  get output(): Output | undefined { return this.#output && structuredClone(this.#output); }
   get responseId(): string | undefined { return this.#id; }
   get diagnostic() { return { ...this.#diagnostic }; }
   /** Official metadata can report safety routing; never silently accept a
@@ -131,7 +133,7 @@ export class SubscriptionResponseStream {
     if (z.object({ content_index: z.number().int() }).parse(raw).content_index !== 0 || !this.#part) refuse();
   }
   private verifyMessage(raw: unknown): void {
-    const value = message.parse(raw);
+    const value = message(this.outputBytes).parse(raw);
     if (value.status !== 'completed' || value.content.length !== 1 || value.content[0]!.text !== this.#text || !this.#textDone || !this.#partDone) refuse();
   }
   accept(raw: unknown): string | undefined {
@@ -150,7 +152,7 @@ export class SubscriptionResponseStream {
       const code = error instanceof SubscriptionStreamFailure ? error.code : 'subscription_stream_protocol';
       this.#diagnostic.rejectionStage = code === 'subscription_unexpected_capability' ?
         (name === 'response.output_item.added' ? 'output_item' : 'event_type') :
-        code === 'subscription_invalid_output' ? 'tutor_output' : 'event_validation';
+        code === 'subscription_invalid_output' ? this.outputStage : 'event_validation';
       if (this.#diagnostic.rejectionStage === 'output_item') {
         const item = fields.item && typeof fields.item === 'object' ? fields.item as Record<string, unknown> : {};
         this.#diagnostic.rejectedItemType = diagnosticItemType(item.type);
@@ -188,7 +190,7 @@ export class SubscriptionResponseStream {
       if (value.output_index !== this.#items.length || this.#items.some(item => item.id === value.item.id)) refuse();
       if (value.item.type !== 'message' && value.item.type !== 'reasoning') refuse('subscription_unexpected_capability');
       if (value.item.type === 'message') {
-        const added = message.parse(fields.item);
+        const added = message(this.outputBytes).parse(fields.item);
         if (this.#items.some(item => item.type === 'message') || added.content.length || added.status !== 'in_progress') refuse();
       }
       this.#items.push({ id: value.item.id, type: value.item.type, done: false }); return;
@@ -208,7 +210,7 @@ export class SubscriptionResponseStream {
     if (event.type === 'response.output_text.delta') {
       this.textPart(raw);
       const value = z.object({ delta: z.string() }).parse(raw);
-      if (this.#textDone || bytes(this.#text) + bytes(value.delta) > SUBSCRIPTION_RESPONSE_LIMITS.outputBytes) refuse('subscription_output_bounds');
+      if (this.#textDone || bytes(this.#text) + bytes(value.delta) > this.outputBytes) refuse('subscription_output_bounds');
       this.#text += value.delta; return value.delta;
     }
     if (event.type === 'response.output_text.done') {
@@ -234,13 +236,19 @@ export class SubscriptionResponseStream {
         if (!item.done || final.id !== item.id || final.type !== item.type) refuse();
         if (item.type === 'message') this.verifyMessage(value.output[i]);
       }
-      try { this.#output = parseTutorOutput(this.#text); }
+      try { this.#output = this.validateOutput(this.#text); }
       catch { refuse('subscription_invalid_output'); }
       this.#complete = true; return;
     }
     if (event.type.startsWith('response.refusal.')) refuse('subscription_refused');
     refuse('subscription_unexpected_capability');
   }
+}
+
+/** Existing teaching entry point keeps its exact envelope and 8 KiB limit. */
+export class SubscriptionResponseStream extends SubscriptionTextResponseStream<ReturnType<typeof parseTutorOutput>> {
+  constructor(model: string) { super(model, SUBSCRIPTION_RESPONSE_LIMITS.outputBytes, 'tutor_output'); }
+  protected validateOutput(text: string): ReturnType<typeof parseTutorOutput> { return parseTutorOutput(text); }
 }
 
 /** Bounded UTF-8 SSE framing; transport supplies byte/time bounds. */

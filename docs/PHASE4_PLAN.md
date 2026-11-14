@@ -14,8 +14,12 @@ itself changes no runtime and performs no new real model request.
 
 Milestone 1 is now complete: [strict proposal and educational eligibility core](PHASE4_ASSESSMENT_VALIDATION.md),
 validated with 17 new generated tests (289 total, lint/typecheck/build passed).
-No provider/native assessment or event writer is connected; plugin0.3.17 and all
-existing contracts remain unchanged. Continue with milestone 2, durable attempts.
+Milestone 2 is also complete: [durable attempts](PHASE4_DURABLE_ASSESSMENTS.md)
+connect exact capture/request saves, strict terminal parsing and idempotent v1
+event commitment under generated providers. Checks pass 313 tests (24 new),
+lint/typecheck/build. Native assessment/auth/HTTP controls remain unwired;
+plugin0.3.17 and old teaching/learning contracts are preserved. Continue with
+milestone 3, versioned explained mastery policy.
 
 ## Outcome and accepted requirements
 

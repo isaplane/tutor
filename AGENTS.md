@@ -19,7 +19,12 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - First Phase 4 implementation milestone is complete: [assessment-proposal
   validation and educational eligibility](docs/PHASE4_ASSESSMENT_VALIDATION.md),
   with 17 new generated cases and 289 total tests/lint/typecheck/build passed.
-  Next is durable assessment attempts, still before native assessment integration.
+  The second [durable assessment-attempt milestone](docs/PHASE4_DURABLE_ASSESSMENTS.md)
+  is also complete with 24 new cases and 313 tests/lint/typecheck/build passed.
+  It adds exact saved requests, terminal-only events and no-resend recovery using
+  generated providers. Native assessment/auth/HTTP controls remain unwired;
+  an atomic-create Obsidian adapter is still required. Next is versioned explained
+  mastery policy, with explicit provisional rules and bounded coverage.
   Teaching snapshots currently hardcode independent assistance; do not promote
   old tutoring or fixture/manual evidence into mastery from those fields.
   Preserve known prompt/version pairs, old hashes and no-resend recovery.

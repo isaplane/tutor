@@ -49,8 +49,14 @@ and validates bounded model JSON against the exact snapshot and all rubric
 criteria. Its separate eligibility helper requires app-owned capture facts and
 dependency-resolved replay, excluding legacy/manual/generated or assisted evidence
 from independent mastery claims. It supplies no durable or provider authority and
-performs no I/O. [Detailed contract](PHASE4_ASSESSMENT_VALIDATION.md); durable
-assessment requests/attempts are next, keeping the teaching contract unchanged.
+performs no I/O. [Detailed contract](PHASE4_ASSESSMENT_VALIDATION.md). The next
+[durable-attempt layer](PHASE4_DURABLE_ASSESSMENTS.md) is now implemented: a separate
+fixed assessment request, exclusive action creation, immutable bounded revisions,
+single-use terminal completion and idempotent v1 event commitment. The existing
+stream protocol is shared behind separate teaching/assessment output validators;
+the tutor envelope/budget and all stream guards remain. The default assessment
+provider is blocked and no native assessment factory/command is connected. Local
+recovery never enters provider selection. Explained mastery policy is next.
 
 ## Boundaries
 

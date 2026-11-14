@@ -6,6 +6,11 @@ This is a pure core milestone with generated tests. No assessment command,
 provider request, durable attempt, event writer or mastery aggregation is wired
 into the plugin. Its version remains **0.3.17**; existing tutoring is unchanged.
 
+Subsequent status: [milestone 2](PHASE4_DURABLE_ASSESSMENTS.md) now supplies
+additive attempt persistence, a separate exact request, strict terminal authority
+and idempotent event commitment using generated providers. The milestone-1 scope
+and test record below remain historical; native assessment is still unwired.
+
 ## App-selected target and exact proposal
 
 `src/core/assessment-proposal.ts` provides:
