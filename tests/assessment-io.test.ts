@@ -97,3 +97,21 @@ test('unmarked roots and symlinks in marker, parent or target never write outsid
     } finally { await disk.remove(); await rm(outside, { recursive: true, force: true }); }
   }
 });
+
+test('desktop capture receipts and correction intents use exclusive creation without overwriting notes or existing metadata', async () => {
+  const disk = await fixture();
+  try {
+    const sessionId = newId(), actionId = newId(); await disk.node.write('Learning/Original.md', 'Keep original\n');
+    for (const path of [`Learning/Records/AssessmentActions/${sessionId}/${actionId}.json`,
+      `Learning/Records/AssessmentChanges/${actionId}/Invalidation.json`, `Learning/Records/AssessmentChanges/${actionId}/Correction.json`]) {
+      await disk.io.create(path, '{"generated":true}');
+      await assert.rejects(disk.io.create(path, '{"overwrite":true}'));
+      assert.equal(await disk.node.read(path), '{"generated":true}');
+    }
+    for (const path of [`Learning/Records/AssessmentActions/${sessionId}/arbitrary.json`,
+      `Learning/Records/AssessmentChanges/${actionId}/Other.json`, `Learning/Records/AssessmentChanges/${actionId}/../Original.md`])
+      await assert.rejects(disk.io.create(path, '{}'), /path_refused/);
+    await assert.rejects(disk.io.create(`Learning/Records/AssessmentActions/${sessionId}/${newId()}.json`, 'x'.repeat(16 * 1024 + 1)), /path_refused/);
+    assert.equal(await disk.node.read('Learning/Original.md'), 'Keep original\n'); assert.equal(await disk.node.read(VAULT_MARKER), VAULT_MARKER_TEXT);
+  } finally { await disk.remove(); }
+});

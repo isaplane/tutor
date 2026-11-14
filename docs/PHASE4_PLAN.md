@@ -7,27 +7,31 @@ This authorizes implementation of the existing roadmap's Phase 4 scope; it does
 not authorize later phases, optional providers, primary-vault use, merge or release.
 
 Work in the existing checkout on `phase4/assessment-mastery`, from the Phase 3
-closeout. Keep the source/runtime baseline 0.3.17 and all old records intact until
-the first implementation milestone. Standing milestone checks/commit/push
-authorization remains active. This plan establishes the next work; the handoff
-itself changes no runtime and performs no new real model request.
+closeout. The original source/runtime baseline was 0.3.17; preserve all old records
+as the milestones below advance the implementation. Standing milestone
+checks/commit/push authorization remains active. The original planning handoff
+changed no runtime and performed no new real model request.
 
 Milestone 1 is now complete: [strict proposal and educational eligibility core](PHASE4_ASSESSMENT_VALIDATION.md),
 validated with 17 new generated tests (289 total, lint/typecheck/build passed).
 Milestone 2 is also complete: [durable attempts](PHASE4_DURABLE_ASSESSMENTS.md)
 connect exact capture/request saves, strict terminal parsing and idempotent v1
-event commitment under generated providers. Checks pass 313 tests (24 new),
-lint/typecheck/build. Native assessment/auth/HTTP controls remain unwired;
-plugin0.3.17 and old teaching/learning contracts are preserved.
+event commitment under generated providers. Checks passed 313 tests (24 new),
+lint/typecheck/build. At that milestone native assessment controls remained unwired
+and plugin0.3.17 preserved the teaching/learning contracts.
 Milestone 3 is now complete: [explained mastery](PHASE4_MASTERY.md), with explicit
 provisional rules, durable eligibility, contradictions/corrections and bounded
-coverage. Checks pass 339 tests (26 new), lint/typecheck/build. Continue with
-milestone 4, native assessment and correction integration. [Milestone 4a](PHASE4_NATIVE_BOUNDARY.md)
+coverage. Checks passed 339 tests (26 new), lint/typecheck/build. Milestone 4 adds
+native assessment and correction integration. [Milestone 4a](PHASE4_NATIVE_BOUNDARY.md)
 is now implemented: atomic desktop attempt creation, exact checkpoint and separately
 gated assessment HTTP/provider/session boundaries. The [settings portion of 4b](PHASE4_LEARNING_SETTINGS.md)
 is now implemented in 0.3.18: validated general defaults/subject overrides and
-separate v2 submission-time spacing. Native capture/results/corrections and
-connecting the current rules to native progress remain next.
+separate v2 submission-time spacing. The [complete native workflow](PHASE4_NATIVE_WORKFLOW.md)
+is now implemented in **0.3.19**: explicit current-answer capture, results under
+current preferences, append-only corrections/invalidation and no-resend recovery.
+Checks pass **403 tests (23 new), lint/typecheck/build**. The new
+[focused Windows check](PHASE4_WINDOWS_ASSESSMENT.md) is prepared but not run;
+Phase 4 closeout awaits its scoped outcome. No completed acceptance is repeated.
 
 Owner clarification November 14: learning rules must be user-adjustable in plugin
 settings, including successful repetitions and elapsed spacing. This is explicitly
@@ -36,9 +40,10 @@ see [the requirement](PRD.md#user-facing-learning-settings). V1 policies have
 no elapsed-time rule; the new controls explicitly opt into compatible v2 semantics.
 The integration is split into 4a (atomic native storage and guarded assessment
 transport) and 4b (native capture/results/corrections and learning settings).
-Milestone 4 is complete only after both; native activation and its focused new
-Windows check wait for the complete workflow. This does not add review scheduling.
-Settings implementation is complete as a bounded submilestone; it does not close 4b.
+Both parts are now implemented. Native activation is limited to the existing
+marked-Windows personal-subscription scope, with separate assessment admission.
+The focused new check now targets the complete workflow; generated fixtures do
+not attest actual desktop assessment behavior. This adds no review scheduling.
 
 ## Outcome and accepted requirements
 

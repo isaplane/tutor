@@ -1,5 +1,63 @@
 # Validation and test boundaries
 
+## Phase 4b complete native workflow — 0.3.19
+
+November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed lint, strict typecheck, **403 tests, zero failures/skips**,
+and build. Log: `work/phase4-native-workflow-check.log`. The **23 new cases**
+cover the [native assessment/results/correction workflow](PHASE4_NATIVE_WORKFLOW.md):
+
+- Twelve workflow cases cover exact current capture/explicit choices, duplicate
+  and reopened actions, source edits/restoration, final pre-HTTP freshness,
+  pre-dispatch cancellation and uncertain delivery, interrupted Start/change
+  writes, correction recovery/fork refusal, bounded/missing/corrupt receipts,
+  current rule/source read checks and provider cleanup draining.
+- Five modal cases cover no send before review/selections, persistent busy
+  feedback and duplicate suppression, exact evidence/current-rule refresh,
+  explicit corrections, close/late output, cancellation while queued and a
+  removed/conflicting lesson identity leaving no active send controls.
+- Five native composition cases exercise actual plugin commands, provider,
+  session/checkpoint and response code using generated protected credentials,
+  fake HTTP and a simulated native platform. They verify unsaved editor capture,
+  exact saved HTTP bytes, original lesson preservation, disconnected inspection/
+  recovery, source invalidation/reassessment/correction, learning-setting refresh,
+  subsequent ordinary teaching and no automatic assessment on Submit. Cancellation,
+  Disconnect, model change and unload wait for held response cleanup; a fresh
+  protected-store lease succeeds afterward. Separate default assessment admission
+  and marker changes refuse dispatch. Cancel during a queued marker read creates
+  no receipt or request. Only atomic disk creation is replaced with the generated
+  in-memory fixture; this is not actual Windows/Obsidian acceptance.
+- One additional filesystem case uses a fresh marked Linux directory to verify
+  exclusive action/change metadata creation, no overwrite, strict paths/16-KiB
+  bounds and original-note/marker preservation. Existing two-process atomic-Start,
+  symlink and interrupted-write regressions remain in the ordinary suite.
+
+Focused workflow/modal/native/filesystem checks passed before the full suite.
+An early focused filesystem invocation bundled esbuild incorrectly; rerunning
+with the repository runner's `external: ['esbuild']` fixed the test invocation.
+The initial full check stopped on a test-helper `prefer-const` lint error; it was
+fixed before the complete passing run. These are development checks, not repeated
+owner acceptance. No real auth/model HTTP, credential, existing vault or Windows
+desktop was accessed. No completed standalone Phase 1/2/3/auth/GPT acceptance,
+waived benchmark or owner-deferred math test was repeated.
+
+Package/manifest/lock root version is **0.3.19**; dependencies/engines/toolchain are
+unchanged. The new [focused Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md)
+is prepared but **not run**. Its at-most-two-request scope does not establish
+grading quality, longer-term learning, crash/OneDrive behavior or remote stopping.
+Phase 4 closeout awaits scoped native evidence.
+
+Preservation and local Markdown link/anchor checks run separately against
+`c95dfff`, recorded in `work/phase4-native-workflow-preservation-and-links.json`.
+All 41 archived documentation JSON files and old v1 schemas/policies/projectors,
+exact prompts, durable attempt/checkpoint/replay contracts remain byte-preserved.
+Reviewed changes to existing files are main wiring, assessment IO/provider/control
+composition, scoped styles, the metadata IO test, the UI test stub and three
+package-version files. No passing code suite is repeated for documentation edits.
+The audit passes **41 archived JSON files, 182 preserved existing source/test/tooling
+files, 432 local links and 56 anchors across 17 changed Markdown files**. Git
+whitespace validation also passes.
+
 ## Phase 4b learning settings and elapsed spacing
 
 November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:

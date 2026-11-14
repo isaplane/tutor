@@ -11,8 +11,9 @@ Bounded [Phase 3 is complete with documented deferrals](PHASE3_CLOSEOUT.md) at
 tutor0.3.17. The direct native subscription route can tutor under its accepted
 marked-Windows admission; the preserved Codex factory remains blocked separately.
 The owner authorizes [Phase 4](PHASE4_PLAN.md): assessment validation, explained
-versioned mastery and evidence correction. The first [assessment-validation core](PHASE4_ASSESSMENT_VALIDATION.md)
-is implemented separately; native assessment and mastery remain unwired.
+versioned mastery and evidence correction. The [native workflow](PHASE4_NATIVE_WORKFLOW.md)
+is implemented in 0.3.19, composing validated durable assessments and current
+learning rules. Generated checks pass; its focused Windows check is pending.
 See [the implementation contract](PHASE1_FOUNDATION.md).
 
 GPT through supported ChatGPT subscription integration is the primary path.
@@ -55,7 +56,7 @@ fixed assessment request, exclusive action creation, immutable bounded revisions
 single-use terminal completion and idempotent v1 event commitment. The existing
 stream protocol is shared behind separate teaching/assessment output validators;
 the tutor envelope/budget and all stream guards remain. The default assessment
-provider is blocked and no native assessment factory/command is connected. Local
+provider is blocked unless explicit assessment admission is supplied. Local
 recovery never enters provider selection.
 
 The [explained mastery layer](PHASE4_MASTERY.md) now provides strict explicit
@@ -70,12 +71,17 @@ adds a desktop atomic-create adapter, exact durable checkpoint and separate
 assessment provider/HTTP/session entry points. The existing private transport and
 protected-session lease paths are shared; assessment inference remains independently
 default-blocked. The native admission wrappers share one operation owner. Native
-capture/results/correction controls and the assessment factory are not wired yet.
+capture/results/correction controls now compose these boundaries in `main.ts`.
 [Learning settings](PHASE4_LEARNING_SETTINGS.md) now persist versioned defaults and
 partial subject overrides. A separate v2 policy/projector uses submission-time
 spacing and configurable context coverage; v1 remains intact. The read-only v2
 query reuses bounded evidence checks. Settings changes neither write evidence nor
-open a provider; native progress still needs to consume the current preferences.
+open a provider. Native progress consumes current preferences and checks source,
+evidence and rule revisions before displaying a result. The native composition
+adds bounded immutable source receipts and correction/invalidation intents.
+It audits changed sources before calculating, keeps teaching independent and
+cancels/drains queued or active work on lifecycle changes. See the
+[workflow contract](PHASE4_NATIVE_WORKFLOW.md); actual Windows grading is unverified.
 
 ## Boundaries
 

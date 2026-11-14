@@ -38,3 +38,11 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+.tutor-assessment pre,
+.tutor-assessment blockquote {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 18rem;
+  overflow: auto;
+}

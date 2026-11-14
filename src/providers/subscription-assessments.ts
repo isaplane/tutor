@@ -15,9 +15,15 @@ const refuse = (): never => { throw new Error('assessment_subscription_selection
 export class SubscriptionAssessments implements AssessmentProvider {
   #generation = 0;
   #runs = new Set<AbortController>();
+  #tasks = new Set<Promise<unknown>>();
   constructor(private selected: () => SelectedAssessmentSubscription, private vaultScope: string,
     private policy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE) {}
   invalidate(): void { this.#generation++; for (const run of this.#runs) run.abort(); }
+  async settled(): Promise<void> { await Promise.allSettled([...this.#tasks]); }
+  private track<T>(operation: () => Promise<T>): Promise<T> {
+    const task = Promise.resolve().then(operation); this.#tasks.add(task);
+    void task.finally(() => this.#tasks.delete(task)).catch(() => {}); return task;
+  }
   private checked(): SelectedAssessmentSubscription {
     this.policy.assertReady(); const selected = this.selected();
     if (!selected.reviewed) refuse(); return selected;
@@ -43,7 +49,7 @@ export class SubscriptionAssessments implements AssessmentProvider {
           (sessionId && this.identity(sessionId).binding !== expected.binding)) refuse();
     };
     try { assertActive(); } catch (error) { close(); throw error; }
-    return { signal: controller.signal, close, assertActive, respond: async (supplied, snapshot, target, onDelta) => {
+    return { signal: controller.signal, close, assertActive, respond: (supplied, snapshot, target, onDelta) => this.track(async () => {
       assertActive(); if (sent) refuse(); sent = true;
       const request = validateAssessmentRequest(supplied, snapshot, target);
       sessionId = snapshot.sessionId; assertActive();
@@ -51,6 +57,6 @@ export class SubscriptionAssessments implements AssessmentProvider {
       const result = await selected.sessions.assess(selected.registration, operationId, request, snapshot, target, controller.signal, onDelta);
       // Protected lease cleanup and owned HTTP cleanup have both finished.
       assertActive(); return result.completion;
-    } };
+    }) };
   }
 }

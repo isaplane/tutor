@@ -40,8 +40,8 @@ assessment event; the action ID is its event ID for bounded direct lookup.
 Committed source and event bytes are rechecked; uncertain or cancelled drafts
 cannot be promoted on reopening. This is additive: v1 event/snapshot hashes and
 `effective-evidence.v1` replay are unchanged. Generated origin persists, so stored
-fixtures cannot establish independent mastery. Native capture/transport remains
-unwired; a capture object alone is not a dispatch/completion capability.
+fixtures cannot establish independent mastery. A capture object alone is not a
+dispatch/completion capability; the native composition must retain these boundaries.
 
 The [mastery contract](PHASE4_MASTERY.md) adds `mastery-policy.v1` and a derived
 `explained-mastery.v1` result without changing any persisted observation. Explicit
@@ -49,8 +49,8 @@ accepted levels, confidence, independent counts, sessions and conditions are pin
 to definition hashes. The result preserves exclusions and contradictions, reports
 current local index coverage and cannot assert reliability from a sliced window.
 Corrections/invalidation/policy changes recompute on every targeted read; no new
-mastery cache or authoritative note property is stored. Native controls remain
-unwired. The example rules are provisional, not calibrated teaching standards.
+mastery cache or authoritative note property is stored. The example rules are
+provisional, not calibrated teaching standards.
 
 [Native boundary 4a](PHASE4_NATIVE_BOUNDARY.md) adds atomic exclusive desktop attempt
 creation and separate assessment-purpose transport/session binding without changing
@@ -62,7 +62,20 @@ gain defaults; invalid/future values refuse without resetting. No observation is
 rewritten. `mastery-policy.v2` / `explained-mastery.v2` use the exact saved submission
 time for spacing and require a configured number of satisfied contexts. V1 files
 and interpretation are unchanged. `querySpaced` recalculates from the same bounded
-observations with changed rules; native progress integration remains next.
+observations with changed rules; the 0.3.19 native progress view consumes them.
+
+The [native workflow](PHASE4_NATIVE_WORKFLOW.md) adds canonical, bounded
+`native-assessment-action.v1` receipts under
+`Records/AssessmentActions/<session-id>/<action-id>.json` (64 per session) and
+`native-assessment-change.v1` intents under
+`Records/AssessmentChanges/<action-id>/{Invalidation,Correction}.json`.
+Each metadata file is at most 16 KiB and exclusively created. Receipts link exact
+lesson turn/exercise/input hashes and explicit conditions to the existing durable
+attempt; they cannot grant dispatch or completion. Intents pin one exact existing
+v1 invalidation/supersession event before commitment. Reopening or interruption
+recovers only local saved work. Edits exclude old snapshots, restoration does not
+erase invalidation, and fresh explicit reassessment retains both original and
+replacement. Conflict replay remains authoritative; no old schema/hash is changed.
 
 ## Machine-local authentication records
 

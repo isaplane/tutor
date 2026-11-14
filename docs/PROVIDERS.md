@@ -6,6 +6,12 @@ The same selected personal marked-Windows admission and no-fallback controls
 remain binding. No new provider/account/platform gate is claimed passed, and no
 completed test is repeated. The math-rendering check is owner-deferred. Historical
 blocked milestones below remain historical; the legacy Codex route stays blocked.
+The [0.3.19 assessment workflow](PHASE4_NATIVE_WORKFLOW.md) explicitly configures
+separate assessment admission under the same marked-Windows personal selection,
+credit-off review and protected session/HTTP ownership. Teaching admission alone
+still cannot enable assessments. Native plugin wiring is tested with generated
+credentials and fake HTTP; the [new Windows check](PHASE4_WINDOWS_ASSESSMENT.md)
+has not run and real assessment output/quality is not established.
 
 Initial research: October 9, 2026; provider priority corrected October 10.
 Primary GPT investigation updated October 11, 2026 UTC with a pinned public

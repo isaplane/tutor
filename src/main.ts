@@ -38,6 +38,16 @@ import type { SubscriptionLessonProvider } from './core/subscription-lesson';
 import { auditLiveLesson, verifyLiveCheckpoint, verifySubscriptionCheckpoint } from './core/subscription-live-audit';
 import { defaultLearningPreferences, learningPreferencesSchema, parseLearningPreferences } from './core/learning-preferences';
 import { LearningSettingsEditor } from './obsidian/learning-settings';
+import { AssessmentService } from './core/assessments';
+import { AssessmentWorkflow } from './core/assessment-workflow';
+import { MasteryService } from './core/mastery-service';
+import { verifyAssessmentCheckpoint } from './core/assessment-checkpoint';
+import { assessmentInputHash, captureAssessmentSource, nativeAssessmentChoices, prepareNativeAssessment } from './core/native-assessment';
+import type { AssessmentDraft } from './core/native-assessment';
+import { AssessmentStore } from './storage/assessments';
+import { NativeAssessmentStore } from './storage/native-assessments';
+import { ObsidianAssessmentIO } from './obsidian/assessment-io';
+import { AssessmentModal } from './obsidian/assessment-modal';
 
 const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema,
   provider: z.enum(['mock', 'codex', 'subscription']).default('mock'), modelId: z.string().max(101).default(''),
@@ -75,6 +85,8 @@ export default class FoundationPlugin extends Plugin {
   ledger!: EvidenceLedger;
   notes!: CatalogRepository;
   lessons!: LessonService;
+  assessments!: AssessmentService;
+  assessmentWorkflow!: AssessmentWorkflow;
   readonly gpt = new CodexProvider(productionCodexFactory(() => this.settings?.codexEntry ?? '', () => this.vaultPath()));
   private readonly liveCheck: SubscriptionLiveCheck = new SubscriptionLiveCheck(() => {
     const status = this.subscription.status(), row = status.registrations.find(r => r.id === status.selected);
@@ -89,6 +101,11 @@ export default class FoundationPlugin extends Plugin {
         !status.cleanupFailed && !status.error && row?.status === 'ready' && row.hasValidatedIdentity && row.accessReady };
   });
   private readonly inferencePolicy = { assertReady: () => this.inferenceAdmission().assertReady() };
+  private readonly assessmentPolicy = { assertReady: () => {
+    if (!this.nativeAssessmentAvailable() || this.liveCheck.prepared) throw new Error('assessment_native_unavailable');
+    this.nativeAdmission.assertReady();
+  } };
+  private nativeAssessmentAvailable(): boolean { return /^0\.3\.\d+$/.test(this.manifest.version) && Number(this.manifest.version.split('.')[2]) >= 19; }
   private inferenceAdmission() { return this.liveCheck.prepared ? this.liveCheck : this.nativeAdmission; }
   private liveContext: ReturnType<typeof liveCheckContextSchema.parse> | undefined;
   readonly subscription: SubscriptionControls = new SubscriptionControls(async signal => {
@@ -97,8 +114,8 @@ export default class FoundationPlugin extends Plugin {
     const fetcher = subscriptionNativeFetch();
     return new SubscriptionSessions(store, new SubscriptionHttpClient(fetcher), undefined, undefined,
       new SubscriptionResponseClient((url, init) => this.inferenceAdmission().fetch(fetcher)(url, init),
-        this.inferencePolicy, undefined, receipt => this.liveCheck.observe(receipt)));
-  }, openWindowsSubscriptionBrowser, this.inferencePolicy);
+        this.inferencePolicy, undefined, receipt => this.liveCheck.observe(receipt), this.assessmentPolicy));
+  }, openWindowsSubscriptionBrowser, this.inferencePolicy, this.assessmentPolicy);
   private draftNotice: Notice | undefined;
   private lessonSubmissions = new Set<string>();
   private lessonTasks = new Set<Promise<unknown>>();
@@ -112,6 +129,10 @@ export default class FoundationPlugin extends Plugin {
   private settingsTab: FoundationSettings | undefined;
   private settingsWrites: Promise<void> = Promise.resolve();
   private persistedSettings: Settings | undefined;
+  private assessmentModal: AssessmentModal | undefined;
+  private assessmentGeneration = 0;
+  private assessmentAudits = new Set<string>();
+  private assessmentAuditQueued = false;
   private readonly unloadJournal = new NativeUnloadJournal();
   async onload(): Promise<void> {
     this.running = true;
@@ -154,6 +175,26 @@ export default class FoundationPlugin extends Plugin {
           identity: id => (this.liveCheck.prepared ? diagnostic : admitted).identity(id),
           open: (...args) => (this.liveCheck.prepared ? diagnostic : admitted).open(...args),
         });
+      const assessmentIO = new ObsidianAssessmentIO(this.app.vault.adapter, this.settings.learningRoot);
+      const assessmentStore = new AssessmentStore(assessmentIO, this.settings.learningRoot);
+      const assessmentScope = hash(resolve(this.vaultPath()));
+      const assessmentProvider = this.nativeAdmission.wrapAssessment({
+        identity: id => this.subscription.forAssessments(assessmentScope).identity(id),
+        open: (...args) => this.subscription.forAssessments(assessmentScope).open(...args),
+      }, async (...args) => {
+        await verifyAssessmentCheckpoint(assessmentStore, this.ledger, this.catalog, ...args);
+        const capture = await this.captureNativeAnswer(args[3].sessionId);
+        if (capture.source.turnId !== args[3].turnId || capture.inputHash !== assessmentInputHash(args[3]))
+          throw new Error('assessment_capture_changed');
+        await this.assessmentWorkflow.checkpoint(args[3]);
+        await requireDisposable(this.ledger.io);
+      });
+      this.assessments = new AssessmentService(assessmentStore, this.ledger, this.catalog, assessmentProvider);
+      this.assessmentWorkflow = new AssessmentWorkflow(new NativeAssessmentStore(assessmentIO, this.settings.learningRoot),
+        this.assessments, new MasteryService(this.ledger, assessmentStore, this.catalog), this.catalog, () => this.settings.learning,
+        async action => { const path = this.catalog.path(action.source.sessionId); return path ? this.notes.io.read(path) : undefined; },
+        async () => { await requireDisposable(this.ledger.io); if (!this.running || !this.ready) throw new Error('assessment_workflow_stopped'); },
+        () => this.subscription.assessmentsSettled());
       await this.saveData(this.settings);
       this.persistedSettings = this.settings;
       this.ready = true;
@@ -161,6 +202,7 @@ export default class FoundationPlugin extends Plugin {
       this.registerEvent(this.app.vault.on('modify', file => this.changed(file, false)));
       this.registerEvent(this.app.vault.on('delete', file => this.changed(file, true)));
       this.registerEvent(this.app.vault.on('rename', (file, oldPath) => {
+        this.assessmentModal?.invalidate();
         this.enqueue(async () => {
           this.catalog.update(oldPath); await this.ledger.refresh([oldPath, file.path]);
           await this.refreshNote(file);
@@ -168,7 +210,10 @@ export default class FoundationPlugin extends Plugin {
       }));
       this.registerEvent(this.app.workspace.on('editor-change', (_editor, view) => {
         if (this.running && view.editor && view.file?.path.startsWith(`${this.settings.learningRoot}/`)) {
-          const text = view.editor.getValue(); this.catalog.update(view.file.path, text);
+          const text = view.editor.getValue(), prior = this.catalog.entities().find(entity => this.catalog.path(entity.id) === view.file!.path);
+          this.assessmentWorkflow.sourceChanged(prior?.id ?? '', text); this.assessmentModal?.invalidate();
+          this.catalog.update(view.file.path, text);
+          if (prior?.kind === 'session') this.queueAssessmentAudit(prior.id);
           try {
             const entity = entityFromNote(text);
             if (entity?.kind === 'session') this.lessonTask(async () => this.lessons.audit(entity.id, text));
@@ -176,6 +221,13 @@ export default class FoundationPlugin extends Plugin {
         }
       }));
       this.settingsTab = new FoundationSettings(this.app, this); this.addSettingTab(this.settingsTab);
+      if (this.nativeAssessmentAvailable()) {
+        this.command('assess-answer', 'Assess current answer (review before sending)', () => this.openAssessment(true));
+        this.command('assessment-results', 'Inspect saved assessments and progress', () => this.openAssessment(false));
+        this.addCommand({ id: 'cancel-assessment', name: 'Cancel assessment', callback: () => {
+          void this.trackAssessment(() => this.cancelNativeAssessment()).catch(() => { if (this.running) new Notice('Assessment cleanup could not be confirmed. Saved records are retained.'); });
+        } });
+      }
       this.command('initialize-examples', 'Initialize generic, statistics and language examples', () => this.initializeExamples());
       this.command('create-session', 'Create a session record for the active domain or competency', () => this.createSession());
       this.command('inspect-record', 'Inspect active catalog/session record', () => this.inspect());
@@ -340,6 +392,7 @@ export default class FoundationPlugin extends Plugin {
     catch { new Notice('Unload report could not be recorded. Provider cleanup will still run.', 10000); }
     this.running = false; this.ready = false;
     this.settingsTab?.dispose();
+    this.cancelAssessmentWork(); this.assessmentWorkflow?.stop();
     this.lessons?.stop(); this.draftNotice?.hide(); this.draftNotice = undefined;
     const receipt = (failure: string | null) => {
       try { this.unloadJournal.finish(this.unloadSnapshot(cleanup), failure); }
@@ -352,6 +405,7 @@ export default class FoundationPlugin extends Plugin {
     this.lessonTasks.add(cleanup); void cleanup.finally(() => this.lessonTasks.delete(cleanup));
     for (const modal of this.modals) modal.close(); this.modals.clear();
     this.changedFiles.clear(); this.refreshQueued = false;
+    this.assessmentAudits.clear(); this.assessmentAuditQueued = false;
   }
   async settled(): Promise<void> {
     let current: Promise<unknown>;
@@ -359,6 +413,7 @@ export default class FoundationPlugin extends Plugin {
     if (this.ledger) await this.ledger.settled();
     await Promise.allSettled([...this.lessonTasks]);
     if (this.lessons) await this.lessons.settled();
+    if (this.assessmentWorkflow) await this.assessmentWorkflow.settled();
     await this.settingsWrites;
   }
   private lessonTask(operation: () => Promise<void>): void {
@@ -474,13 +529,78 @@ export default class FoundationPlugin extends Plugin {
   }
   private async stopProviderTasks(): Promise<void> {
     this.liveCheck.close(); this.nativeAdmission.close();
-    this.lessons?.cancelSubscription();
-    const results = await Promise.allSettled([this.installationCheck.cancel(), this.gpt.disconnect(), this.subscription.disconnect(), this.lessons?.settled()]);
+    this.lessons?.cancelSubscription(); this.cancelAssessmentWork();
+    const results = await Promise.allSettled([this.installationCheck.cancel(), this.gpt.disconnect(), this.subscription.disconnect(), this.lessons?.settled(), this.assessmentWorkflow?.settled()]);
     for (const result of results) if (result.status === 'rejected') throw result.reason;
+  }
+  private async captureNativeAnswer(sessionId: string) {
+    const path = this.catalog.path(sessionId), loaded = await this.lessons.store.load(sessionId);
+    if (!path || !loaded) throw new Error('assessment_current_answer_required');
+    const text = await this.notes.io.read(path); this.catalog.update(path, text);
+    const capture = captureAssessmentSource(loaded.state, text);
+    if (capture.source.sessionId !== sessionId || (await this.lessons.store.load(sessionId))?.digest !== loaded.digest)
+      throw new Error('assessment_current_answer_required');
+    return capture;
+  }
+  private trackAssessment<T>(operation: () => Promise<T>): Promise<T> {
+    const task = Promise.resolve().then(operation); this.lessonTasks.add(task);
+    void task.finally(() => this.lessonTasks.delete(task)).catch(() => {}); return task;
+  }
+  private cancelAssessmentWork(): void {
+    this.assessmentGeneration++; this.assessmentWorkflow?.cancel(); this.subscription.cancelAssessments();
+  }
+  private async cancelNativeAssessment(): Promise<void> {
+    this.cancelAssessmentWork(); await this.assessmentWorkflow?.settled();
+  }
+  private async submitNativeAssessment(draft: AssessmentDraft): Promise<unknown> {
+    const generation = this.assessmentGeneration;
+    await requireDisposable(this.ledger.io);
+    const current = await this.captureNativeAnswer(draft.action.source.sessionId);
+    if (!this.running || generation !== this.assessmentGeneration) throw new Error('assessment_cancelled');
+    if (hash(current.source) !== hash(draft.action.source) || current.inputHash !== draft.action.inputHash) throw new Error('assessment_capture_changed');
+    this.assessmentPolicy.assertReady();
+    this.subscription.forAssessments(hash(resolve(this.vaultPath()))).identity(draft.action.source.sessionId);
+    return this.assessmentWorkflow.submit(draft);
+  }
+  private async openAssessment(fresh: boolean): Promise<void> {
+    if (this.assessmentModal) { new Notice('An assessment window is already open.'); return; }
+    const entity = this.activeEntity();
+    if (entity.kind !== 'session') throw new Error('Open the lesson whose answer or saved assessments you want to inspect.');
+    const initial = fresh ? await this.captureNativeAnswer(entity.id) : undefined;
+    if (!this.running) return;
+    if (fresh && !nativeAssessmentChoices(this.catalog, entity.id).length)
+      throw new Error('This lesson has no configured assessment competency. The current interface supports the statistics and language example rubrics.');
+    const modal = new AssessmentModal(this.app, entity.id, {
+      workflow: this.assessmentWorkflow, choices: () => nativeAssessmentChoices(this.catalog, entity.id),
+      capture: () => this.captureNativeAnswer(entity.id),
+      prepare: (capture, selection) => prepareNativeAssessment(this.catalog, capture, selection, this.ledger.writerId, this.ledger.ownerKey),
+      submit: draft => this.submitNativeAssessment(draft),
+      task: operation => {
+        const generation = this.assessmentGeneration;
+        return this.trackAssessment(async () => {
+          await requireDisposable(this.ledger.io); if (!this.running || !this.ready) throw new Error('assessment_workflow_stopped');
+          if (generation !== this.assessmentGeneration) throw new Error('assessment_cancelled');
+          return operation();
+        });
+      },
+      cancel: () => this.trackAssessment(() => this.cancelNativeAssessment()),
+      closed: () => { if (this.assessmentModal === modal) this.assessmentModal = undefined; this.modals.delete(modal); },
+    }, initial);
+    this.assessmentModal = modal; this.modals.add(modal); modal.open();
+  }
+  private queueAssessmentAudit(sessionId: string): void {
+    if (!this.running || !this.ready) return;
+    this.assessmentAudits.add(sessionId); if (this.assessmentAuditQueued) return;
+    this.assessmentAuditQueued = true;
+    this.enqueue(async () => {
+      const ids = [...this.assessmentAudits]; this.assessmentAudits.clear(); this.assessmentAuditQueued = false;
+      for (const id of ids) await this.assessmentWorkflow.auditSession(id);
+    });
   }
   async updateProviderSettings(changes: Partial<Pick<Settings, 'provider' | 'modelId' | 'codexEntry' | 'contextSelection'>>): Promise<void> {
     await this.writeSettings(async current => {
-      this.liveCheck.close(); this.nativeAdmission.close(); this.lessons?.cancelSubscription();
+      this.liveCheck.close(); this.nativeAdmission.close(); this.lessons?.cancelSubscription(); this.cancelAssessmentWork();
+      await this.assessmentWorkflow?.settled();
       const next = settingsSchema.parse({ ...current, ...changes });
       if (changes.provider !== undefined && changes.provider !== current.provider || changes.codexEntry !== undefined && changes.codexEntry !== current.codexEntry)
         await this.stopProviderTasks();
@@ -491,6 +611,7 @@ export default class FoundationPlugin extends Plugin {
   async updateLearningSettings(value: unknown): Promise<void> {
     const learning = parseLearningPreferences(value);
     await this.writeSettings(current => ({ ...current, learning }));
+    this.assessmentModal?.invalidate();
   }
   /** Serialize local settings writes so provider/context/folder saves cannot
    * discard learning rules. A pending folder change still needs a reload. */
@@ -520,14 +641,16 @@ export default class FoundationPlugin extends Plugin {
     const task = (async () => {
       if (action !== 'review_included') { this.liveCheck.close(); this.nativeAdmission.close(); }
       if (action !== 'review_included') this.lessons?.cancelSubscription();
+      if (action !== 'review_included') this.cancelAssessmentWork();
       if (action === 'disconnect') {
-        const results = await Promise.allSettled([this.subscription.disconnect(), this.lessons?.settled()]);
+        const results = await Promise.allSettled([this.subscription.disconnect(), this.lessons?.settled(), this.assessmentWorkflow?.settled()]);
         for (const result of results) if (result.status === 'rejected') throw result.reason;
         return;
       }
       await requireDisposable(this.ledger.io); if (!this.running) return;
       if (signal) assertAuthActive(signal);
       if (action !== 'review_included') await this.lessons?.settled();
+      if (action !== 'review_included') await this.assessmentWorkflow?.settled();
       if (!this.running) return;
       if (signal) assertAuthActive(signal);
       if (action === 'select') await this.subscription.select(value);
@@ -570,6 +693,11 @@ export default class FoundationPlugin extends Plugin {
   }
   private changed(file: TAbstractFile, deleted: boolean): void {
     if (!file.path.startsWith(`${this.settings.learningRoot}/`)) return;
+    this.assessmentModal?.invalidate();
+    const prior = this.catalog.entities().find(entity => this.catalog.path(entity.id) === file.path);
+    if (prior?.kind === 'session') {
+      if (deleted) this.assessmentWorkflow.sourceChanged(prior.id, undefined);
+    }
     const records = `${this.settings.learningRoot}/Records/`;
     if (file.path.startsWith(records) && !['Events/', 'Responses/', 'Commits/', 'Conflicts/'].some(folder => file.path.startsWith(records + folder))) return;
     this.changedFiles.set(file.path, { file, deleted });
@@ -579,14 +707,21 @@ export default class FoundationPlugin extends Plugin {
       const files = [...this.changedFiles]; this.changedFiles.clear(); this.refreshQueued = false;
       await this.ledger.refresh(files.map(([path]) => path));
       for (const [path, entry] of files) {
+        const prior = this.catalog.entities().find(entity => this.catalog.path(entity.id) === path);
         if (entry.deleted) this.catalog.update(path); else await this.refreshNote(entry.file);
+        if (prior?.kind === 'session') this.queueAssessmentAudit(prior.id);
       }
     });
   }
   private async refreshNote(file: TAbstractFile): Promise<void> {
     if (file instanceof TFile && file.extension === 'md' && file.path.startsWith(`${this.settings.learningRoot}/`) &&
-        !file.path.startsWith(`${this.settings.learningRoot}/Records/`))
-      this.catalog.update(file.path, await this.notes.io.read(file.path));
+        !file.path.startsWith(`${this.settings.learningRoot}/Records/`)) {
+      const text = await this.notes.io.read(file.path); this.catalog.update(file.path, text);
+      try {
+        const entity = entityFromNote(text);
+        if (entity?.kind === 'session') { this.assessmentWorkflow.sourceChanged(entity.id, text); this.queueAssessmentAudit(entity.id); }
+      } catch { /* Catalog diagnostics retain malformed source; assessment reads refuse it. */ }
+    }
   }
   private show(title: string, value: unknown): void {
     if (!this.running) return;

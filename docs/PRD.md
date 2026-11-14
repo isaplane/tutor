@@ -124,8 +124,9 @@ saved evidence without deleting history or asking the model to grade again.
 The [settings portion of Phase 4b](PHASE4_LEARNING_SETTINGS.md) is implemented in
 0.3.18: validated defaults/partial subject overrides and a separate v2 rule based
 on immutable submission times. It preserves v1 interpretation and saved evidence.
-Native assessment/results/correction integration remains next, including using
-the current saved rules in its progress view. Different session IDs alone do not
+The [0.3.19 native assessment/results/correction workflow](PHASE4_NATIVE_WORKFLOW.md)
+now uses the current saved rules in its progress view, with stale results cleared
+on source, evidence or preference changes. Its focused Windows check is pending. Different session IDs alone do not
 demonstrate elapsed time. Review scheduling/reminders remain separate later work;
 allowing a later phase for settings does not authorize Phase 5+ implementation.
 

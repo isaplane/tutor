@@ -618,3 +618,43 @@ Native assessment/results/corrections still need composition with 4a and current
 preferences, including protection against a stale rules display during reads.
 This does not close 4b or activate assessment HTTP. One focused new Windows check
 waits for the complete workflow; no completed acceptance or math rerun now.
+
+## November 14 Phase 4b native workflow — 0.3.19
+
+Complete the authorized native workflow after learning settings. Use a separate
+explicit action before the current answer is sent to the tutor, with exact editor
+capture and required competency/context/assistance choices. Initially expose only
+the explicit statistics/language example mappings. Opening review sends nothing;
+Assess discloses one additional selected-subscription request. Ordinary Submit
+retains teaching behavior and old lessons are never automatically graded.
+
+Compose the atomic assessment store, exact durable/source/marker checkpoint and
+separate default-blocked assessment provider/HTTP policies in `main.ts`, retaining
+marked-Windows personal-selection/credit-off scope and one owned operation.
+Queued marker/preflight work must also be cancelled, not just active HTTP. Cancel,
+close, Disconnect, unload and provider/context/model changes drain response/lease
+ownership before completion. Recovery uses saved local evidence without provider
+selection or uncertain resend. No new auth flow, paid fallback or implicit retry.
+
+Add bounded canonical action receipts and immutable correction/invalidation
+intents with exclusive creation. Receipts locate exact attempts but never grant
+send authority. Source edits append invalidation; restoring source cannot undo it.
+Reassessment requires a fresh explicit snapshot; corrections retain both events
+and recover the exact saved change after interruption. One correction claim per
+original prevents overwrite; existing replay still detects cross-writer conflicts.
+No distributed global lock or silent conflict winner is claimed.
+
+Show saved criterion evidence as inert text and compute explained progress using
+current v2 learning preferences. Audit native sources in the bounded dependency
+closure, compare source/evidence/rule revisions and clear stale displayed progress.
+Show contributions/exclusions, spacing, contradictions and local coverage. No
+persistent mastery cache or changes to v1 evidence/policy/projector interpretation.
+The initial zero gap and all numeric defaults remain provisional.
+
+[Implementation contract](PHASE4_NATIVE_WORKFLOW.md). Checks pass **403 tests
+(23 new), lint/typecheck/build** using generated data and fresh marked Linux disk
+fixtures. The [focused Windows workflow check](PHASE4_WINDOWS_ASSESSMENT.md) is
+prepared but not run; generated plugin wiring cannot attest real assessment output
+or actual desktop behavior. Do not close Phase 4 yet, repeat completed acceptance
+or begin Phase 5+/release/merge. The deferred math and nested heading redesign
+remain deferred.

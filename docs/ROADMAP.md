@@ -128,7 +128,7 @@ and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferr
 | --- | --- | --- |
 | 2 | Explicit-submit Markdown lesson with deterministic mock, resume and completion | Foundation and provider seam |
 | 3 | Complete with documented deferrals: required GPT subscription controls, bounded context, streaming/cancellation and durable native lessons | [Accepted scope and evidence](PHASE3_CLOSEOUT.md) |
-| 4 | In progress: [validation core](PHASE4_ASSESSMENT_VALIDATION.md), [durable attempts](PHASE4_DURABLE_ASSESSMENTS.md), [explained mastery](PHASE4_MASTERY.md), [native boundary 4a](PHASE4_NATIVE_BOUNDARY.md) and [learning settings](PHASE4_LEARNING_SETTINGS.md) implemented; native capture/results/corrections and progress integration next | Completed bounded Phase 3; [implementation plan](PHASE4_PLAN.md), reliable observations and versioned rubrics |
+| 4 | In progress: [validation core](PHASE4_ASSESSMENT_VALIDATION.md), [durable attempts](PHASE4_DURABLE_ASSESSMENTS.md), [explained mastery](PHASE4_MASTERY.md), [native boundary 4a](PHASE4_NATIVE_BOUNDARY.md) and [learning settings](PHASE4_LEARNING_SETTINGS.md) compose into the [0.3.19 native workflow](PHASE4_NATIVE_WORKFLOW.md); [focused Windows check](PHASE4_WINDOWS_ASSESSMENT.md) pending | Completed bounded Phase 3; [implementation plan](PHASE4_PLAN.md), reliable observations and versioned rubrics |
 | 5 | Goals, prerequisites, candidate planner and explanations | Trustworthy mastery and graph validation |
 | 6 | `ts-fsrs`, cards, due queues and linked review evidence | Separate review-item and competency states |
 | 7 | Dashboard, standard Bases, external Voice import | Complete underlying learning loop |

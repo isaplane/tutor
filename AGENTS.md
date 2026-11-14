@@ -22,23 +22,30 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   The second [durable assessment-attempt milestone](docs/PHASE4_DURABLE_ASSESSMENTS.md)
   is also complete with 24 new cases and 313 tests/lint/typecheck/build passed.
   It adds exact saved requests, terminal-only events and no-resend recovery using
-  generated providers. Native plugin assessment controls remain unwired. The third [explained mastery
+  generated providers. Native plugin controls were unwired at that milestone. The third [explained mastery
   milestone](docs/PHASE4_MASTERY.md) is complete with 26 new cases and 339 tests,
   lint/typecheck/build passed. Its explicit provisional rules disclose coverage,
   contributions, exclusions and contradictions. No persistent mastery cache or
   automatic old-history grading. [Milestone 4a](docs/PHASE4_NATIVE_BOUNDARY.md) now
   adds atomic desktop creation and separate guarded assessment HTTP/session/provider
   boundaries; 359 tests (20 new), lint/typecheck/build pass. Teaching admission
-  cannot enable assessment. Native controls are
-  still unwired. The settings portion of 4b is now implemented in **0.3.18**:
+  cannot enable assessment. The settings portion of 4b was implemented in **0.3.18**:
   [learning settings and v2 spacing](docs/PHASE4_LEARNING_SETTINGS.md), with
   defaults and partial subject overrides for repetitions, elapsed hours, sessions,
   contexts and contradiction recovery. Initial gap 0 preserves prior defaults;
   v2 uses submission times, while v1 policy/projector files remain unchanged.
   Checks pass 380 tests (21 new), lint/typecheck/build.
-  Next is native capture/results/corrections and connecting current preferences
-  to the explained progress view. No inference/history edits on setting changes,
-  and no review scheduler yet. No new owner acceptance test until integration.
+  The complete [native workflow](docs/PHASE4_NATIVE_WORKFLOW.md) is now implemented
+  in **0.3.19**: exact current-answer review, explicit competency/context/assistance,
+  separate assessment request, results/progress under current settings, append-only
+  invalidation/corrections and offline no-resend recovery. Checks pass **403 tests
+  (23 new)**, lint/typecheck/build. Capture/change receipts use bounded atomic
+  creation; queued and active cancellation await owned cleanup. Native activation
+  remains scoped to the marked Windows personal-subscription configuration.
+  Next is only the [new focused Windows workflow check](docs/PHASE4_WINDOWS_ASSESSMENT.md),
+  prepared but not run; generated native tests do not attest real grading or
+  actual desktop interaction. Phase 4 is not closed. No inference/history edits
+  on learning-setting changes, and no review scheduler yet.
   Teaching snapshots currently hardcode independent assistance; do not promote
   old tutoring or fixture/manual evidence into mastery from those fields.
   Preserve known prompt/version pairs, old hashes and no-resend recovery.

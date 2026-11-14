@@ -3,15 +3,15 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: Phase 3 complete with deferrals; Phase 4 native assessment integration in progress.**
-The runtime is tutor 0.3.18, with editable learning rules. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
+**Status: Phase 4 assessment workflow implemented; focused Windows check pending.**
+The runtime is tutor 0.3.19, with editable learning rules and explicit assessment. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
 [Phase 4 plan](docs/PHASE4_PLAN.md) and [current handoff](docs/HANDOFF.md).
 The selected personal subscription route has accepted Windows authentication,
 first-reply insertion and local cancellation/recovery evidence. Normal lesson
 commands now work in the existing marked local test vault, with explicit Submit,
 credit-off review, exact durable requests, strict output validation and no automatic
 retry. See [normal use](docs/PHASE3_WINDOWS_USE.md) and [readiness/limits](docs/PHASE3_READINESS.md).
-No completed acceptance rerun or new report is requested.
+No completed acceptance rerun is requested. The new Phase 4 check is linked below.
 The owner reports ordinary lessons are working. Version0.3.17 adds explicit
 Obsidian math instructions; the owner defers checking rendering to a future test.
 The requested
@@ -40,8 +40,12 @@ with explicit provisional rules, evidence, contradictions and bounded coverage.
 [learning settings and versioned spacing](docs/PHASE4_LEARNING_SETTINGS.md) are now
 implemented. Settings → tutor → Learning rules exposes general defaults and
 subject overrides; the initial gap is 0 (set 24 for a day or 168 for a week).
-Native assessment/results/correction controls and their progress integration are
-next. No new local acceptance check is requested until that workflow is ready.
+[Native assessment/results/correction controls](docs/PHASE4_NATIVE_WORKFLOW.md)
+now use those current rules. Review the exact current answer before teaching Submit,
+choose competency/context/assistance, then explicitly Assess. Saved results and
+corrections recover without resending. All 403 tests/lint/typecheck/build pass.
+The [new focused Windows check](docs/PHASE4_WINDOWS_ASSESSMENT.md) is ready and
+not yet run; it uses at most two assessments in the existing marked test vault.
 Phase 1/2 remain complete with documented deferrals; performance limits remain
 provisional. Separate real reply/cancellation checks and generated continued-turn
 coverage do not certify teaching quality, remote stopping/refunds, other accounts

@@ -4,13 +4,15 @@ Implemented November 14, 2026 (America/New_York), from `1e73de0` on
 `phase4/assessment-mastery`. This is the first part of the
 [native integration milestone](PHASE4_PLAN.md#bounded-implementation-sequence).
 Assessment capture/results/correction controls and learning settings remain in
-milestone 4b. **No assessment command is activated in the plugin yet**, and there
-is no new owner test until that complete workflow is ready. Package/runtime remains
-0.3.17; existing native teaching admission is unchanged.
+milestone 4b. At this historical milestone no assessment command was activated
+and package/runtime remained 0.3.17. Existing native teaching admission was unchanged.
 
 Follow-up: [the learning-settings portion of 4b](PHASE4_LEARNING_SETTINGS.md) is now
 implemented in 0.3.18 with separate v2 elapsed-spacing semantics. The settings
-requirements below record the 4a boundary; native assessment workflow remains next.
+requirements below record the historical 4a boundary. The
+[complete 4b workflow](PHASE4_NATIVE_WORKFLOW.md) is now implemented in **0.3.19**,
+including native composition, source receipts, corrections and current v2 progress.
+The [focused new Windows check](PHASE4_WINDOWS_ASSESSMENT.md) is prepared but not run.
 
 ## User-facing learning settings are required
 
@@ -133,10 +135,7 @@ OAuth/model HTTP, existing vault or completed Windows/
 auth/GPT acceptance is accessed or repeated. [Actual check results](TESTING.md).
 
 The [learning settings portion of 4b](PHASE4_LEARNING_SETTINGS.md) is now implemented
-in 0.3.18, including separate v2 spacing and validated subject overrides. The next
-task is **4b's native workflow**. Add explicit exact
-answer capture, chosen target/assistance/conditions, visible separate request,
-criterion evidence and bounded mastery explanations, append-only corrections and
-edited-answer reassessment. Connect current saved learning preferences to the
-v2 progress query and refresh a display if its rules change during the read.
-Prepare one focused new Windows check when the complete workflow is ready.
+in 0.3.18, including separate v2 spacing and validated subject overrides.
+[4b's native workflow](PHASE4_NATIVE_WORKFLOW.md) is implemented in 0.3.19 and
+fulfills the composition obligations above. Its focused Windows check is the
+next action; no completed acceptance or deferred math test is repeated.

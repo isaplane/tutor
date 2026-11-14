@@ -3,9 +3,11 @@
 Implemented November 14, 2026 (America/New_York), from `da0f381` on
 `phase4/assessment-mastery`. Plugin **0.3.18** exposes the owner's requested
 learning controls under **Settings → tutor → Learning rules**. This completes the
-settings portion of [4b](PHASE4_PLAN.md); native answer capture, results and
-corrections remain next. Assessment HTTP is still independently blocked in the
-plugin. The full native workflow is not ready for an owner acceptance check.
+settings portion of [4b](PHASE4_PLAN.md). At that milestone native assessment
+controls remained unwired. Follow-up: the [complete native workflow](PHASE4_NATIVE_WORKFLOW.md)
+is now implemented in **0.3.19**, using these saved rules and clearing stale
+progress. Its [focused Windows check](PHASE4_WINDOWS_ASSESSMENT.md) is prepared
+but not yet run.
 
 ## User controls and persistence
 
@@ -121,14 +123,10 @@ invalidation/correction, bounded coverage and preserved eligibility. They includ
 native-condition assertions only as generated fixtures; no real native assessment
 or educational outcome is claimed. [Actual project checks](TESTING.md).
 
-Next, compose the [4a boundary](PHASE4_NATIVE_BOUNDARY.md) into explicit native
-capture/results/corrections. That workflow must build the current configured v2
-policy, call `querySpaced` and label the rules actually used. If preferences change
-during an asynchronous result read, refresh or reject the stale display. The
-settings UI is present in this build, but native assessment/progress views are
-not yet wired to the new calculation. Do not mistake settings persistence for a
-completed learner workflow. Preserve ordinary teaching and no-resend recovery.
-
-Prepare one focused new Windows assessment/settings/correction check when that
-workflow is complete. No completed acceptance or standalone math test is requested
-now. Review scheduling, reminders and FSRS remain later work.
+Follow-up in 0.3.19: the [native workflow](PHASE4_NATIVE_WORKFLOW.md) composes the
+4a boundary, builds the current configured v2 policy, calls `querySpaced` and labels
+the rules actually used. Source/evidence/settings changes clear displayed progress;
+revision checks reject stale asynchronous reads. Ordinary teaching and no-resend
+recovery remain preserved. The [focused new Windows check](PHASE4_WINDOWS_ASSESSMENT.md)
+is prepared but not run. No completed acceptance or standalone math test is
+requested. Review scheduling, reminders and FSRS remain later work.

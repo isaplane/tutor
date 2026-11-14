@@ -8,11 +8,12 @@ Phase 3 closeout branch and all prior lessons/reports. No completed acceptance
 rerun, uncertain replay, merge or release. The first [assessment-validation core](PHASE4_ASSESSMENT_VALIDATION.md)
 milestone and [durable assessment attempts](PHASE4_DURABLE_ASSESSMENTS.md) are
 complete, as is [explained mastery](PHASE4_MASTERY.md). Native assessment and
-correction integration is in progress. [Native boundary 4a](PHASE4_NATIVE_BOUNDARY.md)
-is implemented. The [settings portion of 4b](PHASE4_LEARNING_SETTINGS.md) now exposes
-repetitions and elapsed spacing with subject overrides in 0.3.18, using separate v2
-semantics and preserving v1. Native capture/results/corrections and connecting the
-saved rules to native progress remain next. Native grading is unwired.
+correction integration is implemented in **0.3.19**. [Native boundary 4a](PHASE4_NATIVE_BOUNDARY.md)
+and [learning settings](PHASE4_LEARNING_SETTINGS.md) now compose into the
+[complete workflow](PHASE4_NATIVE_WORKFLOW.md), with current v2 rules, source audits,
+correction recovery and owned cancellation. Checks pass 403 tests/lint/typecheck/build.
+Next is the [focused new Windows check](PHASE4_WINDOWS_ASSESSMENT.md), prepared but
+not run. Phase 4 is not closed and generated tests do not attest live grading.
 
 
 Use repository documents as the durable project wiki. Chat is the working

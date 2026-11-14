@@ -118,8 +118,10 @@ export class Notice {
 }
 export class ControlStub {
   value = ''; disabled = false;
+  placeholder = '';
   change: (value: string) => void = () => {};
   setValue(value: string): this { this.value = value; return this; }
+  setPlaceholder(value: string): this { this.placeholder = value; return this; }
   setDisabled(value: boolean): this { this.disabled = value; return this; }
   addOption(): this { return this; }
   onChange(callback: (value: string) => void): this { this.change = callback; return this; }
