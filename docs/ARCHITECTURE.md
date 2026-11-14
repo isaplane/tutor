@@ -56,7 +56,16 @@ single-use terminal completion and idempotent v1 event commitment. The existing
 stream protocol is shared behind separate teaching/assessment output validators;
 the tutor envelope/budget and all stream guards remain. The default assessment
 provider is blocked and no native assessment factory/command is connected. Local
-recovery never enters provider selection. Explained mastery policy is next.
+recovery never enters provider selection.
+
+The [explained mastery layer](PHASE4_MASTERY.md) now provides strict explicit
+policy configuration, deterministic aggregation and a provider-free bounded reader.
+It validates durable attempt/event/source equality before educational eligibility.
+An additive ledger window exposes omitted/withheld evidence and expands bounded
+dependencies without using sliced cache labels as completeness. The reader checks
+the ledger again after attempt reads and has no persistent mastery cache. Current
+definitions, named conditions, confidence, repeated prompts and contradictions
+remain explicit; native workflow integration is next.
 
 ## Boundaries
 

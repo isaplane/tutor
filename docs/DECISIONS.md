@@ -510,3 +510,37 @@ commitment and mastery. [Contract, bounds and limitations](PHASE4_DURABLE_ASSESS
 Linux generated checks pass 313 tests (24 new), lint/typecheck/build, including a
 fresh marked filesystem restart. No existing vault/auth/model access or completed
 acceptance rerun. Next is the already authorized explained mastery policy.
+
+## November 14 Phase 4 explained-mastery milestone
+
+Implement milestone 3 with `mastery-policy.v1` and `explained-mastery.v1`, leaving
+persisted learning schemas, old hashes and `effective-evidence.v1` unchanged.
+Application configuration explicitly names every accepted criterion level,
+confidence set and condition, and pins current definition hashes. Opt-in example
+rules require 3 independent whole-rubric successes across 2 sessions and both
+named domain contexts; repair a contradiction with 2 strictly later successes in
+that same condition. These are provisional evaluation defaults, not calibrated
+probabilities or previously accepted pedagogical facts. No label-order inference.
+
+Validate durable terminal attempt, committed event/submission/snapshot and current
+educational eligibility before counting work. Generated/manual/legacy evidence
+stays excluded; otherwise valid assisted/low-confidence work establishes only
+introduction. Exact repeated prompts, exercise IDs and session/turn identities do
+not inflate successes. Retain every contradiction and its later repair support;
+corrections/invalidation recompute without rewriting history.
+
+Add a bounded fresh ledger window (32 seed assessments by default, at most64;
+256 dependency identities/events/snapshots). Report omitted/withheld records and
+current local-index scope. A sliced cache label cannot establish completeness,
+even when favorable results meet numerical rules. Known storage diagnostics and
+unresolved evidence block reliability. Recheck the ledger after targeted attempt
+reads; no persistent mastery cache, provider invocation, recovery or source write.
+No lifetime/unsynced-history, semantic-transfer, spacing or retention claim.
+[Contract and limitations](PHASE4_MASTERY.md).
+
+Linux checks pass 339 tests (26 new), lint/typecheck/build on Node26.13.1/npm12.2.2.
+All new data/provider assertions are generated in memory, including explicitly
+simulated native conditions; no real grading/native capture is attested. No
+completed acceptance rerun or existing vault/auth/model access. Next is the
+already authorized native assessment/correction workflow, then one focused new
+Windows integration check when the complete workflow is ready.

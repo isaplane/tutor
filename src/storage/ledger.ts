@@ -5,6 +5,8 @@ import type { Diagnostic, EvidenceFixture, LearningEvent, Snapshot } from '../co
 import { replay } from '../core/replay';
 import type { EvidenceProjection } from '../core/replay';
 import type { CatalogIndex } from '../core/catalog';
+import { MASTERY_LIMITS } from '../core/mastery-policy';
+import type { MasteryEvidenceWindow } from '../core/mastery-evidence';
 import type { RecordIO } from './io';
 import { safeRoot } from './io';
 
@@ -473,8 +475,9 @@ export class EvidenceLedger {
       return entry ? this.readEvent(entry) : undefined;
     });
   }
-  private closure(seed: Iterable<string>): Set<string> {
+  private closure(seed: Iterable<string>, maximum = Infinity): Set<string> {
     const ids = new Set(seed), queue = [...ids];
+    if (ids.size > maximum) throw new Error('mastery_dependency_bounds');
     for (let i = 0; i < queue.length; i++) {
       const id = queue[i]!;
       const refs = new Set(this.dependents.get(id));
@@ -483,11 +486,15 @@ export class EvidenceLedger {
         if (entry.snapshotId) for (const ref of this.bySnapshot.get(entry.snapshotId) ?? [])
           if (this.events.get(ref)?.some(e => e.kind === 'response.invalidated' || e.kind === 'response.submitted')) refs.add(ref);
       }
-      for (const ref of refs) if (!ids.has(ref)) { ids.add(ref); queue.push(ref); }
+      for (const ref of refs) if (!ids.has(ref)) {
+        if (ids.size >= maximum) throw new Error('mastery_dependency_bounds');
+        ids.add(ref); queue.push(ref);
+      }
     }
     return ids;
   }
-  private async projectionFor(ids: Set<string>, catalog: CatalogIndex): Promise<EvidenceProjection> {
+  private async projectionFor(ids: Set<string>, catalog: CatalogIndex,
+    capture?: { events: LearningEvent[]; snapshots: Snapshot[] }, maximum = Infinity): Promise<EvidenceProjection> {
     const events: LearningEvent[] = [];
     const snapshotIds = new Set<string>();
     // Keep at most one raw segment buffer while processing selected locators.
@@ -506,12 +513,14 @@ export class EvidenceLedger {
       for (const entry of entries) {
         const event = eventSchema.parse(JSON.parse(lines[entry.line]!));
         if (hash(event) !== entry.contentHash) throw new Error('Event index hash mismatch');
+        if (events.length >= maximum) throw new Error('mastery_dependency_bounds');
         events.push(event); if (entry.snapshotId) snapshotIds.add(entry.snapshotId);
       }
     }
     const snapshots: Snapshot[] = [];
     const queue = [...snapshotIds];
     for (let i = 0; i < queue.length; i++) {
+      if (queue.length > maximum) throw new Error('mastery_dependency_bounds');
       const snapshot = await this.readSnapshotInternal(queue[i]!);
       if (snapshot) {
         snapshots.push(snapshot);
@@ -520,6 +529,7 @@ export class EvidenceLedger {
         }
       }
     }
+    if (capture) { capture.events = events; capture.snapshots = snapshots; }
     return replay({ catalog, events, snapshots,
       conflictingEventIds: new Set([...this.eventConflicts].filter(id => ids.has(id))),
       conflictingSnapshotIds: new Set([...this.snapshotConflicts].filter(id => snapshotIds.has(id))) });
@@ -577,6 +587,32 @@ export class EvidenceLedger {
       const value = await this.projectionFor(ids, catalog);
       await this.checkpoint(key, ids, value); this.remember(key, catalog, value);
       return { ...value, observations: value.observations.filter(o => o.competencyId === competencyId).slice(-limit), coverage: 'recent_with_dependencies' };
+    });
+  }
+  /** Bounded fresh reads for mastery. Never upgrades a sliced projection-cache label
+   * into complete evidence; dependency assessments are retained, not sliced again. */
+  async assessmentWindow(competencyId: string, catalog: CatalogIndex, limit = 32): Promise<MasteryEvidenceWindow> {
+    if (!Number.isInteger(limit) || limit < 1 || limit > MASTERY_LIMITS.queryAssessments) throw new Error('mastery_query_bounds');
+    return this.serial(async () => {
+      idSchema.parse(competencyId);
+      const definitionRevision = catalog.revision;
+      const entries = [...(this.byCompetency.get(competencyId) ?? [])].map(id =>
+        [...this.events.get(id)!].sort((a, b) => a.contentHash.localeCompare(b.contentHash))[0]!)
+        .sort((a, b) => (a.assessedAt ?? '').localeCompare(b.assessedAt ?? '') || a.id.localeCompare(b.id));
+      const selected = entries.slice(-limit).map(e => e.id), ids = this.closure(selected, MASTERY_LIMITS.dependencyRecords);
+      const capture: { events: LearningEvent[]; snapshots: Snapshot[] } = { events: [], snapshots: [] };
+      const projection = await this.projectionFor(ids, catalog, capture, MASTERY_LIMITS.dependencyRecords);
+      if (catalog.revision !== definitionRevision) throw new Error('mastery_definitions_changed_during_read');
+      const observations = projection.observations.filter(o => o.competencyId === competencyId);
+      const included = observations.map(o => o.eventId).sort();
+      const withheld = entries.filter(e => ids.has(e.id) && !included.includes(e.id)).map(e => e.id).sort();
+      const omitted = entries.filter(e => !ids.has(e.id)).length;
+      const diagnosticCodes = [...new Set(this.diagnostics().filter(d => d.code !== 'cache_unavailable').map(d => d.code))].sort();
+      return { competencyId, projection, ...capture, coverage: { scope: 'currently_indexed_target', limit,
+        indexedAssessments: entries.length, selectedEventIds: selected.sort(), includedEventIds: included,
+        omittedAssessments: omitted, withheldEventIds: withheld, diagnosticCodes,
+        complete: omitted === 0 && !withheld.length && !diagnosticCodes.length,
+        earliestAssessedAt: observations[0]?.assessedAt ?? null, latestAssessedAt: observations.at(-1)?.assessedAt ?? null } };
     });
   }
   async exportSession(sessionId: string): Promise<EvidenceFixture[]> {

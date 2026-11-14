@@ -1,5 +1,43 @@
 # Validation and test boundaries
 
+## Phase 4 explained mastery
+
+November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed lint, strict typecheck, **339 tests, zero failures/skips**,
+and build. Log: `work/phase4-mastery-check.log`. The **26 new cases** cover
+[the mastery contract](PHASE4_MASTERY.md): explicit rubric/confidence rules,
+statistics/language examples, all stages, assistance/low-confidence introduction,
+repeated prompt/exercise/turn exclusion, required contexts/sessions, contradictions
+and strictly later repair, equal-time ambiguity, append-only corrections and
+invalidation of repair evidence, conflicting IDs, manual/generated/legacy exclusion,
+policy/definition revisions, order-independent replay, cached/recent slices,
+dependency expansion/bounds, withheld commits, damaged attempts/sources,
+concurrent corrections and fresh-service reconstruction. A favorable sliced window
+still cannot assert reliability; normal reads write nothing or call a provider.
+
+The focused first 23 cases passed; early typecheck found TypeScript did not retain
+an optional-attempt narrowing through a boolean expression. The branch now checks
+the attempt directly. The full check above includes that fix and three further
+cases for manual corrections, invalidated repair and an omitted older contradiction.
+Existing tests, pack definitions, v1 schema/hash/replay, teaching/assessment requests,
+stream/auth/native contracts, durable recovery and archived-report evaluation pass.
+
+All new data and provider work are generated in memory. Positive native-condition
+cases explicitly simulate app-owned assertions; they do not attest real capture,
+model grading or learner mastery. No existing vault, credential, real HTTP/model
+request, completed Windows/auth/GPT/Phase1/2/3 acceptance command or waived benchmark
+was accessed/run. Runtime/package0.3.17, engines, dependencies and lockfile remain
+unchanged; exact Node26/npm12 remain in ignored work/toolchain. No local owner test
+yet; native assessment/correction integration is next. Documentation links and
+preservation are checked separately after code verification, without repeating the
+full regression run for documentation-only edits.
+
+Preservation/link audit passed against `f839ccb`: all 41 documentation JSON files
+and 170 existing source/test/toolchain files remain byte-exact. The only reviewed
+existing runtime change is `src/storage/ledger.ts`. All 335 local links and 48
+anchors across 13 affected Markdown files resolve; Git whitespace passes. Details:
+`work/phase4-mastery-preservation-and-links.json`.
+
 ## Phase 4 durable assessment attempts
 
 November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:

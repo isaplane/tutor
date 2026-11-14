@@ -1,23 +1,24 @@
-# Phase 4 durable assessment attempts complete
+# Phase 4 explained mastery complete
 
 Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [Phase 3 closeout](PHASE3_CLOSEOUT.md), [Phase 4 plan](PHASE4_PLAN.md) and
 [the validation contract](PHASE4_ASSESSMENT_VALIDATION.md) and
-[durable assessments](PHASE4_DURABLE_ASSESSMENTS.md).
+[durable assessments](PHASE4_DURABLE_ASSESSMENTS.md) and
+[explained mastery](PHASE4_MASTERY.md).
 Use the [new next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md); the old Phase 3 prompt
 is historical. Inspect actual Git/files rather than treating this page as runtime proof.
 
 **Bounded Phase 3 is complete with documented deferrals. The owner authorizes
 Phase 4 assessment, mastery and evidence correction, and explicitly defers the
 post-fix Obsidian math-rendering check to a future test. Nothing further is needed
-from the owner to close Phase 3.** Phase 4 milestones 1 and 2 are now implemented
-and fixture-validated. Versioned explained mastery policy is next. No merge or
+from the owner to close Phase 3.** Phase 4 milestones 1–3 are now implemented
+and fixture-validated. Native assessment/correction integration is next. No merge or
 release is authorized, and no new local owner test is needed yet.
 
 ## Git and runtime baseline
 
 - Existing checkout: `/workspace/tutor`. This milestone continued clean from
-  **35d533892cec91edd093d2c076290e40628dad74**, the first Phase 4 core milestone,
+  **f839ccb3b52aa4e0e65359f895f973e4dc4e331d**, the durable-attempt milestone,
   on `phase4/assessment-mastery`. Phase 3 closeout is **12e4ae7**. The original
   local branches, including `work` at `bee802c`, remain preserved. No reset,
   worktree, merge or force push occurred.
@@ -63,32 +64,29 @@ in an appropriate future interaction if useful; no standalone math test now.
 
 ## Validation and remaining limits
 
-`npm run check` passed for this implementation on Linux x64
-Node26.13.1/npm12.2.2: **313 tests, zero failures/skips, lint, strict typecheck
-and build**. Log: `work/phase4-attempts-check.log`. The 24 new cases cover durable
-request/capture identity, terminal completion, duplicate/cancel/restart/late output,
-interrupted writes/commits and a fresh marked Linux filesystem. Existing
-exact math JSON/SSE/CRLF, tutor.v1/v2 pairing, old histories, no-resend recovery,
-provider/native and archived-report regressions also pass. No actual new Windows
-rendering or grading-quality result is inferred. Prior 272/289-test results remain
-historical evidence in [TESTING.md](TESTING.md).
+`npm run check` passed on Linux x64 Node26.13.1/npm12.2.2: **339 tests, zero
+failures/skips, lint, strict typecheck and build**. Log: `work/phase4-mastery-check.log`.
+The 26 new cases cover explicit rules/stages, independent and assisted evidence,
+repeated prompts, conditions, contradictions and repair, corrections/invalidation,
+conflicts, definition/policy changes, bounded slices/dependencies, withheld records,
+fresh-service reconstruction, concurrent changes and targeted reads. Old schema/
+hash/lesson/provider/native/report regressions pass. All new inputs are generated
+in memory; positive native-condition assertions do not attest real capture,
+grading quality or learner mastery. [Actual validation](TESTING.md).
 
-The restored cloud runtime started at Node24.19.0/npm11.9.0. Preferred exact
-Node26.13.1/npm12.2.2 were installed only in ignored `work/toolchain`; project
-engines, dependencies and lockfile are unchanged. For this checkout use
+Preferred exact Node26.13.1/npm12.2.2 remain under ignored `work/toolchain`;
+project engines, dependencies and lockfile are unchanged. In this checkout use
 `export PATH="$PWD/work/toolchain/node_modules/.bin:$PATH"` before npm commands.
-Existing v1 schemas/hashes/replay, lessons, tutor prompts, HTTP/auth/native gates,
-Obsidian files and all 41 documentation JSON files remain unchanged. Two existing
-stream files share the strict protocol and add the fixed assessment diagnostic
-stage; teaching keeps its original envelope and 8 KiB limit. No completed
-standalone acceptance command, Windows/auth/GPT smoke check or waived benchmark
-was repeated. New checks use generated data, including one newly created, marked
-temporary Linux vault; no pre-existing vault was accessed. Preservation checks
-against `35d5338` confirm all 41 documentation JSON files and 162 unchanged
-source/test/toolchain files; the two shared-stream changes are reviewed separately.
-All 338 local links and 48 anchors across 13 affected Markdown files and Git
-whitespace pass. Earlier handoffs'
-"41 raw archives" count included the research source inventory.
+The only changed existing runtime file is `src/storage/ledger.ts`: an additive
+bounded query and opt-in dependency limits/data capture. Old query contracts,
+v1 schemas/hashes/replay, lessons, exact tutor prompts, assessment durability,
+HTTP/auth/native gates and all 41 documentation JSON files remain preserved.
+No completed standalone acceptance command, Windows/auth/GPT smoke check or waived
+benchmark was repeated. No existing vault, auth or model access occurred.
+Preservation audit against `f839ccb` confirms all 41 documentation JSON files
+and 170 other existing source/test/toolchain files are byte-exact. All 335 local
+links and 48 anchors across 13 affected Markdown files and Git whitespace pass.
+No full test rerun is needed for final documentation-only changes.
 
 Broader account/workspace, real simultaneous-grant, full crash/exit, every
 pending-auth unload, live teaching-quality and remote stopping/refund evidence
@@ -144,24 +142,56 @@ Obsidian adapter with real atomic exclusive creation and the accepted personal
 selection/credit-off/protected revision/catalog/lease/HTTP/cancellation guards.
 Offline independent sync writers are not certified as globally exactly-once.
 
+## Completed Phase 4 milestone 3
+
+`mastery-policy.ts`, `mastery.ts`, `mastery-evidence.ts` and `mastery-service.ts`
+add explicit versioned rules, a deterministic explained stage and a bounded reader.
+`domain-packs/mastery-policies.ts` supplies opt-in statistics/language examples:
+3 distinct whole-rubric successes, 2 sessions, both named contexts and moderate/high
+confidence; 2 strictly later successes in the same condition resolve a contradiction.
+Rules are provisional and pinned to exact definitions. Confidence is not probability.
+
+Only matching validated durable native attempts, committed event/submission/snapshot
+and educational eligibility can contribute independent performance. Assisted work
+can show introduction; manual/generated/legacy evidence stays excluded. Repeated
+exercise/turn identities and exact questions cannot inflate successes. All failures
+and their repair evidence remain visible. Corrections and invalidation use existing
+append-only replay; changed definitions require a newly bound explicit policy and
+never silently validate old targets. Missing/changed policy definitions yield no
+stage (`null`), with reasons. [Full semantics and limits](PHASE4_MASTERY.md).
+
+The additive ledger query reads a default32/max64 assessment seed plus bounded
+256-record dependencies. It reports selected/included/omitted/withheld evidence,
+time range and diagnostics; a recent slice cannot assert reliability even if it
+contains enough successes. Completeness means current local indexed target, never
+lifetime/unsynced history. Histories beyond the window remain partial. The service
+rechecks the bounded ledger after reading attempt folders and refuses concurrent
+changes. It uses no persistent mastery cache, provider, recovery or source writes.
+Existing vault-change notifications remain required; no routine history scan.
+
 ## Next Phase 4 task
 
-Implement [milestone 3](PHASE4_PLAN.md#bounded-implementation-sequence), versioned
-explained mastery policy. Use the committed attempt/ledger evidence and educational
-eligibility boundary; never infer authority from old independent/native_text
-fields or generated/manual evidence. Define explicit provisional domain rules for
-acceptable rubric levels, independent observations/confidence, conditions/context
-coverage and contradictory evidence. Do not infer success from label order or
-invent a universal percentage. Return contributing/excluded evidence, reasons,
-definition/policy revisions and bounded query coverage; a sliced recent query is
-not complete lifetime evidence. Corrections, invalidation and changed definitions
-must recompute deterministically without editing old observations. Preserve v1
-hash/read paths, separate teaching/assessment prompts and no-resend recovery.
+Implement [milestone 4](PHASE4_PLAN.md#bounded-implementation-sequence), native
+assessment and correction workflow. Start with an explicit assessment action on a
+newly captured answer and explicitly selected target, assistance basis and meaningful
+condition. Make the separate model request clear. Add real atomic exclusive creation
+to the Obsidian attempt adapter; reuse native selected personal sign-in/model,
+credit-off review, protected revision/catalog/lease, exact pre-HTTP persistence,
+strict assessment parser, HTTP bounds and owned cancellation. Do not bypass those
+guards through a valid capture object or teaching admission.
 
-Start with generated fixtures and targeted reads; no live request or old vault
-access is needed. Native assessment/correction controls and genuinely new focused
-Windows testing follow later in the already authorized phase. Confidence is not
-a calibrated probability. No FSRS/planner or separately deferred heading work.
+Show criterion results, exact evidence and the derived state/limitations using
+minimal controls. Corrections append replacement/supersession records; edited
+answers require a fresh snapshot and explicit reassessment. Preserve all old
+lessons, failed attempts, versioned request bytes and no-resend recovery. Ordinary
+teaching/editing must not grade or backfill history automatically.
+
+Continue with generated checks first. When the complete new native workflow is
+ready, prepare one focused Windows assessment/correction check. No owner test is
+needed for this core-only milestone. The deferred math observation may join a
+suitable future interaction; do not repeat completed acceptance. No FSRS/planner
+or separately deferred heading work. Do not infer platform or grading quality
+from generated positive native-condition cases.
 
 The owner's complete [lesson heading/Q/A hierarchy](PRD.md#lesson-organization-for-a-future-phase)
 is separately tracked future interaction work. Do not add nested threading or

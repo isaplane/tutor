@@ -7,8 +7,9 @@ Work on `phase4/assessment-mastery` in the existing checkout, preserving the
 Phase 3 closeout branch and all prior lessons/reports. No completed acceptance
 rerun, uncertain replay, merge or release. The first [assessment-validation core](PHASE4_ASSESSMENT_VALIDATION.md)
 milestone and [durable assessment attempts](PHASE4_DURABLE_ASSESSMENTS.md) are
-complete. Explained mastery policy is next. Current ordinary regression checks
-pass 313 tests/lint/typecheck/build; native grading is unwired.
+complete, as is [explained mastery](PHASE4_MASTERY.md). Native assessment and
+correction integration is next. Current ordinary regression checks pass 339
+tests/lint/typecheck/build; native grading is unwired.
 
 
 Use repository documents as the durable project wiki. Chat is the working

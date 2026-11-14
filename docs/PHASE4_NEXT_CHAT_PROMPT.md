@@ -2,73 +2,75 @@
 
 November 14, 2026 (America/New_York). Phase 3 is complete with documented
 deferrals; the owner authorized Phase 4 and deferred checking math rendering.
-The validation core and durable-attempt milestones are complete; mastery policy is next.
+Assessment validation, durable attempts and explained mastery are complete.
+Native assessment and correction integration is next.
 
 ```text
 Continue isaplane/tutor in the existing checkout on phase4/assessment-mastery.
 Read AGENTS.md, docs/HANDOFF.md, docs/PRD.md, docs/PHASE3_CLOSEOUT.md and
-docs/PHASE4_PLAN.md, docs/PHASE4_ASSESSMENT_VALIDATION.md and
-docs/PHASE4_DURABLE_ASSESSMENTS.md, including relevant
-architecture/data-model/testing guidance.
-Inspect actual Git/files. Phase 4 assessment/mastery/evidence correction is
-authorized by the owner's November 14 instruction; no repeat permission needed.
+docs/PHASE4_PLAN.md, docs/PHASE4_ASSESSMENT_VALIDATION.md,
+docs/PHASE4_DURABLE_ASSESSMENTS.md and docs/PHASE4_MASTERY.md, including
+relevant architecture/data-model/testing guidance. Inspect actual Git/files.
+Phase4 assessment/mastery/evidence correction is already authorized; no repeat
+permission needed. Work on milestone4, native assessment and correction workflow.
 
-Phase 3 runtime baseline is tutor0.3.17 at 7a5438f, closeout12e4ae7. Phase4
-milestone1 added proposal/eligibility modules (35d5338). Milestone2 adds durable
-attempts, exact assessment requests, terminal-only events and idempotent local
-recovery. Native assessment controls/auth/HTTP remain unwired; package stays0.3.17.
-Its npm run check passed Node26.13.1/npm12.2.2:313 tests,0 failures/skips,
-lint,typecheck,build (24 new cases); log work/phase4-attempts-check.log.
-Check actual tooling; this cloud checkout uses
-ignored work/toolchain/node_modules/.bin on PATH. Verify actual Git. Preserve
-phase3/gpt-subscription and all other work. No merge/reset/force push/worktree.
+Runtime baseline remains tutor0.3.17 (7a5438f), Phase3 closeout12e4ae7.
+Milestone1 is35d5338; milestone2 isf839ccb. Milestone3 adds explicit versioned
+mastery rules, deterministic explained state, bounded ledger windows and a fresh
+provider-free reader. Its npm run check passed Node26.13.1/npm12.2.2:339 tests,
+0 failures/skips, lint/typecheck/build (26 new cases); log work/phase4-mastery-check.log.
+Check actual Git/tooling; this cloud checkout uses ignored
+work/toolchain/node_modules/.bin on PATH. Preserve phase3/gpt-subscription and
+all other work. No merge/reset/force push/worktree/release.
 
-The owner reports normal answers/reasonable responses. Real first-reply and
-separate cancellation/recovery checks are accepted. All41 tracked docs JSON files
-(40 reports plus the research source inventory),
-four failed lessons, completed/cancelled lessons and later normal lessons stay
-intact. No completed Windows/auth/Phase1/2/3/GPT smoke/performance rerun and no
-uncertain replay. Math instructions are fixed in tutor.v2, but actual post-fix
-model adherence/Obsidian rendering is owner-deferred to a future appropriate
-test. Do not request a separate math check or rewrite old output.
+Implement an explicit native assessment action with selected competency, exact
+new answer snapshot, assistance declaration and meaningful configured condition.
+Make the additional model request clear. Native assessment remains unwired:
+implement real atomic exclusive creation for attempt storage and reuse selected
+personal sign-in/model, credit-off review, protected revision/catalog/lease,
+exact pre-HTTP persistence, strict separate assessment output and bounded HTTP
+with owned cancellation. Valid capture JSON or teaching admission is not enough.
 
-Continue Phase4 milestone3: versioned explained mastery policy. Inspect the new
-assessment core/service/store and existing schemas/replay/ledger. Use committed
-attempt authority, exact evidence and educational eligibility; generated/manual/
-legacy records cannot become independent evidence through favorable fields.
-Specify provisional configurable domain rules for acceptable rubric levels,
-independent observations, confidence, context/condition coverage and contradictory
-evidence. Do not infer success from label order or invent a universal percentage.
-Return contributing/excluded evidence/reasons, definition/policy revisions and
-window/coverage limits. Sliced recent observations are not complete lifetime data.
-Corrections/invalidation/definition changes must recompute deterministically,
-preserving old observations, hashes and no-resend recovery. Begin with generated
-fixtures and targeted reads; no real model/old vault or backfill is needed.
+Show criterion evidence and explained state/coverage with minimal native controls.
+Corrections append replacements and supersessions; edited answers need a fresh
+snapshot and explicit reassessment. Ordinary teaching/editing keeps its behavior;
+no backfill or automatic assessment of old lessons. Start with generated checks.
+Prepare one focused new Windows workflow check only when complete integration is
+ready. No local owner test is needed for the completed core-only milestone.
 
-Preserve durable-attempt semantics: exclusive Start creation grants only a fresh
-invocation's dispatch permission; saved records cannot recreate it. Only a validated
-terminal token can create the app-assigned event. A complete validated durable
-intent is the commit point; later cancellation can finish that accepted local
-commit, while earlier cancellation/late output cannot create evidence. Native
-assessment still needs atomic-create Obsidian storage and the accepted native
-auth/HTTP/owned-operation guards. Controls/correction and new Windows testing
-follow later in the authorized sequence; no owner test is needed now.
+Preserve durable semantics: only successful exclusive Start creation grants a
+fresh dispatch; reopening/duplicates/uncertainty never resend. Only validated
+terminal completion can create the app-assigned event. Beginning the validated
+intent write is the commit point; later cancellation may finish that local commit,
+earlier cancellation/late output cannot create evidence. Restore exact saved
+bytes; preserve v1 schemas/hashes, known tutor.v1/v2 pairs and all provider guards.
 
-Retain strict known-prompt/version/hash validation, v1/v2 tutor compatibility,
-all stream/model/safety/credential guards and exact durable pre-HTTP admission.
-Keep selected personal sign-in/model, credit-off review, catalog/protected
-revision/lease checks, owned cancellation and no-resend recovery. Do not copy
-credentials/change HOME/CODEX_HOME/use paid fallback. Use only fresh marked
-fixtures and the existing marked Windows test vault; inspect actual path/marker
-before writes. Preserve OneDrive source/plugin sharing and separate local
-vault/settings/writer/auth identities. Never use a primary vault.
+Preserve mastery semantics: explicit provisional rules and definition hashes;
+generated/manual/legacy evidence excluded, assisted work introduction only;
+repeated prompt/exercise/turn identities do not inflate successes. Failures and
+later repair support remain visible, corrections/invalidation recompute. Default32/
+max64 seed plus256 dependencies; report omissions/withheld data/diagnostics.
+Even favorable sliced evidence cannot assert reliability. Completeness is the
+current local index, not lifetime or offline history. No persistent mastery cache,
+provider request or recovery on query. Known source changes invalidate the result;
+vault notifications remain required. Confidence is not probability.
 
-The full Lesson/Conversation/Notes, concept-title and unnumbered nested Q/A
-hierarchy is recorded in PRD for separate future interaction work. It is not
-implicitly added to Phase4. Planner/FSRS/dashboard/Voice, optional providers,
-Linux desktop acceptance, Phase5+, release and merge remain outside scope.
-Keep policy thresholds explicit/versioned/provisional, not claimed calibrated.
-Update owning docs/handoff, run checks appropriate to actual changes, commit and
-push milestones under standing authorization. Do not repeat passed checks when
-only handoff documentation changed. Give concise updates and GitHub doc links.
+The owner reports normal answers/reasonable responses. Accepted first-reply and
+separate cancellation/recovery checks stay closed. Preserve all41 docs JSON files
+(40 reports plus research inventory), four failed lessons, accepted lessons and
+later normal lessons/private drafts. No completed Windows/auth/Phase1/2/3/GPT smoke
+or waived performance rerun; no uncertain replay. Actual post-fix tutor.v2 math
+adherence/rendering is owner-deferred. No standalone math test or output rewrite.
+
+Keep credentials protected; no HOME/CODEX_HOME changes or paid/provider fallback.
+Only marked disposable test vaults; inspect actual path/exact marker before writes.
+Preserve OneDrive source/plugin sharing and separate local vault/settings/writer/
+auth identities. Never use a primary vault. Native admission remains marked Windows.
+
+The full Lesson/Conversation/Notes and nested unnumbered Q/A hierarchy is separately
+tracked future interaction work, not implicitly Phase4. Planner/FSRS/dashboard/
+Voice, optional providers, Linux desktop acceptance and Phase5+ remain excluded.
+Update owning docs/handoff, run appropriate checks, commit/push milestones under
+standing authorization. Do not repeat passing checks for documentation-only edits.
+Give concise updates and GitHub links for owner instructions.
 ```

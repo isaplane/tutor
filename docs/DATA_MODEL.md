@@ -43,6 +43,15 @@ cannot be promoted on reopening. This is additive: v1 event/snapshot hashes and
 fixtures cannot establish independent mastery. Native capture/transport remains
 unwired; a capture object alone is not a dispatch/completion capability.
 
+The [mastery contract](PHASE4_MASTERY.md) adds `mastery-policy.v1` and a derived
+`explained-mastery.v1` result without changing any persisted observation. Explicit
+accepted levels, confidence, independent counts, sessions and conditions are pinned
+to definition hashes. The result preserves exclusions and contradictions, reports
+current local index coverage and cannot assert reliability from a sliced window.
+Corrections/invalidation/policy changes recompute on every targeted read; no new
+mastery cache or authoritative note property is stored. Native controls remain
+unwired. The example rules are provisional, not calibrated teaching standards.
+
 ## Machine-local authentication records
 
 The [OAuth boundary](PHASE3_OAUTH.md) uses version-1 encrypted

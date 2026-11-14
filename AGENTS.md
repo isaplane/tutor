@@ -23,8 +23,11 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   is also complete with 24 new cases and 313 tests/lint/typecheck/build passed.
   It adds exact saved requests, terminal-only events and no-resend recovery using
   generated providers. Native assessment/auth/HTTP controls remain unwired;
-  an atomic-create Obsidian adapter is still required. Next is versioned explained
-  mastery policy, with explicit provisional rules and bounded coverage.
+  an atomic-create Obsidian adapter is still required. The third [explained mastery
+  milestone](docs/PHASE4_MASTERY.md) is complete with 26 new cases and 339 tests,
+  lint/typecheck/build passed. Its explicit provisional rules disclose coverage,
+  contributions, exclusions and contradictions. No persistent mastery cache or
+  automatic old-history grading. Next is native assessment/correction integration.
   Teaching snapshots currently hardcode independent assistance; do not promote
   old tutoring or fixture/manual evidence into mastery from those fields.
   Preserve known prompt/version pairs, old hashes and no-resend recovery.

@@ -152,3 +152,10 @@ registration/model, credit-off review, protected revision/catalog/lease, bounded
 HTTP and owned cancellation guards. Existing teaching admission cannot authorize
 an assessment merely because its capture JSON is valid. No new local owner test
 is needed until that complete new workflow is ready.
+
+## Subsequent status
+
+Milestone 3 is now complete: [explained mastery](PHASE4_MASTERY.md), with 26 new
+generated cases and 339 tests/lint/typecheck/build passed. Native assessment and
+correction integration is next; the historical milestone 2 evidence above remains
+unchanged. No new local owner test is requested yet.
