@@ -41,8 +41,11 @@ and 2 unchanged Learning files. It closes that bounded check, not real-account
 simultaneous grants. The 0.3.7 [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md)
 now passed all eleven checks, zero inference and 2 unchanged Learning files; it is
 closed. Plugin 0.3.8 supplies stable account labels, protected display metadata and
-returning identity/revision read-back. Its new [identity check](PHASE3_NATIVE_IDENTITY.md)
-is ready, result pending. No expiry wait or model call is requested. Inference
+returning identity/revision read-back. Its [identity check](PHASE3_NATIVE_IDENTITY.md)
+now passes all twelve checks, zero inference and 2 unchanged original files;
+no rerun. Plugin 0.3.9 fixes the reported settings clipping with stacked
+descriptions and wrapping controls; a [short visual check](PHASE3_SETTINGS_LAYOUT.md)
+is ready. Next implementation is the bounded real Responses/editor flow. Inference
 stays gated; real different-account switching and simultaneous remote grants
 remain unverified, with no deliberate race or second-account test requested.
 

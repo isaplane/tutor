@@ -23,6 +23,9 @@ Settings actions must acknowledge a click immediately with visible progress in
 the settings pane, then show completion, cancellation or failure. This includes
 Load saved sign-ins and Renew if due. Prevent duplicate actions while keeping
 Disconnect available for cancellation. Messages must not expose credentials.
+Settings labels and descriptions must remain readable in narrow panes. Long
+account/model labels must fit the pane, and button groups must wrap without
+clipping actions or squeezing descriptions into a narrow column.
 
 Latest owner feedback: the repeated `In reply to You 1` blurb is unnecessary, and
 visible numbering is probably unnecessary. Association and stable identity must

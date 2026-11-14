@@ -59,8 +59,9 @@ or change the remote setting, persist a synced authorization flag, or open the
 independent live gate. Disconnect, auth/model/registration changes and reload
 clear it. This supplies the implementation binding, not new evidence about a
 different account. One-machine natural renewal and pending-consent unload have
-since passed. Returning identity continuity, inference cancellation, other pending
-HTTP/refresh unload and tutoring evidence remain open. The next
-[identity check](PHASE3_NATIVE_IDENTITY.md) does not repeat the usage questions or
-change credit settings; live use remains disabled. The accepted consent/catalog and older
+since passed, as has [returning identity continuity](PHASE3_NATIVE_IDENTITY.md)
+for one selected personal registration. Its review flag was already false;
+the report does not attest a true-to-false transition or change remote settings.
+Live inference cancellation, other pending HTTP/refresh unload and tutoring
+evidence remain open. Live use remains disabled. The usage questions and accepted
 diagnostics are not repeated.

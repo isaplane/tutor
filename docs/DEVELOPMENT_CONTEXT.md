@@ -143,10 +143,13 @@ confirmed cleanup, no real auth/model calls, 2 unchanged Learning files. The act
 helper was 0.3.6/Node24.20.0; preserve those versions and the owner's preferred
 upgrade without a rerun. The 0.3.7 [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md)
 now passed all eleven checks, with zero inference and 2 original Learning files
-unchanged. It is closed. Plugin 0.3.8 prepares [returning identity continuity](PHASE3_NATIVE_IDENTITY.md):
+unchanged. It is closed. Plugin 0.3.8 added [returning identity continuity](PHASE3_NATIVE_IDENTITY.md):
 stable local account labels and a newly validated ID token/protected read-back for
-one selected saved sign-in. Its Windows result is pending; no expiry wait, second
-account or model request is needed. Use succinct
+one selected saved sign-in. Its Windows report now passes all twelve checks,
+zero inference and 2 unchanged original files. It is closed. The owner's
+screenshots exposed squeezed descriptions/clipped buttons; plugin 0.3.9 fixes
+this layout with stacked descriptions and wrapping controls. Its [short visual
+check](PHASE3_SETTINGS_LAYOUT.md) requires no browser sign-in or renewal. Use succinct
 numbered steps, optional context at the bottom and GitHub instruction-page links
 in chat. Keep the command-first/report-last clipboard sequence.
 

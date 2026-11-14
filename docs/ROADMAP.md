@@ -222,6 +222,10 @@ The 0.3.7 [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) now passes all
 eleven checks, zero inference and 2 unchanged Learning files; it is closed.
 Plugin 0.3.8 adds stable sign-in labels, protected validated display metadata and
 returning identity/revision read-back. Its [identity check](PHASE3_NATIVE_IDENTITY.md)
-is ready, Windows result pending. Direct inference/editor behavior, other pending
+now passes all twelve checks with zero inference and 2 unchanged original files;
+it is closed. Plugin 0.3.9 fixes settings clipping; the [short visual
+check](PHASE3_SETTINGS_LAYOUT.md) is ready without another sign-in. The next
+implementation milestone is a bounded real Responses/editor acceptance flow.
+Direct inference/editor behavior, other pending
 HTTP/refresh unload, account changes and real-account simultaneous refresh remain
 unverified. Production inference stays gated.

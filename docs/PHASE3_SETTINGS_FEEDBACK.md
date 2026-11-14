@@ -6,7 +6,10 @@ This closes the requested Load/reopen settings feedback check without a JSON
 report. It does not attest unexercised cancellation or pending-work unload.
 The subsequent [refresh process-ownership check](PHASE3_AUTH_CONCURRENCY.md) also
 passed, as has [pending-consent unload](PHASE3_NATIVE_UNLOAD.md).
-Next: [returning identity continuity](PHASE3_NATIVE_IDENTITY.md).
+[Returning identity continuity](PHASE3_NATIVE_IDENTITY.md) also passed. The owner
+then reported a separate clipping issue; plugin 0.3.9 fixes it, with a new
+[short visual check](PHASE3_SETTINGS_LAYOUT.md). This does not reopen the accepted
+feedback check below.
 
 The instructions below are retained as history; **do not rerun them**.
 The renewal test also passed. This check only loaded local sign-ins.

@@ -182,15 +182,18 @@ export default class FoundationPlugin extends Plugin {
           } finally { notice.hide(); }
         });
       }
-      this.command('subscription-prepare-identity', 'Prepare ChatGPT identity check', async () => {
-        this.subscription.prepareIdentityCheck(this.authCheckContext(), this.lessonTasks.size);
-        new Notice('Identity check ready. Sign in once with the selected saved account, then copy the identity report.', 10000);
-      });
-      this.command('subscription-identity-report', 'Copy ChatGPT identity report (no inference)', async () => {
-        const report = this.subscription.identityCheckReport(this.authCheckContext(), this.lessonTasks.size);
-        const modal = new TextModal(this.app, 'ChatGPT identity report', JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
-        this.modals.add(modal); modal.open();
-      });
+      // The accepted identity collector is pinned to its historical 0.3.8 build.
+      if (this.manifest.version === '0.3.8') {
+        this.command('subscription-prepare-identity', 'Prepare ChatGPT identity check', async () => {
+          this.subscription.prepareIdentityCheck(this.authCheckContext(), this.lessonTasks.size);
+          new Notice('Identity check ready. Sign in once with the selected saved account, then copy the identity report.', 10000);
+        });
+        this.command('subscription-identity-report', 'Copy ChatGPT identity report (no inference)', async () => {
+          const report = this.subscription.identityCheckReport(this.authCheckContext(), this.lessonTasks.size);
+          const modal = new TextModal(this.app, 'ChatGPT identity report', JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
+          this.modals.add(modal); modal.open();
+        });
+      }
       // These run outside the ordinary command queue so Disconnect can interrupt
       // a pending browser consent. They are still tracked for unload/settled.
       for (const [action, name] of [['load', 'Load local ChatGPT sign-ins'], ['sign_in', 'Sign in to ChatGPT'],
@@ -580,7 +583,7 @@ class FoundationSettings extends PluginSettingTab {
     this.containerEl.createEl('h2', { text: 'Adaptive Learning Foundation' });
     this.statusEl = this.containerEl.createEl('p', { attr: { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' } });
     this.statusEl.style.cssText = 'position: sticky; top: 0; z-index: 1; background: var(--background-primary); padding: 8px 0;';
-    this.body = this.containerEl.createEl('div'); this.render();
+    this.body = this.containerEl.createEl('div', { attr: { class: 'tutor-settings' } }); this.render();
   }
   private render(): void {
     if (this.disposed || !this.body || !this.statusEl) return;
@@ -601,7 +604,7 @@ class FoundationSettings extends PluginSettingTab {
     new Setting(container).setName('ChatGPT').setDesc(`${subscription.busy ?? (subscription.connected ? 'Connected' : 'Disconnected')}${subscription.error ? ` · ${subscription.error}` : ''}${subscription.connected && selected ? ` · ${selected.label}` : ''}`)
       .addButton(button => button.setButtonText('Load saved sign-ins').setDisabled(busy).onClick(() => run('load', signal => this.plugin.subscriptionControl('load', '', signal))))
       .addButton(button => button.setButtonText('Disconnect').setDisabled(!this.canDisconnect('disconnect')).onClick(() => run('disconnect', () => this.plugin.subscriptionControl('disconnect'))));
-    new Setting(container).setName('Sign-in').setDesc('Choose a saved sign-in explicitly, or create one with browser consent. Account details and the stable sign-in label stay local. Select the same account in the browser; another workspace needs its own registration. Selection clears on reload.')
+    new Setting(container).setName('Sign-in').setDesc('Choose a saved sign-in, or New sign-in for another account or workspace. Selection clears on reload; account details stay local.')
       .addDropdown(dropdown => {
         dropdown.addOption('', 'New sign-in');
         subscription.registrations.forEach(row => dropdown.addOption(row.id, `${row.label} · ${row.status}`));

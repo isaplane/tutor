@@ -1,0 +1,40 @@
+/* Keep long local account/model labels from squeezing descriptions or pushing
+   native controls out of Tutor's settings pane. Other plugins are unaffected. */
+.tutor-settings .setting-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.tutor-settings .setting-item-info {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-right: 0;
+  overflow-wrap: anywhere;
+}
+
+.tutor-settings .setting-item-control {
+  flex: 0 1 auto;
+  min-width: 0;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.tutor-settings .setting-item-control select,
+.tutor-settings .setting-item-control input[type="text"] {
+  flex: 1 1 16rem;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
+.tutor-settings .setting-item-control button {
+  flex: 0 1 auto;
+  max-width: 100%;
+  height: auto;
+  min-height: var(--input-height);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

@@ -144,7 +144,8 @@ supersedes the earlier missing-contract conclusion. The [direct request/stream
 component](PHASE3_RESPONSES.md) now passes fixtures. V3 lessons/v2 manifests and
 gated native inference wiring were implemented in 0.3.4; the [Windows synthetic
 durability check](PHASE3_DIRECT_LESSONS.md) is now accepted. Live tutoring stays
-blocked pending remaining identity-continuity and direct-integration evidence.
+blocked pending real direct-integration evidence; the returning identity result
+is now accepted below within its single-registration scope.
 Current full checks pass 245 tests; the 187-test authentication baseline above
 retains its original scope. Plugin 0.3.3 now adds an internal selected-session/model
 request seam and explicit native authentication controls with pinned Node HTTPS;
@@ -239,8 +240,17 @@ replays the exchange and cannot produce successful continuity evidence. The
 [Windows identity check](PHASE3_NATIVE_IDENTITY.md) requires one explicit saved
 sign-in and validates twelve reported boundaries with original-file preservation.
 Its private checkpoint is lost on reload; labels/account details never enter
-reports, URLs, learning records or synced settings. The result is pending. No
-second account, workspace change, expiry wait or model request is requested.
+reports, URLs, learning records or synced settings. The Windows result now passes
+all twelve checks, zero inference and 2 unchanged original files. It closes one
+returning selected personal registration only. There were no other registrations
+to compare, and the review flag was already false. No rerun or second account,
+workspace change, expiry wait or model request is requested by that check.
+
+Plugin 0.3.9 fixes the reported narrow settings layout and includes its scoped
+stylesheet in build/deploy. The completed identity commands remain only in
+historical 0.3.8 builds/tests; collectors and report schemas stay pinned. The
+[short visual check](PHASE3_SETTINGS_LAYOUT.md) does not authenticate. Auth/session
+formats, identity checks and the blocked inference policy are unchanged.
 
 Official registration/account/preview/inference and personal-control guidance was
 rechecked November 13. The documented registration binds a user/workspace, and

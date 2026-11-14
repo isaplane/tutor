@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase3.native-identity-acceptance",
+  "observedAt": "2026-11-14T03:01:28.599Z",
+  "toolVersion": "0.3.8",
+  "nodeVersion": "v24.20.0",
+  "result": {
+    "report": {
+      "schemaVersion": 1,
+      "kind": "phase3.native-identity-report",
+      "preparedAt": "2026-11-14T02:59:40.983Z",
+      "observedAt": "2026-11-14T03:01:20.997Z",
+      "preparedContext": {
+        "toolVersion": "0.3.8",
+        "platform": "win32",
+        "nodeVersion": "v20.18.2",
+        "electronVersion": "34.2.0",
+        "chromeVersion": "132.0.6834.196",
+        "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+        "learningRoot": "Learning",
+        "exactMarkerVerified": true
+      },
+      "context": {
+        "toolVersion": "0.3.8",
+        "platform": "win32",
+        "nodeVersion": "v20.18.2",
+        "electronVersion": "34.2.0",
+        "chromeVersion": "132.0.6834.196",
+        "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+        "learningRoot": "Learning",
+        "exactMarkerVerified": true
+      },
+      "before": {
+        "instanceId": "fddb1baa-1e55-4378-89d3-7c6e8a83924d",
+        "registrationCount": 1,
+        "selectedStatus": "ready",
+        "selectedRevision": 22,
+        "hasValidatedIdentity": true,
+        "accessReady": false,
+        "connected": false,
+        "visibleModelCount": 0,
+        "busy": false,
+        "pendingTasks": 0,
+        "cleanupFailed": false,
+        "lastFailure": null,
+        "includedUseReviewed": false,
+        "modelRequests": 0,
+        "signInSequence": 0,
+        "waitingForCallback": false,
+        "listenersOpened": 0,
+        "listenersClosed": 0
+      },
+      "after": {
+        "instanceId": "fddb1baa-1e55-4378-89d3-7c6e8a83924d",
+        "registrationCount": 1,
+        "selectedStatus": "ready",
+        "selectedRevision": 24,
+        "hasValidatedIdentity": true,
+        "accessReady": true,
+        "connected": true,
+        "visibleModelCount": 8,
+        "busy": false,
+        "pendingTasks": 0,
+        "cleanupFailed": false,
+        "lastFailure": null,
+        "includedUseReviewed": false,
+        "modelRequests": 0,
+        "signInSequence": 1,
+        "waitingForCallback": false,
+        "listenersOpened": 1,
+        "listenersClosed": 1
+      },
+      "selectedRegistrationUnchanged": true,
+      "otherRegistrationsUnchanged": true,
+      "observationsDropped": false,
+      "observations": [
+        {
+          "action": "sign_in",
+          "outcome": "passed",
+          "code": null
+        }
+      ],
+      "returningSignIn": {
+        "sequence": 1,
+        "identityMatched": true,
+        "registrationReused": true,
+        "protectedReadBack": true
+      }
+    },
+    "checks": {
+      "nativeWindowsRuntime": true,
+      "sameContextAndInstance": true,
+      "orderedWithinFifteenMinutes": true,
+      "savedIdentitySelected": true,
+      "oneSuccessfulReturningSignIn": true,
+      "validatedIdentityAndReadback": true,
+      "selectedRegistrationPreserved": true,
+      "otherRegistrationsPreserved": true,
+      "readyCatalogAfterSignIn": true,
+      "listenerAndWorkSettled": true,
+      "includedUseReviewCleared": true,
+      "zeroInference": true
+    },
+    "passed": true,
+    "evidence": "One explicit returning sign-in: verified identity/client match and protected read-back. Local labels stay private. Does not attest different-account/workspace switching, concurrent remote grants or inference."
+  },
+  "preservation": {
+    "passed": true,
+    "originalFiles": 2,
+    "unchanged": 2,
+    "changed": 0,
+    "missing": 0,
+    "added": 0,
+    "capturedAt": "2026-11-14T02:58:20.379Z",
+    "evidence": "Original file-byte baseline comparison; new files allowed. Does not attest manual actions. Disable plugin before capture, then reload to start a fresh event segment."
+  },
+  "passed": true,
+  "helperAuthenticationRequests": 0,
+  "modelRequests": 0,
+  "liveReadiness": "blocked"
+}

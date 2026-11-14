@@ -124,7 +124,11 @@ account display metadata from verified ID tokens. Returning sign-in reads back
 its committed protected identity/revision before activation. The new
 [identity continuity check](PHASE3_NATIVE_IDENTITY.md) keeps its private checkpoint
 in one plugin instance and exports only fixed comparisons/counts; its Windows
-result is pending. Neither check opens inference.
+report now passes all twelve checks for one returning personal registration;
+neither check opens inference. Plugin 0.3.9 scopes a stylesheet to the Tutor
+settings body: descriptions precede wrapping controls, and long dropdown/input
+labels stay within the pane. Build/deploy include `styles.css`; destination
+symlink checks precede every copy, and existing plugin settings remain intact.
 
 The active note must be read from the editor to capture unsaved edits. Use editor
 transactions for targeted changes in that active buffer and `Vault.process` for

@@ -78,8 +78,10 @@ remain unchanged. The [small UI check](PHASE3_SETTINGS_FEEDBACK.md) passed by ow
 report. The [process-ownership check](PHASE3_AUTH_CONCURRENCY.md) now passed with
 generated records/fake HTTP and real Windows processes/DPAPI/ACLs. The
 [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) now passed and is closed.
-The next [returning identity check](PHASE3_NATIVE_IDENTITY.md) verifies the saved
-identity/client and protected read-back without inference or waiting for expiry.
+The [returning identity check](PHASE3_NATIVE_IDENTITY.md) now passes all twelve
+checks for one saved personal identity/client and protected read-back, with zero
+inference and 2 unchanged original files. Next implementation is the bounded
+real Responses/editor acceptance flow, with the production policy still blocked.
 Twelve new cases use generated bearer strings and fixture HTTP only. They cover
 exact serialization/restoration, default blocking, UTF-8/chunk/line endings,
 reasoning exclusion, completion/identity/order checks, quota/admission errors,

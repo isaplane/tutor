@@ -1,5 +1,54 @@
 # Validation and test boundaries
 
+## Accepted returning identity and settings layout fix — 0.3.9
+
+November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
+`npm run check` passed lint, strict typecheck, **245 tests, zero failures/skips**,
+and build. Log: `work/settings-layout-check.log`. No dependencies, engines or
+runtime targets changed. Completed identity commands remain available only for
+historical 0.3.8 builds/tests; their strict evaluator/collector are unchanged.
+
+The owner's screenshots reproduced a flex layout problem: long controls squeezed
+descriptions and pushed buttons beyond the pane. The new scoped settings stylesheet
+stacks descriptions above controls, wraps button groups and bounds dropdown/input
+widths. A headless **Chromium154.0.8037.57** fixture rendered actual settings output
+through the existing Obsidian stub with representative native flex CSS and generated
+labels. It reproduced the pre-fix overflow, then passed **24 combinations**:
+three saved/account/long-label states × widths **280/360/620/900 px** × normal/
+enlarged text (**14/20 px**). All controls stayed within the pane, descriptions
+retained width and controls sat below descriptions. Normal/narrow screenshots
+were visually inspected. This is not the owner's actual Obsidian theme or Windows
+runtime; the [three-step visual check](PHASE3_SETTINGS_LAYOUT.md) is ready.
+Ignored artifacts: `work/settings-layout-browser.json` and generated screenshots.
+
+Build/deployment in a newly generated marked fixture copied byte-identical
+`main.js`, `manifest.json` and `styles.css`, preserved existing local settings,
+and refused a stylesheet symlink before overwriting any plugin files. Generated
+scratch was removed; no existing cloud vault/authentication was accessed.
+Log: `work/settings-layout-deploy.json`. No browser sign-in or model request ran.
+
+The [original identity report](phase3-windows-native-identity-passed.json) is
+accepted: **twelve checks recomputed from its strict raw report**, one returning
+selected identity/client match, registration reuse, protected read-back,
+ready eight-model catalog, one listener opened/closed, settled work and zero
+inference. Exact marker and **2 original Learning files unchanged; 0 changed/
+missing/added**. Observed `2026-11-14T03:01:28.599Z` (**November 13, 10:01 p.m.
+New York**), plugin/helper0.3.8, helper **Node24.20.0**, embedded
+**Node20.18.2/Electron34.2.0**, Chrome132.0.6834.196. Preserve those actual versions.
+The original **4,007 bytes** are unchanged, SHA256
+`78420a57a666016de071df7aa2d546661a555445b7457cbe282f6ed6aa2a2518`.
+Exact evaluator equality, outer fields/counts and baseline→prepare→native report→
+collector timestamp order were checked. Zero helper auth does not mean the plugin
+made no authentication requests; it completed one explicit returning sign-in.
+
+Only one registration was present, so the other-registration comparison is not
+real multi-account preservation evidence. Included-use review was false both
+before and after; no true-to-false invalidation was observed. This closes the
+selected returning-identity check, not different-account/workspace switching,
+simultaneous remote grants, crashes or live inference. All **34** earlier raw JSON
+archives remain byte-identical; this report brings the total to **35**. No accepted
+Windows check, Phase1/2 acceptance, performance work or GPT smoke was rerun.
+
 ## Accepted native unload and returning identity preparation — 0.3.8
 
 November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
@@ -14,8 +63,9 @@ The focused auth/settings/identity run passed 46 tests before the full check.
 Log: `work/native-identity-check.log`.
 Dependencies/engines, Node24 helper/types and ES2022 plugin targets are unchanged.
 No existing cloud vault/authentication was accessed; only new generated marked
-fixtures and the owner's uploaded evidence. The [new Windows identity check](PHASE3_NATIVE_IDENTITY.md)
-is ready, not yet run. No inference gate was promoted.
+fixtures and the owner's uploaded evidence. The [Windows identity check](PHASE3_NATIVE_IDENTITY.md)
+was ready at this milestone; its result is now accepted in the 0.3.9 entry above.
+No inference gate was promoted.
 
 The [original Windows unload report](phase3-windows-native-unload-passed.json)
 is accepted: all **eleven checks recomputed from its strict raw report**, including

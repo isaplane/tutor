@@ -13,7 +13,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   resets, force pushes, new worktrees, optional providers or later phases.
 - Phase 3 includes supported GPT subscription tutoring, native controls, bounded
   inspectable context and exact-submit/durable recovery integration. Required
-  eligibility/isolation/authentication gates remain unverified. The production
+  eligibility/isolation/authentication evidence is scoped below. The production
   factory must stay blocked until evidence permits it; finish independent safe
   pieces. See `docs/PHASE3_READINESS.md` and `docs/PHASE3_INTEGRATION.md`.
 - Plugin 0.3.2 retains the gated native launcher, separate connection/inference gates,
@@ -99,9 +99,17 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   pending refresh/HTTP are not attested. Plugin 0.3.8 replaces ordinal sign-in
   labels with stable registration labels and optional validated account details,
   kept only in protected local records/settings views. Returning sign-in checks
-  protected identity/revision read-back before activation. The new
-  [identity continuity check](docs/PHASE3_NATIVE_IDENTITY.md) is ready, result
-  pending: one explicit returning sign-in, no expiry wait or model request.
+  protected identity/revision read-back before activation. The
+  [identity continuity check](docs/PHASE3_NATIVE_IDENTITY.md) now passes all twelve
+  checks: one returning selected sign-in, protected read-back, closed listener,
+  zero inference and 2 unchanged original files. Helper/plugin0.3.8, helper
+  Node24.20.0, embedded Node20.18.2/Electron34.2.0. No rerun. One registration
+  does not establish multi-account preservation; the included-use review was
+  already false. Plugin 0.3.9 fixes the owner's reported settings clipping with
+  scoped stacked descriptions, wrapping controls and a built/deployed stylesheet.
+  The [short visual check](docs/PHASE3_SETTINGS_LAYOUT.md) is ready; no browser
+  sign-in, renewal or JSON is needed. Next enabling implementation is the bounded
+  real Responses/editor acceptance flow after review of its required guards.
   Names/emails/registration IDs never enter its report or synced settings.
   Live inference remains blocked. Never force early renewal, replay an uncertain
   token or clear locks. Different-account switching and real simultaneous grants
