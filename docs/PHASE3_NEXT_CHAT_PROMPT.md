@@ -57,7 +57,9 @@ The next owner check is PHASE3_SETTINGS_FEEDBACK.md: update/build/deploy 0.3.6,
 Load saved sign-ins once, confirm progress/result and retained feedback when
 settings reopens. No new consent, renewal, connection or JSON report is needed.
 Windows instructions must use succinct numbered steps; optional background goes
-at the bottom. Do not invent a Windows UI pass from the automated fixtures.
+at the bottom. Share instruction pages in chat as GitHub file-page links on the
+working branch, such as https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_SETTINGS_FEEDBACK.md.
+Do not invent a Windows UI pass from the automated fixtures.
 
 Owner confirmed personal Go/Plus/Pro, Tutor limit 100%, app credit use OFF. Official
 personal controls provide the included-only path while that holds; don't repeat

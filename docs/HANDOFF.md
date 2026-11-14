@@ -7,12 +7,17 @@ Updated November 13, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 
 ## Scope and current milestone
 
-This milestone began at clean **`41ae6b7`** in `/workspace/tutor` on
+The 0.3.6 implementation began at clean **`41ae6b7`** in `/workspace/tutor` on
 `phase3/gpt-subscription`. Bounded Phase 3 and standing check/commit/push
 permission remain active. No merges, resets, force pushes, new worktrees,
 optional providers or later phases. Preserve shared OneDrive source/plugin files
 and separate marked local vaults/settings/writers/authentication on each PC.
 Never use a primary vault, copy credentials or relocate HOME/CODEX_HOME.
+
+Documentation follow-up from **`3689074`**: the owner requests GitHub page links
+for instructions shared in chat. This preference is now in the wiki guidance,
+`AGENTS.md` and continuation prompt. Documentation/link checks passed; no runtime
+change or application-test rerun was needed.
 
 The owner returned the native renewal report and requested visible settings
 feedback because clicks appeared to do nothing. Plugin **0.3.6** now shows an
@@ -121,7 +126,7 @@ selected-registration review never changes remote settings or opens the live
 gate. Unknown remaining allowance is not unlimited; no exhaustion test or fallback.
 
 Windows test instructions must use succinct numbered steps with optional context
-at the bottom; see [wiki guidance](DEVELOPMENT_CONTEXT.md). The separate cloud
+at the bottom and GitHub page links in chat; see [wiki guidance](DEVELOPMENT_CONTEXT.md). The separate cloud
 vault was `/workspace/tutor-dev-vault-phase0`; inspect its actual path and exact
 43-byte marker `Disposable Adaptive Learning Phase 0 vault\n` before future writes.
 This milestone did not use it or any existing authentication store.
