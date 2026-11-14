@@ -2,6 +2,7 @@ import { validateSubscriptionRequest } from '../core/subscription-request';
 import type { PreparedSubscriptionRequest } from '../core/subscription-request';
 import { SubscriptionResponseStream, SubscriptionSseDecoder, SubscriptionStreamFailure,
   SUBSCRIPTION_RESPONSE_LIMITS, responseRemoteCode } from './subscription-response-stream';
+import type { StreamDiagnostic } from './subscription-stream-diagnostic';
 
 export const SUBSCRIPTION_RESPONSES_ENDPOINT = 'https://api.openai.com/v1/responses';
 export const RESPONSE_CONTENT_TYPES = ['event_stream', 'json', 'html', 'other', 'missing'] as const;
@@ -32,6 +33,7 @@ export interface SubscriptionResponseReceipt {
   httpStatus: number | null; receivedBytes: number; completed: boolean;
   contentType: ResponseContentType | null;
   code: string | null; remoteCode: string | null;
+  stream: StreamDiagnostic;
 }
 export class SubscriptionResponseFailure extends Error {
   #draft: string;
@@ -176,7 +178,8 @@ export class SubscriptionResponseClient {
       else void responseBody?.cancel().catch(() => {});
       this.#busy = false;
       if (sent) {
-        try { this.observe({ httpStatus: diagnostic.httpStatus, contentType: diagnostic.contentType, receivedBytes: diagnostic.receivedBytes, completed, code, remoteCode }); }
+        try { this.observe({ httpStatus: diagnostic.httpStatus, contentType: diagnostic.contentType, receivedBytes: diagnostic.receivedBytes,
+          completed, code, remoteCode, stream: stream.diagnostic }); }
         catch { /* Diagnostic failure cannot replace cleanup or expose a private draft. */ }
       }
     }

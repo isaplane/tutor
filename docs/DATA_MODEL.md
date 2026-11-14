@@ -298,3 +298,12 @@ It records no raw header/parameter. The strict report reader accepts historical
 0.3.10 receipts with this field absent and requires it for 0.3.11; it never invents
 a category for old evidence. Learning requests, manifests, settings and auth
 records do not change. The archived first live failure remains byte-identical.
+
+Version0.3.12 live receipts additionally require `requestLimit: 1` and per-request
+`stream` diagnostics: eventsSeen/eventsAccepted, lastAcceptedEvent, rejectedEvent,
+rejectedItemType and rejectionStage. Counts and known protocol names are bounded;
+unknown names become `unknown`. No event payload, text, IDs, URLs, tool arguments
+or account details are exported. The fixed vocabulary is diagnostic only, never
+an admission list. Historical0.3.10/0.3.11 reports retain absent fields. One-request
+reports remain failed under full two-request acceptance even when a diagnostic
+was collected successfully. Learning/auth/settings schemas stay unchanged.

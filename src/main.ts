@@ -76,7 +76,7 @@ export default class FoundationPlugin extends Plugin {
     return { registration: status.selected, model: status.model, reviewed: status.includedUseReviewed,
       ready: this.running && this.settings?.provider === 'subscription' && status.connected && !status.busy && !status.cleanupFailed &&
         !status.error && row?.status === 'ready' && row.hasValidatedIdentity && row.accessReady };
-  });
+  }, undefined, undefined, 1);
   private liveContext: ReturnType<typeof liveCheckContextSchema.parse> | undefined;
   readonly subscription: SubscriptionControls = new SubscriptionControls(async signal => {
     assertAuthActive(signal); await requireDisposable(this.ledger.io); assertAuthActive(signal);
@@ -366,13 +366,14 @@ export default class FoundationPlugin extends Plugin {
       await this.initializeExamples(); this.liveCheck.assertReady();
       const path = await this.lessons.start(session, 'statistics', 'dialog', { provider: 'subscription', selection: { definitionIds: [], excerpts: [] } });
       await this.openPath(path);
-      new Notice('Live check ready. Write below You 1, then Submit lesson answer. At most two requests; expires in 15 minutes.', 10000);
+      new Notice('Stream diagnostic ready. Write below You 1, then Submit lesson answer once. Finish and copy the report afterward; expires in 15 minutes.', 10000);
     } catch (error) { this.liveCheck.close(); throw error; }
   }
   liveCheckStatus(): string {
-    if (!this.liveCheck.prepared) return 'General tutoring is gated. Prepare live tutoring check opens one test lesson with at most two explicit requests and no selected notes.';
-    return this.liveCheck.active ? `Live check ready: ${this.liveCheck.requests}/2 requests sent. Only its prepared lesson can send.` :
-      `Live check closed: ${this.liveCheck.requests}/2 requests sent. Finish live tutoring check and copy report collects the result.`;
+    if (!this.liveCheck.prepared) return 'General tutoring is gated. Prepare live tutoring check opens one diagnostic lesson for a single request with no selected notes.';
+    const count = `${this.liveCheck.requests}/${this.liveCheck.requestLimit}`;
+    return this.liveCheck.active && this.liveCheck.requests < this.liveCheck.requestLimit ? `Live check ready: ${count} requests sent. Only its prepared lesson can send.` :
+      `Live check closed or request limit reached: ${count} requests sent. Finish live tutoring check and copy report collects the result.`;
   }
   private async finishLiveCheck(): Promise<void> {
     const id = this.liveCheck.lessonId, preparedContext = this.liveContext;

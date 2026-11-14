@@ -280,3 +280,11 @@ as in the official SDK; the declared media type is only a fixed diagnostic
 category. Bodies still need valid bounded events, matching identities, terminal
 completion and safe tutor output. No JSON/HTML fallback, automatic resend or
 inference expansion. [Failure and sources](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311).
+
+Version0.3.12 leaves the event parser's acceptance rules unchanged and adds
+`subscription-stream-diagnostic.ts`: a separate fixed vocabulary for event/item
+names and a strict count/stage receipt. Unknown strings map to `unknown`; event
+payloads never enter reports. The response client snapshots this at settlement.
+Native `SubscriptionLiveCheck` now has requestLimit1, enforced at open and HTTP,
+with the cancellation step refused even after success. The historical two-send
+flow remains fixture-tested. [Diagnostic and evidence](PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312).

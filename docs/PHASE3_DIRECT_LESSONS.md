@@ -1,13 +1,13 @@
 # Direct subscription lessons and accepted Windows durability check
 
-**Current 0.3.11 update:** the first [Windows live report](phase3-windows-native-live-blocked.json)
-failed after one exact, durably saved request: HTTP200, Content-Type refusal before
-body consumption, no inserted reply. The response header/body were not recorded;
-do not infer their contents or zero remote usage. Original files and offline
-recovery passed. The streaming compatibility fix follows official SDK parsing and
-adds a fixed header category to reports. [A fresh bounded check](PHASE3_NATIVE_LIVE.md)
-is ready; preserve the failed lesson and never resend it. General tutoring stays
-blocked. See [failure analysis](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311).
+**Current 0.3.12 update:** the [second Windows live report](phase3-windows-native-live-stream-blocked.json)
+received text with HTTP200 and no Content-Type header, then failed at the
+capability guard. The rejected event/item was not recorded; no exact cause is
+claimed. All 29 prior files and no-resend recovery passed. Version0.3.12 adds
+redacted event diagnostics and limits the native check to **one request**; it
+does not relax accepted events or tool restrictions. [The short diagnostic](PHASE3_NATIVE_LIVE.md)
+is ready. Preserve both failed lessons; general tutoring and full acceptance
+remain blocked. See [analysis](PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312).
 
 November 12, 2026 (America/New_York), plugin **0.3.4**. New v3 lessons/v2 context
 manifests are implemented behind the closed native inference policy. The native

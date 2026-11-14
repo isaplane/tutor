@@ -5,6 +5,7 @@ import { prepareSubscriptionRequest, validateSubscriptionRequest } from '../src/
 import { CONTEXT_LIMITS, TUTOR_INSTRUCTIONS } from '../src/core/tutor-context';
 import { SubscriptionResponseClient, SubscriptionResponseFailure, SUBSCRIPTION_RESPONSES_ENDPOINT } from '../src/providers/subscription-responses';
 import type { SubscriptionResponseReceipt } from '../src/providers/subscription-responses';
+import { streamDiagnosticSchema } from '../src/providers/subscription-stream-diagnostic';
 import { SubscriptionResponseStream, SubscriptionSseDecoder, SUBSCRIPTION_RESPONSE_LIMITS } from '../src/providers/subscription-response-stream';
 import { FIXTURE_SUBSCRIPTION_POLICY, RESPONSE_MODEL, RESPONSE_TEXT, responseEvents, responseMetadata, responseSse, streamResponse } from './support/subscription-responses';
 
@@ -153,6 +154,32 @@ test('unknown capabilities, changed identities, replayed sequence and inconsiste
     const events = responseEvents(); change(events);
     await assert.rejects(client(async () => streamResponse(responseSse(events))).respond(prepared(), 'generated', signal()), error =>
       error instanceof SubscriptionResponseFailure && /^subscription_(stream_protocol|unexpected_capability|model_mismatch|storage_refused)$/.test(error.code));
+  }
+});
+
+test('stream rejection diagnostics identify documented events/items without admitting capabilities or echoing unknown metadata', async () => {
+  for (const [type, itemType, event, stage, item] of [
+    ['response.output_text.annotation.added', null, 'response.output_text.annotation.added', 'event_type', null],
+    ['response.web_search_call.in_progress', null, 'response.web_search_call.in_progress', 'event_type', null],
+    ['response.private_learner_text', null, 'unknown', 'event_type', null],
+    ['response.output_item.added', 'function_call', 'response.output_item.added', 'output_item', 'function_call'],
+    ['response.output_item.added', 'private_learner_type', 'response.output_item.added', 'output_item', 'unknown'],
+  ] as const) {
+    const events = responseEvents().slice(0, 6);
+    events.push({ type, sequence_number: 6, output_index: 1,
+      item: { id: 'PRIVATE_ID', type: itemType, name: 'PRIVATE_NAME', arguments: 'PRIVATE_ARGS' }, annotation: { url: 'PRIVATE_URL' } });
+    const receipts: SubscriptionResponseReceipt[] = [];
+    const instance = new SubscriptionResponseClient(async () => streamResponse(responseSse(events)), FIXTURE_SUBSCRIPTION_POLICY,
+      undefined, receipt => receipts.push(receipt));
+    await assert.rejects(instance.respond(prepared(), 'generated', signal()), isFailure('subscription_unexpected_capability', RESPONSE_TEXT));
+    assert.equal(instance.requestCount, 1); assert.equal(receipts[0]!.completed, false);
+    const trace = streamDiagnosticSchema.parse(receipts[0]!.stream);
+    assert.deepEqual(trace, { eventsSeen: 7, eventsAccepted: 6, lastAcceptedEvent: 'response.output_text.delta',
+      rejectedEvent: event, rejectedItemType: item, rejectionStage: stage });
+    assert.ok(!JSON.stringify(receipts).toLowerCase().includes('private'));
+    assert.equal(streamDiagnosticSchema.safeParse({ ...trace, rejectedEvent: 'response.private_learner_text' }).success, false);
+    assert.equal(streamDiagnosticSchema.safeParse({ ...trace, text: 'PRIVATE' }).success, false);
+    assert.equal(streamDiagnosticSchema.safeParse({ ...trace, eventsAccepted: 8 }).success, false);
   }
 });
 

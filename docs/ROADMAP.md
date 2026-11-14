@@ -231,6 +231,10 @@ first Windows result failed at response MIME handling after HTTP200 and one
 request; prior files and no-resend recovery passed. Version0.3.11 aligns SSE
 selection with the official SDK and prepares a fresh-lesson check. Its result
 is pending; general inference remains gated.
+The second0.3.11 run received text, then hit the capability guard; its exact
+rejected event/item is unknown. Version0.3.12 adds redacted event diagnostics and
+limits the next native check to one submission, with both prior lessons preserved.
+No parser capability is enabled; full acceptance stays open.
 Direct inference/editor behavior, other pending
 HTTP/refresh unload, account changes and real-account simultaneous refresh remain
 unverified. Production inference stays gated.

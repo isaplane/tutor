@@ -40,7 +40,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 255 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 258 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -110,7 +110,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   The [short visual check](docs/PHASE3_SETTINGS_LAYOUT.md) passed by owner report;
   no rerun. The owner requested the display name **tutor**; 0.3.10 changes the
   name/heading/notices while retaining the installed ID and all local records.
-  The [bounded live check](docs/PHASE3_NATIVE_LIVE.md) is ready: one fresh lesson,
+  The original [bounded live check](docs/PHASE3_NATIVE_LIVE.md) used one fresh lesson,
   selected personal registration/model plus credit-use-off review, two explicit
   requests, automatic cancellation on the second request's first text, and
   fresh-service recovery without resend. Exact durable request/evidence checks
@@ -122,8 +122,16 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   2 original files passed; 27 files were added. Preserve this failed attempt.
   Version0.3.11 follows official SDK SSE selection independently of MIME while
   retaining strict framing/completion/output checks and adds redacted media
-  categories. The corrected fresh-lesson check is ready; its real result is
-  pending. See [analysis](docs/PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311)
+  categories. The [second live report](docs/phase3-windows-native-live-stream-blocked.json)
+  now confirms HTTP200 with missing Content-Type and received text, then an
+  unexpected-capability refusal. One957-byte request/57,087 received bytes,
+  29 prior files unchanged/15 added, recovery/cleanup passed. The rejected event
+  or item was not recorded; its exact cause remains unknown. Version0.3.12 adds
+  fixed event/item names, stages and counters to receipts without changing
+  accepted events or tool restrictions. The native check is now limited to ONE
+  request, even after success; collect immediately, skip duplicate/cancellation
+  steps. Its full acceptance result remains false by design. Preserve both failed
+  lessons; no resends or private drafts. See [analysis](docs/PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312)
   and the dated readiness admission decision. Synthetic tests cannot promote it.
   Names/emails/registration IDs never enter its report or synced settings.
   Outside that explicit permit, live inference remains blocked. Never force early renewal, replay an uncertain

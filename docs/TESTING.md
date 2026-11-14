@@ -1,5 +1,42 @@
 # Validation and test boundaries
 
+## Second live refusal and single-request diagnostic — 0.3.12
+
+November13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
+`npm run check` passed lint, strict typecheck, **258 tests, zero failures/skips**,
+and build. Log: `work/live-stream-diagnostic-check.log`. Three added cases verify
+redacted event/item classification while refusing capabilities, the one-request
+limit even after success, and actual native command/editor/protected-session/
+collector handling of a generated unsupported event after text. The latter
+preserves the private draft, refuses all further submit commands, exports only
+fixed names/counts, performs no-resend recovery and writes a failed full-acceptance
+report whose saved audit agrees. Its event is illustrative, not a claim about the
+owner's unrecorded event. Unknown names/private fields fail redaction/schema tests.
+The previous two-request fixture stays covered explicitly; native0.3.12 allows
+one. The archive compatibility case now checks both original failed reports.
+
+All auth/HTTP is generated, Windows metadata is synthetic, and only fresh marked
+temporary files were used. No existing cloud vault/auth or real inference was
+accessed. No completed Windows/auth/Phase1/2/performance/GPT smoke check was rerun.
+
+The [second original report](phase3-windows-native-live-stream-blocked.json) was
+source-recomputed exactly (ten checks, five true/five false), saved-audit equality
+and timestamp order verified. **3,540 bytes**, SHA256
+`a21177cd5f2dbfbafc92f9eafd3d9e3cd3a0b7bca6f9a4f767970748c574e776`.
+Observed2026-11-14T04:42:44.893Z (November13,11:42p.m.NewYork), plugin/helper0.3.11,
+helperNode24.20.0, embeddedNode20.18.2/Electron34.2.0. One exact957-byte request,
+HTTP200/no Content-Type,57,087 consumed bytes/text delta, then
+subscription_unexpected_capability. No completed/injected reply or second send.
+Exact durable request/evidence and bounded context pass; cleanup/recovery pass
+without resend/authored-text change. 29 prior files unchanged,0 changed/missing,
+15added. Helpers0calls,plugin1model request. Event/item identity and remote usage
+remain unknown. All **36** earlier raw archives are unchanged; total now **37**.
+
+[The shortened local diagnostic](PHASE3_NATIVE_LIVE.md) requires one fresh submit
+and collection, with both failed lessons preserved. It identifies the refusal;
+it does not claim a fix or complete Phase3. General tutoring remains gated.
+
+
 ## First live failure and streaming compatibility fix — 0.3.11
 
 November13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:

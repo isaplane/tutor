@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { bytes } from '../core/canonical';
 import { parseTutorOutput } from '../core/tutor-output';
+import { emptyStreamDiagnostic, diagnosticEventName, diagnosticItemType } from './subscription-stream-diagnostic';
 
 export const SUBSCRIPTION_RESPONSE_LIMITS = Object.freeze({ headerMs: 15_000, idleMs: 30_000, totalMs: 120_000,
   eventBytes: 64 * 1024, streamBytes: 512 * 1024, errorBytes: 32 * 1024, events: 4096, outputBytes: 8192, items: 8 });
@@ -42,11 +43,13 @@ export class SubscriptionResponseStream {
   #partDone = false;
   #complete = false;
   #output: ReturnType<typeof parseTutorOutput> | undefined;
+  #diagnostic = emptyStreamDiagnostic();
   constructor(model: string) { this.#model = model; }
   get draft(): string { return this.#text; }
   get complete(): boolean { return this.#complete; }
   get output(): ReturnType<typeof parseTutorOutput> | undefined { return this.#output && { ...this.#output }; }
   get responseId(): string | undefined { return this.#id; }
+  get diagnostic() { return { ...this.#diagnostic }; }
   private metadata(raw: unknown, status: string) {
     const value = response.parse(raw);
     if (value.model !== this.#model) refuse('subscription_model_mismatch');
@@ -68,8 +71,26 @@ export class SubscriptionResponseStream {
     if (value.status !== 'completed' || value.content.length !== 1 || value.content[0]!.text !== this.#text || !this.#textDone || !this.#partDone) refuse();
   }
   accept(raw: unknown): string | undefined {
-    try { return this.acceptEvent(raw); }
-    catch (error) { if (error instanceof SubscriptionStreamFailure) throw error; refuse(); }
+    const fields = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
+    const name = diagnosticEventName(fields.type);
+    this.#diagnostic.eventsSeen++;
+    try {
+      const delta = this.acceptEvent(raw);
+      this.#diagnostic.eventsAccepted++; this.#diagnostic.lastAcceptedEvent = name;
+      return delta;
+    } catch (error) {
+      this.#diagnostic.rejectedEvent = name;
+      const code = error instanceof SubscriptionStreamFailure ? error.code : 'subscription_stream_protocol';
+      this.#diagnostic.rejectionStage = code === 'subscription_unexpected_capability' ?
+        (name === 'response.output_item.added' ? 'output_item' : 'event_type') :
+        code === 'subscription_invalid_output' ? 'tutor_output' : 'event_validation';
+      if (this.#diagnostic.rejectionStage === 'output_item') {
+        const item = fields.item && typeof fields.item === 'object' ? fields.item as Record<string, unknown> : {};
+        this.#diagnostic.rejectedItemType = diagnosticItemType(item.type);
+      }
+      if (error instanceof SubscriptionStreamFailure) throw error;
+      refuse();
+    }
   }
   private acceptEvent(raw: unknown): string | undefined {
     const event = envelope.parse(raw);

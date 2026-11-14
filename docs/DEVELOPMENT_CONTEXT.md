@@ -156,7 +156,10 @@ Phase 3. Version 0.3.10 preserves the installed ID/settings and prepares the
 response MIME check after HTTP200, before body consumption. The raw failed report
 is preserved. Version0.3.11 corrects the extra header prerequisite, adds redacted
 header categories and prepares a fresh test lesson. Never resend the old failed
-attempt or infer its unrecorded response body. Use succinct
+attempt or infer its unrecorded response body. The second run received text, then
+hit the capability guard without identifying the event/item. Version0.3.12 adds
+fixed event diagnostics and narrows the next native check to one request. This
+is diagnosis, not a claimed fix; preserve both failed attempts. Use succinct
 numbered steps, optional context at the bottom and GitHub instruction-page links
 in chat. Keep the command-first/report-last clipboard sequence.
 

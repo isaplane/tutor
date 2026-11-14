@@ -6,6 +6,7 @@ import { prepareSubscriptionRequest } from '../src/core/subscription-request';
 import { SubscriptionLiveCheck, LIVE_CHECK_WINDOW_MS, evaluateNativeLive, nativeLiveReportSchema } from '../src/providers/subscription-live-check';
 import { SubscriptionResponseClient, SUBSCRIPTION_RESPONSES_ENDPOINT } from '../src/providers/subscription-responses';
 import { streamResponse } from './support/subscription-responses';
+import { emptyStreamDiagnostic } from '../src/providers/subscription-stream-diagnostic';
 
 const selection = () => ({ registration: newId(), model: 'fixture-model', ready: true, reviewed: true });
 const request = () => prepareSubscriptionRequest('fixture-model', JSON.stringify({ question: 'Generated question', answer: 'Generated answer', definitions: [], excerpts: [], recent: [] }));
@@ -64,6 +65,23 @@ test('a failed durable checkpoint consumes no network request and closes its liv
   run.close();
 });
 
+test('single-request diagnostic permit refuses all second sends even after a valid first completion', async () => {
+  const chosen = selection(), gate = new SubscriptionLiveCheck(() => chosen, Date.now, () => true, 1), id = newId();
+  gate.prepare(id); let calls = 0;
+  const fetcher = gate.fetch(async () => { calls++; return streamResponse(); });
+  const client = new SubscriptionResponseClient(fetcher, gate, undefined, receipt => gate.observe(receipt));
+  const provider = gate.wrap({ identity: () => ({ id: 'subscription', modelId: chosen.model, binding: 'a'.repeat(64), transport: 'subscription.responses.v1' }),
+    open: (_id, _identity, signal) => ({ signal, assertActive() {}, close() {}, respond: (request, delta) => client.respond(request, 'generated', signal, delta) }) }, async () => {}, () => {});
+  const run = provider.open(id, provider.identity(id), new AbortController().signal), payload = request();
+  await run.respond(payload, async () => {}); run.close();
+  assert.equal(gate.requestLimit, 1); assert.equal(calls, 1);
+  assert.throws(() => gate.cancelNextResponse(id), /diagnostic_only/);
+  assert.throws(() => provider.open(id, provider.identity(id), new AbortController().signal), /request_limit/);
+  await assert.rejects(fetcher(SUBSCRIPTION_RESPONSES_ENDPOINT, { method: 'POST', body: payload.body, signal: new AbortController().signal }), /request_refused/);
+  const receipt = gate.receipt(); receipt.requests[0]!.stream!.eventsSeen = 0;
+  assert.ok(gate.receipt().requests[0]!.stream!.eventsSeen > 0); assert.equal(calls, 1); gate.close();
+});
+
 test('closing the live permit aborts its owned in-flight HTTP and prevents a late response from completing', async () => {
   const chosen = selection(), gate = new SubscriptionLiveCheck(() => chosen, Date.now, () => true), id = newId(); gate.prepare(id);
   let entered!: () => void, release!: (value: Response) => void;
@@ -102,6 +120,13 @@ test('live report evaluation rejects incomplete, unbound, unsettled, over-budget
   assert.equal(evaluateNativeLive(current).passed, true);
   current.requests[0]!.contentType = null; assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
   assert.equal(nativeLiveReportSchema.safeParse({ ...current, requests: [{ ...current.requests[0], contentType: 'PRIVATE' }] }).success, false);
+  current.context.toolVersion = current.preparedContext.toolVersion = '0.3.12';
+  current.requests = [current.requests[0]!]; current.requests[0]!.contentType = 'missing'; current.modelRequests = 1;
+  assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
+  current.requestLimit = 1; assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
+  current.requests[0]!.stream = emptyStreamDiagnostic();
+  assert.equal(nativeLiveReportSchema.safeParse(current).success, true); assert.equal(evaluateNativeLive(current).passed, false);
+  current.requestLimit = 2; assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
 });
 
 test('archived first live failure keeps its exact recomputed result without inventing the unrecorded media header', async () => {
@@ -111,4 +136,10 @@ test('archived first live failure keeps its exact recomputed result without inve
   assert.equal(raw.result.report.requests[0].contentType, undefined);
   assert.equal(raw.result.report.requests[0].receivedBytes, 0);
   assert.equal(raw.result.report.modelRequests, 1); assert.equal(raw.result.passed, false);
+  const second = JSON.parse(await readFile('docs/phase3-windows-native-live-stream-blocked.json', 'utf8'));
+  assert.deepEqual(evaluateNativeLive(second.result.report), second.result);
+  assert.equal(second.result.report.requests[0].code, 'subscription_unexpected_capability');
+  assert.equal(second.result.report.requests[0].stream, undefined);
+  assert.equal(second.result.report.requests[0].contentType, 'missing');
+  assert.equal(second.result.report.requests[0].deltaObserved, true); assert.equal(second.result.passed, false);
 });

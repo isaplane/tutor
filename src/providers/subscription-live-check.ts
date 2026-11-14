@@ -7,6 +7,7 @@ import type { PreparedSubscriptionRequest } from '../core/subscription-request';
 import { validateSubscriptionRequest } from '../core/subscription-request';
 import { SUBSCRIPTION_RESPONSES_ENDPOINT, RESPONSE_CONTENT_TYPES } from './subscription-responses';
 import type { SubscriptionInferencePolicy, SubscriptionResponseReceipt } from './subscription-responses';
+import { emptyStreamDiagnostic, streamDiagnosticSchema } from './subscription-stream-diagnostic';
 
 export const LIVE_CHECK_WINDOW_MS = 15 * 60_000;
 export interface LiveCheckSelection { registration: string; model: string; ready: boolean; reviewed: boolean }
@@ -15,9 +16,10 @@ const codeSchema = z.string().regex(/^[a-z_]{1,100}$/).nullable();
 const requestSchema = z.strictObject({ number: z.number().int().min(1).max(2), requestBytes: z.number().int().min(1).max(16384),
   durableBeforeHttp: z.boolean(), deltaObserved: z.boolean(), cancellationTriggered: z.boolean(), settled: z.boolean(),
   contentType: z.enum(RESPONSE_CONTENT_TYPES).nullable().optional(), // Absent in archived 0.3.10 reports.
+  stream: streamDiagnosticSchema.optional(), // Absent in archived 0.3.10/0.3.11 reports.
   httpStatus: z.number().int().min(100).max(599).nullable(), receivedBytes: z.number().int().nonnegative().max(2 ** 24),
   completed: z.boolean(), code: codeSchema, remoteCode: codeSchema });
-export const liveCheckContextSchema = z.strictObject({ toolVersion: z.enum(['0.3.10', '0.3.11']),
+export const liveCheckContextSchema = z.strictObject({ toolVersion: z.enum(['0.3.10', '0.3.11', '0.3.12']),
   platform: z.enum(['win32', 'linux', 'darwin']), nodeVersion: z.string().regex(/^v\d+\.\d+\.\d+$/),
   electronVersion: z.string().max(40).nullable(), chromeVersion: z.string().max(40).nullable(),
   vaultIdentity: z.string().regex(/^[a-f0-9]{64}$/), learningRoot: z.string().min(1).max(120), exactMarkerVerified: z.literal(true) });
@@ -27,13 +29,19 @@ export const liveLessonAuditSchema = z.strictObject({ attempts: z.number().int()
 export const nativeLiveReportSchema = z.strictObject({ schemaVersion: z.literal(1), kind: z.literal('phase3.native-live-report'),
   preparedAt: z.iso.datetime(), observedAt: z.iso.datetime(), preparedContext: liveCheckContextSchema, context: liveCheckContextSchema,
   lessonId: idSchema, closed: z.literal(true), requests: z.array(requestSchema).max(2),
+  requestLimit: z.union([z.literal(1), z.literal(2)]).optional(),
   modelRequests: z.number().int().nonnegative().max(1024), disconnected: z.boolean(), cleanupFailed: z.boolean(),
   workSettled: z.boolean(), recoveryRefusedResend: z.boolean(), recoveryPreservedAuthoredText: z.boolean(),
   recoverySentNothing: z.boolean(), audit: liveLessonAuditSchema }).superRefine((report, context) => {
-  if (report.context.toolVersion === '0.3.11' || report.preparedContext.toolVersion === '0.3.11') {
+  const current = report.context.toolVersion === '0.3.12' || report.preparedContext.toolVersion === '0.3.12';
+  if (current && (report.requestLimit !== 1 || report.requests.length > 1))
+    context.addIssue({ code: 'custom', path: ['requestLimit'], message: 'Single diagnostic request required' });
+  if (current || report.context.toolVersion === '0.3.11' || report.preparedContext.toolVersion === '0.3.11') {
     for (const [index, request] of report.requests.entries()) {
       if (request.contentType === undefined || (request.httpStatus !== null && request.contentType === null))
         context.addIssue({ code: 'custom', path: ['requests', index, 'contentType'], message: 'Response header category required' });
+      if (current && !request.stream)
+        context.addIssue({ code: 'custom', path: ['requests', index, 'stream'], message: 'Stream diagnostic required' });
     }
   }
 });
@@ -54,7 +62,8 @@ export class SubscriptionLiveCheck implements SubscriptionInferencePolicy {
   #runs = new Set<AbortController>();
   #timer: ReturnType<typeof setTimeout> | undefined;
   constructor(private selection: () => LiveCheckSelection, private clock: () => number = Date.now,
-    private nativeWindows: () => boolean = () => process.platform === 'win32' && !!process.versions.electron) {}
+    private nativeWindows: () => boolean = () => process.platform === 'win32' && !!process.versions.electron,
+    readonly requestLimit: 1 | 2 = 2) {}
   get lessonId(): string | undefined { return this.#lesson; }
   get prepared(): boolean { return this.#preparedAt !== undefined; }
   get active(): boolean { try { this.assertReady(); return true; } catch { return false; } }
@@ -85,6 +94,7 @@ export class SubscriptionLiveCheck implements SubscriptionInferencePolicy {
   private assertLesson(id: string): void { this.assertReady(); if (id !== this.#lesson) fail('subscription_live_check_lesson_refused'); }
   cancelNextResponse(id: string): void {
     this.assertLesson(id);
+    if (this.requestLimit === 1) fail('subscription_live_check_diagnostic_only');
     if (this.#pending || this.#requests.length !== 1 || !this.#requests[0]?.completed || this.#cancelNext)
       fail('subscription_live_check_first_reply_required');
     this.#cancelNext = true;
@@ -98,7 +108,7 @@ export class SubscriptionLiveCheck implements SubscriptionInferencePolicy {
     return async (url, init) => {
       this.assertReady();
       const pending = this.#pending;
-      if (!pending || pending.used || !pending.row.durableBeforeHttp || this.#requests.length >= 2 || url !== SUBSCRIPTION_RESPONSES_ENDPOINT ||
+      if (!pending || pending.used || !pending.row.durableBeforeHttp || this.#requests.length >= this.requestLimit || url !== SUBSCRIPTION_RESPONSES_ENDPOINT ||
         init?.method !== 'POST' || init.body !== pending.body || !init.signal || init.signal.aborted) fail('subscription_live_check_request_refused');
       pending.used = true; this.#requests.push(pending.row);
       return fetcher(url, init);
@@ -110,7 +120,8 @@ export class SubscriptionLiveCheck implements SubscriptionInferencePolicy {
       identity: id => { this.assertLesson(id); return provider.identity(id); },
       open: (id, identity, signal) => {
         this.assertLesson(id);
-        if (this.#requests.length >= 2 || (this.#requests.length === 1 && !this.#cancelNext)) fail('subscription_live_check_cancel_step_required');
+        if (this.#requests.length >= this.requestLimit) fail('subscription_live_check_request_limit');
+        if (this.#requests.length === 1 && !this.#cancelNext) fail('subscription_live_check_cancel_step_required');
         const controller = new AbortController(), abort = () => controller.abort();
         signal.addEventListener('abort', abort, { once: true }); if (signal.aborted) abort();
         this.#runs.add(controller);
@@ -129,7 +140,8 @@ export class SubscriptionLiveCheck implements SubscriptionInferencePolicy {
             const cancelling = this.#cancelNext;
             const pending = { body: request.body, used: false, row: { number: this.#requests.length + 1, requestBytes: request.requestBytes,
               durableBeforeHttp: false, deltaObserved: false, cancellationTriggered: false, settled: false,
-              httpStatus: null, contentType: null, receivedBytes: 0, completed: false, code: null, remoteCode: null } as z.infer<typeof requestSchema> };
+              httpStatus: null, contentType: null, receivedBytes: 0, completed: false, code: null, remoteCode: null,
+              stream: emptyStreamDiagnostic() } as z.infer<typeof requestSchema> };
             this.#pending = pending;
             try {
               await durable(id, request); this.assertLesson(id); run.assertActive(); pending.row.durableBeforeHttp = true;
@@ -149,7 +161,7 @@ export class SubscriptionLiveCheck implements SubscriptionInferencePolicy {
   receipt() {
     if (this.#preparedAt === undefined || !this.#lesson || this.#pending) fail('subscription_live_check_unsettled');
     return { preparedAt: new Date(this.#preparedAt).toISOString(), lessonId: this.#lesson,
-      closed: this.#closed, requests: this.#requests.map(row => ({ ...row })) };
+      closed: this.#closed, requestLimit: this.requestLimit, requests: this.#requests.map(row => structuredClone(row)) };
   }
 }
 

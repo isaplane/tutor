@@ -328,3 +328,14 @@ output validation, pinned HTTPS, all limits and no retries. Report only a fixed
 Content-Type category, never raw header parameters. Preserve the failed report
 and uncertain attempt; any new acceptance uses a fresh prepared lesson. General
 live readiness stays blocked. See [the analysis and sources](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311).
+
+## Identify the second stream refusal before changing acceptance (November 13, 2026)
+
+The second native run read text with missing MIME, then failed the capability
+guard. Its event/item name was not recorded and cannot be recovered from the
+saved text draft. Do not infer a benign event or a tool. Keep all parser/tool
+restrictions and add only fixed event/item names, stages and counts to reports.
+Restrict native0.3.12 to a single new diagnostic request, even after success;
+preserve both uncertain lessons. The collector retains failed full acceptance.
+Official SDK event names are a diagnostic vocabulary, not permission to process
+the listed capabilities. [Evidence and sources](PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312).

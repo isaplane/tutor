@@ -51,6 +51,10 @@ an automatically cancelled second request, with durable/editor/recovery checks.
 Its first live run failed at the response MIME check after HTTP200, before body
 consumption. [Version0.3.11 corrects that check](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311)
 and prepares a fresh-lesson test; the old failed attempt stays preserved.
+The second0.3.11 run received text, then hit the capability guard; its exact
+rejected event/item is unknown. Version0.3.12 adds redacted event diagnostics and
+limits the next native check to one submission, with both prior lessons preserved.
+No parser capability is enabled; full acceptance stays open.
 General inference stays gated; real different-account switching and simultaneous remote grants
 remain unverified, with no deliberate race or second-account test requested.
 

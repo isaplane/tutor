@@ -1,13 +1,13 @@
 # Direct subscription request and streaming boundary
 
-**Current 0.3.11 update:** the first [Windows live report](phase3-windows-native-live-blocked.json)
-failed after one exact, durably saved request: HTTP200, Content-Type refusal before
-body consumption, no inserted reply. The response header/body were not recorded;
-do not infer their contents or zero remote usage. Original files and offline
-recovery passed. The streaming compatibility fix follows official SDK parsing and
-adds a fixed header category to reports. [A fresh bounded check](PHASE3_NATIVE_LIVE.md)
-is ready; preserve the failed lesson and never resend it. General tutoring stays
-blocked. See [failure analysis](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311).
+**Current 0.3.12 update:** the [second Windows live report](phase3-windows-native-live-stream-blocked.json)
+received text with HTTP200 and no Content-Type header, then failed at the
+capability guard. The rejected event/item was not recorded; no exact cause is
+claimed. All 29 prior files and no-resend recovery passed. Version0.3.12 adds
+redacted event diagnostics and limits the native check to **one request**; it
+does not relax accepted events or tool restrictions. [The short diagnostic](PHASE3_NATIVE_LIVE.md)
+is ready. Preserve both failed lessons; general tutoring and full acceptance
+remain blocked. See [analysis](PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312).
 
 November 12, 2026 (America/New_York). The approved direct OAuth route now has a
 fixture-tested request/transport component and a protected-session seam.
@@ -16,6 +16,50 @@ with its default policy still refusing before protected reads/HTTP. Native
 authentication remains separate; its [Windows check](PHASE3_NATIVE_AUTH.md) is
 accepted. Old adapters/records and dependencies remain unchanged. No live request
 was sent in this milestone.
+
+## Second native failure and event diagnostic — 0.3.12
+
+The [second raw report](phase3-windows-native-live-stream-blocked.json), observed
+`2026-11-14T04:42:44.893Z` (November13, 11:42 p.m. New York), failed after **one
+957-byte request**, durably saved with exact snapshot/evidence and bounded input.
+HTTP200, header category `missing`, **57,087 received bytes** and a text delta
+establish that the 0.3.11 header correction worked for this run. The first run's
+unrecorded header remains unknown. This run then stopped at
+`subscription_unexpected_capability`, before completion/insertion. No second send.
+All ten checks recompute exactly (five true/five false); saved audit matches.
+Disconnect/cleanup and offline recovery passed without resend/authored-text
+change. **29 original files unchanged, none changed/missing, 15 added.** Helper
+calls were zero; plugin model requests one. Remote generation/usage is unknown.
+
+Plugin/helper0.3.11, helperNode24.20.0, embeddedNode20.18.2/Electron34.2.0.
+Original **3,540 bytes**, SHA256
+`a21177cd5f2dbfbafc92f9eafd3d9e3cd3a0b7bca6f9a4f767970748c574e776`.
+The code can produce this refusal for an unsupported event or an unsupported
+output item. Neither the report nor the saved lesson stores the rejected event's
+name; the private draft contains text, not a replayable stream. **Do not infer a
+tool call, annotation, harmless lifecycle event or a particular model behavior.**
+
+Current [official streaming events](https://developers.openai.com/api/reference/resources/responses/streaming-events)
+and the [SDK event union](https://github.com/openai/openai-node/blob/main/src/resources/responses/responses.ts)
+were reviewed November13. They list both lifecycle and capability events; they
+cannot identify this unrecorded event. Version0.3.12 adds an independent diagnostic
+vocabulary derived from those public names. Membership in it never admits an
+event, dispatches a tool or changes parser validation. Unknown strings map to
+`unknown`; no raw event payload, IDs, text, URLs, names or arguments are copied.
+
+Receipts record events seen/accepted, last accepted event, rejected event/item
+category and a fixed rejection stage. The current strict reader requires this
+metadata and `requestLimit: 1`; historical0.3.10/0.3.11 evidence remains readable
+without invented values. Native preparation is temporarily limited to **one**
+request, enforced before a second operation and again at HTTP. Even a successful
+first reply cannot enable the cancellation/second-send command. The original
+two-request behavior remains covered by fixtures; it is not enabled in native0.3.12.
+
+This is diagnostic preparation, **not a fix or completed acceptance**. Follow
+[the six numbered steps](PHASE3_NATIVE_LIVE.md) with a fresh lesson, submit once
+and collect regardless of outcome. `passed: false` remains expected because the
+full two-request check is incomplete. Preserve both uncertain attempts. No browser
+consent, manual timing, private draft upload or repeated completed acceptance.
 
 ## First native failure and streaming correction — 0.3.11
 
@@ -39,8 +83,8 @@ No header value or response body was captured; **JSON, missing MIME, valid SSE,
 provider success and billing outcome cannot be inferred from this report**.
 
 Review on November13 found that tutor required `text/event-stream` before parsing.
-The official [Node SDK stream selector](https://github.com/openai/openai-node/blob/master/src/internal/parse.ts)
-and [SSE reader](https://github.com/openai/openai-node/blob/master/src/core/streaming.ts)
+The official [Node SDK stream selector](https://github.com/openai/openai-node/blob/main/src/internal/parse.ts)
+and [SSE reader](https://github.com/openai/openai-node/blob/main/src/core/streaming.ts)
 select SSE from the requested streaming mode without requiring that header. The
 [current ChatGPT plan guide](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference)
 still requires the official public route, streaming/storage-off and an explicit

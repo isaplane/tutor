@@ -70,7 +70,7 @@ protected-session/model binding. Plugin 0.3.3 wires [native auth controls](PHASE
 and native HTTPS; the zero-inference Windows check passed and is accepted, with
 no rerun requested. All ten report checks recompute true, prior Learning bytes
 are preserved (one new file is counted), and sign-out/revocation completed.
-Plugin tutor 0.3.11 now passes 255 tests/lint/typecheck/build. Version 0.3.4 added [v3 durable lessons
+Plugin tutor 0.3.12 now passes 258 tests/lint/typecheck/build. Version 0.3.4 added [v3 durable lessons
 and gated native inference wiring](PHASE3_DIRECT_LESSONS.md), including selected
 registration/usage binding and abort-aware drafts/insertion. The production
 policy refuses before model HTTP outside the explicit bounded permit described below. The [Windows v3 filesystem report](phase3-windows-direct-lessons-passed.json)
@@ -100,7 +100,10 @@ lesson and two explicit requests under an expiring, selected-registration permit
 The first result failed at MIME handling after HTTP200, before body consumption.
 Version0.3.11 corrects that extra prerequisite, keeps strict event/output checks
 and records a fixed header category. [Analysis and fresh test](PHASE3_RESPONSES.md#first-native-failure-and-streaming-correction--0311).
-General tutoring stays blocked; real success is pending.
+The second run confirms missing MIME/text delivery, then an unexpected-capability
+refusal. The rejected event/item is unknown. Version0.3.12 adds fixed event
+metadata and restricts the next native check to one request, without changing
+accepted events/tools. General tutoring and completed acceptance stay blocked.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 
