@@ -170,6 +170,13 @@ diagnostics and an opaque unknown-type fingerprint, leaving admission unchanged.
 Do not repeat 0.3.12; see [the analysis](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313)
 and current handoff for the updated single-request capture and offline matching.
 
+The returned 0.3.13 capture now identifies `response.metadata`; all 59 original
+files and no-resend recovery passed. Tutor 0.3.14 adds narrow metadata handling
+with response/model/safety validation, preserving terminal-only insertion and
+the one-request limit. All four failed lessons remain uncertain. Read the current
+handoff and [metadata analysis](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314)
+before the new compatibility check; do not repeat the completed diagnostic.
+
 Use `phase3/gpt-subscription` in the existing checkout and the current handoff. The
 owner explicitly authorized bounded Phase 3; prior planning-only status is
 superseded. The independent 0.3.2 pieces include a gated native launcher, public

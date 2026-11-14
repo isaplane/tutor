@@ -45,7 +45,7 @@ try {
     const modelRequests = copied.modelRequests;
     const afterAudit = compareBaseline(beforeAudit, await captureBaseline(vault, root));
     if (!afterAudit.passed || afterAudit.added) throw new Error();
-    const report = { schemaVersion: 1, kind: 'phase3.native-live-acceptance', observedAt: new Date().toISOString(), toolVersion: '0.3.13',
+    const report = { schemaVersion: 1, kind: 'phase3.native-live-acceptance', observedAt: new Date().toISOString(), toolVersion: '0.3.14',
       nodeVersion: process.version, result, preservation, savedAudit, savedMatchesNative,
       passed: result.passed && preservation.passed && savedMatchesNative && afterAudit.passed,
       helperAuthenticationRequests: 0, helperModelRequests: 0, modelRequests, liveReadiness: 'blocked' };

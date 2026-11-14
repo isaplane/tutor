@@ -132,6 +132,13 @@ test('live report evaluation rejects incomplete, unbound, unsettled, over-budget
   assert.equal(nativeLiveReportSchema.safeParse(current).success, true);
   delete current.requests[0]!.stream!.rejectedEventTypeSha256;
   assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
+  current.requests[0]!.stream = emptyStreamDiagnostic();
+  current.context.toolVersion = current.preparedContext.toolVersion = '0.3.14';
+  assert.equal(nativeLiveReportSchema.safeParse(current).success, true);
+  delete current.requests[0]!.stream!.metadataEventsSeen;
+  assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
+  delete current.requests[0]!.stream!.metadataEventsAccepted;
+  assert.equal(nativeLiveReportSchema.safeParse(current).success, false);
 });
 
 test('archived first live failure keeps its exact recomputed result without inventing the unrecorded media header', async () => {
@@ -154,4 +161,10 @@ test('archived first live failure keeps its exact recomputed result without inve
     lastAcceptedEvent: 'response.output_text.delta', rejectedEvent: 'unknown', rejectedItemType: null, rejectionStage: 'event_type' });
   assert.equal(third.result.report.requests[0].stream.rejectedEventTypeSha256, undefined);
   assert.equal(third.result.passed, false); assert.deepEqual(third.savedAudit, third.result.report.audit);
+  const fourth = JSON.parse(await readFile('docs/phase3-windows-native-live-metadata-refused.json', 'utf8'));
+  assert.deepEqual(evaluateNativeLive(fourth.result.report), fourth.result);
+  assert.equal(fourth.result.report.requests[0].stream.rejectedEvent, 'response.metadata');
+  assert.equal(fourth.result.report.requests[0].stream.metadataEventsSeen, undefined);
+  assert.equal(fourth.result.report.requests[0].stream.metadataEventsAccepted, undefined);
+  assert.equal(fourth.result.passed, false); assert.deepEqual(fourth.savedAudit, fourth.result.report.audit);
 });

@@ -240,6 +240,11 @@ The returned 0.3.12 report isolates an unknown event type after190 accepted even
 0.3.13 adds diagnostic names/fingerprints only, retaining the one-request limit
 and all parser refusals. All three failed lessons stay untouched; no0.3.12 rerun.
 See [the review and next capture](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).
+The 0.3.13 result now identifies `response.metadata`, with 59 prior files unchanged
+and no-resend recovery passed. Version 0.3.14 adds strict known-shape metadata
+handling while preserving model/identity/safety and terminal-output checks. Only
+one new compatibility request is prepared; general tutoring and two-send
+acceptance remain blocked. All four failed lessons stay preserved. [Current decision](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).
 Direct inference/editor behavior, other pending
 HTTP/refresh unload, account changes and real-account simultaneous refresh remain
 unverified. Production inference stays gated.

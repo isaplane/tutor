@@ -162,7 +162,6 @@ test('stream rejection diagnostics identify documented events/items without admi
   for (const [type, itemType, event, stage, item] of [
     ['response.output_text.annotation.added', null, 'response.output_text.annotation.added', 'event_type', null],
     ['response.web_search_call.in_progress', null, 'response.web_search_call.in_progress', 'event_type', null],
-    ['response.metadata', null, 'response.metadata', 'event_type', null],
     ['codex.response.metadata', null, 'codex.response.metadata', 'event_type', null],
     ['responsesapi.websocket_timing', null, 'responsesapi.websocket_timing', 'event_type', null],
     ['response.steer.accepted', null, 'response.steer.accepted', 'event_type', null],
@@ -184,12 +183,112 @@ test('stream rejection diagnostics identify documented events/items without admi
     assert.deepEqual(trace, { eventsSeen: 7, eventsAccepted: 6, lastAcceptedEvent: 'response.output_text.delta',
       rejectedEvent: event, rejectedEventTypeSha256: event === 'unknown' ?
         createHash('sha256').update('tutor.stream-event-name.v1\0' + type, 'utf8').digest('hex') : null,
-      rejectedItemType: item, rejectionStage: stage });
+      rejectedItemType: item, rejectionStage: stage, metadataEventsSeen: 0, metadataEventsAccepted: 0 });
     assert.ok(!JSON.stringify(receipts).toLowerCase().includes('private'));
     assert.equal(streamDiagnosticSchema.safeParse({ ...trace, rejectedEvent: 'response.private_learner_text' }).success, false);
     assert.equal(streamDiagnosticSchema.safeParse({ ...trace, text: 'PRIVATE' }).success, false);
     assert.equal(streamDiagnosticSchema.safeParse({ ...trace, eventsAccepted: 8 }).success, false);
   }
+});
+
+test('response.metadata accepts only bounded ancillary shapes and never supplies text or completion', async () => {
+  for (const fields of [{}, { metadata: null }, { headers: { 'OpenAI-Model': RESPONSE_MODEL, 'x-codex-turn-state': 'PRIVATE_AFFINITY' } },
+    { response: { id: 'resp_fixture', model: RESPONSE_MODEL, headers: { 'X-OpenAI-Model': [RESPONSE_MODEL] } } },
+    { metadata: { openai_chatgpt_moderation_metadata: { presentation: 'inline', opaque: 'PRIVATE_PRESENTATION' } } },
+    { response_id: 'resp_fixture', metadata: { guardian: { item_id: 'msg_fixture', requires_review: false } } },
+    { metadata: { type: 'safety_buffering', use_cases: ['PRIVATE_USE'], reasons: ['PRIVATE_REASON'], retry_model: 'PRIVATE_OTHER_MODEL' } },
+    { safety_buffering: { use_cases: [], reasons: [] } },
+    { safety_buffering: false, metadata: { type: 'safety_buffering' } },
+    { safety_buffering: null, metadata: { type: 'safety_buffering' } },
+  ]) {
+    const events = responseEvents(); events.splice(6, 0, { type: 'response.metadata', ...fields });
+    const numbered = events.map((event, sequence_number) => ({ ...event, sequence_number }));
+    const stream = new SubscriptionResponseStream(RESPONSE_MODEL);
+    for (const event of numbered.slice(0, -1)) { stream.accept(event); assert.equal(stream.complete, false); assert.equal(stream.output, undefined); }
+    stream.accept(numbered.at(-1)); assert.equal(stream.complete, true); assert.equal(stream.draft, RESPONSE_TEXT);
+    const receipts: SubscriptionResponseReceipt[] = []; let calls = 0;
+    const instance = new SubscriptionResponseClient(async () => { calls++; return streamResponse(responseSse(numbered), 7); },
+      FIXTURE_SUBSCRIPTION_POLICY, undefined, receipt => receipts.push(receipt));
+    const result = await instance.respond(prepared(), 'generated', signal());
+    assert.equal(calls, 1); assert.deepEqual(result.output, JSON.parse(RESPONSE_TEXT));
+    assert.equal(receipts[0]!.stream.metadataEventsSeen, 1); assert.equal(receipts[0]!.stream.metadataEventsAccepted, 1);
+    assert.equal(receipts[0]!.stream.rejectedEvent, null); assert.ok(!JSON.stringify([receipts, result]).includes('PRIVATE'));
+    streamDiagnosticSchema.parse(receipts[0]!.stream);
+  }
+});
+
+test('metadata identity, model, verification, review and malformed/control-shaped content refuse without disclosure or retries', async () => {
+  for (const [fields, code] of [
+    [{ response_id: 'foreign' }, 'subscription_metadata_identity'],
+    [{ response: { id: 'foreign' } }, 'subscription_metadata_identity'],
+    [{ response: { model: 'other' } }, 'subscription_model_mismatch'],
+    [{ headers: { 'openai-model': RESPONSE_MODEL, 'X-OpenAI-Model': 'other' } }, 'subscription_model_mismatch'],
+    [{ headers: { 'openai-model': [RESPONSE_MODEL, 'other'] } }, 'subscription_model_mismatch'],
+    [{ headers: { 'openai-model': null } }, 'subscription_metadata_refused'],
+    [{ metadata: { openai_verification_recommendation: ['trusted_access_for_cyber'] } }, 'subscription_verification_required'],
+    [{ response_id: 'resp_fixture', metadata: { guardian: { item_id: 'msg_fixture', requires_review: true } } }, 'subscription_guardian_review_required'],
+    [{ metadata: { guardian: { item_id: 'msg_fixture', requires_review: false } } }, 'subscription_metadata_identity'],
+    [{ response_id: 'resp_fixture', metadata: { guardian: { item_id: 'foreign', requires_review: false } } }, 'subscription_metadata_identity'],
+    [{ metadata: { type: 'PRIVATE_UNKNOWN' } }, 'subscription_metadata_refused'],
+    [{ metadata: { PRIVATE_KEY: 'PRIVATE_DATA' } }, 'subscription_metadata_refused'],
+    [{ metadata: { type: 'safety_buffering', use_cases: [] } }, 'subscription_metadata_refused'],
+    [{ metadata: { retry_model: 'PRIVATE_OTHER_MODEL' } }, 'subscription_metadata_refused'],
+    [{ safety_buffering: { use_cases: [], reasons: false } }, 'subscription_metadata_refused'],
+    [{ metadata: { openai_chatgpt_moderation_metadata: 'PRIVATE' } }, 'subscription_metadata_refused'],
+    [{ error: { code: 'PRIVATE_ERROR' } }, 'subscription_metadata_refused'],
+    [{ delta: 'PRIVATE_OUTPUT' }, 'subscription_metadata_refused'],
+    [{ item: { type: 'function_call', arguments: 'PRIVATE_ARGS' } }, 'subscription_metadata_refused'],
+    [{ response: responseMetadata('completed') }, 'subscription_metadata_refused'],
+  ] as const) {
+    const events = responseEvents(); events.splice(6, 0, { type: 'response.metadata', ...fields });
+    const receipts: SubscriptionResponseReceipt[] = []; let calls = 0;
+    const instance = new SubscriptionResponseClient(async () => { calls++; return streamResponse(responseSse(events.map((event, sequence_number) => ({ ...event, sequence_number })))); },
+      FIXTURE_SUBSCRIPTION_POLICY, undefined, receipt => receipts.push(receipt));
+    await assert.rejects(instance.respond(prepared(), 'generated', signal()), isFailure(code, RESPONSE_TEXT));
+    assert.equal(calls, 1); assert.equal(receipts[0]!.completed, false);
+    assert.equal(receipts[0]!.stream.metadataEventsSeen, 1); assert.equal(receipts[0]!.stream.metadataEventsAccepted, 0);
+    assert.equal(receipts[0]!.stream.rejectionStage, 'event_validation'); assert.ok(!JSON.stringify(receipts).includes('PRIVATE'));
+    streamDiagnosticSchema.parse(receipts[0]!.stream);
+  }
+});
+
+test('metadata cannot substitute for terminal success, bypass sequencing or override explicit stream failures', async () => {
+  const ancillary = { type: 'response.metadata', sequence_number: 6, metadata: { openai_chatgpt_moderation_metadata: { presentation: 'inline' } } };
+  const prefix = [...responseEvents().slice(0, 6), ancillary];
+  for (const [tail, code] of [
+    [[], 'subscription_stream_interrupted'],
+    [[{ type: 'response.failed', sequence_number: 7, response: { ...responseMetadata('failed'), error: { code: 'subscription_sharing_usage_limit_exceeded' } } }], 'subscription_remote_error'],
+    [[{ type: 'response.incomplete', sequence_number: 7, response: responseMetadata('incomplete') }], 'subscription_response_incomplete'],
+    [[{ type: 'response.refusal.delta', sequence_number: 7 }], 'subscription_refused'],
+    [[{ type: 'response.unrecognised', sequence_number: 7 }], 'subscription_unexpected_capability'],
+    [[{ ...ancillary, sequence_number: 6 }], 'subscription_stream_protocol'],
+  ] as const) await assert.rejects(client(async () => streamResponse(responseSse([...prefix, ...tail]))).respond(prepared(), 'generated', signal()), isFailure(code, RESPONSE_TEXT));
+  assert.throws(() => new SubscriptionResponseStream(RESPONSE_MODEL).accept({ ...ancillary, sequence_number: 0 }), /subscription_stream_protocol/);
+  const done = new SubscriptionResponseStream(RESPONSE_MODEL);
+  for (const event of responseEvents()) done.accept(event);
+  assert.throws(() => done.accept({ ...ancillary, sequence_number: 10 }), /subscription_stream_protocol/);
+  const itemDone = new SubscriptionResponseStream(RESPONSE_MODEL);
+  for (const event of responseEvents().slice(0, -1)) itemDone.accept(event);
+  assert.throws(() => itemDone.accept({ type: 'response.metadata', sequence_number: 9, response_id: 'resp_fixture',
+    metadata: { guardian: { item_id: 'msg_fixture', requires_review: false } } }), /subscription_metadata_identity/);
+});
+
+test('model headers and safety buffering are checked on HTTP and ordinary events without acting on retry suggestions', async () => {
+  for (const location of ['http', 'event', 'nested']) {
+    const events = responseEvents();
+    if (location === 'event') events[4]!.headers = { 'openai-model': 'other' };
+    if (location === 'nested') (events[0]!.response as Record<string, unknown>).headers = { 'x-openai-model': 'other' };
+    await assert.rejects(client(async () => {
+      const response = streamResponse(responseSse(events)); if (location === 'http') response.headers.set('OpenAI-Model', 'other'); return response;
+    }).respond(prepared(), 'generated', signal()), isFailure('subscription_model_mismatch'));
+  }
+  const buffered = responseEvents();
+  buffered[4]!.safety_buffering = { use_cases: ['private'], reasons: ['private'], retry_model: 'other' };
+  let calls = 0;
+  const result = await client(async () => { calls++; return streamResponse(responseSse(buffered)); }).respond(prepared(), 'generated', signal());
+  assert.equal(result.text, RESPONSE_TEXT); assert.equal(calls, 1);
+  buffered[4]!.safety_buffering = { use_cases: [] };
+  await assert.rejects(client(async () => streamResponse(responseSse(buffered))).respond(prepared(), 'generated', signal()), isFailure('subscription_metadata_refused'));
 });
 
 test('unknown-event fingerprints permit offline name comparison without exporting names or hashing payloads', () => {

@@ -779,26 +779,29 @@ test('native bounded live flow uses protected selection, exact editor capture, t
   }
 });
 
-test('native single-request diagnostic exports the rejection without a replay or private event data and the saved collector agrees', async () => {
+for (const completed of [false, true]) test(`native single-request metadata compatibility ${completed ? 'completes' : 'refuses unknown events'} without replay or private metadata and the collector agrees`, async () => {
   const vault = await mkdtemp(join(tmpdir(), 'tutor-stream-diagnostic-')), outputs: string[] = [];
   let sends = 0;
   const gate: SubscriptionLiveCheck = new SubscriptionLiveCheck(() => {
     const status = controls.status();
     return { registration: status.selected, model: status.model, ready: status.connected && !status.busy, reviewed: status.includedUseReviewed };
   }, Date.now, () => true, 1);
-  const events = responseEvents().slice(0, 6);
-  // Illustrative rejected event, not a claim about the owner's unrecorded event.
-  events.push({ type: 'response.generated_private_event', sequence_number: 6, item_id: 'PRIVATE_ID', annotation: { url: 'PRIVATE_URL' } });
+  const events = completed ? responseEvents() : responseEvents().slice(0, 6);
+  // Public-source metadata shape; the owner's payload was not recorded.
+  events.splice(6, 0, completed ? { type: 'response.metadata', response_id: 'resp_fixture',
+    metadata: { openai_chatgpt_moderation_metadata: { presentation: 'inline', opaque: 'PRIVATE_PRESENTATION' },
+      guardian: { item_id: 'msg_fixture', requires_review: false } } } :
+    { type: 'response.generated_private_event', item_id: 'PRIVATE_ID', annotation: { url: 'PRIVATE_URL' } });
   const responses = new SubscriptionResponseClient(gate.fetch(async () => {
-    sends++; const response = streamResponse(responseSse(events)); response.headers.delete('content-type'); return response;
+    sends++; const response = streamResponse(responseSse(events.map((event, sequence_number) => ({ ...event, sequence_number })))); response.headers.delete('content-type'); return response;
   }), gate, undefined, receipt => gate.observe(receipt));
   const f = await fixture({ responses });
   const controls: SubscriptionControls = new SubscriptionControls(async () => f.sessions, f.browser, gate);
   const app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT); app.vault.adapter.getBasePath = () => vault;
-  const plugin = new FoundationPlugin(app.asApp(), { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.13', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true });
+  const plugin = new FoundationPlugin(app.asApp(), { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.14', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true });
   assert.equal((plugin as unknown as { liveCheck: SubscriptionLiveCheck }).liveCheck.requestLimit, 1);
   Object.defineProperty(plugin, 'subscription', { value: controls }); Object.defineProperty(plugin, 'liveCheck', { value: gate });
-  Object.defineProperty(plugin, 'authCheckContext', { value: () => ({ toolVersion: '0.3.13', platform: 'win32', nodeVersion: 'v20.18.2',
+  Object.defineProperty(plugin, 'authCheckContext', { value: () => ({ toolVersion: '0.3.14', platform: 'win32', nodeVersion: 'v20.18.2',
     electronVersion: '34.2.0', chromeVersion: '132.0.6834.196', vaultIdentity: hash(vault), learningRoot: 'Learning', exactMarkerVerified: true }) });
   const stub = plugin as unknown as PluginStub;
   const invoke = async (id: string) => { const command = stub.commands.find(c => c.id === id); assert.ok(command?.callback); command.callback(); await plugin.settled(); };
@@ -814,18 +817,23 @@ test('native single-request diagnostic exports the rejection without a replay or
     const file = app.vault.getAbstractFileByPath(path); assert.ok(file);
     const editor = new EditorStub(app.io.files.get(path)!.replace('### You 1\n\n', '### You 1\nGenerated private answer.\n'));
     app.workspace.active = file; app.workspace.view = new MarkdownView(file, editor);
-    await invoke('submit-answer'); assert.equal(sends, 1); assert.equal(editor.edits, 0);
-    assert.equal(gate.active, false); assert.ok((await plugin.lessons.store.load(id))!.state.attempt!.draft);
+    await invoke('submit-answer'); assert.equal(sends, 1); assert.equal(editor.edits, completed ? 1 : 0);
+    assert.equal(gate.active, completed); assert.ok((await plugin.lessons.store.load(id))!.state.attempt!.draft);
     const before = new Map(app.io.files);
     for (const command of ['submit-answer', 'new-attempt', 'submit-live-cancel']) await invoke(command);
     assert.equal(sends, 1); assert.deepEqual(app.io.files, before);
     await invoke('finish-live-check');
     const copied = Modal.shown.at(-1)!.contentEl.children.find(el => el.tag === 'pre')?.text; assert.ok(copied, Notice.messages.slice(-5).join('\n'));
     const report = nativeLiveReportSchema.parse(JSON.parse(copied));
-    assert.equal(report.requestLimit, 1); assert.equal(report.requests[0]!.stream!.rejectedEvent, 'unknown');
-    assert.match(report.requests[0]!.stream!.rejectedEventTypeSha256!, /^[a-f0-9]{64}$/);
-    assert.equal(report.requests[0]!.stream!.lastAcceptedEvent, 'response.output_text.delta');
-    assert.equal(report.recoverySentNothing && report.recoveryRefusedResend && report.recoveryPreservedAuthoredText, true);
+    assert.equal(report.requestLimit, 1); assert.equal(report.requests[0]!.stream!.rejectedEvent, completed ? null : 'unknown');
+    if (!completed) assert.match(report.requests[0]!.stream!.rejectedEventTypeSha256!, /^[a-f0-9]{64}$/);
+    assert.equal(report.requests[0]!.stream!.metadataEventsSeen, completed ? 1 : 0);
+    assert.equal(report.requests[0]!.stream!.metadataEventsAccepted, completed ? 1 : 0);
+    assert.equal(report.requests[0]!.stream!.lastAcceptedEvent, completed ? 'response.completed' : 'response.output_text.delta');
+    assert.equal(report.recoverySentNothing && report.recoveryPreservedAuthoredText, true);
+    if (!completed) assert.equal(report.recoveryRefusedResend, true);
+    assert.equal(evaluateNativeLive(report).checks.firstCompleted, completed);
+    assert.equal(report.audit.firstReplyInserted, completed);
     assert.equal(evaluateNativeLive(report).passed, false); // One diagnostic never closes two-request acceptance.
     for (const secret of ['PRIVATE', 'response.generated_private_event', 'Generated private', 'Feedback α', 'generated-access', controls.status().selected]) assert.ok(!copied.includes(secret));
     app.io.files.set(path, editor.text); stub.unload(); await plugin.settled();
@@ -833,6 +841,7 @@ test('native single-request diagnostic exports the rejection without a replay or
     const result = helper(['--after', 'Learning', baseline], copied); assert.equal(result.status, 1);
     const output = result.stdout.match(/Report saved: ([^\r\n]+)/)?.[1]; assert.ok(output, result.stderr); outputs.push(output);
     const saved = JSON.parse(await readFile(output, 'utf8'));
+    assert.deepEqual(saved.result.report.requests[0].stream, report.requests[0]!.stream);
     assert.equal(saved.passed, false); assert.equal(saved.savedMatchesNative, true); assert.equal(saved.preservation.unchanged, 1);
     assert.equal(saved.modelRequests, 1); assert.equal(saved.helperModelRequests, 0); assert.deepEqual(await readFile(join(vault, 'Learning/kept.bin')), original);
   } finally {

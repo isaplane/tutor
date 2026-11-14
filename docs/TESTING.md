@@ -1,5 +1,46 @@
 # Validation and test boundaries
 
+## Identified metadata and bounded compatibility — 0.3.14
+
+November 14, 2026 (America/New_York), Linux x64 **Node 26.13.1/npm 12.2.2**:
+`npm run check` passed lint, strict typecheck, **264 tests, zero failures/skips**,
+and build. Log: `work/metadata-compatibility-check.log`. Four new transport cases
+cover supported metadata without premature completion; model/response/item,
+verification, Guardian and malformed-field refusal; terminal/EOF/sequence guards;
+and HTTP/event model headers plus buffering. The native command/editor/protected-
+session/collector fixture now covers both unknown-event refusal and successful
+metadata handling, adding the fifth case. The successful fixture inserts only
+after validated completion, preserves data, and blocks further sends. Its first
+completion/insertion checks pass while full acceptance remains false. Metadata
+payloads and header values never enter the receipt; only counters are added.
+
+The [original 0.3.13 diagnostic](phase3-windows-native-live-metadata-refused.json)
+was reviewed before implementation using the original schema/evaluator. All ten
+checks reproduce exactly (five true/five false), saved audit agrees, preservation
+arithmetic and baseline/preparation/native/collector timestamp order pass.
+**3,905 bytes**, SHA256
+`b325959c501461d0f028f99b2cae2098c38e1b498c26e32f9583c8a4179319b1`.
+Observed `2026-11-14T05:28:26.965Z` (November 14, 12:28 a.m. New York), plugin/
+helper 0.3.13, helper Node 24.20.0, embedded Node 20.18.2/Electron 34.2.0.
+One 871-byte exact durable request, HTTP200/missing MIME, 67,336 received bytes
+and text deltas, then `response.metadata` rejected at event_type: 199 seen /
+198 accepted, last accepted output_text.delta, rejected item/fingerprint null.
+No completed/inserted reply or second send. **59 original files unchanged, none
+changed/missing, 15 added**; cleanup and no-resend recovery passed. Helpers made
+zero auth/model calls; the plugin made one model request. Full false is expected.
+Payload and remote usage remain unknown; earlier unknown events stay unknown.
+
+The archive compatibility case recomputes all four failed live reports without
+adding invented fields to historical receipts. All **38** prior raw archives
+remain byte-identical; total **39**. Official Codex source at 336b19a supports the
+[narrow metadata handling](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).
+All auth/HTTP is generated, Windows runtime metadata is synthetic, and filesystem
+tests use fresh marked temporary files. No real inference or existing cloud
+vault/authentication was accessed. No completed Windows/auth/Phase 1/2/performance/
+GPT smoke check was rerun. The [one-request 0.3.14 compatibility check](PHASE3_NATIVE_LIVE.md)
+is ready, with no actual Windows result yet. Preserve all four failed lessons;
+general tutoring and full two-request acceptance remain blocked.
+
 ## Reviewed unknown event and fingerprinted capture — 0.3.13
 
 November 14, 2026 (America/New_York), Linux x64 **Node 26.13.1/npm 12.2.2**:

@@ -16,6 +16,23 @@ const message = z.object({ id: identifier, type: z.literal('message'), role: z.l
     text: z.string().max(SUBSCRIPTION_RESPONSE_LIMITS.outputBytes), annotations: z.array(z.unknown()).max(0) })).max(1) });
 const itemShape = z.object({ id: identifier, type: z.string().max(80) });
 const located = z.object({ item_id: identifier, output_index: index });
+const metadataStrings = z.array(z.string().min(1).max(200)).max(64);
+const safetyBuffering = z.strictObject({ use_cases: metadataStrings, reasons: metadataStrings,
+  retry_model: z.string().min(1).max(200).nullable().optional() });
+const wireHeaders = z.record(z.string(), z.unknown());
+const metadataDetails = z.strictObject({
+  openai_chatgpt_moderation_metadata: z.record(z.string(), z.unknown()).optional(),
+  openai_verification_recommendation: metadataStrings.optional(),
+  guardian: z.strictObject({ item_id: identifier, requires_review: z.boolean() }).optional(),
+  type: z.literal('safety_buffering').optional(), use_cases: metadataStrings.optional(), reasons: metadataStrings.optional(),
+  retry_model: z.string().min(1).max(200).nullable().optional(),
+});
+const metadataEvent = z.strictObject({ type: z.literal('response.metadata'), sequence_number: envelope.shape.sequence_number,
+  response_id: identifier.optional(), headers: wireHeaders.optional(), metadata: metadataDetails.nullable().optional(),
+  response: z.strictObject({ id: identifier.optional(), model: z.string().min(1).max(200).optional(), headers: wireHeaders.optional(),
+    status: z.literal('in_progress').optional(), error: z.null().optional(), store: z.literal(false).optional(),
+    tools: z.array(z.unknown()).length(0).optional() }).optional(),
+  safety_buffering: z.union([z.literal(false), z.null(), safetyBuffering]).optional(), error: z.null().optional() });
 export const SUBSCRIPTION_REMOTE_CODES = new Set(['subscription_sharing_user_not_eligible', 'subscription_sharing_usage_limit_exceeded',
   'subscription_sharing_usage_unavailable', 'subscription_sharing_unsupported_capability', 'subscription_sharing_route_not_supported',
   'subscription_sharing_invalid_user', 'chatpass_v2_scope_not_authorized', 'chatpass_v2_invalid_authorization_context',
@@ -50,6 +67,53 @@ export class SubscriptionResponseStream {
   get output(): ReturnType<typeof parseTutorOutput> | undefined { return this.#output && { ...this.#output }; }
   get responseId(): string | undefined { return this.#id; }
   get diagnostic() { return { ...this.#diagnostic }; }
+  /** Official metadata can report safety routing; never silently accept a
+   * different model. Header values and opaque affinity never leave this method. */
+  assertModelHeaders(raw: unknown): void {
+    if (raw === undefined) return;
+    const headers = wireHeaders.safeParse(raw);
+    if (!headers.success) refuse('subscription_metadata_refused');
+    for (const [key, rawValue] of Object.entries(headers.data)) {
+      if (!['openai-model', 'x-openai-model'].includes(key.toLowerCase())) continue;
+      const values = z.array(z.string().min(1).max(200)).min(1).max(8).safeParse(Array.isArray(rawValue) ? rawValue : [rawValue]);
+      if (!values.success) refuse('subscription_metadata_refused');
+      if (values.data.some(value => value !== this.#model)) refuse('subscription_model_mismatch');
+    }
+  }
+  private buffering(raw: unknown): void {
+    // The official client treats explicit false/null as no notification. Do
+    // not fall back to another carrier when an explicit value is present.
+    if (raw === undefined || raw === false || raw === null) return;
+    if (!safetyBuffering.safeParse(raw).success) refuse('subscription_metadata_refused');
+    // Tutor already withholds every reply until matching terminal validation.
+    // retry_model is only a suggestion; never retry, change model or bypass a hold.
+  }
+  private acceptMetadata(raw: unknown): void {
+    // Source: openai/codex 336b19a codex-api/{common,guardian_assessment,
+    // sse/responses}.rs. Only this known event is admitted, never an unknown
+    // event or tool. Metadata cannot add output, complete a response or grant use.
+    const parsed = metadataEvent.safeParse(raw);
+    if (!parsed.success) refuse('subscription_metadata_refused');
+    const value = parsed.data, details = value.metadata;
+    if ((value.response_id !== undefined && value.response_id !== this.#id) ||
+      (value.response?.id !== undefined && value.response.id !== this.#id)) refuse('subscription_metadata_identity');
+    if (value.response?.model !== undefined && value.response.model !== this.#model) refuse('subscription_model_mismatch');
+    if (details?.openai_verification_recommendation?.length) refuse('subscription_verification_required');
+    if (details?.guardian) {
+      const item = this.#items.find(item => item.id === details.guardian!.item_id);
+      if (!value.response_id || !item || item.done) refuse('subscription_metadata_identity');
+      if (details.guardian.requires_review) refuse('subscription_guardian_review_required');
+      // A false assessment grants no capability: the referenced item already
+      // passed the text/reasoning allowlist, and its completion must still match.
+    }
+    if (details?.type === 'safety_buffering') {
+      if (value.safety_buffering === undefined) this.buffering({ use_cases: details.use_cases, reasons: details.reasons,
+        retry_model: details.retry_model });
+    } else if (details && ['use_cases', 'reasons', 'retry_model'].some(key => key in details)) refuse('subscription_metadata_refused');
+    // Known first-party moderation presentation metadata is opaque, bounded by
+    // SSE framing and never rendered, persisted or interpreted as permission.
+    // Explicit refusal/failed/incomplete events remain authoritative failures.
+  }
   private metadata(raw: unknown, status: string) {
     const value = response.parse(raw);
     if (value.model !== this.#model) refuse('subscription_model_mismatch');
@@ -74,9 +138,11 @@ export class SubscriptionResponseStream {
     const fields = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
     const name = diagnosticEventName(fields.type);
     this.#diagnostic.eventsSeen++;
+    if (name === 'response.metadata') this.#diagnostic.metadataEventsSeen!++;
     try {
       const delta = this.acceptEvent(raw);
       this.#diagnostic.eventsAccepted++; this.#diagnostic.lastAcceptedEvent = name;
+      if (name === 'response.metadata') this.#diagnostic.metadataEventsAccepted!++;
       return delta;
     } catch (error) {
       this.#diagnostic.rejectedEvent = name;
@@ -98,6 +164,10 @@ export class SubscriptionResponseStream {
     if (this.#complete || event.sequence_number <= this.#lastSequence) refuse();
     this.#lastSequence = event.sequence_number;
     const fields = raw as Record<string, unknown>;
+    this.assertModelHeaders(fields.headers);
+    if (fields.response && typeof fields.response === 'object')
+      this.assertModelHeaders((fields.response as Record<string, unknown>).headers);
+    this.buffering(fields.safety_buffering);
     if (event.type === 'error') throw new SubscriptionStreamFailure('subscription_remote_error', responseRemoteCode(raw));
     if (event.type === 'response.created') {
       if (this.#id) refuse();
@@ -111,6 +181,7 @@ export class SubscriptionResponseStream {
       throw new SubscriptionStreamFailure(event.type === 'response.failed' ? 'subscription_remote_error' : 'subscription_response_incomplete', responseRemoteCode(value.error));
     }
     if (!this.#id) refuse();
+    if (event.type === 'response.metadata') { this.acceptMetadata(raw); return; }
     if (event.type === 'response.in_progress') { this.metadata(fields.response, 'in_progress'); return; }
     if (event.type === 'response.output_item.added') {
       const value = z.object({ output_index: index, item: itemShape }).parse(raw);

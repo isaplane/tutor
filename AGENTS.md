@@ -40,7 +40,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 258 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 264 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -140,8 +140,20 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   unknown-type SHA256 fingerprint for offline public-name comparison; no raw
   unknown name/payload export. It changes no accepted event, tool restriction or
   one-request limit. The exact event remains unknown; this is not a fix. One
-  updated fresh-lesson capture is prepared. See [analysis](docs/PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313)
-  and readiness. No old-turn resend/private draft upload. Synthetic tests cannot promote it.
+  updated fresh-lesson capture was prepared. The [returned 0.3.13 report](docs/phase3-windows-native-live-metadata-refused.json)
+  now identifies response.metadata: one 871-byte request, HTTP200/missing MIME,
+  67,336 received bytes, 199 seen/198 accepted, event_type refusal after text.
+  All 59 original files unchanged, 15 added, cleanup and no-resend recovery pass.
+  Full false is expected; do not repeat 0.3.13. Preserve all FOUR failed lessons.
+  Version 0.3.14 narrowly handles known metadata shapes with response/item/model
+  binding, verification/Guardian-review refusal, terminal-only reply insertion
+  and no automatic retry/model change for buffering. Unknown events/shapes still
+  refuse. Receipts add only metadata seen/accepted counters; old reports keep
+  absent fields. The native limit remains one; full/general acceptance stays
+  blocked. Its payload was not recorded, and earlier unknown events remain
+  unknown. See [analysis](docs/PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314)
+  and the updated one-request compatibility check. No old-turn resend/private
+  draft upload. Synthetic tests cannot promote live readiness.
   Names/emails/registration IDs never enter its report or synced settings.
   Outside that explicit permit, live inference remains blocked. Never force early renewal, replay an uncertain
   token or clear locks. Different-account switching and real simultaneous grants

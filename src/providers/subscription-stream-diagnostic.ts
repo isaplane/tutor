@@ -90,6 +90,8 @@ export const streamDiagnosticSchema = z.strictObject({
   // Absent in archived 0.3.12 receipts. Only the bounded unknown type is hashed,
   // never the event payload. Public candidate names can be matched offline later.
   rejectedEventTypeSha256: z.string().regex(/^[a-f0-9]{64}$/).nullable().optional(),
+  metadataEventsSeen: z.number().int().min(0).max(4096).optional(),
+  metadataEventsAccepted: z.number().int().min(0).max(4096).optional(),
   rejectedItemType: itemTypeSchema.nullable(),
   rejectionStage: z.enum(['event_type', 'output_item', 'event_validation', 'tutor_output']).nullable(),
 }).superRefine((value, context) => {
@@ -101,10 +103,17 @@ export const streamDiagnosticSchema = z.strictObject({
     (value.rejectedEventTypeSha256 != null && value.rejectedEvent !== 'unknown') ||
     (value.rejectedEventTypeSha256 === null && value.rejectedEvent === 'unknown' && value.rejectionStage === 'event_type'))
     context.addIssue({ code: 'custom', message: 'Invalid stream diagnostic' });
+  if (value.metadataEventsSeen !== undefined || value.metadataEventsAccepted !== undefined) {
+    const seen = value.metadataEventsSeen, accepted = value.metadataEventsAccepted;
+    if (seen === undefined || accepted === undefined || seen > value.eventsSeen || accepted > value.eventsAccepted ||
+      seen !== accepted + (value.rejectedEvent === 'response.metadata' ? 1 : 0))
+      context.addIssue({ code: 'custom', message: 'Invalid metadata event counts' });
+  }
 });
 export type StreamDiagnostic = z.infer<typeof streamDiagnosticSchema>;
 export const emptyStreamDiagnostic = (): StreamDiagnostic => ({ eventsSeen: 0, eventsAccepted: 0,
-  lastAcceptedEvent: null, rejectedEvent: null, rejectedEventTypeSha256: null, rejectedItemType: null, rejectionStage: null });
+  lastAcceptedEvent: null, rejectedEvent: null, rejectedEventTypeSha256: null, rejectedItemType: null, rejectionStage: null,
+  metadataEventsSeen: 0, metadataEventsAccepted: 0 });
 /** A comparison fingerprint, not a name or evidence that an event is safe.
  * Keep the domain separator stable so new public candidates need no live replay. */
 export function diagnosticEventFingerprint(value: unknown): string | null {

@@ -1,12 +1,12 @@
 # Direct subscription request and streaming boundary
 
-**Current 0.3.13 update:** the [returned 0.3.12 diagnostic](phase3-windows-native-live-unknown-event.json)
-identifies an unknown **event type**, after 190 accepted events. All 44 original
-files and no-resend recovery passed. Full `passed: false` is expected. The name
-was not retained, so no compatibility fix is justified. Version 0.3.13 expands
-diagnostic names and fingerprints unknown types without admitting any event.
-[One new capture](PHASE3_NATIVE_LIVE.md) is prepared; do not rerun 0.3.12 or replay
-any of the three failed lessons. General tutoring and full acceptance stay blocked.
+**Current 0.3.14 update:** the [returned 0.3.13 report](phase3-windows-native-live-metadata-refused.json)
+identifies `response.metadata` as the rejected event. All 59 original files and
+no-resend recovery passed. Tutor 0.3.14 adds bounded handling for this known event,
+checks its identity/model/safety signals and still requires validated completion
+before insertion. Its actual payload was not recorded; live success is pending.
+[The one-request compatibility check](PHASE3_NATIVE_LIVE.md) is ready. Preserve
+all four failed lessons. General tutoring and full acceptance remain blocked.
 
 November 12, 2026 (America/New_York). The approved direct OAuth route now has a
 fixture-tested request/transport component and a protected-session seam.
@@ -15,6 +15,80 @@ with its default policy still refusing before protected reads/HTTP. Native
 authentication remains separate; its [Windows check](PHASE3_NATIVE_AUTH.md) is
 accepted. Old adapters/records and dependencies remain unchanged. No live request
 was sent in this milestone.
+
+## Identified metadata event and bounded compatibility — 0.3.14
+
+The [original 0.3.13 report](phase3-windows-native-live-metadata-refused.json) is
+archived byte-for-byte: **3,905 bytes**, SHA256
+`b325959c501461d0f028f99b2cae2098c38e1b498c26e32f9583c8a4179319b1`.
+Observed `2026-11-14T05:28:26.965Z` (November 14, 12:28 a.m. New York),
+plugin/helper 0.3.13, helper Node24.20.0, embedded Node20.18.2/Electron34.2.0.
+Keep these actual versions and the preferred Node26.13.1/npm12.2.2 toolchain.
+
+Original schema/evaluator validation reproduces all ten checks exactly (five
+true/five false). Saved audit, preservation arithmetic and baseline/preparation/
+native/collector time ordering agree. One **871-byte** exact durable request
+received HTTP200, missing Content-Type, **67,336 bytes** and text deltas before
+`subscription_unexpected_capability`. Trace: **199 seen / 198 accepted**, last
+accepted `response.output_text.delta`, rejected `response.metadata`, no rejected
+item, stage `event_type`; the unknown-name fingerprint is correctly null.
+No completed/inserted reply or second send. **59 original files unchanged, none
+changed/missing, 15 added.** Cleanup and recovery pass without resend or authored
+text change. Helpers made zero auth/model calls; the plugin made one model call.
+Full false is expected for the single-request check. All 38 previous raw archives
+are unchanged, total 39. Preserve all four uncertain lessons and private drafts.
+
+This identifies this run's event name only. Its metadata values, remote usage
+and earlier runs' unidentified events remain unknown. No prior failure is
+retroactively relabeled and no private draft/raw stream is needed for this change.
+
+Official Codex source at commit `336b19ab26e0d4e36b16d8a21d668632cd800207`
+was reviewed again: [SSE metadata handling](https://github.com/openai/codex/blob/336b19ab26e0d4e36b16d8a21d668632cd800207/codex-rs/codex-api/src/sse/responses.rs),
+[typed notifications](https://github.com/openai/codex/blob/336b19ab26e0d4e36b16d8a21d668632cd800207/codex-rs/codex-api/src/common.rs),
+and [Guardian binding](https://github.com/openai/codex/blob/336b19ab26e0d4e36b16d8a21d668632cd800207/codex-rs/codex-api/src/guardian_assessment.rs).
+The client processes this event separately from text/completion, including model,
+verification, first-party moderation presentation, buffering and action-bound
+Guardian signals. Its existence is not proof that arbitrary metadata is harmless.
+Tutor uses these public definitions without adopting private endpoints, remote
+affinity, automatic retries or tools. The actual public-route receipt now confirms
+the event occurs on the tested HTTP flow; it does not attest its field values.
+
+Version 0.3.14 admits only `response.metadata` with a strict bounded envelope and
+known metadata fields. Unknown event types and unknown metadata shapes still
+refuse. Its sequence must increase within an already-created response. Supplied
+response IDs must match, and metadata cannot carry text, items, output or terminal
+success. Existing event/stream/time budgets apply.
+
+| Signal | Tutor behavior |
+| --- | --- |
+| `openai-model` / `x-openai-model` in HTTP, event or nested response headers; metadata response model | Require the selected model. Malformed, contradictory or changed values refuse; no routing/fallback. Opaque other headers are discarded |
+| Nonempty `openai_verification_recommendation` | Refuse with a fixed verification-required code; no automatic authentication or credit action |
+| `guardian` | Require matching response ID and an existing unfinished permitted output item. `requires_review:true` refuses; false grants no tool/action permission or completion |
+| `openai_chatgpt_moderation_metadata` | Treat its object as opaque first-party presentation data. Never render, persist or interpret it as authorization. Refusal/failed/incomplete events still fail |
+| `safety_buffering` / metadata type `safety_buffering` | Validate bounded use-cases/reasons and optional retry-model suggestion. Tutor already withholds replies until final validation. Never retry or select the suggestion. Explicit top-level false/null takes precedence over a nested notification, as in the source |
+| Unknown shape, extra control/output fields, malformed IDs or signals | Refuse with fixed metadata/protocol codes; preserve the existing private draft and send nothing else |
+
+The body/request/auth/usage/durable boundaries do not change. A valid metadata
+event returns no text, contributes no output item and cannot set completion.
+Matching `response.completed`, exact final text/items and safe tutor-envelope
+validation remain required before editor insertion. Metadata followed by EOF,
+refusal, failure, incomplete output or an unknown event still fails. The native
+request limit stays **one**, even after a valid reply. General and legacy inference
+remain blocked; two-send acceptance is not reopened.
+
+Receipts add only `metadataEventsSeen` and `metadataEventsAccepted`, required for
+0.3.14 and count-checked against the overall stream/rejected event. Archived
+reports keep these fields absent; no invented counts or payload export. Fixed
+names and unknown-type fingerprints remain. No learning/auth/settings schema,
+dependency, engine or target migration. Generated fixtures cover supported shapes,
+refusals, terminal ordering and the native editor/collector flow, not the owner's
+unrecorded payload. [Actual validation](TESTING.md).
+
+Next: [one fresh 0.3.14 compatibility request](PHASE3_NATIVE_LIVE.md), then collect
+regardless of outcome. Full `passed:false` is still expected because the two-send
+check remains open. Inspect first completion/insertion and metadata counters
+separately. Do not repeat 0.3.13 or replay any failed turn. If this shape still
+refuses, review its fixed error/counters before any additional live work.
 
 ## Returned unknown-event diagnostic — 0.3.13
 

@@ -1,12 +1,12 @@
 # Direct subscription lessons and accepted Windows durability check
 
-**Current 0.3.13 update:** the [returned diagnostic](phase3-windows-native-live-unknown-event.json)
-isolates an unknown event type after text, with 44 original files unchanged and
-no-resend recovery passed. Full acceptance remains false as expected. Version
-0.3.13 adds diagnostic names and an unknown-type fingerprint; parser acceptance
-and the one-request native limit are unchanged. Preserve all three failed lessons.
-See [analysis](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313) and
-[the updated capture](PHASE3_NATIVE_LIVE.md). General tutoring remains blocked.
+**Current 0.3.14 update:** the [returned diagnostic](phase3-windows-native-live-metadata-refused.json)
+identifies `response.metadata` after text, with 59 original files unchanged and
+no-resend recovery passed. Tutor now validates known metadata shapes and signals;
+terminal/editor validation and the one-request limit remain. General tutoring
+and full acceptance stay blocked. Preserve all four failed lessons. See
+[analysis](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314)
+and [the updated compatibility check](PHASE3_NATIVE_LIVE.md).
 
 November 12, 2026 (America/New_York), plugin **0.3.4**. New v3 lessons/v2 context
 manifests are implemented behind the closed native inference policy. The native

@@ -1,15 +1,42 @@
 # Phase 3 provider readiness
 
-Reviewed November 14, 2026 (America/New_York). The returned 0.3.12 diagnostic
-validates exactly; its unknown event type still blocks compatibility. Tutor
-0.3.13 prepares diagnostic names/fingerprints with unchanged event admission.
+Reviewed November 14, 2026 (America/New_York). The returned 0.3.13 diagnostic
+validates exactly and identifies `response.metadata`. Tutor 0.3.14 adds narrow
+handling of this known event while checking model, identity and safety signals.
 See [current checks](TESTING.md); the earlier zero-auth/model utility diagnostic
 also passed. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
 owner's explicit continuation instruction. This supersedes earlier authorization
 status, not the outstanding evidence gates. **General live GPT remains blocked;
-only the updated single-request capture is prepared. Do not repeat 0.3.12.**
+only the updated single-request compatibility check is prepared. Do not repeat
+0.3.13 or replay any of the four failed lessons.**
+
+## November 14 metadata compatibility decision — 0.3.14
+
+The [0.3.13 result](phase3-windows-native-live-metadata-refused.json) validates
+exactly: one 871-byte exact request, HTTP200/missing MIME, 67,336 bytes/text,
+199 seen/198 accepted events, then `response.metadata` at the event-type guard.
+All 59 original files unchanged, 15 added; cleanup and no-resend recovery pass.
+Full false is expected. The payload and remote usage remain unknown. This does
+not identify the earlier runs' unknown events. Preserve all original evidence.
+
+Reviewed official source processes this event separately from text/completion
+and attaches model, verification, moderation-presentation, buffering and Guardian
+signals. [Sources and handling contract](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).
+Version 0.3.14 validates known shapes, binds supplied response/item/model identity,
+refuses verification/review requirements and discards opaque presentation data.
+Replies remain withheld until matching final output validation; buffering cannot
+trigger a retry or model switch. Unknown events/shapes and terminal failures still
+refuse. This is a source-supported compatibility change, not a passed live gate.
+
+The one-request restriction and all admission conditions remain. The next owner
+action is [one fresh compatibility request](PHASE3_NATIVE_LIVE.md), then collection
+regardless of outcome. Metadata seen/accepted counters and first completion/editor
+insertion can be assessed separately while full two-request acceptance stays
+false. No new browser consent, account, private draft, forced renewal or old-turn
+replay. Actual metadata compatibility, completed editor output and cancellation
+remain unverified. General/legacy tutoring stays blocked.
 
 ## November 14 diagnostic review and admission — 0.3.13
 
@@ -65,7 +92,7 @@ acceptance.
 The [OAuth authentication boundary](PHASE3_OAUTH.md) now implements official
 bounded HTTP/discovery/JWKS, maintained ID-token validation, owned loopback,
 protected per-machine sessions, checkpointed lease-held refresh, cancellation and
-sign-out. Full checks pass 259 tests, including real loopback sockets and a
+sign-out. Full checks pass 264 tests, including real loopback sockets and a
 separate synthetic contender process. The [v2 Windows check](PHASE3_WINDOWS_CONSENT_CHECK.md)
 passed on Node 26.13.1/tool 0.3.2 at `2026-11-12T20:50:36.172Z`. Its HTTP 200
 catalog contained 655,729 decoded bytes: larger than the old 256 KiB cap, within
@@ -201,13 +228,14 @@ streaming with storage disabled, explicit completion and personal credit-use opt
 The already confirmed personal/100%/credits-OFF configuration remains the basis;
 this is not an API read of remote settings or permission for another workspace.
 
-**0.3.12 diagnostic restriction, retained in 0.3.13:** the second native run received text, then hit
+**0.3.12 diagnostic restriction, retained through 0.3.14:** the second native run received text, then hit
 an unrecorded event/item at the capability guard. The next check may send only
 one fresh request and collects immediately, with no duplicate/cancellation step.
-A one-request receipt cannot pass full two-request acceptance. No event is newly
-admitted; the fixed diagnostic vocabulary only identifies the refusal. Preserve
-all three uncertain lessons. The returned 0.3.12 report and next diagnostic are
-reviewed above. This narrows the original conditions below.
+A one-request receipt cannot pass full two-request acceptance. Versions 0.3.12
+and 0.3.13 changed only diagnostics; 0.3.14 narrowly admits known metadata shapes
+under the reviewed checks above. Preserve all four uncertain lessons. The later
+reports and metadata compatibility decision are reviewed above. This narrows the
+original conditions below.
 
 These conditions originally permitted collecting real compatibility/editor evidence in one
 bounded experiment, without opening general tutoring:

@@ -296,3 +296,12 @@ only, never the event payload. This permits offline comparison against future
 public sources without logging arbitrary names. It does not establish semantics
 or admit events. One-request native admission, exact requests, auth/usage and
 durability remain unchanged. [Returned diagnostic](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).
+
+Version 0.3.14 admits only the now-observed `response.metadata` event through a
+strict known-shape validator, separate from text/item/completion logic. Supplied
+response/item IDs and model claims are checked; verification or Guardian review
+requirements refuse. Opaque first-party presentation data stays outside learning
+records/reports. Buffering preserves terminal-only insertion and cannot trigger
+retry or a model change. Unknown events/shapes still refuse. Two bounded counters
+record metadata seen/accepted; historical receipts remain readable. Native testing
+is still one request, with general inference blocked. [Contract and evidence](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).

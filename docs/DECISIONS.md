@@ -357,3 +357,20 @@ No parser acceptance, tools, exact request, auth, usage or live permit limit
 changes. Prepare one updated fresh-lesson capture; never repeat 0.3.12 unchanged
 or replay the failed turns. General tutoring and full two-send acceptance stay
 blocked. [Analysis and sources](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).
+
+## Handle the identified metadata event without granting capabilities (November 14, 2026)
+
+The 0.3.13 diagnostic identifies `response.metadata`; its payload was not exported.
+Official client source processes that event separately from text/completion,
+including model and safety-related notifications. Version 0.3.14 adds strict
+known-shape handling rather than ignoring arbitrary events. Response/item/model
+bindings remain checked; verification/Guardian review requirements stop the turn.
+First-party presentation data is opaque and never becomes authorization or tutor
+output. Buffering cannot retry or select another model; final validated completion
+still precedes insertion. Unknown shapes and explicit failures continue to refuse.
+
+Retain the one-request native restriction until real first-reply compatibility is
+reviewed. General tutoring and full two-send acceptance remain blocked. Add only
+metadata count diagnostics and keep legacy receipts unchanged. Preserve all four
+uncertain lessons; no old-turn replay, raw payload upload or completed-test rerun.
+[Evidence, sources and next check](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).

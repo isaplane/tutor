@@ -318,3 +318,12 @@ rejection. Archive 0.3.12 keeps this field absent; no backfill/normalization.
 Six extra public names are diagnostic-only and remain parser refusals. Version1
 receipt kind and historical readers stay; lesson/auth/settings/request schemas
 do not change. [Evidence and limits](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).
+
+Version 0.3.14 additionally requires `metadataEventsSeen` and
+`metadataEventsAccepted` in each stream receipt. They are integers within the
+existing 4096-event bound, no larger than the corresponding overall counts;
+seen equals accepted plus one only when `response.metadata` was rejected.
+Earlier receipts retain absent counters without a backfill. No metadata payload,
+model header, Guardian ID, moderation presentation or buffering reason is stored
+in the report or lesson. The event can neither add output nor complete a response.
+Existing lesson/auth/settings/request schemas remain unchanged. [Current contract](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).

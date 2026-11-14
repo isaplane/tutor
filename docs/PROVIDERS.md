@@ -70,7 +70,7 @@ protected-session/model binding. Plugin 0.3.3 wires [native auth controls](PHASE
 and native HTTPS; the zero-inference Windows check passed and is accepted, with
 no rerun requested. All ten report checks recompute true, prior Learning bytes
 are preserved (one new file is counted), and sign-out/revocation completed.
-Plugin tutor 0.3.13 now passes 259 tests/lint/typecheck/build. Version 0.3.4 added [v3 durable lessons
+Plugin tutor 0.3.14 now passes 264 tests/lint/typecheck/build. Version 0.3.4 added [v3 durable lessons
 and gated native inference wiring](PHASE3_DIRECT_LESSONS.md), including selected
 registration/usage binding and abort-aware drafts/insertion. The production
 policy refuses before model HTTP outside the explicit bounded permit described below. The [Windows v3 filesystem report](phase3-windows-direct-lessons-passed.json)
@@ -109,6 +109,11 @@ The returned 0.3.12 diagnostic now confirms an unknown event-type refusal after
 is expected. Version 0.3.13 adds six public diagnostic names and an unknown-type
 SHA256 fingerprint; no event is newly accepted and the native limit stays one.
 All three failed lessons remain preserved. [Review and next capture](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).
+The 0.3.13 result identifies `response.metadata`; its payload remains unknown.
+Version 0.3.14 handles supported metadata shapes with explicit model/identity and
+safety-signal checks. Unknown events/shapes still refuse and metadata cannot
+complete a reply. General inference stays blocked; the native limit remains one.
+All four failed lessons are preserved. [Current evidence and compatibility check](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 

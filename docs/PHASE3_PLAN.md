@@ -62,6 +62,12 @@ adds an unknown-type fingerprint for future offline matching. Preserve all
 three failed lessons; do not repeat 0.3.12. One updated fresh-lesson capture is
 prepared, with the same one-request restriction and no admission change.
 See [analysis](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).
+The returned 0.3.13 diagnostic identifies `response.metadata`, with 59 original
+files unchanged and no-resend recovery passed. Version 0.3.14 adds bounded
+known-shape handling with model/identity and safety checks; completed live output
+remains unverified. Preserve all four failed lessons. The native limit stays one,
+general inference stays blocked, and no completed diagnostic is repeated. See
+[the compatibility decision](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).
 General inference stays gated; real different-account switching and simultaneous remote grants
 remain unverified, with no deliberate race or second-account test requested.
 

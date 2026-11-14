@@ -131,6 +131,7 @@ export class SubscriptionResponseClient {
       // Like the official SDK, stream:true selects SSE decoding independently of
       // Content-Type. The header category is diagnostic only. JSON/HTML bodies
       // cannot bypass strict framing, identity, completion or tutor validation.
+      if (response.status === 200) stream.assertModelHeaders(Object.fromEntries(response.headers));
       reader = response.body?.getReader(); resetIdle();
       if (!reader) throw new SubscriptionStreamFailure('subscription_http_empty');
       if (response.status !== 200) {

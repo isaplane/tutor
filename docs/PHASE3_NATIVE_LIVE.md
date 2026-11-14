@@ -1,11 +1,11 @@
-# Windows: one-request event identification
+# Windows: one-request metadata compatibility check
 
-**tutor 0.3.13** · November 14, 2026 (America/New_York).
-The 0.3.12 diagnostic is reviewed; do not repeat that version. This updated
-capture adds public event names and a fingerprint for remaining unknown names.
-It allows **one new model request** using included ChatGPT usage. Keep credit
-use off and preserve all three failed lessons and their records. It is not a
-compatibility fix; full `passed: false` remains expected.
+**tutor 0.3.14** · November 14, 2026 (America/New_York).
+The reviewed 0.3.13 report identifies `response.metadata`. This version adds
+bounded handling for that event while checking its model, identity and safety
+signals. Live success remains unverified. It allows **one new model request**
+using included ChatGPT usage. Keep credit use off and preserve all four failed
+lessons. Full `passed: false` remains expected; do not repeat 0.3.13.
 
 1. **Update and capture the baseline.** Close Obsidian and let OneDrive sync.
    Avoid concurrent builds on the other PC. In PowerShell in your existing checkout:
@@ -29,7 +29,7 @@ compatibility fix; full `passed: false` remains expected.
    primary vault; adjust `Learning` if needed. Keep Node26.13.1/npm12.2.2.
 
 2. **Connect the saved personal sign-in.** Open that vault and confirm **tutor
-   0.3.13**. In settings, select **ChatGPT (bounded test)**, then **Load saved
+   0.3.14**. In settings, select **ChatGPT (bounded test)**, then **Load saved
    sign-ins** and your existing personal sign-in. If **Renew if due** is enabled,
    click it once; otherwise click **Connect**. Once connected, choose a visible
    model and click **Confirm credit use is off**. If connection fails, stop and
@@ -64,20 +64,19 @@ compatibility fix; full `passed: false` remains expected.
 
 ## Optional context
 
-The reviewed report isolates an unknown event type after 190 accepted events.
-The raw name was discarded; it cannot be recovered from the saved reply draft.
-This version expands the fixed public-name vocabulary and adds an opaque SHA256
-fingerprint for remaining unknown types. It exports no raw unknown name, event
-payload, reply text, IDs, URLs, tool arguments or account details. A fingerprint
-can be compared with future public candidate names offline, but might not
-identify the event. No private draft or raw stream upload is needed.
+The latest report identifies `response.metadata` after 198 accepted events.
+Its payload was not exported. This version handles supported shapes from the
+official client, refuses unknown/control-shaped metadata, checks response/model
+identity and stops on verification or Guardian review requirements. Metadata
+cannot supply text or completion, and buffering never triggers another model or
+request. The report adds only seen/accepted metadata counts; no private payload.
 
-The parser's accepted events and tool restrictions are unchanged. This is a
-diagnostic, not a claim that the failure is fixed. The new capture supplies
-metadata the previous version discarded. The permit checks the same selected personal
-sign-in/model, local credit-off review, exact saved input and marked vault. The
-collector reads saved files without credentials or network requests.
+Unknown events, tools, malformed output and missing/failed completion still
+refuse. The permit checks the same selected personal sign-in/model, local credit-off
+review, exact saved input and marked vault. The collector reads saved files
+without credentials or network requests. Even if the first reply succeeds, the
+single-request check cannot pass full two-request/cancellation acceptance.
 
 General tutoring remains gated. The header fix passed this run; completed output,
 editor insertion and real cancellation remain unverified. See
-[the returned diagnostic analysis](PHASE3_RESPONSES.md#returned-unknown-event-diagnostic--0313).
+[the metadata analysis](PHASE3_RESPONSES.md#identified-metadata-event-and-bounded-compatibility--0314).
