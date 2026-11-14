@@ -56,6 +56,7 @@ both failed lessons and their records.
    and copy report**, then click **Copy report**. Close the report, save the lesson
    and close Obsidian. Return to PowerShell and press **Enter without copying
    anything else**. Upload the printed `work/phase3-native-live-….json`.
+   To continue in a new chat, attach it with [the continuation prompt](PHASE3_NEXT_CHAT_PROMPT.md).
    **`passed: false` is expected:** full two-request acceptance remains open.
    On a collector refusal, send the fixed message. Keep all files; do not repeat.
 

@@ -1,15 +1,46 @@
 # Second stream refusal; one-request diagnostic ready
 
-Updated November13, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
+Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, `PRD.md`,
 [the authorized plan](PHASE3_PLAN.md), [readiness](PHASE3_READINESS.md),
 [second-failure analysis](PHASE3_RESPONSES.md#second-native-failure-and-event-diagnostic--0312)
 and [next-chat prompt](PHASE3_NEXT_CHAT_PROMPT.md). Inspect Git/files.
 **Phase3 is incomplete. The stream refusal is not yet diagnosed to a specific
 event/item. Tutor0.3.12 prepares one diagnostic request; general tutoring stays blocked.**
 
+## New-chat entry point
+
+The owner requested this handoff to run the test and attach its result in a new
+chat. **No 0.3.12 Windows result has been received yet.** The next chat should
+review that attachment first, rather than request another run.
+
+Published implementation: **a839954** (`Diagnose stream refusals with one bounded
+native request`), tutor **0.3.12**, on `phase3/gpt-subscription`. On November 14,
+HEAD, origin and the remote branch were verified aligned and the checkout clean
+before this documentation-only handoff update. Inspect actual Git again on pickup;
+this handoff adds no code change or version bump. The last implementation checks
+remain the 258-test/lint/typecheck/build pass recorded below; they were not rerun
+for these documentation edits.
+
+For the incoming JSON, preserve its original bytes and actual runtime versions.
+Validate `result.report` with `nativeLiveReportSchema` and recompute
+`evaluateNativeLive`; compare its checks, saved audit, preservation counts and
+timestamp order. Inspect the first request's `code`, `contentType`, and `stream`
+fields: `rejectedEvent`, `rejectedItemType`, `rejectionStage`, `lastAcceptedEvent`
+and event counts. Current reports must have `requestLimit: 1` and at most one
+request. **Full `passed: false` is expected for this one-request diagnostic**, so
+do not interpret that alone as a collector failure or request a repeat.
+
+Use the observed rejection to investigate and reproduce the specific issue with
+generated fixtures. Check official semantics before any narrow compatibility
+change; the diagnostic vocabulary is not an event-admission list. `unknown`
+does not justify guessing or ignoring an event. If the request completed, review
+that evidence without treating the unrun second-request/cancellation check as
+passed. Keep general tutoring gated, both earlier failed lessons unchanged and
+all standing authorization/boundaries below. No automatic resend or old-turn replay.
+
 ## Scope and actual evidence
 
-This milestone began at clean **0718b55** in `/workspace/tutor` on
+The implementation milestone began at clean **0718b55** in `/workspace/tutor` on
 `phase3/gpt-subscription`. The owner submitted another report: first submission
 failed again, but tried to reply. Bounded Phase3 and standing check/commit/push
 permission remain active. No merges, resets, force pushes, new worktrees, optional
@@ -70,6 +101,9 @@ Windows metadata synthetic; only fresh marked temporary files used. No real
 inference or existing cloud vault/authentication was accessed.
 
 ## Next owner action and limits
+
+The owner will perform this action before returning in the new chat. If the
+result is attached there, start with the review procedure above.
 
 Use [the six-step Windows diagnostic](PHASE3_NATIVE_LIVE.md): update/build/deploy
 0.3.12 and baseline; load/select existing personal sign-in; Renew if due once or

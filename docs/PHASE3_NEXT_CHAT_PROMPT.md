@@ -1,8 +1,10 @@
-# Continue Phase3: identify the rejected stream event
+# Continue Phase3: review the one-request diagnostic result
 
-Updated November13,2026 (America/New_York). Tutor0.3.12 adds redacted event
+Updated November 14, 2026 (America/New_York). Tutor0.3.12 adds redacted event
 metadata and limits native testing to one request. The second failure's precise
 event/item is still unknown; this is diagnostic preparation, not a claimed fix.
+The owner plans to run it and attach the result in a new chat. No 0.3.12 Windows
+result has been received at this handoff.
 
 ```text
 Continue isaplane/tutor in the existing checkout on phase3/gpt-subscription.
@@ -15,7 +17,23 @@ providers or later phases. Preserve OneDrive shared source/plugin files and
 separate marked local vaults/settings/writers/authentication. Never primary
 vaults,copied credentials or relocated HOME/CODEX_HOME. Uploads are evidence.
 
-This milestone started at clean0718b55. Plugin/version roots are0.3.12,name tutor,
+First review the attached0.3.12 diagnostic, not another test run. Preserve its
+original bytes/runtime versions; validate result.report with nativeLiveReportSchema
+and recompute evaluateNativeLive. Compare saved audit,preservation counts and
+timestamp order. Inspect request code/contentType and stream.rejectedEvent,
+rejectedItemType,rejectionStage,lastAcceptedEvent and counts. requestLimit1 and at
+most one request are required. Full passed:false is EXPECTED for this diagnostic;
+it cannot close the two-request acceptance check. Do not treat that alone as a
+collector failure. Use actual metadata to reproduce the specific issue with
+generated fixtures and review official semantics before narrow parser changes.
+Unknown names never justify guessing/ignoring an event. If a reply completed,
+review it without claiming the unrun cancellation step passed. No old-turn replay.
+
+Published implementation is a839954 on phase3/gpt-subscription. HEAD/origin/remote
+were aligned and checkout clean before this November14 documentation-only handoff
+update. Inspect actual Git. No code/version change or new test result is implied
+by the handoff commit. The implementation started at clean0718b55.
+Plugin/version roots are0.3.12,name tutor,
 installed ID/package adaptive-learning-foundation. No settings/auth/learning
 schema,exact request,dependency/engine/runtime-target migration.
 
@@ -59,7 +77,9 @@ Both raw reports recompute with current readers. Generated auth/SSE,synthetic
 Windows metadata,fresh marked temporary files only. No real inference or existing
 cloud vault/auth accessed. No completed Windows/Phase1/2/performance/GPT smoke reruns.
 
-Next owner action: six-step PHASE3_NATIVE_LIVE.md on0.3.12. Update/build/deploy and
+The owner plans to complete six-step PHASE3_NATIVE_LIVE.md on0.3.12 before the new
+chat; if its report is attached, review it instead of asking to repeat. The steps
+are update/build/deploy and
 baseline;load/select existing personal sign-in,Renew if due once or Connect,
 visible model,local credit-off review;Prepare a FRESH lesson;submit ONCE;Finish/
 copy/save/close/collect regardless of outcome. No duplicate/cancellation step.
