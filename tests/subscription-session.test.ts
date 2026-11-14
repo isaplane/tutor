@@ -25,6 +25,9 @@ import { VAULT_MARKER, VAULT_MARKER_TEXT } from '../src/obsidian/disposable';
 import { hash, newId } from '../src/core/canonical';
 import { evaluateNativeIdentity } from '../src/providers/subscription-identity';
 import { SubscriptionLiveCheck, evaluateNativeLive, nativeLiveReportSchema } from '../src/providers/subscription-live-check';
+import { NativeSubscriptionAdmission } from '../src/providers/subscription-native-admission';
+import { entityFromNote } from '../src/core/catalog';
+import { exampleSession } from '../src/domain-packs/examples';
 
 async function fixture(options: { fault?: CredentialStoreFault; realListener?: boolean; responses?: SubscriptionResponseClient; earliestRefreshAt?: number } = {}) {
   const local = await mkdtemp(join(tmpdir(), 'tutor-oauth-')), root = join(local, 'Tutor/SubscriptionAuth');
@@ -867,4 +870,76 @@ for (const outcome of ['unknown', 'completed', 'cancelled'] as const) test(`nati
     stub.unload(); await plugin.settled(); await f.sessions.disconnect(); await f.remove();
     for (const output of outputs) await rm(output, { force: true }); await rm(vault, { recursive: true, force: true });
   }
+});
+
+// Generated auth/HTTP and injected Windows availability: real Windows evidence is archived separately.
+test('normal native commands support selected context and continued editor turns, with cancellation and no automatic recovery send', async () => {
+  let sends = 0, lessonId = '';
+  const inputs: { definitions: unknown[]; recent: unknown[]; answer: string }[] = [];
+  const admission: NativeSubscriptionAdmission = new NativeSubscriptionAdmission(() => {
+    const status = controls.status();
+    return { registration: status.selected, model: status.model, ready: status.connected && !status.busy, reviewed: status.includedUseReviewed };
+  }, () => true);
+  const responses = new SubscriptionResponseClient(admission.fetch(async (_url, init) => {
+    sends++; const state = (await plugin.lessons.store.load(lessonId))!.state;
+    assert.equal(state.schemaVersion, 3); if (state.schemaVersion !== 3) throw new Error();
+    assert.equal(state.attempt!.status, 'streaming'); assert.equal(state.request!.request.body, init?.body);
+    assert.deepEqual(await plugin.ledger.getSnapshot(state.attempt!.snapshot.id), state.attempt!.snapshot);
+    assert.deepEqual(await plugin.ledger.getEvent(state.attempt!.submittedEvent.id), state.attempt!.submittedEvent);
+    inputs.push(JSON.parse(JSON.parse(String(init?.body)).input[0].content));
+    return streamResponse(responseSse(responseEvents(sends === 3 ? JSON.stringify({ replyMarkdown: 'x'.repeat(1400), nextQuestion: 'Why?' }) : RESPONSE_TEXT)));
+  }), admission);
+  const f = await fixture({ responses });
+  const controls: SubscriptionControls = new SubscriptionControls(async () => f.sessions, f.browser, admission);
+  const app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT);
+  app.io.files.set('Learning/owner-kept.md', 'Generated preserved bytes\r\n');
+  const manifest = { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.16', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
+  const plugin = new FoundationPlugin(app.asApp(), manifest);
+  Object.defineProperty(plugin, 'subscription', { value: controls }); Object.defineProperty(plugin, 'nativeAdmission', { value: admission });
+  const stub = plugin as unknown as PluginStub;
+  const command = (id: string) => { const command = stub.commands.find(c => c.id === id); assert.ok(command?.callback, id); return command.callback; };
+  const invoke = async (id: string) => { command(id)(); await plugin.settled(); };
+  try {
+    await plugin.onload(); assert.equal(f.http.calls.length, 0); assert.equal(sends, 0);
+    for (const id of ['prepare-live-check', 'finish-live-check', 'submit-live-cancel']) assert.ok(!stub.commands.some(c => c.id === id));
+    await plugin.updateProviderSettings({ provider: 'subscription', contextSelection: { definitionIds: [exampleSession('statistics').domainId], excerpts: [] } });
+    const before = new Map(app.io.files); await invoke('start-statistics'); assert.deepEqual(app.io.files, before); assert.equal(sends, 0);
+    await plugin.subscriptionControl('sign_in'); await plugin.subscriptionControl('model', 'fixture-model');
+    await invoke('start-statistics'); assert.deepEqual(app.io.files, before); assert.equal(sends, 0);
+    await plugin.subscriptionControl('review_included'); await invoke('start-statistics'); assert.equal(sends, 0);
+    const file = app.workspace.active; assert.ok(file); const entity = entityFromNote(app.io.files.get(file.path)!); assert.ok(entity); lessonId = entity.id;
+    const editor = new EditorStub(app.io.files.get(file.path)!); app.workspace.view = new MarkdownView(file, editor);
+    for (const turn of [1, 2]) {
+      editor.text = editor.text.replace(`### You ${turn}\n\n`, `### You ${turn}\nGenerated explicit answer ${turn}.\n`);
+      await invoke('submit-answer'); assert.equal(sends, turn); assert.equal(editor.edits, turn);
+      await invoke('submit-answer'); assert.equal(sends, turn);
+    }
+    assert.equal(inputs[0]!.definitions.length, 1); assert.equal(inputs[0]!.recent.length, 0); assert.equal(inputs[1]!.recent.length, 1);
+    assert.equal(inputs[1]!.answer, 'Generated explicit answer 2.\n');
+    let entered!: () => void, release!: () => void, held = false;
+    const started = new Promise<void>(resolve => { entered = resolve; }), checkpoint = new Promise<void>(resolve => { release = resolve; });
+    const originalWrite = app.io.write.bind(app.io);
+    app.io.write = async (path, value) => {
+      await originalWrite(path, value);
+      if (!held && path.includes('/Intent/') && value.includes('"status":"streaming"') && value.includes('x'.repeat(1024))) {
+        held = true; entered(); await checkpoint;
+      }
+    };
+    editor.text = editor.text.replace('### You 3\n\n', '### You 3\nGenerated cancellation answer.\n');
+    const pending = invoke('submit-answer'); await started; command('cancel-turn')(); release(); await pending;
+    assert.equal(sends, 3); assert.equal(inputs[2]!.recent.length, 2); assert.equal(editor.edits, 2);
+    const cancelled = (await plugin.lessons.store.load(lessonId))!.state;
+    assert.equal(cancelled.attempt!.status, 'cancelled'); assert.ok(cancelled.attempt!.draft); assert.ok(!editor.text.includes('### Tutor reply 3'));
+    await plugin.subscriptionControl('disconnect'); await invoke('resume-lesson'); await invoke('submit-answer'); assert.equal(sends, 3);
+    assert.equal(controls.status().includedUseReviewed, false); assert.equal(app.io.files.get('Learning/owner-kept.md'), 'Generated preserved bytes\r\n');
+    assert.ok(!JSON.stringify(app.saved).includes(controls.status().registrations[0]!.id));
+    await invoke('subscription-status'); const copied = Modal.shown.at(-1)!.contentEl.children.find(el => el.tag === 'pre')?.text; assert.ok(copied);
+    assert.equal(JSON.parse(copied).inference, 'explicit_submit_gated');
+    for (const privateValue of ['Generated explicit', 'generated-access', 'generated-rotation']) assert.ok(!copied.includes(privateValue));
+    app.io.files.set(file.path, editor.text); stub.unload(); await plugin.settled();
+    const restored = new FoundationPlugin(app.asApp(), manifest); await restored.onload();
+    assert.equal(restored.subscription.lifecycleSnapshot().factoryStarts, 0); assert.equal(restored.subscription.status().selected, '');
+    assert.equal(restored.subscription.status().includedUseReviewed, false); assert.equal(sends, 3);
+    (restored as unknown as PluginStub).unload(); await restored.settled();
+  } finally { stub.unload(); await plugin.settled(); await controls.disconnect(); await f.remove(); }
 });

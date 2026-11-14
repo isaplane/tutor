@@ -11,9 +11,17 @@ import type { EvidenceLedger } from '../storage/ledger';
 
 /** Recheck the durable send boundary without opening any authentication record. */
 export async function verifyLiveCheckpoint(store: LessonStore, ledger: EvidenceLedger, id: string, request: PreparedSubscriptionRequest): Promise<void> {
+  await verifySubscriptionCheckpoint(store, ledger, id, request);
+  const state = (await store.load(id))?.state;
+  if (!state || state.schemaVersion !== 3 || state.selection.definitionIds.length || state.selection.excerpts.length || state.attemptCount > 2)
+    throw new SubscriptionLessonFailure('subscription_live_checkpoint_refused');
+}
+
+/** Normal bounded lessons keep the same exact durable pre-HTTP verification.
+ * The v3 state/context schemas enforce selection, history and attempt budgets. */
+export async function verifySubscriptionCheckpoint(store: LessonStore, ledger: EvidenceLedger, id: string, request: PreparedSubscriptionRequest): Promise<void> {
   const state = (await store.load(id))?.state;
   if (!state || state.schemaVersion !== 3 || state.attempt?.status !== 'streaming' || !state.request ||
-    state.selection.definitionIds.length || state.selection.excerpts.length || state.attemptCount > 2 ||
     hash(state.request.request) !== hash(request) || hash(await ledger.getSnapshot(state.attempt.snapshot.id) ?? null) !== hash(state.attempt.snapshot) ||
     hash(await ledger.getEvent(state.attempt.submittedEvent.id) ?? null) !== hash(state.attempt.submittedEvent))
     throw new SubscriptionLessonFailure('subscription_live_checkpoint_refused');

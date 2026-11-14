@@ -12,7 +12,7 @@ export interface SelectedSubscription { sessions: SubscriptionSessions; registra
 
 /** No authentication is started here. Selection and the owner-reported personal
  * credit-use-OFF review are explicit, memory-only and invalidated on auth changes.
- * Settings never bypass the independently blocked production inference policy. */
+ * Settings never bypass the independently configured native admission policy. */
 export class SubscriptionLessons implements SubscriptionLessonProvider {
   #reviewed: { sessions: SubscriptionSessions; registration: string } | undefined;
   #runs = new Set<AbortController>();

@@ -1,5 +1,13 @@
 # Included-only usage: documented personal controls
 
+**November 14, 0.3.16:** selected Windows reply/cancellation/recovery evidence is
+accepted. [Native admission](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
+now permits ordinary explicit-submit lessons in the marked Windows test vault.
+The same personal credit-off review and provider-enforced included-use controls
+apply to every request; no remote setting changes, allowance inference or paid
+fallback. Earlier blocked status below is historical. No repeated usage questions
+or deliberately exhausted allowance tests are requested.
+
 Reviewed November 12, 2026 (America/New_York). The owner confirmed in this chat:
 **personal Go/Plus/Pro account; Tutor app limit 100%; app credit use off**.
 These are owner-reported settings, not fields in the OAuth diagnostic. No settings

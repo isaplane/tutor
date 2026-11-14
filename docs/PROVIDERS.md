@@ -1,5 +1,14 @@
 # Model-provider strategy and feasibility
 
+**Current November 14 update:** Windows first-reply insertion and cancellation/
+recovery are accepted; the latter passed all nine checks with 93 prior files
+unchanged. No rerun. Tutor 0.3.16 enables normal explicit-submit lessons in the
+existing marked Windows test vault with native selection, credit-off review,
+exact durability and existing request/output/recovery guards. Both accepted
+lessons and all four failures stay intact. No new JSON report or later phase.
+[Admission and limits](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
+and [normal use](PHASE3_WINDOWS_USE.md).
+
 Initial research: October 9, 2026; provider priority corrected October 10.
 Primary GPT investigation updated October 11, 2026 UTC with a pinned public
 client, isolated probe and 44 safety/transport/filesystem fixtures. Account access in this
@@ -70,7 +79,7 @@ protected-session/model binding. Plugin 0.3.3 wires [native auth controls](PHASE
 and native HTTPS; the zero-inference Windows check passed and is accepted, with
 no rerun requested. All ten report checks recompute true, prior Learning bytes
 are preserved (one new file is counted), and sign-out/revocation completed.
-Plugin tutor 0.3.15 now passes 267 tests/lint/typecheck/build. Version 0.3.4 added [v3 durable lessons
+Plugin tutor 0.3.16 now passes 271 tests/lint/typecheck/build. Version 0.3.4 added [v3 durable lessons
 and gated native inference wiring](PHASE3_DIRECT_LESSONS.md), including selected
 registration/usage binding and abort-aware drafts/insertion. The production
 policy refuses before model HTTP outside the explicit bounded permit described below. The [Windows v3 filesystem report](phase3-windows-direct-lessons-passed.json)

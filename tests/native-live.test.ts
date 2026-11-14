@@ -193,6 +193,10 @@ test('archived live reports retain their exact results and absent historical dia
   assert.equal(completed.result.report.requests[0].stream.metadataEventsAccepted, 1);
   assert.equal(completed.result.passed, false); assert.equal(completed.result.report.audit.firstCancelled, undefined);
   assert.deepEqual(completed.savedAudit, completed.result.report.audit);
+  const cancelled = JSON.parse(await readFile('docs/phase3-windows-native-cancellation-passed.json', 'utf8'));
+  assert.deepEqual(evaluateNativeLive(cancelled.result.report), cancelled.result);
+  assert.equal(cancelled.result.passed, true); assert.equal(cancelled.savedAudit.firstCancelled, true);
+  assert.deepEqual(cancelled.savedAudit, cancelled.result.report.audit);
 });
 
 test('cancellation-only evaluation requires its own one-request, draft, no-insertion and recovery evidence', () => {

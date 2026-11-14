@@ -1,86 +1,30 @@
-# Windows: one-request cancellation check
+# Windows live checks accepted — do not rerun
 
-**tutor 0.3.15** · November 14, 2026 (America/New_York).
-The 0.3.14 reply completed and was saved correctly; that check is accepted.
-Do not repeat it. This checks the remaining local cancellation/recovery behavior
-with **one new request**, stopped automatically on its first text. Keep credit
-use off. Preserve the successful lesson and all four failed lessons.
+Reviewed November 14, 2026 (America/New_York). Both requested live components
+are accepted. Tutor **0.3.16** uses ordinary explicit-submit lesson commands in
+the existing marked Windows test vault; completed diagnostic commands are hidden.
+Use [the normal lesson instructions](PHASE3_WINDOWS_USE.md). No new JSON report
+or repeat of a successful reply/cancellation/auth check is requested.
 
-1. **Update and capture the baseline.** Close Obsidian and let OneDrive sync.
-   Avoid concurrent builds on the other PC. In PowerShell in your existing checkout:
+| Component | Accepted evidence |
+| --- | --- |
+| First reply, 0.3.14 | [Original report](phase3-windows-native-live-completed.json): one 871-byte exact request, 185 accepted events including metadata, explicit completion and saved validated insertion; 74 prior files unchanged. Its historical full false remains correct because that evaluator required two requests |
+| Cancellation/recovery, 0.3.15 | [Original report](phase3-windows-native-cancellation-passed.json): all nine checks and full result true; one exact request cancelled on first text, retained draft, no inserted reply, settled cleanup and fresh-service refusal to resend; 93 prior files unchanged |
 
-   ```powershell
-   git pull --ff-only origin phase3/gpt-subscription
-   if ($LASTEXITCODE -ne 0) { throw 'Update failed; preserve work and stop.' }
-   $liveVault = Read-Host 'Full path of the existing marked local test vault'
-   $liveRoot = 'Learning'
-   $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-   npm.cmd run build
-   if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
-   npm.cmd run deploy:test-vault -- "$liveVault"
-   if ($LASTEXITCODE -ne 0) { throw 'Deployment refused; preserve the existing layout.' }
-   npm.cmd run check:phase3-native-live -- "$liveVault" --before "$liveRoot"
-   if ($LASTEXITCODE -ne 0) { throw 'Baseline refused; preserve files and stop.' }
-   $liveBaseline = Read-Host 'Paste the printed work/phase3-native-live-...baseline.json path'
-   ```
+The cancellation report was observed at `2026-11-14T12:42:31.899Z` (November 14,
+7:42 a.m. New York). Plugin/helper0.3.15, helperNode24.20.0, embeddedNode20.18.2/
+Electron34.2.0. HTTP200/missing MIME, 11,071 bytes, seven accepted events, last
+output_text.delta, no rejected event, code subscription_cancelled. Fifteen files
+were added, none of the 93 originals changed or disappeared. The saved audit
+matches; helpers made zero auth/model calls and the plugin made one model call.
 
-   Keep this terminal open. Use the existing marked local test vault, never a
-   primary vault; adjust `Learning` if needed. Keep Node26.13.1/npm12.2.2.
+Preserve both accepted lessons and all four failed lessons. No uncertain replay,
+raw-stream upload or forced renewal. The old collectors and exact historical
+report evaluation remain readable. The original 0.3.15 instructions are retained
+in [Git history](https://github.com/isaplane/tutor/blob/f8d6c8158ee2303077ae9f1c929561d6c56fca64/docs/PHASE3_NATIVE_LIVE.md)
+for provenance only; do not execute them again.
 
-2. **Connect the saved personal sign-in.** Open that vault and confirm **tutor
-   0.3.15**. In settings, select **ChatGPT (bounded test)**, then **Load saved
-   sign-ins** and your existing personal sign-in. If **Renew if due** is enabled,
-   click it once; otherwise click **Connect**. Once connected, choose a visible
-   model and click **Confirm credit use is off**. If connection fails, stop and
-   send the message; do not wait, repeat sign-in or change credit settings.
-   No browser sign-in is required.
-
-3. **Prepare a fresh lesson.** Close settings. Run **Ctrl+P → Prepare live
-   cancellation check**. Use the new lesson it opens. Submit soon after Connect
-   and finish within 15 minutes; leave all prior lessons untouched.
-
-4. **Submit once.** Write a short answer under **You 1**, then run
-   **Ctrl+P → Submit live cancellation check**. Wait for the cancelled or error
-   notice. Cancellation is automatic; no manual timing is needed, and no tutor
-   reply should be inserted. Proceed to collection either way. Do not submit again.
-
-5. **Start collection before copying.** In the same PowerShell terminal, run:
-
-   ```powershell
-   & {
-       [void](Read-Host 'Now finish/copy the report in Obsidian, save the lesson, close Obsidian, then press Enter here')
-       Get-Clipboard -Raw | npm.cmd run check:phase3-native-live -- "$liveVault" --after "$liveRoot" "$liveBaseline"
-   }
-   ```
-
-6. **Finish and upload.** In Obsidian, run **Ctrl+P → Finish live cancellation check
-   and copy report**, then click **Copy report**. Close the report, save the lesson
-   and close Obsidian. Return to PowerShell and press **Enter without copying
-   anything else**. Upload the printed `work/phase3-native-live-….json`.
-   To continue in a new chat, attach it with [the continuation prompt](PHASE3_NEXT_CHAT_PROMPT.md).
-   This separate cancellation check can report **`passed: true`**. Upload either
-   result; it does not enable general tutoring or change earlier reports.
-   On a collector refusal, send the fixed message. Keep all files; do not repeat.
-
-## Optional context
-
-The [accepted 0.3.14 report](phase3-windows-native-live-completed.json) records one
-completed response, 185 accepted events including one metadata event, a saved
-validated reply, and all 74 original files unchanged. Its full `passed:false`
-remains correct: the original evaluator also requires a second cancelled request.
-First-reply compatibility is closed; these instructions do not repeat it.
-
-The new receipt kind is `phase3.native-cancellation-report`; its collector uses
-`phase3.native-cancellation-acceptance`. It checks one durably saved request,
-first-text local abort, a preserved incomplete draft, no inserted reply, cleanup
-and fresh-service recovery refusing a resend. Its pass applies only to that scope.
-Historical two-request evaluation stays unchanged; two-turn live continuity is
-not inferred by combining separate reports.
-
-The same selected personal sign-in/model, credit-off review, exact pre-HTTP saves,
-marked vault, empty selected context and 15-minute memory-only permit apply.
-Ordinary Submit also cancels on first text in this prepared lesson; it cannot
-bypass the check. No second request or rearming is allowed. Parser, model, safety
-and output guards remain unchanged. The collector has no credentials/network.
-Local cancellation cannot prove remote stopping or a usage refund. General
-tutoring stays blocked pending review. See [accepted evidence and next scope](PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315).
+These are separate scoped runs, not a combined live two-turn result. Local abort
+does not prove remote stopping/refund. [Current admission and remaining limits](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
+keep marked-vault, selected personal account/model, credit-off, exact durability,
+strict parser/output and no automatic retry controls.

@@ -3,36 +3,30 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: bounded Phase 3 authorized and in progress; live GPT blocked.**
-Plugin 0.3.3 adds explicit native OAuth controls; the [zero-inference Windows
-check](docs/PHASE3_NATIVE_AUTH.md) passed and is accepted. It retains bounded inspectable context, strict
-reply validation and version-2 lesson/recovery integration tested with synthetic
-GPT sessions. The legacy Codex factory refuses before launch while
-[eligibility, isolation and authentication gates](docs/PHASE3_READINESS.md) remain
-unverified. See [the implementation contract](docs/PHASE3_INTEGRATION.md).
-Phase 1/2 remain complete with documented deferrals; their Windows acceptance and
-the GPT smoke test are not repeated. Limits remain provisional; no automatic
-grading/mastery, optional provider, later phase or merge is included.
+**Status: bounded Windows ChatGPT lessons available in tutor 0.3.16.**
+The selected personal subscription route has accepted Windows authentication,
+first-reply insertion and local cancellation/recovery evidence. Normal lesson
+commands now work in the existing marked local test vault, with explicit Submit,
+credit-off review, exact durable requests, strict output validation and no automatic
+retry. See [normal use](docs/PHASE3_WINDOWS_USE.md) and [readiness/limits](docs/PHASE3_READINESS.md).
+No completed acceptance rerun or new report is requested.
 
-The model teaches and proposes assessments. Application code validates evidence,
-stores it in the vault, derives learning state, and selects candidate activities.
+The model teaches and proposes; application code owns context selection, note
+writes and evidence. Current lessons do not perform automatic grading/mastery.
+Existing lesson formats and failed attempts remain unchanged and readable.
 
-**Provider requirement:** GPT through supported ChatGPT subscription integration
-is the primary path. Claude Code subscription integration is optional. Ollama is
-an optional local provider. The Windows subscription smoke test passed; production provider gates remain open. An
-Ollama or mock success does not satisfy the primary-provider requirement.
+**Provider requirement:** GPT through the supported app-specific ChatGPT
+subscription OAuth/Responses route is primary. Claude Code and Ollama remain
+optional, unimplemented paths. The preserved legacy Codex factory remains gated.
+No paid API fallback or credential copying is used.
 
-The [app-specific OAuth boundary](docs/PHASE3_OAUTH.md) is implemented behind
-live gates. The [Windows consent/catalog check](docs/PHASE3_WINDOWS_CONSENT_CHECK.md)
-passed authentication, protected read-back, eight visible models, Disconnect
-preservation and sign-out/revocation, with zero inference. No rerun is requested.
-The [included-use controls](docs/PHASE3_INCLUDED_USAGE.md) are documented for the
-owner-confirmed configuration. The [direct request/stream boundary](docs/PHASE3_RESPONSES.md)
-is fixture-tested and bound internally to protected session/model selection.
-Durable lesson fixtures, native authentication and one naturally due native
-renewal are accepted, with no reruns requested. Direct inference and broader
-authentication/desktop gates remain open. Plugin 0.3.6 adds visible settings
-progress/results; its [short UI check](docs/PHASE3_SETTINGS_FEEDBACK.md) is ready.
+Scope remains the marked Windows test vault and explicitly selected personal
+registration/model with app credit use off. Primary-vault use, Linux desktop
+acceptance, later phases, optional providers, release and merge are excluded.
+Phase 1/2 remain complete with documented deferrals; performance limits remain
+provisional. Separate real reply/cancellation checks and generated continued-turn
+coverage do not certify teaching quality, remote stopping/refunds, other accounts
+or crash behavior. Preserve all four failed lessons and both accepted lessons.
 
 ## Picking up development
 

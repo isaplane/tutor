@@ -390,3 +390,22 @@ completed reply or rearm an existing lesson. No general inference promotion or
 claim of live two-turn continuity from separate runs. Preserve all four failures
 and the successful lesson; no completed-test rerun or remote cancellation/refund
 claim. [Decision and evidence](PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315).
+
+## Accept cancellation and admit marked-Windows normal lessons (November 14, 2026)
+
+The 0.3.15 report passes all nine local cancellation/recovery checks and preserves
+93 original files. With accepted first-reply insertion and prior native auth/
+storage/renewal/identity evidence, the bounded Phase 3 live checks are closed.
+Do not repeat them or reinterpret separate runs as live two-turn continuity.
+
+Version 0.3.16 admits ordinary explicit-submit lessons within the existing marked
+Windows test vault. Native selection/credit-off review, per-lesson binding,
+fresh catalog/protected revision/lease, exact pre-HTTP authority, one owned
+operation and existing request/context/output/recovery bounds remain enforced.
+No persisted allow flag or automatic retry; selected-account changes/reload clear
+review and old operations cannot revive after reconnect. Preserve all old lessons.
+Current builds hide completed live diagnostic commands and provide normal usage
+instructions with no new acceptance report. Legacy/unconfigured clients stay
+blocked. Primary vaults, Linux desktop, optional providers, later phases, release
+and merge remain outside scope. Broader account/crash/quality/remote-stop claims
+remain unverified limits. [Explicit readiness assessment](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316).

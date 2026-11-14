@@ -1,11 +1,58 @@
 # Validation and test boundaries
 
+## Accepted cancellation and normal native admission — 0.3.16
+
+November 14, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
+`npm run check` passed lint, strict typecheck, **271 tests, zero failures/skips**,
+and build. Log: `work/native-admission-check.log`. Four additional cases cover
+native ready/reviewed selection refusal before provider access; owned exact body
+admission only after checkpoint, including failures/selection changes/revocation;
+owned HTTP abort/late-body disposal and no run revival after reconnect; and the
+actual normal native command/editor/session path.
+
+The native fixture starts no model request during lesson creation, refuses before
+writes when selection/review is missing, sends exact committed snapshots/requests,
+completes two editor turns with one selected definition and zero/one prior turn,
+then cancels a third with two prior turns during a draft Intent checkpoint. It
+retains the incomplete draft, inserts no third reply, disconnects, and refuses
+Resume/duplicate resend. Reload starts no auth/model work. Earlier generated
+bounded diagnostic flows and all six original live reports retain their exact
+results. Defaults and the legacy Codex route remain blocked. All auth/HTTP/native
+availability is generated or explicitly injected; this is not an actual Windows
+continued-turn test. Only fresh marked fixtures/temp credential stores are used.
+
+The [original owner cancellation report](phase3-windows-native-cancellation-passed.json)
+was reviewed first with the pre-change schema/evaluator: **all nine checks true**,
+full true, exact saved audit, preservation arithmetic and ordered timestamps.
+Original **4,006 bytes**, SHA256
+`216f798a19f3fe57446bcbbe008ce2e9784c7df1705f68d45bff801e170b33f0`.
+Observed `2026-11-14T12:42:31.899Z` (November 14, 7:42 a.m. New York), plugin/
+helper0.3.15, helperNode24.20.0, embeddedNode20.18.2/Electron34.2.0. One 871-byte
+exact durable request, HTTP200/missing MIME, 11,071 bytes, seven accepted events,
+first-text local cancellation, retained cancelled draft/no reply, settled cleanup
+and fresh-service refusal to resend. All **93 original files unchanged**, zero
+changed/missing, **15 added**. Helpers zero auth/model calls; plugin one. The draft
+is proved after settled cancellation, not a disk write for every small delta.
+
+This closes the requested cancellation/recovery scope. Keep its historical
+liveReadiness:blocked unchanged; the later [0.3.16 admission assessment](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
+is separate. All **40** prior raw archives unchanged; total **41**. Preserve both
+accepted lessons and all four failures. No completed Windows/auth/Phase1/2/
+performance/GPT smoke check was rerun, no real inference was sent here, and no
+existing cloud vault/authentication was accessed. No dependency/engine/target or
+learning/auth/request schema change. The stream parser/model/output guards remain.
+
+[Normal use](PHASE3_WINDOWS_USE.md) is ready with no new acceptance report. Separate
+real reply/cancellation runs do not attest live two-turn continuity, teaching/
+grading quality, remote stopping/refunds, other accounts or crash behavior.
+
+
 ## Accepted first reply and separate cancellation check — 0.3.15
 
 November 14, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
 `npm run check` passed lint, strict typecheck, **267 tests, zero failures/skips**,
 and build. Log: `work/cancellation-check.log`. Three additional cases cover the
-one-request cancellation permit (first draft checkpoint before owned abort,
+one-request cancellation permit (first delta callback before owned abort,
 single callback/send and no rearm); the separate evaluator's positive/negative
 conditions; and actual native preparation/command/editor/protected-session/
 collector cancellation. The latter preserves a draft without editor insertion,

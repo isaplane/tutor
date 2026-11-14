@@ -312,3 +312,13 @@ at preparation, so both submit paths stop after the draft checkpoint. A new
 report kind and read-only saved audit check a single cancelled attempt, no reply,
 exact durable evidence and recovery without resend. Historical combined checks
 are unchanged. No parser/auth/usage change or production enablement. [Scope](PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315).
+
+Version 0.3.16 admits normal marked-Windows explicit-submit lessons after accepted
+native reply/cancellation evidence. A separate NativeSubscriptionAdmission owns
+one operation across preparation, HTTP and insertion. It checks native selection/
+credit-off review and enforces a single exact pending body after durable authority
+is rechecked. Disconnect/settings/auth/model/unload invalidate its generation and
+abort owned work; reconnect cannot revive it. The existing adapter/session retain
+host/vault/registration/model binding, fresh catalog, protected revision, expiry
+and exclusive lease. Diagnostic permits remain only for historical builds/tests.
+No default-client/legacy bypass or learning schema migration. [Admission](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316).

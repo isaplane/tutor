@@ -1,5 +1,11 @@
 # Current product requirements
 
+November 14, 2026 implementation status: tutor 0.3.16 admits normal explicit-submit
+ChatGPT lessons in the existing marked Windows test vault after accepted native
+reply/cancellation and authentication evidence. [Scope and limits](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
+remain binding; primary-vault use, later phases, optional providers and release/
+merge are not included. No completed acceptance check is repeated.
+
 Updated following the owner’s Phase 0 review. This is the concise product baseline. The original
 [handoff specification](reference/ORIGINAL_HANDOFF.md) preserves full detail;
 later explicit user requirements take precedence over that reference and proposed

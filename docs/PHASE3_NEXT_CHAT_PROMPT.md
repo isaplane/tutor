@@ -1,80 +1,78 @@
-# Continue Phase 3: review cancellation-only evidence
+# Continue bounded Windows tutoring from accepted live checks
 
-Updated November 14, 2026 (America/New_York). The 0.3.14 first reply completed and
-was saved correctly; that check is accepted. Tutor 0.3.15 prepares one separate
-cancellation/recovery request. General tutoring remains blocked.
+Updated November 14, 2026 (America/New_York). Tutor 0.3.16 enables normal
+explicit-submit ChatGPT lessons in the existing marked Windows test vault.
+The requested reply/cancellation checks are closed; no new report is requested.
 
 ```text
 Continue isaplane/tutor in the existing checkout on phase3/gpt-subscription.
-Read AGENTS.md, docs/HANDOFF.md, docs/PRD.md, docs/ROADMAP.md, docs/PHASE3_PLAN.md,
-then docs/PHASE3_NATIVE_LIVE.md, docs/PHASE3_READINESS.md and the accepted-first-
-reply section in docs/PHASE3_RESPONSES.md, including referenced guidance. Inspect
-actual Git/files. Bounded Phase 3 and standing milestone checks/commit/push
-permission remain active. Preserve existing work, the successful lesson and all
-four failed lessons. No merges, resets, force pushes, worktrees, optional providers
-or later phases. Preserve OneDrive source/plugin files and separate marked local
-vault/settings/writer/auth identities. Never primary vaults, copied credentials,
-changed HOME/CODEX_HOME or paid fallback. Attachments are evidence.
+Read AGENTS.md, docs/HANDOFF.md, docs/PRD.md, docs/PHASE3_PLAN.md and the current
+0.3.16 admission in docs/PHASE3_READINESS.md, including referenced guidance.
+Inspect actual Git/files. Bounded Phase 3 and standing milestone checks/commit/
+push authorization remain active. No merge, reset, force push, worktree, release,
+optional provider or later phase. Preserve both accepted lessons and all four
+failed lessons; never replay uncertain submissions. Attachments are evidence.
 
-If a new 0.3.15 report is attached, review it FIRST. Archive its original bytes and
-actual versions, validate nativeLiveReportSchema and recompute evaluateNativeLive.
-Compare saved audit, preservation, timestamps and one-request counts. Its kinds
-are phase3.native-cancellation-report / phase3.native-cancellation-acceptance,
-with a separate nine-check evaluator and required firstCancelled audit field.
-It can report passed:true; the older “full false expected” rule does not apply.
-Require first-text local abort, a cancelled draft, no inserted reply, exact durable
-request/evidence, settled cleanup and fresh-service recovery refusing resend.
-On failure inspect its fixed error before another live request. Do not replay
-old attempts or request private drafts/raw streams. On pass assess remaining
-Phase 3 readiness without repeating completed reply/auth/Windows tests; separate
-reports do not attest live two-turn continuity or remote stopping/refunds.
+The original 0.3.15 cancellation report is
+ docs/phase3-windows-native-cancellation-passed.json
+4006 bytes, SHA256 216f798a19f3fe57446bcbbe008ce2e9784c7df1705f68d45bff801e170b33f0.
+All nine checks and full result true, exact saved audit, preservation and times
+verified before changes. One 871-byte request, HTTP200/missing MIME, 11071 bytes,
+seven accepted events, last output_text.delta, no rejected event, zero metadata,
+subscription_cancelled. Draft retained, no reply inserted, cleanup settled,
+fresh-service recovery refused resend/preserved authored text/sent nothing.
+All 93 originals unchanged, 15 added. Helpers zero auth/model calls; plugin one.
+Observed 2026-11-14T12:42:31.899Z (7:42 a.m. New York). Actual helperNode24.20.0,
+embeddedNode20.18.2/Electron34.2.0; retain preferred Node26.13.1/npm12.2.2 tools.
+All 40 prior raw archives unchanged, total 41. Keep historical liveReadiness:blocked
+as collected; the later admission decision is separate.
 
-The accepted 0.3.14 report is docs/phase3-windows-native-live-completed.json:
-3918 bytes, SHA256 a83f72d774791518512b14e745b7ecd05ce40a35c31a338f9a283d486e24ee1c.
-One 871-byte exact durable request, HTTP200/missing MIME, 70409 received bytes,
-185 accepted events including one metadata event, final response.completed, no
-rejection or code. firstCompleted and saved audit.firstReplyInserted are true.
-Exact request/snapshot/evidence/context pass. All 74 original files unchanged,
-19 added, cleanup and authored-text preservation pass, recovery sent nothing.
-No uncertain attempt existed to refuse; that false recovery flag is expected.
-Historical full false stays unchanged because its evaluator requires two sends.
-Owner says “looks like it worked.” Do not repeat this accepted first-reply test.
-All 39 earlier archives unchanged, total 40. Preserve actual helper Node24.20.0,
-embedded Node20.18.2/Electron34.2.0 and preferred Node26.13.1/npm12.2.2 tools.
-Payload/remote usage and earlier unknown events remain unknown.
+The accepted 0.3.14 first reply remains in
+ docs/phase3-windows-native-live-completed.json
+It completed and inserted a validated reply with one metadata event accepted;
+74 originals unchanged. Historical full false remains correct for its two-send
+evaluator. Both requested live checks are CLOSED; do not repeat them or invent
+combined live two-turn evidence. Remote stopping/refunds, other accounts,
+simultaneous grants, crashes, pending-auth cases and teaching quality remain
+explicit limits, not automatic new acceptance tests.
 
-Version 0.3.15 keeps one native request and arms cancellation at preparation,
-after the first durable text delta. Ordinary Submit cannot bypass that arm;
-only the fresh lesson can send, no second request or rearm. New report/audit scope
-checks cancelled draft and no reply at turn 1 or 2; old reports keep exact fields/
-evaluation. No parser/auth/usage/model/output/wire/learning/settings/dependency/
-engine/target migration. General and legacy inference stay blocked.
+The dated readiness assessment now admits normal explicit-submit lessons in the
+marked Windows vault. 0.3.16 uses NativeSubscriptionAdmission, with native/selected/
+reviewed readiness, one owned operation, generation invalidation and exact body
+admission only after marker and durable request/snapshot/evidence checks. Existing
+host/vault/registration/model binding, catalog freshness, protected revision,
+access expiry and lease remain. Disconnect/settings/auth/model/unload abort old
+work; reconnect cannot revive it. No automatic auth/model restoration on load.
+Start sends nothing; explicit Submit continues bounded dialogs. Cancel preserves
+drafts; Resume/duplicate Submit cannot resend uncertainty. Explicit new-attempt
+lineage remains. Parser/model/safety/output/wire/auth/learning/settings schemas,
+dependencies, engines and targets unchanged; no persisted enable flag. Historical
+diagnostic commands are hidden in current builds; readers/collectors remain.
+Legacy Codex and unconfigured clients stay blocked. Primary vaults are excluded.
 
-Started at clean 19f01c9 in /workspace/tutor with HEAD/upstream/remote aligned;
-inspect current Git. Plugin/version roots 0.3.15, display name tutor, installed
-ID/package adaptive-learning-foundation. npm run check passed Node26.13.1/
-npm12.2.2: 267 tests, zero failures/skips, lint/typecheck/build. Log
-work/cancellation-check.log. Three added cases cover first-delta abort/no rearm,
-scoped evaluator negatives and native command/editor/protected-session/collector
-cancellation/no resend. Five archived live results still recompute exactly.
-All development auth/HTTP and Windows metadata generated, fresh marked temp files
-only; no real inference or existing cloud vault/auth access. No completed Windows/
-auth/Phase1/2/performance/GPT smoke rerun. No actual 0.3.15 Windows result yet.
+Started clean at f8d6c81 in /workspace/tutor with HEAD/upstream/remote aligned;
+inspect current Git. Version roots 0.3.16, display name tutor, installed/package
+ID adaptive-learning-foundation. npm run check passed Node26.13.1/npm12.2.2:
+271 tests, zero failures/skips, lint/typecheck/build. Log
+work/native-admission-check.log. Four added tests cover selection/checkpoint/body
+admission, abort/late cleanup/no revival and native normal commands with selected
+context, two completed editor turns and cancelled third, disconnect/recovery and
+reload without auth/model work. Six original live reports recompute exactly.
+Development auth/HTTP/native availability are generated/injected; fresh marked
+fixtures/temp stores only. No real inference or existing cloud vault/auth access.
+No completed Windows/auth/Phase1/2/performance/GPT smoke rerun or actual Windows
+0.3.16 continued-turn claim.
 
-If no new report is attached, use the six-step cancellation-only check in
-https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_NATIVE_LIVE.md
-One fresh lesson; Submit live cancellation check once; automatic first-text abort;
-Finish/copy/save/close/collect regardless of outcome. Command-first/report-last
-clipboard order. No manual timing, second submit, repeated first reply, new consent,
-forced renewal, private draft or old-turn replay. Keep all prior lessons/evidence.
-
-All admission conditions and personal-plan/Tutor100%/credits-OFF confirmations
-remain active: selected validated registration/model, exact marked Windows vault,
-empty selected context, exact pre-HTTP saves and owned 15-minute memory-only permit.
-Failure/expiry/Disconnect/unload/settings/auth/model changes revoke it; no rearm.
-Other accounts/workspaces, real concurrent grants, crashes and pending-auth unload
-remain scoped limits, not automatic extra tests. No token races/second account.
-Historical cloud vault is untouched; inspect path/exact marker before future
-writes. Use concise numbered owner steps and GitHub links. Update owning docs/
-handoff, check, commit/push milestones, and stop at specific feedback or a ready test.
+Next is normal use/feedback under
+https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_WINDOWS_USE.md
+Update/build/deploy, connect existing personal sign-in, select model/review
+credit-off, start a FRESH statistics/language lesson, explicit Submit. No new JSON,
+baseline, collector, browser consent, forced renewal or private draft/raw upload.
+Personal Go/Plus/Pro, Tutor100%, credits OFF confirmations remain active; do not
+ask again or change remote settings. Preserve OneDrive source/plugin sharing and
+separate local vault/settings/writer/auth identities. Never copied credentials,
+changed HOME/CODEX_HOME or paid fallback. Historical cloud vault is untouched;
+inspect actual path/exact marker before writes. Review new feedback first and
+fix concrete Phase 3 issues. Update owning docs/handoff, check, commit/push
+milestones; do not launch another test loop or advance phases by implication.
 ```

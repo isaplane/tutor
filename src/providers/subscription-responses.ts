@@ -16,8 +16,8 @@ function contentTypeCategory(value: string | null): ResponseContentType {
   return 'other';
 }
 export interface SubscriptionInferencePolicy { assertReady(): void }
-/** The native lesson factory remains closed. Fixture policies do not
- * attest account controls, durable submission or desktop readiness. */
+/** Unconfigured clients remain closed. The accepted native integration must
+ * supply admission; fixture policies do not attest live readiness. */
 export const BLOCKED_SUBSCRIPTION_INFERENCE: SubscriptionInferencePolicy = Object.freeze({
   assertReady(): never { throw new SubscriptionStreamFailure('subscription_inference_blocked'); },
 });

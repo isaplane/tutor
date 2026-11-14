@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase3.native-cancellation-acceptance",
+  "observedAt": "2026-11-14T12:42:31.899Z",
+  "toolVersion": "0.3.15",
+  "nodeVersion": "v24.20.0",
+  "result": {
+    "report": {
+      "schemaVersion": 1,
+      "kind": "phase3.native-cancellation-report",
+      "preparedAt": "2026-11-14T12:41:26.777Z",
+      "observedAt": "2026-11-14T12:42:21.991Z",
+      "preparedContext": {
+        "toolVersion": "0.3.15",
+        "platform": "win32",
+        "nodeVersion": "v20.18.2",
+        "electronVersion": "34.2.0",
+        "chromeVersion": "132.0.6834.196",
+        "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+        "learningRoot": "Learning",
+        "exactMarkerVerified": true
+      },
+      "context": {
+        "toolVersion": "0.3.15",
+        "platform": "win32",
+        "nodeVersion": "v20.18.2",
+        "electronVersion": "34.2.0",
+        "chromeVersion": "132.0.6834.196",
+        "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+        "learningRoot": "Learning",
+        "exactMarkerVerified": true
+      },
+      "lessonId": "9e146481-4186-498a-b1cd-44485764ce42",
+      "closed": true,
+      "requests": [
+        {
+          "number": 1,
+          "requestBytes": 871,
+          "durableBeforeHttp": true,
+          "deltaObserved": true,
+          "cancellationTriggered": true,
+          "settled": true,
+          "contentType": "missing",
+          "stream": {
+            "eventsSeen": 7,
+            "eventsAccepted": 7,
+            "lastAcceptedEvent": "response.output_text.delta",
+            "rejectedEvent": null,
+            "rejectedEventTypeSha256": null,
+            "metadataEventsSeen": 0,
+            "metadataEventsAccepted": 0,
+            "rejectedItemType": null,
+            "rejectionStage": null
+          },
+          "httpStatus": 200,
+          "receivedBytes": 11071,
+          "completed": false,
+          "code": "subscription_cancelled",
+          "remoteCode": null
+        }
+      ],
+      "requestLimit": 1,
+      "modelRequests": 1,
+      "disconnected": true,
+      "cleanupFailed": false,
+      "workSettled": true,
+      "recoveryRefusedResend": true,
+      "recoveryPreservedAuthoredText": true,
+      "recoverySentNothing": true,
+      "audit": {
+        "attempts": 1,
+        "exactRequestsAndSnapshots": true,
+        "committedEvidence": true,
+        "boundedContext": true,
+        "firstReplyInserted": false,
+        "secondCancelled": false,
+        "noCancelledReply": true,
+        "firstCancelled": true
+      }
+    },
+    "checks": {
+      "nativeWindowsRuntime": true,
+      "sameContext": true,
+      "boundedWindow": true,
+      "singleBoundRequest": true,
+      "cancelledOnFirstText": true,
+      "exactDurableRequest": true,
+      "noInsertedReply": true,
+      "offlineRecovery": true,
+      "stoppedAndSettled": true
+    },
+    "passed": true,
+    "evidence": "One fresh request cancelled locally on its first text, no reply inserted, and fresh-service recovery without resend. Separate from accepted first-reply compatibility; does not attest remote stopping/refunds, two-turn continuity or general live readiness."
+  },
+  "preservation": {
+    "passed": true,
+    "originalFiles": 93,
+    "unchanged": 93,
+    "changed": 0,
+    "missing": 0,
+    "added": 15,
+    "capturedAt": "2026-11-14T12:39:47.949Z",
+    "evidence": "Original file-byte baseline comparison; new files allowed. Does not attest manual actions. Disable plugin before capture, then reload to start a fresh event segment."
+  },
+  "savedAudit": {
+    "attempts": 1,
+    "exactRequestsAndSnapshots": true,
+    "committedEvidence": true,
+    "boundedContext": true,
+    "firstReplyInserted": false,
+    "secondCancelled": false,
+    "noCancelledReply": true,
+    "firstCancelled": true
+  },
+  "savedMatchesNative": true,
+  "passed": true,
+  "helperAuthenticationRequests": 0,
+  "helperModelRequests": 0,
+  "modelRequests": 1,
+  "liveReadiness": "blocked"
+}

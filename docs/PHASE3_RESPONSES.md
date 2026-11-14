@@ -1,11 +1,11 @@
 # Direct subscription request and streaming boundary
 
-**Current 0.3.15 update:** the [returned 0.3.14 report](phase3-windows-native-live-completed.json)
-confirms first-reply compatibility: completed output, saved validated editor reply,
-one accepted metadata event and all 74 original files unchanged. Do not repeat
-that check. Tutor 0.3.15 prepares [one cancellation-only request](PHASE3_NATIVE_LIVE.md)
-in a fresh lesson, with its own report/evaluator. Preserve the successful lesson
-and all four failed lessons. General tutoring remains blocked pending review.
+**Current 0.3.16 update:** [Windows cancellation/recovery](phase3-windows-native-cancellation-passed.json)
+now passes all nine checks, with 93 prior files unchanged. Together with accepted
+first-reply insertion, this completes the requested scoped live checks. No rerun.
+[Normal marked-vault Windows lessons](PHASE3_WINDOWS_USE.md) now use explicit
+Submit with durable/native admission; the old diagnostic commands are retired.
+The legacy route and unconfigured clients remain blocked. See the dated decision.
 
 November 12, 2026 (America/New_York). The approved direct OAuth route now has a
 fixture-tested request/transport component and a protected-session seam.
@@ -14,6 +14,73 @@ with its default policy still refusing before protected reads/HTTP. Native
 authentication remains separate; its [Windows check](PHASE3_NATIVE_AUTH.md) is
 accepted. Old adapters/records and dependencies remain unchanged. No live request
 was sent in this milestone.
+
+## Accepted cancellation and bounded native use — 0.3.16
+
+The [original 0.3.15 report](phase3-windows-native-cancellation-passed.json) is
+archived unchanged: **4,006 bytes**, SHA256
+`216f798a19f3fe57446bcbbe008ce2e9784c7df1705f68d45bff801e170b33f0`.
+Observed `2026-11-14T12:42:31.899Z` (November 14, 7:42 a.m. New York), plugin/
+helper0.3.15, helperNode24.20.0, embeddedNode20.18.2/Electron34.2.0 and
+Chrome132.0.6834.196. Retain actual versions and preferred Node26.13.1/npm12.2.2.
+
+The pre-change schema/evaluator reproduces **all nine checks true** and full true;
+saved audit, preservation arithmetic and baseline/preparation/native/collector
+timestamps agree. One **871-byte** exact durable request received HTTP200/missing
+MIME and **11,071 bytes**. All **seven events** were accepted; last output_text.delta,
+no rejection, zero metadata events, subscription_cancelled with no remote code.
+The first text triggered local cancellation. A nonempty cancelled draft remained,
+no tutor reply was inserted, and fresh-service recovery refused resend, preserved
+authored text and sent nothing. Disconnect/settled cleanup passed. All **93 original
+files unchanged**, zero changed/missing, **15 added**. Helpers made zero auth/model
+calls; plugin one. All 40 previous raw archives unchanged, total 41.
+
+This closes local native stream cancellation/recovery. The 0.3.14 first-reply
+acceptance remains closed; neither is repeated. Preserve both accepted lessons
+and all four failures. The draft is confirmed after settled cancellation; ordinary
+streaming still checkpoints at its existing 1 KiB intervals, not every tiny delta.
+No remote stopping/refund or combined live two-turn claim is inferred. The raw
+0.3.15 liveReadiness:blocked field remains unchanged: it described that diagnostic
+build, not the later admission assessment below.
+
+[The explicit readiness assessment](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
+finds sufficient scoped evidence for the selected personal subscription path in
+the marked Windows test vault: protected OS storage/process ownership, consent/
+identity/catalog, native auth/renewal/cleanup, documentary included-use controls,
+strict direct transport, durable submission, completed insertion and cancellation/
+no-resend recovery. Other accounts, crashes and pending-auth cases remain limits;
+they are not turned into automatic owner-test prerequisites.
+
+Version 0.3.16 replaces the diagnostic permit on normal lesson commands with
+`NativeSubscriptionAdmission`. No persisted enable flag is added. Native Windows,
+ready selected validated sign-in/model and the local personal credit-off review
+are required before creating a GPT lesson. One owned operation spans setup,
+HTTP and insertion. Changes/disconnect/unload abort it and advance a generation;
+a later reconnection cannot revive old work. Existing adapter/session checks
+bind the lesson to this host/vault/registration/model and require a fresh catalog,
+unchanged protected revision, unexpired access and exclusive lease.
+
+Before each request, the exact marked vault is checked again and the saved v3
+streaming request/snapshot/committed evidence must match the proposed bytes. The
+normal context schema retains the explicit-selection/two-recent-turn bounds and
+eight-attempt lesson limit. HTTPS accepts only the single owned body, POST and
+Responses endpoint after that checkpoint; altered, repeated, unowned or revoked
+sends refuse. No automatic retry, renewal, account/model switch or billing fallback.
+
+Starting a lesson sends nothing. Normal Submit can continue a completed dialog;
+Cancel/Disconnect retain incomplete drafts, and reopen/Resume/duplicate Submit
+cannot resend uncertain attempts. Explicit new-attempt behavior and lineage remain
+unchanged. Metadata/parser/model/safety/output guards and wire/auth/learning schema
+stay unchanged. Historical diagnostic commands exist only for their known old
+versions/tests; current builds hide them while preserving readers/collectors.
+The current copied status labels inference as explicit-submit-gated rather than
+claiming a permanently blocked factory.
+
+[Normal usage](PHASE3_WINDOWS_USE.md) is ready, with no extra acceptance report.
+Generated integration tests exercise selected context, continued editor turns,
+manual cancellation, disconnect and reload; actual Windows continuity/teaching
+quality is not inferred. Primary vaults, Linux desktop, optional providers,
+later phases, release and merge remain outside scope. [Validation](TESTING.md).
 
 ## Accepted first reply and cancellation-only check — 0.3.15
 

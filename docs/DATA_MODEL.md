@@ -336,3 +336,11 @@ The collector emits `phase3.native-cancellation-acceptance` and recomputes the
 saved audit; nine scoped checks can pass while liveReadiness remains blocked.
 Legacy report kinds retain their exact audit/evaluation and absent fields. No
 learning/settings/auth/request schema migration or private text export. [Evidence](PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315).
+
+Version 0.3.16 normal admission adds no persisted enable flag, learning, settings,
+request or credential schema. It reuses v3 lessons/v2 context and rechecks exact
+streaming request/snapshot/committed evidence before HTTPS, allowing the existing
+explicit source selection and recent-turn bounds. Owned request state and its
+revocation generation are memory-only. Old diagnostic receipt schemas/collectors
+stay unchanged; normal copied status reports inference as explicit_submit_gated.
+All original raw reports retain their actual kind, version and result. [Scope](PHASE3_RESPONSES.md#accepted-cancellation-and-bounded-native-use--0316).

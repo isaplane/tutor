@@ -1,12 +1,12 @@
 # Direct subscription lessons and accepted Windows durability check
 
-**Current 0.3.15 update:** the [returned 0.3.14 report](phase3-windows-native-live-completed.json)
-confirms completed output and saved validated editor insertion; all 74 original
-files are unchanged. First-reply compatibility is accepted, with no repeat.
-Preserve the successful lesson and all four failed lessons. The next check uses
-one fresh automatically cancelled request and a separate saved audit; general
-tutoring stays blocked. [Evidence](PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315)
-and [cancellation instructions](PHASE3_NATIVE_LIVE.md).
+**Current 0.3.16 update:** both requested Windows live components are accepted.
+[Cancellation/recovery](phase3-windows-native-cancellation-passed.json) passes all
+nine checks with 93 original files unchanged. Normal explicit-submit lessons
+now use native admission and exact durable checkpoints in the existing marked
+Windows test vault. No acceptance rerun or record migration. Preserve both
+accepted lessons and four failures. [Decision](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
+and [normal use](PHASE3_WINDOWS_USE.md).
 
 November 12, 2026 (America/New_York), plugin **0.3.4**. New v3 lessons/v2 context
 manifests are implemented behind the closed native inference policy. The native
@@ -107,7 +107,16 @@ from being inserted, its unused follow-up stays with that old attempt; an explic
 new attempt receives its own follow-up IDs. A different local machine/sign-in/model
 cannot silently take over the saved lesson; start a new lesson explicitly.
 
-## What remains gated
+## Current admission and historical gating
+
+The 0.3.16 admission above supersedes the blocked-native status in the historical
+paragraphs below. `NativeSubscriptionAdmission` checks native/selected/reviewed
+state and exact pre-HTTP ownership; the core adapter/session still checks binding,
+catalog, protected revision, lease and expiry. The unconfigured default client
+and legacy Codex route remain blocked. Old lessons are never relabeled or sent
+automatically. Actual continued-turn Windows teaching remains unclaimed; no
+extra acceptance check is requested solely for that evidence limit.
+
 
 `BLOCKED_SUBSCRIPTION_INFERENCE` still refuses before protected reads or model
 HTTP. Selecting ChatGPT for a new native lesson refuses before example/lesson

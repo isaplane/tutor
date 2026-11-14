@@ -13,9 +13,10 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   resets, force pushes, new worktrees, optional providers or later phases.
 - Phase 3 includes supported GPT subscription tutoring, native controls, bounded
   inspectable context and exact-submit/durable recovery integration. Required
-  eligibility/isolation/authentication evidence is scoped below. The production
-  factory must stay blocked until evidence permits it; finish independent safe
-  pieces. See `docs/PHASE3_READINESS.md` and `docs/PHASE3_INTEGRATION.md`.
+  eligibility/isolation/authentication evidence is scoped below. Unconfigured
+  clients and the legacy factory stay blocked. The dated 0.3.16
+  assessment now admits normal marked-Windows explicit-submit lessons with the
+  enforced native/durable guards; broader scope remains excluded. See `docs/PHASE3_READINESS.md` and `docs/PHASE3_INTEGRATION.md`.
 - Plugin 0.3.2 retains the gated native launcher, separate connection/inference gates,
   a zero-auth/model installation diagnostic and pre-flow byte baselines. Follow
   `docs/PHASE3_LAUNCHER.md`; a schema/config echo does not attest startup isolation.
@@ -40,7 +41,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 267 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 271 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -163,15 +164,29 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   there was no uncertain attempt for recovery to refuse. Accept this first-reply
   check; do not repeat it. Preserve the successful lesson and all FOUR failed
   lessons. Version 0.3.15 prepares one fresh cancellation-only request, armed on
-  preparation to abort after its first saved text delta. No second request or
+  preparation to abort after its first text delta. No second request or
   rearming; ordinary Submit cannot bypass cancellation. Its distinct report and
   collector require one cancelled draft, no inserted reply, exact durable saves,
   cleanup and fresh-service no-resend recovery. Historical reports/evaluator stay
   unchanged. General inference remains blocked; separate evidence does not prove
   live two-turn continuity or remote stopping/refunds. See [accepted evidence](docs/PHASE3_RESPONSES.md#accepted-first-reply-and-cancellation-only-check--0315)
   and [the cancellation-only instructions](docs/PHASE3_NATIVE_LIVE.md).
+  The [returned 0.3.15 cancellation report](docs/phase3-windows-native-cancellation-passed.json)
+  now passes all nine checks: one 871-byte request, HTTP200/missing MIME, 11,071
+  bytes, seven accepted events, local first-text cancellation, saved draft/no
+  reply, cleanup and fresh-service no-resend recovery. All 93 original files
+  unchanged, 15 added. Do not repeat either accepted live check. Preserve both
+  accepted lessons and all four failures. The [dated admission assessment](docs/PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316)
+  enables ordinary explicit-submit lessons in the marked Windows test vault in
+  0.3.16. Native selection/credit-off review, exact pre-HTTP checkpoint, one owned
+  operation and existing binding/lease/parser/output/recovery bounds remain.
+  Completed diagnostic commands are hidden; no new JSON or acceptance loop is
+  requested. [Normal usage](docs/PHASE3_WINDOWS_USE.md). Primary vaults, Linux
+  desktop, other-account certification, optional providers/later phases/release/
+  merge stay excluded. Separate reports do not attest live two-turn continuity or
+  remote stopping/refunds. Development fixtures cannot manufacture that evidence.
   Names/emails/registration IDs never enter its report or synced settings.
-  Outside that explicit permit, live inference remains blocked. Never force early renewal, replay an uncertain
+  Outside the current native admission, inference stays blocked. Never force early renewal, replay an uncertain
   token or clear locks. Different-account switching and real simultaneous grants
   remain unverified; do not manufacture races or require a second account.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
