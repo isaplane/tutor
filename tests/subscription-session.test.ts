@@ -23,6 +23,7 @@ import { AppStub, Modal, Notice, Plugin as PluginStub } from './support/obsidian
 import { NativeUnloadJournal, evaluateNativeUnload } from '../src/obsidian/subscription-unload';
 import { VAULT_MARKER, VAULT_MARKER_TEXT } from '../src/obsidian/disposable';
 import { hash, newId } from '../src/core/canonical';
+import { evaluateNativeIdentity } from '../src/providers/subscription-identity';
 
 async function fixture(options: { fault?: CredentialStoreFault; realListener?: boolean; responses?: SubscriptionResponseClient; earliestRefreshAt?: number } = {}) {
   const local = await mkdtemp(join(tmpdir(), 'tutor-oauth-')), root = join(local, 'Tutor/SubscriptionAuth');
@@ -30,6 +31,7 @@ async function fixture(options: { fault?: CredentialStoreFault; realListener?: b
   const protector = fixtureProtector(), context = { root, localAppData: local, scope: 'c'.repeat(64), excludedRoots: [] };
   const store = await LocalCredentialStore.open(context, protector, FIXTURE_FILE_ACCESS, true, options.fault);
   let now = TEST_AUTH_NOW, nonce = '', clientId = 'oaiapp_test', subject = 'subject-A', tokenCalls = 0, refreshCalls = 0;
+  let profile: Record<string, unknown> = {};
   let onToken: (() => Promise<Response | undefined>) | undefined, onRevoke: (() => Promise<Response | undefined>) | undefined;
   let onModels: (() => Promise<Response | undefined>) | undefined;
   let callback!: (value: string) => void, closed = 0, browserCalls = 0;
@@ -37,7 +39,7 @@ async function fixture(options: { fault?: CredentialStoreFault; realListener?: b
     if (route === 'token') {
       tokenCalls++; if (new URLSearchParams(String(init.body)).get('grant_type') === 'refresh_token') refreshCalls++;
       const override = await onToken?.(); if (override) return override;
-      return jsonResponse({ ...await testTokens({ nonce, aud: clientId, sub: subject, iat: now / 1000, exp: now / 1000 + 3600 }),
+      return jsonResponse({ ...await testTokens({ ...profile, nonce, aud: clientId, sub: subject, iat: now / 1000, exp: now / 1000 + 3600 }),
         refresh_token: `generated-rotation-${tokenCalls}`, earliest_refresh_at: options.earliestRefreshAt === undefined ? undefined : options.earliestRefreshAt / 1000 });
     }
     if (route === 'revoke') return onRevoke?.();
@@ -59,6 +61,7 @@ async function fixture(options: { fault?: CredentialStoreFault; realListener?: b
   const reopen = async () => new SubscriptionSessions(await LocalCredentialStore.open(context, protector, FIXTURE_FILE_ACCESS), http.client, () => now, bind, options.responses);
   return { local, root, store, context, protector, sessions, browser, http, reopen,
     setNow: (value: number) => { now = value; }, changeAccount: (client: string, sub: string) => { clientId = client; subject = sub; },
+    setProfile: (value: Record<string, unknown>) => { profile = value; },
     onToken: (handler: typeof onToken) => { onToken = handler; }, onRevoke: (handler: typeof onRevoke) => { onRevoke = handler; },
     onModels: (handler: typeof onModels) => { onModels = handler; },
     counts: () => ({ tokenCalls, refreshCalls, browserCalls, closed }), remove: () => rm(local, { recursive: true, force: true }) };
@@ -591,4 +594,109 @@ test('unconfirmed listener cleanup cannot produce a closed-listener receipt or a
     assert.deepEqual(sessions.consentLifecycle(), { waitingForCallback: false, listenersOpened: 1, listenersClosed: 0, signInCheckpointWritten: false });
     await assert.rejects(sessions.signIn(async () => {}), /cleanup_failed/); assert.equal(f.counts().tokenCalls, 0);
   } finally { await sessions.disconnect().catch(() => {}); await f.remove(); }
+});
+
+const identityContext = { toolVersion: '0.3.8', platform: 'win32', nodeVersion: 'v20.18.2', electronVersion: '34.2.0',
+  chromeVersion: '132.0.6834.196', vaultIdentity: 'a'.repeat(64), learningRoot: 'Learning', exactMarkerVerified: true };
+
+test('returning sign-in keeps registration labels stable, verifies protected identity and excludes local profile from reports', async () => {
+  const f = await fixture(), controls = new SubscriptionControls(async () => f.sessions, f.browser);
+  try {
+    f.setProfile({ email: 'local-person@example.test', name: 'Local person' });
+    await controls.act('sign_in'); const first = controls.status().registrations[0]!;
+    f.changeAccount('oaiapp_second', 'subject-A'); await controls.select(''); await controls.act('sign_in');
+    const second = controls.status().registrations.find(row => row.id !== first.id)!;
+    assert.notEqual(first.label, second.label); assert.ok(first.label.startsWith('local-person@example.test'));
+    assert.equal(controls.status().registrations.find(row => row.id === first.id)!.label, first.label);
+    const otherBytes = await readFile(join(f.root, `${second.id}.record`));
+    await controls.select(first.id); controls.prepareIdentityCheck(identityContext);
+    assert.throws(() => controls.prepareIdentityCheck(identityContext), /already_prepared/);
+    assert.equal(evaluateNativeIdentity(controls.identityCheckReport(identityContext)).passed, false);
+    f.changeAccount('oaiapp_test', 'subject-A'); await controls.act('sign_in');
+    const result = evaluateNativeIdentity(controls.identityCheckReport(identityContext));
+    assert.equal(result.passed, true); assert.equal(Object.keys(result.checks).length, 12);
+    assert.deepEqual(await readFile(join(f.root, `${second.id}.record`)), otherBytes);
+    assert.equal(controls.status().registrations.find(row => row.id === first.id)!.label, first.label);
+    const ciphertext = await readFile(join(f.root, `${first.id}.record`), 'utf8');
+    for (const text of [JSON.stringify(result), JSON.stringify(controls.diagnostic()), JSON.stringify(controls.lifecycleSnapshot()), ciphertext]) {
+      for (const secret of ['local-person@example.test', 'Local person', 'subject-A', 'oaiapp_test', 'generated-access', first.label]) assert.ok(!text.includes(secret));
+    }
+    await controls.act('load'); assert.equal(evaluateNativeIdentity(controls.identityCheckReport(identityContext)).passed, false);
+    await controls.act('sign_out');
+    const restored = await f.reopen(); assert.equal((await restored.registrations()).find(row => row.id === first.id)!.label, first.label);
+    assert.equal(f.sessions.modelRequests, 0);
+  } finally { await controls.disconnect(); await f.remove(); }
+});
+
+test('legacy protected records load without display metadata; mismatched returning identity cannot produce success evidence', async () => {
+  const f = await fixture();
+  try {
+    const saved = await f.sessions.signIn(f.browser);
+    await f.store.transaction(saved.id, saved.revision, async tx => {
+      const record = JSON.parse(tx.value!.toString()); delete record.profile; delete record.tokens.profile;
+      const data = Buffer.from(JSON.stringify(record)); try { await tx.replace(data); } finally { data.fill(0); }
+    });
+    const controls = new SubscriptionControls(f.reopen, f.browser);
+    await controls.act('load'); await controls.select(saved.id);
+    assert.ok(controls.status().registrations[0]!.label.startsWith('Saved sign-in · '));
+    controls.prepareIdentityCheck(identityContext); f.changeAccount('oaiapp_test', 'subject-B');
+    await assert.rejects(controls.act('sign_in'), /identity_mismatch/);
+    const result = evaluateNativeIdentity(controls.identityCheckReport(identityContext));
+    assert.equal(result.passed, false); assert.equal(result.report.returningSignIn, null);
+    assert.equal(result.checks.validatedIdentityAndReadback, false); assert.equal(result.checks.oneSuccessfulReturningSignIn, false);
+    assert.equal(result.checks.zeroInference, true);
+    const bytes = await f.store.read(saved.id);
+    try { assert.ok(bytes.value.toString().includes('subject-A')); assert.ok(!bytes.value.toString().includes('subject-B')); }
+    finally { bytes.value.fill(0); }
+    await controls.disconnect();
+  } finally { await f.sessions.disconnect(); await f.remove(); }
+});
+
+test('native identity commands keep account details out of plugin settings and copied reports; reload loses the checkpoint', async () => {
+  const f = await fixture({ realListener: true }), app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT);
+  const manifest = { id: 'adaptive-learning-foundation', name: 'Tutor', version: '0.3.8', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
+  const plugin = new FoundationPlugin(app.asApp(), manifest), next = new FoundationPlugin(app.asApp(), manifest);
+  const controls = new SubscriptionControls(async () => f.sessions, f.browser);
+  Object.defineProperty(plugin, 'subscription', { value: controls });
+  const run = async (id: string) => { (plugin as unknown as PluginStub).commands.find(command => command.id === id)!.callback!(); await plugin.settled(); };
+  try {
+    f.setProfile({ email: 'local@example.test' }); const first = await f.sessions.signIn(f.browser);
+    await plugin.onload(); const bytes = new Map(app.io.files), calls = f.counts().tokenCalls;
+    assert.equal((plugin as unknown as PluginStub).commands.some(command => command.id === 'subscription-prepare-unload'), false);
+    await plugin.subscriptionControl('load'); await plugin.subscriptionControl('select', first.id);
+    await run('subscription-prepare-identity'); assert.match(Notice.messages.at(-1)!, /Identity check ready/);
+    assert.equal(f.counts().tokenCalls, calls);
+    await plugin.subscriptionControl('sign_in'); await run('subscription-identity-report');
+    const text = Modal.shown.at(-1)!.contentEl.children.find(child => child.tag === 'pre')!.text;
+    const result = evaluateNativeIdentity(JSON.parse(text)); assert.equal(result.checks.nativeWindowsRuntime, false);
+    for (const [key, value] of Object.entries(result.checks)) if (key !== 'nativeWindowsRuntime') assert.equal(value, true, key);
+    assert.ok(!text.includes('local@example.test')); assert.ok(!JSON.stringify(app.saved).includes('local@example.test'));
+    assert.deepEqual(app.io.files, bytes);
+    (plugin as unknown as PluginStub).unload(); await plugin.settled(); await next.onload();
+    assert.throws(() => next.subscription.identityCheckReport(identityContext), /not_prepared/);
+    assert.equal(next.subscription.lifecycleSnapshot().factoryStarts, 0);
+  } finally { (plugin as unknown as PluginStub).unload(); (next as unknown as PluginStub).unload(); await plugin.settled(); await next.settled(); await f.remove(); }
+});
+
+test('uncertain returning sign-in read-back cannot activate the session or claim verified continuity', async () => {
+  for (const cancel of [false, true]) {
+    const f = await fixture();
+    try {
+      const first = await f.sessions.signIn(f.browser), originalRead = f.store.read.bind(f.store);
+      let reads = 0;
+      f.store.read = async id => {
+        const result = await originalRead(id);
+        if (++reads === 2) {
+          if (cancel) void f.sessions.disconnect();
+          else result.revision++;
+        }
+        return result;
+      };
+      await assert.rejects(f.sessions.signIn(f.browser, first.id), cancel ? /cancelled/ : /readback_refused/);
+      assert.equal(f.sessions.connected, false); assert.equal(f.sessions.returningSignInEvidence().result, null);
+      assert.equal(f.counts().tokenCalls, 2); assert.equal(f.sessions.modelRequests, 0);
+      f.store.read = originalRead;
+      assert.equal((await f.sessions.registrations())[0]!.status, 'ready'); // Committed tokens are retained, never replayed.
+    } finally { await f.sessions.disconnect(); await f.remove(); }
+  }
 });

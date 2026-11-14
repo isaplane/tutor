@@ -29,7 +29,8 @@ not Obsidian editor behavior, real process crashes, live Responses, renewal,
 account continuity or multiple processes. The separate [naturally due native
 renewal check](PHASE3_NATIVE_RENEWAL.md) has since passed and is closed. The
 [generated process-ownership check](PHASE3_AUTH_CONCURRENCY.md) also passed on
-Windows. The next [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) is
+Windows. The [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) now passed
+and is closed. The next [returning identity check](PHASE3_NATIVE_IDENTITY.md) is
 prepared; inference stays blocked and no accepted check is repeated.
 
 ## Persisted contract
@@ -105,8 +106,10 @@ Responses, with no renderer fetch, tools, paid API or provider fallback.
 
 The accepted Windows authentication report proves its bounded consent/cancel/
 reload/Connect/sign-out flow only. A separate report now closes one-machine
-naturally due renewal/rotation. Windows multi-process refresh, account/workspace changes, pending-work desktop unload,
-direct inference and real editor/teaching behavior remain unverified. Fixture
+naturally due renewal/rotation. Generated Windows process ownership and native
+pending-consent unload have separately passed. Returning identity continuity is
+the next check; account/workspace changes, simultaneous remote grants, pending
+refresh/HTTP unload, direct inference and real editor/teaching remain unverified. Fixture
 success does not close those gates. Do not force early renewal, break locks,
 deliberately exhaust usage or rerun accepted diagnostics to manufacture evidence.
 

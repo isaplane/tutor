@@ -40,7 +40,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - The [OAuth boundary](docs/PHASE3_OAUTH.md) now implements bounded official HTTP/
   discovery/JWKS, jose ID-token validation, owned loopback, protected registration
   records and lease-held checkpointed refresh, cancellation and explicit sign-out.
-  Current checks: 238 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
+  Current checks: 245 tests/lint/typecheck/build on Node 26.13.1/npm 12.2.2.
   The [Windows v2 consent/catalog report](docs/phase3-windows-consent-catalog-passed.json)
   passed consent/ID-token/grant validation, protected read-back, catalog access
   (8 visible models; HTTP 200; 655,729 decoded bytes within the 2 MiB bound),
@@ -92,9 +92,20 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   Plugin 0.3.7 prepares the [pending-consent unload check](docs/PHASE3_NATIVE_UNLOAD.md).
   Explicit redacted memory receipts/counters survive disable/re-enable only;
   they never contain credentials or go into settings/vault/browser storage.
-  Its Windows result is pending. Do not complete browser consent for that check.
-  Pending-work desktop unload and real inference remain separate unverified
-  boundaries. Never force early renewal, replay an uncertain token or clear locks.
+  Its [Windows report](docs/phase3-windows-native-unload-passed.json) now passes
+  all eleven checks, zero inference and 2 unchanged original Learning files.
+  Helper0.3.7/Node24.20.0, embedded Node20.18.2/Electron34.2.0. This closes
+  pending-consent disable/re-enable only; do not repeat it. Full exit/crash and
+  pending refresh/HTTP are not attested. Plugin 0.3.8 replaces ordinal sign-in
+  labels with stable registration labels and optional validated account details,
+  kept only in protected local records/settings views. Returning sign-in checks
+  protected identity/revision read-back before activation. The new
+  [identity continuity check](docs/PHASE3_NATIVE_IDENTITY.md) is ready, result
+  pending: one explicit returning sign-in, no expiry wait or model request.
+  Names/emails/registration IDs never enter its report or synced settings.
+  Live inference remains blocked. Never force early renewal, replay an uncertain
+  token or clear locks. Different-account switching and real simultaneous grants
+  remain unverified; do not manufacture races or require a second account.
 - Phase 1/2 are complete with documented deferrals. Do not repeat completed Windows
   acceptance, waived performance work or the passed GPT smoke test. Limits remain
   provisional; synthetic checks do not close real provider/desktop gates.

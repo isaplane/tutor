@@ -118,7 +118,13 @@ simultaneous grants. Plugin 0.3.7 instruments the existing native cancellation p
 for a focused [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md): redacted
 memory-only receipts cross disable/re-enable, without retaining session objects
 or credentials. Counter reads/ordinary plugin reload perform no authentication.
-The Windows unload result is pending; live inference remains blocked.
+The Windows unload report now passes eleven checks; the accepted pending-consent
+flow is closed. Plugin 0.3.8 adds stable registration labels and protected optional
+account display metadata from verified ID tokens. Returning sign-in reads back
+its committed protected identity/revision before activation. The new
+[identity continuity check](PHASE3_NATIVE_IDENTITY.md) keeps its private checkpoint
+in one plugin instance and exports only fixed comparisons/counts; its Windows
+result is pending. Neither check opens inference.
 
 The active note must be read from the editor to capture unsaved edits. Use editor
 transactions for targeted changes in that active buffer and `Vault.process` for

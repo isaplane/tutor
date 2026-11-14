@@ -6,6 +6,8 @@ import type { OpenSubscriptionBrowser, SubscriptionRegistration, SubscriptionSes
 import { SubscriptionLessons } from './subscription-lessons';
 import type { SubscriptionInferencePolicy } from './subscription-responses';
 import { BLOCKED_SUBSCRIPTION_INFERENCE } from './subscription-responses';
+import { nativeIdentityContextSchema, nativeIdentityReportSchema } from './subscription-identity';
+import type { NativeIdentitySnapshot } from './subscription-identity';
 
 export type SubscriptionSessionFactory = (signal: AbortSignal) => Promise<SubscriptionSessions>;
 export type SubscriptionControlAction = 'load' | 'sign_in' | 'connect' | 'renew' | 'sign_out';
@@ -33,6 +35,8 @@ export class SubscriptionControls {
   #dropped = 0;
   #instance = randomUUID();
   #factoryStarts = 0;
+  #identityCheck: { preparedAt: string; context: ReturnType<typeof nativeIdentityContextSchema.parse>; selected: string;
+    rows: SubscriptionRegistration[]; before: NativeIdentitySnapshot; observationCount: number; dropped: number } | undefined;
   #lessons: { scope: string; provider: SubscriptionLessons } | undefined;
   constructor(factory: SubscriptionSessionFactory, browser: OpenSubscriptionBrowser,
     private inferencePolicy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE) { this.#factory = factory; this.#browser = browser; }
@@ -74,6 +78,42 @@ export class SubscriptionControls {
       observations: this.#observations.map(row => ({ ...row })), droppedObservations: this.#dropped,
       modelRequests: this.#sessions?.modelRequests ?? 0,
       ...(this.#sessions?.consentLifecycle() ?? { waitingForCallback: false, listenersOpened: 0, listenersClosed: 0, signInCheckpointWritten: false }) };
+  }
+  private identitySnapshot(pendingTasks: number): NativeIdentitySnapshot {
+    const selected = this.#rows.find(row => row.id === this.#selected), lifecycle = this.lifecycleSnapshot();
+    return { instanceId: this.#instance, registrationCount: this.#rows.length, selectedStatus: selected?.status ?? null,
+      selectedRevision: selected?.revision ?? null, hasValidatedIdentity: selected?.hasValidatedIdentity ?? false,
+      accessReady: selected?.accessReady ?? false, connected: this.#connected, visibleModelCount: this.#models.length,
+      busy: this.status().busy !== null, pendingTasks, cleanupFailed: this.#cleanupFailed, lastFailure: this.#error,
+      includedUseReviewed: this.status().includedUseReviewed, modelRequests: lifecycle.modelRequests,
+      signInSequence: this.#sessions?.returningSignInEvidence().sequence ?? 0,
+      waitingForCallback: lifecycle.waitingForCallback, listenersOpened: lifecycle.listenersOpened, listenersClosed: lifecycle.listenersClosed };
+  }
+  prepareIdentityCheck(context: unknown, pendingTasks = 0): void {
+    this.available();
+    const parsed = nativeIdentityContextSchema.safeParse(context);
+    if (!parsed.success) authFailure('oauth_identity_check_context_refused');
+    if (this.#identityCheck) authFailure('oauth_identity_check_already_prepared');
+    const before = this.identitySnapshot(pendingTasks);
+    if (!before.hasValidatedIdentity || before.lastFailure || before.modelRequests !== 0 || this.#dropped ||
+      pendingTasks !== 0 || before.waitingForCallback || before.listenersOpened !== before.listenersClosed) authFailure('oauth_identity_check_saved_selection_required');
+    this.#identityCheck = { context: parsed.data, preparedAt: new Date().toISOString(), selected: this.#selected,
+      rows: this.#rows.map(row => ({ ...row })), before, observationCount: this.#observations.length, dropped: this.#dropped };
+  }
+  identityCheckReport(context: unknown, pendingTasks = 0) {
+    const saved = this.#identityCheck;
+    if (!saved) authFailure('oauth_identity_check_not_prepared');
+    const others = (rows: SubscriptionRegistration[]) => rows.filter(row => row.id !== saved.selected)
+      .map(row => ({ id: row.id, revision: row.revision, status: row.status, label: row.label, hasValidatedIdentity: row.hasValidatedIdentity }))
+      .sort((a, b) => a.id.localeCompare(b.id));
+    const report = nativeIdentityReportSchema.safeParse({ schemaVersion: 1, kind: 'phase3.native-identity-report',
+      preparedAt: saved.preparedAt, observedAt: new Date().toISOString(), preparedContext: saved.context, context,
+      before: saved.before, after: this.identitySnapshot(pendingTasks), selectedRegistrationUnchanged: saved.selected === this.#selected,
+      otherRegistrationsUnchanged: JSON.stringify(others(saved.rows)) === JSON.stringify(others(this.#rows)),
+      observationsDropped: saved.dropped !== this.#dropped, observations: this.#observations.slice(saved.observationCount),
+      returningSignIn: this.#sessions?.returningSignInEvidence().result ?? null });
+    if (!report.success) authFailure('oauth_identity_check_report_refused');
+    return report.data;
   }
   private observe(value: Observation): void {
     if (this.#observations.length === 32) { this.#observations.shift(); this.#dropped++; }

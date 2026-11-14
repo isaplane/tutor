@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase3.native-unload-acceptance",
+  "observedAt": "2026-11-14T01:27:39.834Z",
+  "toolVersion": "0.3.7",
+  "nodeVersion": "v24.20.0",
+  "result": {
+    "report": {
+      "schemaVersion": 1,
+      "kind": "phase3.native-auth-unload-report",
+      "observedAt": "2026-11-14T01:27:29.739Z",
+      "context": {
+        "toolVersion": "0.3.7",
+        "platform": "win32",
+        "nodeVersion": "v20.18.2",
+        "electronVersion": "34.2.0",
+        "chromeVersion": "132.0.6834.196",
+        "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+        "learningRoot": "Learning",
+        "exactMarkerVerified": true
+      },
+      "receipt": {
+        "schemaVersion": 1,
+        "kind": "phase3.native-auth-unload-receipt",
+        "context": {
+          "toolVersion": "0.3.7",
+          "platform": "win32",
+          "nodeVersion": "v20.18.2",
+          "electronVersion": "34.2.0",
+          "chromeVersion": "132.0.6834.196",
+          "vaultIdentity": "4dcb6786d44acf22a92b3d13aff8df1f9731ef595c89c59c9f3a3f9854a55504",
+          "learningRoot": "Learning",
+          "exactMarkerVerified": true
+        },
+        "preparedAt": "2026-11-14T01:26:36.880Z",
+        "unloadStartedAt": "2026-11-14T01:26:52.346Z",
+        "cleanupFinishedAt": "2026-11-14T01:26:52.352Z",
+        "prepared": {
+          "auth": {
+            "instanceId": "f946acc4-f01c-424a-b707-287f6d89324a",
+            "busy": "sign_in",
+            "connected": false,
+            "selected": false,
+            "modelSelected": false,
+            "factoryStarts": 1,
+            "cleanupFailed": false,
+            "lastFailure": null,
+            "observations": [],
+            "droppedObservations": 0,
+            "modelRequests": 0,
+            "waitingForCallback": true,
+            "listenersOpened": 1,
+            "listenersClosed": 0,
+            "signInCheckpointWritten": false
+          },
+          "pendingTasks": 1
+        },
+        "before": {
+          "auth": {
+            "instanceId": "f946acc4-f01c-424a-b707-287f6d89324a",
+            "busy": "sign_in",
+            "connected": false,
+            "selected": false,
+            "modelSelected": false,
+            "factoryStarts": 1,
+            "cleanupFailed": false,
+            "lastFailure": null,
+            "observations": [],
+            "droppedObservations": 0,
+            "modelRequests": 0,
+            "waitingForCallback": true,
+            "listenersOpened": 1,
+            "listenersClosed": 0,
+            "signInCheckpointWritten": false
+          },
+          "pendingTasks": 1
+        },
+        "after": {
+          "auth": {
+            "instanceId": "f946acc4-f01c-424a-b707-287f6d89324a",
+            "busy": null,
+            "connected": false,
+            "selected": false,
+            "modelSelected": false,
+            "factoryStarts": 1,
+            "cleanupFailed": false,
+            "lastFailure": "oauth_cancelled",
+            "observations": [
+              {
+                "action": "sign_in",
+                "outcome": "cancelled",
+                "code": "oauth_cancelled"
+              },
+              {
+                "action": "disconnect",
+                "outcome": "passed",
+                "code": null
+              }
+            ],
+            "droppedObservations": 0,
+            "modelRequests": 0,
+            "waitingForCallback": false,
+            "listenersOpened": 1,
+            "listenersClosed": 1,
+            "signInCheckpointWritten": false
+          },
+          "pendingTasks": 0
+        },
+        "cleanupFailure": null
+      },
+      "current": {
+        "auth": {
+          "instanceId": "eddf2820-7e72-4ea5-ae2f-4e74e09ea8f3",
+          "busy": null,
+          "connected": false,
+          "selected": false,
+          "modelSelected": false,
+          "factoryStarts": 0,
+          "cleanupFailed": false,
+          "lastFailure": null,
+          "observations": [],
+          "droppedObservations": 0,
+          "modelRequests": 0,
+          "waitingForCallback": false,
+          "listenersOpened": 0,
+          "listenersClosed": 0,
+          "signInCheckpointWritten": false
+        },
+        "pendingTasks": 0
+      }
+    },
+    "checks": {
+      "nativeWindowsRuntime": true,
+      "sameVaultAndRuntime": true,
+      "orderedWithinFifteenMinutes": true,
+      "separatePluginInstances": true,
+      "pendingConsentAtUnload": true,
+      "cancelledThroughNativeControls": true,
+      "ownedListenerClosed": true,
+      "ownedWorkSettled": true,
+      "noSignInCheckpoint": true,
+      "noAutomaticRestoreAfterReload": true,
+      "zeroInference": true
+    },
+    "passed": true,
+    "evidence": "Same-renderer pending-consent disable/re-enable receipts. Listener close and tracked cleanup observed; no callback URL or credentials. Does not attest app exit/crash, account switching, pending refresh/HTTP or inference."
+  },
+  "preservation": {
+    "passed": true,
+    "originalFiles": 2,
+    "unchanged": 2,
+    "changed": 0,
+    "missing": 0,
+    "added": 0,
+    "capturedAt": "2026-11-14T01:25:38.109Z",
+    "evidence": "Original file-byte baseline comparison; new files allowed. Does not attest manual actions. Disable plugin before capture, then reload to start a fresh event segment."
+  },
+  "passed": true,
+  "helperAuthenticationRequests": 0,
+  "modelRequests": 0,
+  "liveReadiness": "blocked"
+}

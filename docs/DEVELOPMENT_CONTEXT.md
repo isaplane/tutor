@@ -134,16 +134,19 @@ stay separate.
 The owner requested immediate visible status when clicking settings buttons.
 Plugin 0.3.6 now shows progress and persistent completion/cancellation/fixed errors,
 disables conflicting controls and preserves Disconnect cancellation. Current
-checks pass 238 tests/lint/typecheck/build. The [short settings UI
+checks pass 245 tests/lint/typecheck/build. The [short settings UI
 check](PHASE3_SETTINGS_FEEDBACK.md) passed by owner report on November 13; no JSON
 was requested. This covers Load/reopen feedback, not unexercised cancellation or
 pending-work unload. The [Windows process-ownership check](PHASE3_AUTH_CONCURRENCY.md)
 now passed: ten checks, three child processes, fresh generated records/fake HTTP,
 confirmed cleanup, no real auth/model calls, 2 unchanged Learning files. The actual
 helper was 0.3.6/Node24.20.0; preserve those versions and the owner's preferred
-upgrade without a rerun. Plugin 0.3.7 prepares [pending-consent unload](PHASE3_NATIVE_UNLOAD.md)
-with redacted memory-only receipts across disable/re-enable. Its Windows result
-is pending; no browser consent completion or model call is requested. Use succinct
+upgrade without a rerun. The 0.3.7 [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md)
+now passed all eleven checks, with zero inference and 2 original Learning files
+unchanged. It is closed. Plugin 0.3.8 prepares [returning identity continuity](PHASE3_NATIVE_IDENTITY.md):
+stable local account labels and a newly validated ID token/protected read-back for
+one selected saved sign-in. Its Windows result is pending; no expiry wait, second
+account or model request is needed. Use succinct
 numbered steps, optional context at the bottom and GitHub instruction-page links
 in chat. Keep the command-first/report-last clipboard sequence.
 

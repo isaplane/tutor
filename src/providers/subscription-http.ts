@@ -24,8 +24,14 @@ const secret = z.string().min(1).max(OAUTH_LIMITS.tokenChars).regex(/^[^\s\x00-\
 export const subscriptionIdentitySchema = z.strictObject({ issuer: z.literal(SUBSCRIPTION_OAUTH.issuer),
   clientId: z.string().min(1).max(512).regex(/^[A-Za-z0-9_.-]+$/).refine(s => s !== 'dynamic_agent_client'),
   subject: z.string().min(1).max(1024) });
+// Display metadata only, extracted after signature/claim validation. Never use
+// email/name for identity matching, workspace selection or usage permission.
+const displayText = z.string().trim().min(1).max(320).regex(/^[^\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]+$/);
+export const subscriptionProfileSchema = z.strictObject({ email: displayText.pipe(z.email()).optional(),
+  name: displayText.max(160).optional() });
 export const subscriptionTokensSchema = z.strictObject({
   identity: subscriptionIdentitySchema, accessToken: secret, refreshToken: secret, idToken: secret,
+  profile: subscriptionProfileSchema.optional(),
   nonce: z.string().min(1).max(256), scopes: z.array(z.string().min(1).max(256)).min(1).max(32),
   receivedAt: z.number().int().nonnegative(), expiresAt: z.number().int().positive(), refreshAfter: z.number().int().nonnegative(),
 });
@@ -223,7 +229,7 @@ export class SubscriptionHttpClient {
     if (!idToken || !scope) authFailure('oauth_token_response_refused');
     await this.discover(signal);
     try {
-      let identity = retained?.identity;
+      let identity = retained?.identity, profile = retained?.profile;
       if (value.id_token) {
         const header = decodeProtectedHeader(value.id_token);
         if (header.alg !== 'RS256' || typeof header.kid !== 'string' || !header.kid || header.kid.length > 256 ||
@@ -239,6 +245,10 @@ export class SubscriptionHttpClient {
           (Array.isArray(payload.aud) && payload.aud.length > 1 && payload.azp !== expected.clientId) ||
           ((!expected.refresh || payload.nonce !== undefined) && !equalSecret(payload.nonce, expected.nonce))) authFailure('oauth_id_token_refused');
         identity = subscriptionIdentitySchema.parse({ issuer: payload.iss, subject: payload.sub, clientId: expected.clientId });
+        const email = subscriptionProfileSchema.shape.email.safeParse(payload.email);
+        const name = subscriptionProfileSchema.shape.name.safeParse(payload.name);
+        profile = { ...(email.success && email.data ? { email: email.data } : {}),
+          ...(name.success && name.data ? { name: name.data } : {}) };
       }
       if (!identity) authFailure('oauth_id_token_refused');
       if (expected.identity && !sameSubscriptionIdentity(identity, expected.identity)) authFailure('oauth_identity_mismatch');
@@ -250,7 +260,7 @@ export class SubscriptionHttpClient {
       const earliest = value.earliest_refresh_at;
       const refreshAfter = earliest === undefined ? receivedAt : typeof earliest === 'number' ? earliest * 1000 : Date.parse(earliest);
       assertAuthActive(signal);
-      return subscriptionTokensSchema.parse({ identity, accessToken: value.access_token, refreshToken: value.refresh_token,
+      return subscriptionTokensSchema.parse({ identity, ...(profile ? { profile } : {}), accessToken: value.access_token, refreshToken: value.refresh_token,
         idToken, nonce: expected.nonce, scopes, receivedAt, expiresAt: receivedAt + value.expires_in * 1000,
         refreshAfter: Math.max(receivedAt, refreshAfter) });
     } catch (error) {

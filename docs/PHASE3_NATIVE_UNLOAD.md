@@ -1,7 +1,30 @@
 # Windows: unload during pending ChatGPT sign-in
 
-Plugin **0.3.7** · Prepared November 13, 2026 (America/New_York).
-**New check; not yet run on Windows.** Keep Node **26.13.1/npm 12.2.2**.
+Plugin **0.3.7** · Accepted November 13, 2026 (America/New_York).
+**Passed and closed; do not rerun.** Next: [returning sign-in identity check](PHASE3_NATIVE_IDENTITY.md).
+
+The [original report](phase3-windows-native-unload-passed.json) passes all eleven
+source-recomputed checks: pending consent cancelled, one owned listener confirmed
+closed, tracked work settled, no exchange checkpoint, a separate fresh instance
+with zero automatic authentication, and zero inference. The exact marker and
+**2 original Learning files were preserved; 0 changed/missing/added**.
+
+Observed `2026-11-14T01:27:39.834Z` (**November 13, 8:27 p.m. New York**),
+helper/plugin0.3.7, helper **Node24.20.0**, embedded **Node20.18.2/Electron34.2.0**,
+Chrome132.0.6834.196. Original **5,411 bytes**, SHA256
+`ce4bce98e399f97e7bad8eee244c21820cefb5fa80e5c2a8b42e2dd289586fbd`.
+Preparation, unload, cleanup and collection are ordered after the file baseline.
+The two cleanup timestamps are six milliseconds apart in this run; this is not
+a performance guarantee. Preserve the actual runtime and the preferred
+Node26.13.1/npm12.2.2 upgrade. This establishes pending-consent disable/re-enable
+in one renderer, not full app exit/crash, pending refresh/HTTP, account switching
+or live inference. The helper did not authenticate; the plugin started the real
+official browser/discovery flow without completing consent. Live readiness stays blocked.
+
+## Historical steps — completed
+
+These commands belong to the accepted 0.3.7 build. Later builds no longer expose
+the completed unload commands; the historical collector/evaluator remains pinned.
 
 1. **Update and prepare.** Close Obsidian and let OneDrive finish syncing. Avoid
    concurrent builds on the other PC. In PowerShell in the Tutor checkout, run:

@@ -58,6 +58,9 @@ condition to the currently selected registration in memory. It does not inspect
 or change the remote setting, persist a synced authorization flag, or open the
 independent live gate. Disconnect, auth/model/registration changes and reload
 clear it. This supplies the implementation binding, not new evidence about a
-different account. Real renewal, inference cancellation, pending-work desktop
-unload and tutoring evidence remain open. The accepted consent/catalog and older
+different account. One-machine natural renewal and pending-consent unload have
+since passed. Returning identity continuity, inference cancellation, other pending
+HTTP/refresh unload and tutoring evidence remain open. The next
+[identity check](PHASE3_NATIVE_IDENTITY.md) does not repeat the usage questions or
+change credit settings; live use remains disabled. The accepted consent/catalog and older
 diagnostics are not repeated.

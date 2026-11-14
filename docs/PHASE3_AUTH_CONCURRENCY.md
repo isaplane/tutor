@@ -16,8 +16,9 @@ Its observation timestamp marks the start; no finish time or duration is recorde
 File identities are omitted, so counts are not correlated with earlier reports.
 
 This closes generated-record Windows process ownership, not real-account
-simultaneous refresh or desktop unload. The next new check is
-[pending-consent plugin unload](PHASE3_NATIVE_UNLOAD.md).
+simultaneous refresh or desktop unload. The separate
+[pending-consent plugin unload](PHASE3_NATIVE_UNLOAD.md) has since passed.
+Next: [returning identity continuity](PHASE3_NATIVE_IDENTITY.md).
 
 ## Historical instructions — completed; do not rerun
 

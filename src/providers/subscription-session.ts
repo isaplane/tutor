@@ -5,7 +5,7 @@ import type { CredentialTransaction } from './credential-store';
 import { LocalProtectionFailure } from './local-protection';
 import { SubscriptionOAuthAttempt, SubscriptionAuthFailure, OAUTH_LIMITS,
   subscriptionRefreshForm, subscriptionRevocationForm } from './subscription-oauth';
-import { assertAuthActive, authFailure, authTime, sameSubscriptionIdentity, subscriptionIdentitySchema,
+import { assertAuthActive, authFailure, authTime, sameSubscriptionIdentity, subscriptionIdentitySchema, subscriptionProfileSchema,
   subscriptionTokensSchema, SubscriptionHttpClient, TERMINAL_REFRESH_CODES } from './subscription-http';
 import type { SubscriptionCatalogHttp } from './subscription-http';
 import { bindSubscriptionLoopback } from './subscription-loopback';
@@ -19,9 +19,10 @@ const statusSchema = z.enum(['exchange_pending', 'ready', 'refresh_pending', 're
 const recordSchema = z.strictObject({ version: z.literal(1), kind: z.literal('tutor.subscription-session'),
   hostId: z.string().uuid(), clientId: subscriptionIdentitySchema.shape.clientId,
   identity: subscriptionIdentitySchema.optional(), tokens: subscriptionTokensSchema.optional(), status: statusSchema,
+  profile: subscriptionProfileSchema.optional(),
   remoteRevocation: z.enum(['not_attempted', 'confirmed', 'unconfirmed']),
 }).superRefine((record, context) => {
-  if ((record.identity && record.identity.clientId !== record.clientId) ||
+  if ((record.profile && !record.identity) || (record.identity && record.identity.clientId !== record.clientId) ||
     (record.tokens && (!record.identity || !sameSubscriptionIdentity(record.tokens.identity, record.identity))) ||
     (record.status === 'ready' && !record.tokens) ||
     (['signed_out', 'reauthorization_required'].includes(record.status) && record.tokens) ||
@@ -32,6 +33,9 @@ export interface SubscriptionRegistration {
   id: string; revision: number; status: z.infer<typeof statusSchema>;
   remoteRevocation: SessionRecord['remoteRevocation'];
   accessReady: boolean; refreshDue: boolean;
+  hasValidatedIdentity: boolean;
+  // Local settings only. Omitted from all copied diagnostics and learning data.
+  label: string;
   // Derived timing for the local settings UI, never a credential or identity.
   renewAt: number | null;
 }
@@ -69,6 +73,8 @@ export class SubscriptionSessions {
   #waitingForCallback = false;
   #listenersOpened = 0;
   #listenersClosed = 0;
+  #signInSequence = 0;
+  #returningSignIn: { sequence: number; identityMatched: boolean; registrationReused: boolean; protectedReadBack: boolean } | null = null;
   constructor(store: LocalCredentialStore, http = new SubscriptionHttpClient(), clock: () => number = Date.now,
     bind: BindSubscriptionLoopback = bindSubscriptionLoopback, responses = new SubscriptionResponseClient()) {
     this.#store = store; this.#http = http; this.#clock = clock; this.#bind = bind; this.#responses = responses;
@@ -80,6 +86,9 @@ export class SubscriptionSessions {
   consentLifecycle() {
     return { waitingForCallback: this.#waitingForCallback, listenersOpened: this.#listenersOpened,
       listenersClosed: this.#listenersClosed, signInCheckpointWritten: this.#lastSignInRegistration !== undefined };
+  }
+  returningSignInEvidence() {
+    return { sequence: this.#signInSequence, result: this.#returningSignIn && { ...this.#returningSignIn } };
   }
   /** A per-lesson digest, never a credential/account/registration identifier.
    * Stable only for this protected machine, vault, registration and model. */
@@ -107,6 +116,8 @@ export class SubscriptionSessions {
   private summary(id: string, revision: number, record: SessionRecord): SubscriptionRegistration {
     const now = authTime(this.#clock), tokens = record.status === 'ready' ? record.tokens : undefined;
     return { id, revision, status: record.status, remoteRevocation: record.remoteRevocation,
+      hasValidatedIdentity: !!record.identity,
+      label: `${record.profile?.email ?? record.profile?.name ?? 'Saved sign-in'} · ${Buffer.from(id.replace(/-/g, ''), 'hex').toString('base64url')}`,
       accessReady: !!tokens && now >= tokens.receivedAt && now < tokens.expiresAt - 5000,
       refreshDue: !!tokens && now >= tokens.receivedAt && now >= tokens.refreshAfter && now >= tokens.expiresAt - 60_000,
       renewAt: tokens ? Math.max(tokens.receivedAt, tokens.refreshAfter, tokens.expiresAt - 60_000) : null };
@@ -168,6 +179,7 @@ export class SubscriptionSessions {
     return this.run(async signal => {
       this.#catalog = undefined; this.#active = undefined;
       this.#lastSignInRegistration = undefined;
+      this.#signInSequence++; this.#returningSignIn = null;
       const selected = selectedId ? await this.read(selectedId) : undefined;
       // Discovery/protected-store access and the bound listener precede browser launch.
       await this.#http.discover(signal); assertAuthActive(signal);
@@ -204,15 +216,26 @@ export class SubscriptionSessions {
           const pending: SessionRecord = { version: 1, kind: 'tutor.subscription-session',
             hostId: this.#store.hostIdentifier.slice(9), clientId: exchange.clientId,
             ...(prior?.identity ? { identity: prior.identity } : {}),
+            ...(prior?.profile ? { profile: prior.profile } : {}),
             ...(prior?.tokens ? { tokens: prior.tokens } : {}), status: 'exchange_pending', remoteRevocation: 'not_attempted' };
           await this.replace(tx, pending, guard); this.#lastSignInRegistration = id; guard();
           const tokens = await this.#http.exchange(exchange.body, { clientId: exchange.clientId, nonce: exchange.expectedNonce,
             ...(exchange.expectedIdentity ? { identity: exchange.expectedIdentity } : {}) }, signal);
           guard();
-          const ready: SessionRecord = { ...pending, identity: tokens.identity, tokens, status: 'ready' };
+          const ready: SessionRecord = { ...pending, identity: tokens.identity, profile: tokens.profile ?? {}, tokens, status: 'ready' };
           await this.replace(tx, ready, guard); guard();
           return this.summary(id, tx.revision, ready);
         });
+        guard();
+        if (selected?.record.identity) {
+          // Confirm the committed encrypted record, without exporting identity or
+          // credentials. A competing revision cannot silently become this result.
+          const restored = await this.read(id); guard();
+          if (restored.revision !== saved.revision || restored.record.status !== 'ready' || !restored.record.identity ||
+            !sameSubscriptionIdentity(restored.record.identity, selected.record.identity)) authFailure('oauth_sign_in_readback_refused');
+          this.#returningSignIn = { sequence: this.#signInSequence, identityMatched: true,
+            registrationReused: id === selectedId, protectedReadBack: true };
+        }
         guard(); this.#active = id; return saved;
       } finally {
         signal.removeEventListener('abort', cancelAttempt); attempt?.cancel(); await closeListener();
@@ -237,7 +260,7 @@ export class SubscriptionSessions {
             { clientId: record.clientId, identity: tokens.identity, nonce: tokens.nonce, refresh: true, previous: tokens }, signal);
           assertAuthActive(signal);
           if (renewed.refreshToken === tokens.refreshToken) authFailure('oauth_rotation_missing');
-          const ready: SessionRecord = { ...record, tokens: renewed, status: 'ready' };
+          const ready: SessionRecord = { ...record, profile: renewed.profile ?? record.profile ?? {}, tokens: renewed, status: 'ready' };
           await this.replace(tx, ready, () => assertAuthActive(signal)); assertAuthActive(signal);
           return this.summary(id, tx.revision, ready);
         } catch (error) {

@@ -25,6 +25,23 @@ uncertain delivery; signed-out records retain mapping/host but no tokens. These
 records and the stable host marker remain outside OneDrive, vaults and plugin data.
 No v1 mock/v2 Codex record or request hash is changed or automatically migrated.
 
+Version 0.3.8 adds optional `profile` (bounded email/name) to the protected v1
+session and token schemas. Existing records without it remain readable and are
+not rewritten by Load. New ID tokens supply display fields only after validation;
+omitted refresh ID tokens retain the prior validated profile. New tokens replace
+that profile even when fields are absent. Sign-out retains the account mapping/
+profile but clears tokens. These fields never determine identity or workspace.
+The full local registration UUID encoded as base64url provides a stable, distinct
+22-character label suffix; it is not a credential. Settings shows it with available
+account details. Neither profile nor suffix enters copied diagnostics, lesson
+records or synced settings. Older strict readers may refuse newly extended auth
+records; completed historical helpers must not be rerun against them.
+
+The [0.3.8 identity check](PHASE3_NATIVE_IDENTITY.md) privately remembers selected
+registration/revisions in one controls instance. Its strict redacted report contains
+only comparison results, counters, runtime/vault metadata and action outcomes.
+The helper never reads credentials; reload discards the private checkpoint.
+
 Plugin 0.3.7 adds a separate [pending-consent unload diagnostic](PHASE3_NATIVE_UNLOAD.md).
 An explicitly prepared, bounded JSON receipt lives only in the current renderer's
 memory across plugin disable/re-enable. It carries runtime metadata, random plugin

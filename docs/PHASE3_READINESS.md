@@ -1,7 +1,7 @@
 # Phase 3 provider readiness
 
-Reviewed November 13, 2026 (America/New_York). Plugin 0.3.7 passed
-238 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
+Reviewed November 13, 2026 (America/New_York). Plugin 0.3.8 passed
+245 tests/lint/typecheck/build; the earlier zero-auth/model utility diagnostic
 also passed. The
 [startup source audit](PHASE3_STARTUP_AUDIT.md) adds source findings; neither
 synthetic lifecycle checks nor public utilities close live gates. Bounded Phase 3 is authorized by the
@@ -23,7 +23,7 @@ the preserved legacy Codex adapter retains its own gates.
 | --- | --- |
 | Protected Windows storage | **Store and generated process-ownership exercises verified on one machine.** The [store report](phase3-windows-store-passed.json) passed its 15 checks on Node26.13.1. The new [process-ownership report](phase3-windows-auth-concurrency-passed.json) passed ten checks on Node24.20.0: three real processes/DPAPI/ACLs, lease refusal at the refresh checkpoint, rotated-record reopen/stale refusal, cancelled-pending replay refusal and cleanup; 2 original files unchanged, zero real auth/model calls. Real-account simultaneous refresh and crash/power-loss recovery remain unverified |
 | Included-only usage | **Documented personal-control path; owner configuration confirmed; local binding implemented.** See [investigation and conditions](PHASE3_INCLUDED_USAGE.md). The native adapter requires the selected registration's memory-only personal credit-use-off review; auth/model/Disconnect/reload changes invalidate it. This does not read or change the remote setting or open the independent inference gate; a catalog alone is not evidence of the controls |
-| Eligibility/auth lifecycle | **Consent/catalog, native auth and one-machine renewal verified within their report scopes.** [Consent/catalog](phase3-windows-consent-catalog-passed.json) covers ID-token/grant validation, eight visible models, protected read-back, Disconnect preservation and sign-out/revocation. [Native auth](phase3-windows-native-auth-passed.json) adds sign-in cancellation, model choice and separate-instance restore/Connect/sign-out. [Renewal](phase3-windows-native-renewal-passed.json) covers one naturally due native rotation. All had zero inference. Account/workspace changes, identity continuity, real-account simultaneous refresh and pending-work unload remain unverified. The new [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) is prepared, not run |
+| Eligibility/auth lifecycle | **Consent/catalog, native auth and one-machine renewal verified within their report scopes.** [Consent/catalog](phase3-windows-consent-catalog-passed.json) covers ID-token/grant validation, eight visible models, protected read-back, Disconnect preservation and sign-out/revocation. [Native auth](phase3-windows-native-auth-passed.json) adds sign-in cancellation, model choice and separate-instance restore/Connect/sign-out. [Renewal](phase3-windows-native-renewal-passed.json) covers one naturally due native rotation. All had zero inference. [Pending-consent unload](phase3-windows-native-unload-passed.json) now passes eleven checks with owned listener/work cleanup and no automatic restore. The next [returning identity check](PHASE3_NATIVE_IDENTITY.md) is ready, result pending. Different-account/workspace switching, simultaneous remote grants and other pending HTTP/refresh unload remain unverified |
 | Request isolation/compatibility | **Transport/durable/native-adapter fixtures passed; Windows v3 filesystem check accepted.** [V3 lessons/v2 manifests](PHASE3_DIRECT_LESSONS.md) bind exact wire bytes, sources, local registration/model and durable pre-HTTP intent/evidence. The [Windows report](phase3-windows-direct-lessons-passed.json) passes all seven checks/five synthetic requests, with zero auth/model requests and 2 original Learning files unchanged. Cancellation/recovery did not resend uncertain attempts. Native inference remains blocked; synthetic filesystem evidence does not attest actual Responses/editor/teaching behavior |
 
 The primitive and [store reports](PHASE3_CREDENTIAL_STORE.md#accepted-windows-result)
@@ -34,7 +34,7 @@ acceptance.
 The [OAuth authentication boundary](PHASE3_OAUTH.md) now implements official
 bounded HTTP/discovery/JWKS, maintained ID-token validation, owned loopback,
 protected per-machine sessions, checkpointed lease-held refresh, cancellation and
-sign-out. Full checks pass 238 tests, including real loopback sockets and a
+sign-out. Full checks pass 245 tests, including real loopback sockets and a
 separate synthetic contender process. The [v2 Windows check](PHASE3_WINDOWS_CONSENT_CHECK.md)
 passed on Node 26.13.1/tool 0.3.2 at `2026-11-12T20:50:36.172Z`. Its HTTP 200
 catalog contained 655,729 decoded bytes: larger than the old 256 KiB cap, within
@@ -94,9 +94,49 @@ the vault or browser storage. Ordinary load/unload does not access the receipt
 slot. Collection waits at most ten seconds and cannot restore credentials. The
 evaluator requires two plugin instances, a pending callback at preparation/unload,
 native cancellation, confirmed listener close, settled work, no exchange checkpoint
-and no automatic restore. Its Windows result is pending. Six new fixtures include
-actual Linux loopback/plugin unload and refusal of incomplete or stale evidence;
-they do not certify Windows. Production inference and legacy gates are unchanged.
+and no automatic restore. Its [Windows result](phase3-windows-native-unload-passed.json)
+now passes all eleven recomputed checks, exact marker and 2 unchanged original
+Learning files, none changed/missing/added, zero inference. Helper/plugin0.3.7,
+helper Node24.20.0, embedded Node20.18.2/Electron34.2.0; observed November 13 at
+8:27 p.m. New York. It is closed; no rerun. This attests pending-consent plugin
+disable/re-enable only, not full app exit/crash or pending refresh/HTTP.
+
+## Current enabling work and evidence limits
+
+The remaining immediate authentication gap is **selected identity continuity on
+returning sign-in**. The existing native/renewal reports omit identity comparisons;
+a refresh may omit an ID token. Reviewing the actual settings also found ordinal
+Saved 1 labels that could move when registrations were added. Plugin 0.3.8 now
+uses stable distinct registration suffixes and optional account details from
+validated ID tokens, protected locally and excluded from reports/settings files.
+It checks returning issuer/subject/client and reads back the committed encrypted
+record/revision before activation. The new [Windows identity check](PHASE3_NATIVE_IDENTITY.md)
+exercises this with one saved sign-in, no expiry wait or model request. Its result
+is pending. Unverified/new UI details must not be inferred from older reports.
+
+The next implementation milestone after that evidence is a bounded **real direct
+Responses/editor acceptance flow**: explicit personal-registration/model/use
+review, exact durable request, validated Markdown insertion, cancellation and
+recovery. Code/fixture success is not real provider compatibility or teaching
+acceptance. The default production inference policy remains blocked; no new live
+factory or acceptance activation has been shipped in 0.3.8.
+
+Different-account/workspace switching, simultaneous remote grants, crash/power-loss
+and pending refresh/HTTP during unload remain unverified evidence limits. Do not
+turn each into an automatic owner-test prerequisite or ask the owner to acquire a
+second account or race real rotating tokens. The current bounded objective uses
+one explicitly selected personal registration; offline mismatch/refusal coverage
+and accepted Windows OS-process ownership are relevant evidence within their
+scopes. Assess the required guards for the live test explicitly before enabling
+it; do not call these unobserved cases verified or waive a discovered safety gap.
+
+Official OSS overview, registration, account/session, direct-inference, preview
+and personal-usage guidance was rechecked November 13. It still describes the
+approved app-specific route and the personal credit-use-off controls. An issued
+client stays bound to its registered user/workspace; email/sub alone is not a
+workspace identifier. This does not extend the owner's personal-plan confirmation
+to another registration or a Business workspace. See [OAuth sources](PHASE3_OAUTH.md#official-sources-checked-november-12)
+and [included use](PHASE3_INCLUDED_USAGE.md). Legacy Codex gates below remain separate.
 
 ## Gate ledger
 

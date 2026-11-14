@@ -8,6 +8,24 @@ import { jsonResponse, testAuthHttp, testTokens, testIdToken, testJwks, TEST_AUT
 const expectation = { clientId: 'oaiapp_test', nonce: 'nonce-A' };
 const signal = () => new AbortController().signal;
 
+test('account display metadata comes only from verified ID tokens and remains separate from identity', async () => {
+  const { client } = testAuthHttp(), raw = await testTokens({ email: 'person@example.test', name: 'Example person' });
+  const first = await client.validateTokens(raw, expectation, signal());
+  assert.deepEqual(first.profile, { email: 'person@example.test', name: 'Example person' });
+  const refresh = { ...expectation, refresh: true, identity: first.identity, previous: first };
+  const retained = await client.validateTokens({ ...raw, id_token: undefined }, refresh, signal());
+  assert.deepEqual(retained.profile, first.profile);
+  const changed = await client.validateTokens(await testTokens({ email: 'updated@example.test', name: 'Updated' }), refresh, signal());
+  assert.deepEqual(changed.identity, first.identity); assert.equal(changed.profile?.email, 'updated@example.test');
+  await assert.rejects(client.validateTokens(await testTokens({ sub: 'different', email: 'person@example.test' }), refresh, signal()), /identity_mismatch/);
+  const invalid = raw.id_token.split('.'); invalid[2] = Buffer.alloc(256, 1).toString('base64url');
+  await assert.rejects(client.validateTokens({ ...raw, id_token: invalid.join('.') }, expectation, signal()), /id_token_refused/);
+  for (const claims of [{ email: 'bad\naddress', name: '\u202eSpoof' }, { email: 'a'.repeat(321), name: 'x'.repeat(161) },
+    { email: { secret: 'PRIVATE' }, name: ['PRIVATE'] }, {}]) {
+    assert.deepEqual((await client.validateTokens(await testTokens(claims), refresh, signal())).profile, {});
+  }
+});
+
 test('official JWT verification binds signature, issuer, audience, nonce, time and selected registration', async () => {
   const { client } = testAuthHttp(), raw = await testTokens();
   const tokens = await client.validateTokens(raw, expectation, signal());

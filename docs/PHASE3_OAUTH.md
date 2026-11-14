@@ -144,8 +144,8 @@ supersedes the earlier missing-contract conclusion. The [direct request/stream
 component](PHASE3_RESPONSES.md) now passes fixtures. V3 lessons/v2 manifests and
 gated native inference wiring were implemented in 0.3.4; the [Windows synthetic
 durability check](PHASE3_DIRECT_LESSONS.md) is now accepted. Live tutoring stays
-blocked pending remaining desktop/direct inference and multi-process evidence.
-Current full checks pass 238 tests; the 187-test authentication baseline above
+blocked pending remaining identity-continuity and direct-integration evidence.
+Current full checks pass 245 tests; the 187-test authentication baseline above
 retains its original scope. Plugin 0.3.3 now adds an internal selected-session/model
 request seam and explicit native authentication controls with pinned Node HTTPS;
 the [zero-inference desktop check](PHASE3_NATIVE_AUTH.md) now passed all ten
@@ -219,10 +219,34 @@ The helper recomputes eleven checks and original-file preservation. Missing,
 unfinished, stale, mismatched, checkpointed or resumed flows cannot pass. No tokens,
 account/registration IDs, auth URLs, session objects or callbacks enter this memory
 receipt; no localStorage, settings or vault persistence is used. Full app exit
-loses it. The [Windows pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) is
-prepared, not run. It does not exercise process exit/crash, account changes,
-pending refresh/HTTP or inference. Refresh timing/records, usage policy and all
-live gates are unchanged.
+loses it. The [Windows pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) now
+passes all eleven checks, with zero inference and 2 unchanged Learning files.
+It is closed; no rerun. It does not exercise process exit/crash, account changes,
+pending refresh/HTTP or inference.
+
+Plugin 0.3.8 addresses the account-picker gap: an ordinal such as Saved 1 could
+change when registrations were added. Optional bounded email/name comes only from
+a newly verified ID token, is protected with the local record, and is displayed
+with a stable registration suffix. Missing/malformed display claims fall back to
+the stable label; email/name never participates in identity checks. A refresh
+without an ID token retains the prior profile and is not fresh identity evidence.
+Old records need no migration or automatic credential read.
+
+Returning sign-in now also decrypts its committed record and checks the exact
+revision/status and selected issuer/subject/client before activation. A failed or
+cancelled read-back keeps committed records for explicit reconciliation, never
+replays the exchange and cannot produce successful continuity evidence. The
+[Windows identity check](PHASE3_NATIVE_IDENTITY.md) requires one explicit saved
+sign-in and validates twelve reported boundaries with original-file preservation.
+Its private checkpoint is lost on reload; labels/account details never enter
+reports, URLs, learning records or synced settings. The result is pending. No
+second account, workspace change, expiry wait or model request is requested.
+
+Official registration/account/preview/inference and personal-control guidance was
+rechecked November 13. The documented registration binds a user/workspace, and
+returning identity must match before replacing credentials. This supports the
+selected-registration continuity check; it does not make an email a workspace
+identifier or establish different-account switching. Inference remains blocked.
 
 ## Official sources checked November 12
 

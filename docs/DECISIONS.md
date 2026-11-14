@@ -92,6 +92,22 @@ requested visible settings progress/results without changing those gates.
 See [the contract](PHASE3_DIRECT_LESSONS.md). Existing owner confirmations and
 accepted diagnostic reports remain authoritative within their original scopes.
 
+
+November 13 follow-up: the Windows process-ownership and pending-consent unload
+checks are accepted within their bounded scopes. The settings picker used list
+positions, which are not stable registration labels. Version 0.3.8 uses the complete
+local registration UUID encoded as a compact suffix plus optional verified
+email/name. Those details remain protected/local, never identity keys or synced
+settings/report content. Existing records load without migration. Returning
+sign-in checks committed identity/revision read-back before activation; a changed
+or cancelled read-back cannot silently activate or trigger another exchange.
+The [new identity check](PHASE3_NATIVE_IDENTITY.md) targets the still-unrecorded
+returning-account comparison, without an expiry wait or a second account.
+This is implementation of ADR-015, not new authorization or live enablement.
+The [readiness review](PHASE3_READINESS.md#current-enabling-work-and-evidence-limits)
+separates current enabling work from unobserved cases; it does not turn every
+unobserved case into a new manual prerequisite or claim them passed.
+
 ## Phase 1 implementation choices
 
 These routine choices implement the approved scope; they do not change provider

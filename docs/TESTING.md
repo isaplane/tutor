@@ -1,5 +1,40 @@
 # Validation and test boundaries
 
+## Accepted native unload and returning identity preparation — 0.3.8
+
+November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
+`npm run check` passed lint, strict typecheck, **245 tests, zero failures/skips**,
+and build. Seven new cases cover verified display metadata/invalid or spoofed
+claims, distinct stable registration labels, unchanged other records, legacy
+profile-free records, selected-identity refusal, native commands with a real Linux
+loopback and no private report/settings fields, lost checkpoints on reload,
+read-back revision/cancellation refusal, strict report negatives and the actual
+read-only collector with generated Windows metadata/raw-byte preservation.
+The focused auth/settings/identity run passed 46 tests before the full check.
+Log: `work/native-identity-check.log`.
+Dependencies/engines, Node24 helper/types and ES2022 plugin targets are unchanged.
+No existing cloud vault/authentication was accessed; only new generated marked
+fixtures and the owner's uploaded evidence. The [new Windows identity check](PHASE3_NATIVE_IDENTITY.md)
+is ready, not yet run. No inference gate was promoted.
+
+The [original Windows unload report](phase3-windows-native-unload-passed.json)
+is accepted: all **eleven checks recomputed from its strict raw report**, including
+pending consent at unload, native cancellation, one listener closed, work settled,
+no exchange checkpoint and a separate untouched plugin instance. Exact marker and
+**2 original Learning files unchanged; 0 changed/missing/added**, zero inference,
+zero helper authentication requests. The plugin did start the official browser/
+discovery flow; zero helper auth is not a claim of zero plugin network traffic.
+Observed `2026-11-14T01:27:39.834Z` (**November 13, 8:27 p.m. New York**), helper/plugin0.3.7,
+helper **Node24.20.0**, embedded **Node20.18.2/Electron34.2.0**, Chrome132.0.6834.196.
+The original **5,411 bytes** are unchanged, SHA256
+`ce4bce98e399f97e7bad8eee244c21820cefb5fa80e5c2a8b42e2dd289586fbd`.
+Outer keys/counts/preservation and baseline→prepare→unload→cleanup→collection
+order were checked. Cleanup timestamps differ by 6 ms, not a performance guarantee.
+This closes same-renderer pending-consent disable/re-enable, not app exit/crash,
+pending refresh/HTTP, account switching or inference. No rerun is requested.
+All 33 previous JSON archives remain byte-identical; this brings the total to 34.
+Preserve actual runtime evidence and the owner's preferred upgrade.
+
 ## Accepted Windows process ownership; pending-consent unload preparation — 0.3.7
 
 November 13, 2026 (America/New_York), Linux x64 **Node26.13.1/npm12.2.2**:
@@ -32,9 +67,9 @@ byte-identical; the new archive brings the total to 33.
 
 This closes generated-record Windows process ownership with actual DPAPI/ACLs,
 not real-account simultaneous refresh, crash/power-loss recovery or Obsidian
-unload. The [new pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) is prepared,
-**not yet run on Windows**. Its official browser/discovery flow starts without
-completing consent. The plugin records only redacted memory receipts/counters;
+unload. The separate [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md) has
+since passed; see the 0.3.8 evidence entry above. Its official browser/discovery
+flow starts without completing consent. The plugin records only redacted memory receipts/counters;
 the collector never authenticates or opens credentials. Live inference stays gated.
 
 ## Generated process ownership and accepted settings feedback — November 13

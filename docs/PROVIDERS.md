@@ -70,7 +70,7 @@ protected-session/model binding. Plugin 0.3.3 wires [native auth controls](PHASE
 and native HTTPS; the zero-inference Windows check passed and is accepted, with
 no rerun requested. All ten report checks recompute true, prior Learning bytes
 are preserved (one new file is counted), and sign-out/revocation completed.
-Plugin 0.3.7 now passes 238 tests/lint/typecheck/build. Version 0.3.4 added [v3 durable lessons
+Plugin 0.3.8 now passes 245 tests/lint/typecheck/build. Version 0.3.4 added [v3 durable lessons
 and gated native inference wiring](PHASE3_DIRECT_LESSONS.md), including selected
 registration/usage binding and abort-aware drafts/insertion. The production
 policy still refuses before model HTTP. The [Windows v3 filesystem report](phase3-windows-direct-lessons-passed.json)
@@ -79,7 +79,7 @@ is accepted: seven passed checks, five synthetic requests, zero auth/model calls
 check](PHASE3_NATIVE_RENEWAL.md) now passed: all eight checks, one naturally due
 renewal, eight models afterward, zero inference and 2 original files unchanged.
 Helper Node24.20.0/plugin0.3.5; do not relabel the runtime or rerun it. Windows
-real-account simultaneous refresh, account changes, pending-work desktop unload and real
+real-account simultaneous refresh, account changes, other pending-work unload and real
 direct inference/editor behavior remain unverified.
 Version 0.3.5 displays the local renewal check time from explicitly loaded session
 status. The owner can leave and return before checkpointing; early Load does not
@@ -88,8 +88,11 @@ Version 0.3.6 adds visible settings progress/results and cancellation through
 pre-auth preparation. Its [short UI check](PHASE3_SETTINGS_FEEDBACK.md) passed by
 owner report. The [generated process-ownership check](PHASE3_AUTH_CONCURRENCY.md)
 now passed all ten checks with real Windows processes/DPAPI/ACLs and zero real
-auth/model requests. Plugin 0.3.7 prepares [pending-consent unload](PHASE3_NATIVE_UNLOAD.md)
-with explicit redacted memory receipts; the Windows result remains pending.
+auth/model requests. The 0.3.7 [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md)
+now passed all eleven checks and is closed. Plugin 0.3.8 provides stable local
+account labels and protected returning-identity read-back. The new
+[identity continuity check](PHASE3_NATIVE_IDENTITY.md) is pending, with zero
+inference and no token-expiry wait. These changes do not open the live gate.
 Official Codex README names Plus, Pro, Business, Edu and Enterprise plans, but
 eligibility, limits and workspace policy still apply.
 

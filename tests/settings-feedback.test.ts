@@ -44,7 +44,8 @@ test('settings acknowledge clicks immediately, suppress duplicates and retain co
 
     const snapshot = f.plugin.subscription.status();
     f.plugin.subscription.status = () => ({ ...snapshot, selected: 'fixture-registration', registrations: [{ id: 'fixture-registration', revision: 1,
-      status: 'ready', remoteRevocation: 'not_attempted', accessReady: false, refreshDue: true, renewAt: 0 }] });
+      status: 'ready', remoteRevocation: 'not_attempted', accessReady: false, refreshDue: true, renewAt: 0,
+      hasValidatedIdentity: true, label: 'Fixture sign-in' }] });
     f.tab.display(); operation = deferred(); f.button('Session', 'Renew if due').click();
     assert.equal(f.status().text, 'Renewing sign-in…'); await tick();
     operation.resolve(); await tick(); assert.equal(f.status().text, 'Sign-in renewed. Model list loaded.');

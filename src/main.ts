@@ -166,18 +166,30 @@ export default class FoundationPlugin extends Plugin {
         const modal = new TextModal(this.app, 'ChatGPT authentication report', JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
         this.modals.add(modal); modal.open();
       });
-      this.command('subscription-prepare-unload', 'Prepare ChatGPT unload check', async () => {
-        this.unloadJournal.prepare(this.unloadContext(), this.unloadSnapshot());
-        new Notice('Unload check ready. Disable and re-enable this plugin without closing Obsidian.', 10000);
+      // Retain the accepted 0.3.7 diagnostic for its historical build/tests only.
+      if (this.manifest.version === '0.3.7') {
+        this.command('subscription-prepare-unload', 'Prepare ChatGPT unload check', async () => {
+          this.unloadJournal.prepare(this.authCheckContext(), this.unloadSnapshot());
+          new Notice('Unload check ready. Disable and re-enable this plugin without closing Obsidian.', 10000);
+        });
+        this.command('subscription-unload-report', 'Copy ChatGPT unload report (no inference)', async () => {
+          const notice = new Notice('Preparing unload report…', 0);
+          try {
+            const report = await this.unloadJournal.collect(this.authCheckContext(), () => this.unloadSnapshot());
+            if (!this.running) return;
+            const modal = new TextModal(this.app, 'ChatGPT unload report', JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
+            this.modals.add(modal); modal.open();
+          } finally { notice.hide(); }
+        });
+      }
+      this.command('subscription-prepare-identity', 'Prepare ChatGPT identity check', async () => {
+        this.subscription.prepareIdentityCheck(this.authCheckContext(), this.lessonTasks.size);
+        new Notice('Identity check ready. Sign in once with the selected saved account, then copy the identity report.', 10000);
       });
-      this.command('subscription-unload-report', 'Copy ChatGPT unload report (no inference)', async () => {
-        const notice = new Notice('Preparing unload report…', 0);
-        try {
-          const report = await this.unloadJournal.collect(this.unloadContext(), () => this.unloadSnapshot());
-          if (!this.running) return;
-          const modal = new TextModal(this.app, 'ChatGPT unload report', JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
-          this.modals.add(modal); modal.open();
-        } finally { notice.hide(); }
+      this.command('subscription-identity-report', 'Copy ChatGPT identity report (no inference)', async () => {
+        const report = this.subscription.identityCheckReport(this.authCheckContext(), this.lessonTasks.size);
+        const modal = new TextModal(this.app, 'ChatGPT identity report', JSON.stringify(report, null, 2), () => this.modals.delete(modal), true);
+        this.modals.add(modal); modal.open();
       });
       // These run outside the ordinary command queue so Disconnect can interrupt
       // a pending browser consent. They are still tracked for unload/settled.
@@ -320,7 +332,7 @@ export default class FoundationPlugin extends Plugin {
     if (!(this.app.vault.adapter instanceof FileSystemAdapter)) throw new Error('Desktop filesystem adapter required');
     return this.app.vault.adapter.getBasePath();
   }
-  private unloadContext() {
+  private authCheckContext() {
     return { toolVersion: this.manifest.version, platform: process.platform, nodeVersion: process.version,
       electronVersion: process.versions.electron ?? null, chromeVersion: process.versions.chrome ?? null,
       vaultIdentity: hash(resolve(this.vaultPath())), learningRoot: this.settings.learningRoot, exactMarkerVerified: true };
@@ -586,13 +598,13 @@ class FoundationSettings extends PluginSettingTab {
         .onChange(provider => run('provider', () => this.plugin.updateProviderSettings({ provider: provider as Settings['provider'] }))));
     const selected = subscription.registrations.find(row => row.id === subscription.selected);
     container.createEl('p', { text: 'ChatGPT authentication is available. Tutoring remains blocked pending the remaining integration checks.' });
-    new Setting(container).setName('ChatGPT').setDesc(`${subscription.busy ?? (subscription.connected ? 'Connected' : 'Disconnected')}${subscription.error ? ` · ${subscription.error}` : ''}`)
+    new Setting(container).setName('ChatGPT').setDesc(`${subscription.busy ?? (subscription.connected ? 'Connected' : 'Disconnected')}${subscription.error ? ` · ${subscription.error}` : ''}${subscription.connected && selected ? ` · ${selected.label}` : ''}`)
       .addButton(button => button.setButtonText('Load saved sign-ins').setDisabled(busy).onClick(() => run('load', signal => this.plugin.subscriptionControl('load', '', signal))))
       .addButton(button => button.setButtonText('Disconnect').setDisabled(!this.canDisconnect('disconnect')).onClick(() => run('disconnect', () => this.plugin.subscriptionControl('disconnect'))));
-    new Setting(container).setName('Sign-in').setDesc('Choose a saved sign-in explicitly, or create one with browser consent. This choice stays on this machine and clears on reload.')
+    new Setting(container).setName('Sign-in').setDesc('Choose a saved sign-in explicitly, or create one with browser consent. Account details and the stable sign-in label stay local. Select the same account in the browser; another workspace needs its own registration. Selection clears on reload.')
       .addDropdown(dropdown => {
         dropdown.addOption('', 'New sign-in');
-        subscription.registrations.forEach((row, i) => dropdown.addOption(row.id, `Saved ${i + 1} · ${row.status}`));
+        subscription.registrations.forEach(row => dropdown.addOption(row.id, `${row.label} · ${row.status}`));
         dropdown.setValue(subscription.selected).setDisabled(busy).onChange(value => run('select', signal => this.plugin.subscriptionControl('select', value, signal)));
       })
       .addButton(button => button.setButtonText('Sign in').setDisabled(busy).onClick(() => run('sign_in', signal => this.plugin.subscriptionControl('sign_in', '', signal))))

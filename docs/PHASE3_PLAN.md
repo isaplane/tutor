@@ -38,9 +38,13 @@ November 13; no rerun is requested. The [Windows process-ownership
 check](PHASE3_AUTH_CONCURRENCY.md) now passed all ten checks with generated records,
 three child processes, DPAPI/ACLs and fake HTTP/clock, zero real auth/model calls
 and 2 unchanged Learning files. It closes that bounded check, not real-account
-simultaneous grants. Plugin 0.3.7 prepares the next [pending-consent unload
-check](PHASE3_NATIVE_UNLOAD.md), with explicit redacted memory receipts and no
-inference gate change. Its Windows result is pending.
+simultaneous grants. The 0.3.7 [pending-consent unload check](PHASE3_NATIVE_UNLOAD.md)
+now passed all eleven checks, zero inference and 2 unchanged Learning files; it is
+closed. Plugin 0.3.8 supplies stable account labels, protected display metadata and
+returning identity/revision read-back. Its new [identity check](PHASE3_NATIVE_IDENTITY.md)
+is ready, result pending. No expiry wait or model call is requested. Inference
+stays gated; real different-account switching and simultaneous remote grants
+remain unverified, with no deliberate race or second-account test requested.
 
 Authorized October 17, 2026 (America/New_York) by the owner's explicit continuation
 instruction, superseding earlier documents' authorization status. No merge is
