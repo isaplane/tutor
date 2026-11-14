@@ -236,6 +236,11 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - Windows is initial. Preserve shared OneDrive source/plugin files and separate
   local marked disposable vaults/settings/writer IDs on both machines. Inspect the
   actual cloud vault path and exact marker before writes; never use a primary vault.
+  Owner clarification: use a new local test-vault folder for each phase. Prepare
+  a missing/empty folder with `tools/phase0/prepare-test-vault.mjs` before deploying
+  or opening it in Obsidian. The legacy Phase 0 marker is shared across phases.
+  Preserve prior phase vaults and any populated unmarked folder; use another empty
+  folder if preparation refuses. See [Phase 4 setup](docs/PHASE4_WINDOWS_ASSESSMENT.md).
 - The owner prefers minimal labels, renderable Markdown/math, status-only notices
   and visible duplicate-submit feedback. On November 14 the owner reported
   ordinary answers/reasonable responses; no additional report is needed.

@@ -45,7 +45,7 @@ now use those current rules. Review the exact current answer before teaching Sub
 choose competency/context/assistance, then explicitly Assess. Saved results and
 corrections recover without resending. All 403 tests/lint/typecheck/build pass.
 The [new focused Windows check](docs/PHASE4_WINDOWS_ASSESSMENT.md) is ready and
-not yet run; it uses at most two assessments in the existing marked test vault.
+not yet run; it prepares a separate Phase 4 test vault and uses at most two assessments.
 Phase 1/2 remain complete with documented deferrals; performance limits remain
 provisional. Separate real reply/cancellation checks and generated continued-turn
 coverage do not certify teaching quality, remote stopping/refunds, other accounts

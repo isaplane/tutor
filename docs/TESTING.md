@@ -1,5 +1,28 @@
 # Validation and test boundaries
 
+## Phase 4 fresh-vault setup instruction correction
+
+Owner feedback: deployment of 0.3.19 to the new
+`D:\tutor\test_vaults\phase4` folder stopped with `ENOENT` for the shared legacy
+`.tutor-phase0-test-vault` marker, before plugin files were copied. The owner uses
+a separate vault folder per phase; the instructions had omitted preparation.
+The reported helper runtime was **Node24.20.0**, within the supported majors;
+the missing marker is unrelated to Node version. Preserve this reported version.
+
+Corrected [setup instructions](PHASE4_WINDOWS_ASSESSMENT.md) run the existing
+`tools/phase0/prepare-test-vault.mjs` before deployment/Obsidian opening, retain
+populated unmarked folders and earlier phase vaults, and distinguish new local
+settings from existing protected machine-local sign-ins. Runtime remains 0.3.19;
+no source, package, helper, authentication or evidence contract changed.
+
+A narrow check on Linux Node26.13.1 with the existing 0.3.19 build passed in fresh
+temporary directories: missing marker refuses before copying anything; preparation
+of an empty folder and deployment succeed with byte-exact build files; repeated
+preparation preserves every existing file; a populated unmarked folder refuses
+unchanged. Log: `work/phase4-fresh-vault-setup-check.json`. No real auth/model call,
+existing vault access, full-suite rerun or completed acceptance test. Actual
+Windows preparation and assessment outcomes remain pending owner feedback.
+
 ## Phase 4b complete native workflow — 0.3.19
 
 November 14, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:

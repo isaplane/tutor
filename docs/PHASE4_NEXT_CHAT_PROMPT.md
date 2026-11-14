@@ -23,6 +23,17 @@ collector is required. If blocked/uncertain, preserve records and diagnose witho
 replay; do not start an acceptance loop. Phase 4 is not closed and Phase 5+ is not
 implicitly authorized by completion of code work.
 
+The owner creates a new local test vault per phase. Their deployment to
+D:\tutor\test_vaults\phase4 failed before copying files because the legacy
+.tutor-phase0-test-vault marker was absent. The corrected setup uses the existing
+tools/phase0/prepare-test-vault.mjs on a missing/empty folder before deployment and
+Obsidian opening. Preserve populated unmarked folders and earlier phase vaults;
+use another empty folder if preparation refuses. Fresh settings/writer identity
+are expected; load protected sign-ins from the same PC without copying credentials.
+The reported Node24.20.0 is supported and not the cause. This docs-only correction
+keeps runtime 0.3.19; its narrow temporary-directory setup check passed. Actual
+assessment/Windows results remain pending; do not repeat the full suite for docs.
+
 Latest checks: 403 tests (23 new), zero failures/skips, lint/typecheck/build passed.
 See TESTING.md and ignored work/phase4-native-workflow-check.log. All new provider,
 auth/native-condition data is generated; no real credential/model/vault/UI was

@@ -11,6 +11,16 @@ append-only corrections. Generated checks pass. The new
 **not run**; real assessment output/desktop interaction remain unverified.
 Phase 4 is not closed. No Phase 5+, merge, release or completed acceptance rerun.
 
+**Latest owner feedback:** the owner creates a new test-vault folder for each
+phase. Deployment to `D:\tutor\test_vaults\phase4` stopped with `ENOENT` for
+`.tutor-phase0-test-vault`, before any plugin-file copy. The instructions omitted
+preparation because they assumed an existing marked vault. They now prepare a
+missing/empty folder with the existing helper before deployment/Obsidian opening,
+preserve populated unmarked folders and earlier phase vaults, and explain fresh
+settings versus existing protected sign-ins. The reported shell used Node24.20.0;
+that is supported and did not cause the missing marker. No runtime/version change.
+The owner has not yet reported an assessment outcome.
+
 ## Git and runtime baseline
 
 - Continued clean from **c95dfffe76afa7f1115eef7337319b1f12435df6** in
@@ -123,10 +133,18 @@ The audit passes 41 archived JSON files, 182 preserved existing source/test/tool
 files, 432 local links and 56 anchors across 17 changed Markdown files; Git
 whitespace validation also passes.
 
+For the setup correction, the unchanged prepare/deploy helpers were checked in
+fresh temporary Linux directories: missing marker refuses before any copy, empty
+folder preparation/deployment succeeds, repeated preparation preserves all files,
+and a populated unmarked folder is refused unchanged. Record:
+`work/phase4-fresh-vault-setup-check.json`, Node26.13.1, existing 0.3.19 build.
+This is a narrow documentation-command check, not Windows acceptance; no real
+auth/model/existing vault access, full suite or completed acceptance was repeated.
+
 ## Next concrete action
 
 Use only the [focused new Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md):
-update/deploy 0.3.19 on this branch to the existing marked local test vault, use one
+prepare the separate Phase 4 test folder, deploy 0.3.19 on this branch, use one
 fresh statistics lesson and at most two explicit assessments, check edit exclusion,
 correction, current learning settings and disconnected local recovery. A short
 owner outcome is sufficient; no JSON collector or completed Phase 3 rerun. If an

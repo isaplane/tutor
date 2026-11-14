@@ -21,6 +21,14 @@ conversation; decisions that affect future work must also be written to files.
 A fresh chat can read these files and inspect the repository without needing the
 old transcript. Recheck facts that depend on runtime or external services.
 
+The owner creates a separate local test-vault folder for each phase. Instructions
+must prepare that missing/empty folder before deployment or opening it in Obsidian,
+using `tools/phase0/prepare-test-vault.mjs`. The marker's Phase 0 name/text are the
+unchanged shared contract. Keep previous phase vaults intact, let a fresh vault
+create its own settings/writer identity, and load existing protected sign-ins on
+the same PC without copying credentials. A populated unmarked folder is preserved;
+choose a new empty folder if preparation refuses. [Current setup steps](PHASE4_WINDOWS_ASSESSMENT.md).
+
 ## Which document owns what
 
 | Document | Purpose |

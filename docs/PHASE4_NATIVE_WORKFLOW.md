@@ -142,6 +142,6 @@ offline result inspection. They do not establish real Windows assessment quality
 filesystem/junction behavior, OneDrive conflict resolution, power-loss durability
 or clinical/pedagogical effectiveness. [Actual check record](TESTING.md).
 
-Next: run only the new [focused Windows workflow check](PHASE4_WINDOWS_ASSESSMENT.md)
-in the existing marked local test vault and record the scoped outcome. Do not
+Next: prepare the owner's separate Phase 4 test vault, run only the new
+[focused Windows workflow check](PHASE4_WINDOWS_ASSESSMENT.md) and record the scoped outcome. Do not
 repeat completed Phase 1/2/3/auth/GPT acceptance or the owner-deferred math check.
