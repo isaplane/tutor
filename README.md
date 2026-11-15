@@ -3,7 +3,7 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: Phase 4 assessment workflow implemented; focused Windows check pending.**
+**Status: Phase 4 workflow completed by owner report; coverage follow-up open.**
 The runtime is tutor 0.3.21, with editable learning rules and explicit assessment. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
 [Phase 4 plan](docs/PHASE4_PLAN.md) and [current handoff](docs/HANDOFF.md).
 The selected personal subscription route has accepted Windows authentication,
@@ -11,7 +11,7 @@ first-reply insertion and local cancellation/recovery evidence. Normal lesson
 commands now work in the existing marked local test vault, with explicit Submit,
 credit-off review, exact durable requests, strict output validation and no automatic
 retry. See [normal use](docs/PHASE3_WINDOWS_USE.md) and [readiness/limits](docs/PHASE3_READINESS.md).
-No completed acceptance rerun is requested. The new Phase 4 check is linked below.
+No completed acceptance rerun is requested. The Phase 4 outcome is linked below.
 The owner reports ordinary lessons are working. Version0.3.17 adds explicit
 Obsidian math instructions; the owner defers checking rendering to a future test.
 The requested
@@ -50,9 +50,10 @@ Mock lesson keeps its provider after settings change. Version0.3.20 explains thi
 prerequisite when assessment review is refused. The owner's pre-review error was
 reproduced under Mock. Version0.3.21 separately explains model-list expiry while
 connected and adds explicit **Refresh models**, preserving saved assessments.
-The owner has reached edited-answer reassessment; use the
-[short resume steps](docs/PHASE4_WINDOWS_ASSESSMENT.md#resume-the-blocked-reassessment)
-without repeating the first assessment. Actual grading/full workflow remain unverified.
+The owner reports finishing the focused Windows workflow. The saved guided answer
+correctly shows **Introduced / 0 independent successes**, with validated, completed,
+committed evidence. A separate incomplete-coverage warning remains open.
+[Recorded outcome](docs/PHASE4_WINDOWS_OUTCOME.md). Do not repeat the test.
 Phase 1/2 remain complete with documented deferrals; performance limits remain
 provisional. Separate real reply/cancellation checks and generated continued-turn
 coverage do not certify teaching quality, remote stopping/refunds, other accounts

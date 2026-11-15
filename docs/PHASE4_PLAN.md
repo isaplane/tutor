@@ -31,7 +31,7 @@ is now implemented in **0.3.19**: explicit current-answer capture, results under
 current preferences, append-only corrections/invalidation and no-resend recovery.
 Checks pass **403 tests (23 new), lint/typecheck/build**. The new
 [focused Windows check](PHASE4_WINDOWS_ASSESSMENT.md) was prepared at that milestone;
-its current status is below. Phase 4 closeout awaits a scoped outcome. No completed
+its current status is below. Phase 4 closeout awaits the coverage follow-up. No completed
 acceptance is repeated.
 
 Follow-up 0.3.20: the owner reached assessment review but received
@@ -48,9 +48,18 @@ coverage reproduces it when the five-minute catalog expires. Distinct expiry
 feedback, current memory-only readiness and explicit **Refresh models** now permit
 resuming the same edited answer. Refresh keeps only a still-offered selected model
 and clears credit-off review; it sends no assessment or token renewal. Original
-attempts, catalog age limits and no-resend recovery are preserved. The remaining
-focused Windows check resumes at reassessment; do not repeat the first assessment.
+attempts, catalog age limits and no-resend recovery are preserved. That follow-up
+prepared resuming reassessment without repeating the first assessment.
 Checks pass **408 tests (4 new), lint/typecheck/build**, with generated data only.
+
+The owner subsequently reports completing the resumed assessment and remaining
+Windows workflow. The screenshot shows validated/completed/committed evidence and
+a supported **guided** answer, correctly contributing introduction and zero
+independent successes. Accept this scoped workflow outcome and do not repeat it.
+A separate pre-correction coverage warning (2 of 2 indexed, 0 omitted, incomplete)
+remains unexplained; it does not account for the guided-work counter. See the
+[owner outcome and limits](PHASE4_WINDOWS_OUTCOME.md). No independent-mastery or
+general grading-quality claim follows; Phase 4 closeout awaits that follow-up.
 
 Owner clarification November 14: learning rules must be user-adjustable in plugin
 settings, including successful repetitions and elapsed spacing. This is explicitly

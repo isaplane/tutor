@@ -1,6 +1,11 @@
 # Check the Phase 4 assessment workflow
 
-**tutor 0.3.21 · Windows · Separate Phase 4 test vault · Acceptance pending**
+**tutor 0.3.21 instructions · Windows · Completed by owner report**
+
+The owner finished this check. **Do not repeat it.** The guided answer's zero
+independent successes are expected; a separate coverage warning remains open.
+[Recorded outcome](PHASE4_WINDOWS_OUTCOME.md). The procedure below is retained
+for reference.
 
 Maximum: **two assessment requests**. Stop on errors or uncommitted checkout changes.
 For the reported reconnect error on an edited answer, use

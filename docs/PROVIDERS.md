@@ -10,8 +10,11 @@ The [0.3.19 assessment workflow](PHASE4_NATIVE_WORKFLOW.md) explicitly configure
 separate assessment admission under the same marked-Windows personal selection,
 credit-off review and protected session/HTTP ownership. Teaching admission alone
 still cannot enable assessments. Native plugin wiring is tested with generated
-credentials and fake HTTP; the [new Windows check](PHASE4_WINDOWS_ASSESSMENT.md)
-has not run and real assessment output/quality is not established.
+credentials and fake HTTP. The [Windows workflow outcome](PHASE4_WINDOWS_OUTCOME.md)
+now records completion by owner report and one screenshot of a validated, completed,
+committed guided result. This establishes that scoped workflow, with a separate
+coverage warning open; general assessment quality and independent mastery are
+not established. Do not repeat the completed check.
 
 Initial research: October 9, 2026; provider priority corrected October 10.
 Primary GPT investigation updated October 11, 2026 UTC with a pinned public

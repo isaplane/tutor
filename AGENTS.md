@@ -56,10 +56,16 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   the same model only if still offered, clears credit-off review and sends no
   assessment or token renewal. Checks pass **408 tests (4 new)**, lint/typecheck/
   build; generated evidence only, with old attempts and no-resend recovery preserved.
-  The owner's exact elapsed time/session state was not inspected. Resume only the
-  [blocked reassessment](docs/PHASE4_WINDOWS_ASSESSMENT.md#resume-the-blocked-reassessment)
-  in the same lesson; do not repeat the first assessment. Actual grading/full
-  Windows workflow remain unverified. Phase 4 is not closed. No inference/history edits
+  The owner's exact elapsed time/session state was not inspected. The owner has
+  now completed the resumed assessment and remaining focused Windows workflow:
+  [accepted outcome](docs/PHASE4_WINDOWS_OUTCOME.md). The screenshot shows validated,
+  completed, committed evidence, `reason: supported`, and guided assistance.
+  Introduced / 0 of 3 independent successes is expected for guided work. Do not
+  relabel it or repeat the test. A separate pre-correction coverage warning remains
+  open: 2 of 2 indexed assessments, 0 omitted, but incomplete. The local storage
+  diagnostic was not supplied; do not infer its cause or waive completeness.
+  No independent-mastery or general grading-quality claim follows. Phase 4
+  closeout awaits that follow-up. No inference/history edits
   on learning-setting changes, and no review scheduler yet.
   Teaching snapshots currently hardcode independent assistance; do not promote
   old tutoring or fixture/manual evidence into mastery from those fields.

@@ -1,4 +1,4 @@
-# Phase 4 native workflow implemented; focused Windows check next
+# Phase 4 Windows workflow completed; coverage follow-up remains
 
 Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [Phase 4 plan](PHASE4_PLAN.md) and [native workflow](PHASE4_NATIVE_WORKFLOW.md).
@@ -6,14 +6,29 @@ Use the [next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md). Inspect actual Git/files
 
 **tutor 0.3.21** implements Phase 4 foundations, native storage/transport, editable
 learning rules, explicit assessment capture/results, explained progress and
-append-only corrections. Generated checks pass. The new
-[focused Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md) reached edited-answer
-reassessment, which reported a reconnect refusal despite connected settings.
-Actual grading and the complete Windows workflow remain unverified.
-Phase 4 is not closed. No Phase 5+, merge, release or completed acceptance rerun.
+append-only corrections. Generated checks pass. The owner reports completing the
+[focused Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md), including the
+resumed reassessment and remaining stages. [Recorded outcome](PHASE4_WINDOWS_OUTCOME.md).
+Do not repeat it. A separate coverage warning remains open before Phase 4 closeout.
+No Phase 5+, merge or release is authorized.
 
-**Latest owner feedback:** reassessing an edited answer says to reconnect and
-choose a model even though settings shows Connected and a selected model. A
+**Latest owner feedback:** the revised answer now shows validated/completed/committed
+evidence, `reason: supported`, high evaluator confidence and **guided** assistance.
+The owner asks about **0 of 3 independent successes** and otherwise reports finishing
+the test. Guided work correctly shows **Introduced** without independent successes,
+sessions or context counts. No grading/rule change is required.
+
+The pre-stage-7 screenshot also shows **2 of 2 indexed assessments, 0 omitted,
+incomplete coverage**. Coverage checks storage diagnostics as well as counts;
+the screenshot does not identify the underlying diagnostic or its post-correction
+state. Record this separately from the expected guided-work result. Do not claim
+lost records or complete reliability without evidence. The screenshot and owner
+report establish the scoped workflow outcome, not broad grading quality, independent
+mastery or retention. Installed version was not separately reported; instructions
+were for 0.3.21. No new local test or assessment request is needed now.
+
+Earlier feedback concerned reassessment refusing with a reconnect/model message
+despite Connected settings. A
 controlled-clock native integration case reproduces that exact message when the
 five-minute model catalog expires. The protected sign-in remains connected; the
 old error conflated stale catalog and absent selection. The owner's elapsed time
@@ -31,8 +46,8 @@ The five-minute limit, protected revision/lease and cancellation ownership remai
 
 The earlier **0.3.20** fix distinguishes non-ChatGPT lessons and unavailable
 answers. Required ChatGPT setup remains before lesson creation in the full test.
-The current owner has reached reassessment: keep that lesson and edited answer;
-do not create another lesson or repeat the first assessment for this follow-up.
+Keep the accepted lesson, edited answer and both assessments; no new lesson or
+assessment is requested for the coverage follow-up.
 
 The owner requires numbered stage descriptions and numbered substeps with exactly
 one action each. Keep essential ChatGPT setup in the main sequence; move filler
@@ -43,7 +58,7 @@ all previous phase vaults. The reported local Node24.20.0 remains recorded accur
 
 ## Git and runtime baseline
 
-- This follow-up continued clean from **c793203** (0.3.20) in `/workspace/tutor`
+- This outcome-recording task continued clean from **47b6457** (0.3.21) in `/workspace/tutor`
   on **phase4/assessment-mastery**. Earlier milestones:
   validation 35d5338, durable attempts f839ccb, mastery 1e73de0, native 4a da0f381,
   settings c95dfff, native workflow 0b123be. Phase 3 closeout remains 12e4ae7;
@@ -135,6 +150,14 @@ remote-stop/refund and pedagogical/retention claims remain outside established s
 
 ## Actual validation
 
+The current task records owner evidence and explains existing rules only. No
+runtime/rule/record changes and no code or completed acceptance rerun. Reviewed
+guided-work eligibility/projector paths and the ledger coverage predicate; the
+local warning's actual diagnostic remains unknown. The documentation audit passed
+277 links / 40 anchors and preserved all 41 archived JSON files and all 200 existing
+source/test/tooling files byte-exact. Git whitespace checks pass. Record:
+`work/phase4-windows-outcome-preservation-and-links.json`.
+
 For the **0.3.21** follow-up, `npm run check` passed **408 tests (4 new), zero
 failures/skips, lint, strict typecheck and build**, Linux Node26.13.1/npm12.2.2.
 Log: `work/phase4-model-catalog-check.log`. The new native case first reproduced
@@ -193,14 +216,12 @@ auth/model/existing vault access, full suite or completed acceptance was repeate
 
 ## Next concrete action
 
-Use the [blocked-reassessment resume steps](PHASE4_WINDOWS_ASSESSMENT.md#resume-the-blocked-reassessment):
-update/deploy 0.3.21 in the same Phase 4 vault, restore the selected sign-in/model
-and credit-off review, then assess the existing edited answer once. Do not repeat
-the original assessment or create a new lesson. Continue the remaining correction,
-learning-settings and disconnected-recovery stages. A short
-owner outcome is sufficient; no JSON collector or completed Phase 3 rerun. If an
-assessment fails/has uncertain delivery, retain it and stop; diagnose without replay.
-Record actual evidence and limitations before reviewing Phase 4 closeout.
+Investigate only the [separate coverage warning](PHASE4_WINDOWS_OUTCOME.md#separate-coverage-follow-up)
+using local read-only diagnostics if further evidence becomes available. All
+completed Windows stages remain accepted by owner report. Do not repeat them or
+ask for another assessment to increase the independent counter. Preserve original
+attempts and current learning settings. Review Phase 4 closeout after the coverage
+follow-up is understood; later phases and merge/release require separate direction.
 
 Preserve shared OneDrive source/plugin and separate local settings/writer/auth
 identities. Never add a marker to a primary vault or copy credentials. Keep local

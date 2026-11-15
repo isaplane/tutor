@@ -1,5 +1,27 @@
 # Validation and test boundaries
 
+## Phase 4 Windows workflow outcome — owner report
+
+November 14, 2026 (America/New_York): the owner reports completing the resumed
+reassessment and remaining focused Windows stages. The pre-stage-7 screenshot
+shows validated/completed/committed evidence, a supported reason and guided
+assistance. **Introduced / 0 of 3 independent successes** is expected; rubric
+success with assistance does not count as independent mastery. The instructions
+were for 0.3.21; the installed version was not separately reported.
+
+Accept the scoped workflow by owner report without repeating it. The screenshot
+also shows 2 of 2 indexed assessments, 0 omitted and incomplete coverage. That
+separate warning's underlying diagnostic and post-correction state are unknown.
+[Evidence and follow-up](PHASE4_WINDOWS_OUTCOME.md).
+
+This task changes documentation only. Existing eligibility/projector and coverage
+code were reviewed; no runtime, rules, records or prompts changed, and no code,
+completed acceptance, auth or model test was rerun. The latest code validation
+remains the 408-test check below. The audit passes 277 links / 40 anchors across
+11 Markdown files, preserves all 41 archived JSON files and all 200 existing
+source/test/tooling files byte-exact, and passes Git whitespace checks. Record:
+`work/phase4-windows-outcome-preservation-and-links.json`.
+
 ## Phase 4 model-list expiry and reassessment — 0.3.21
 
 November 14, 2026 (America/New_York), Linux Node26.13.1/npm12.2.2:

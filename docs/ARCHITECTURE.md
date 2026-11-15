@@ -13,7 +13,9 @@ marked-Windows admission; the preserved Codex factory remains blocked separately
 The owner authorizes [Phase 4](PHASE4_PLAN.md): assessment validation, explained
 versioned mastery and evidence correction. The [native workflow](PHASE4_NATIVE_WORKFLOW.md)
 is implemented in 0.3.19, composing validated durable assessments and current
-learning rules. Generated checks pass; its focused Windows check is pending.
+learning rules. Generated checks pass; the focused Windows workflow is
+[completed by owner report](PHASE4_WINDOWS_OUTCOME.md), with a separate coverage
+warning retained for follow-up before Phase 4 closeout.
 See [the implementation contract](PHASE1_FOUNDATION.md).
 
 GPT through supported ChatGPT subscription integration is the primary path.

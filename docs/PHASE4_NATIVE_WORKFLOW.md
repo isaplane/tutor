@@ -5,10 +5,12 @@ Implemented November 14, 2026 (America/New_York), from `c95dfff` on
 [4a boundary](PHASE4_NATIVE_BOUNDARY.md), [durable attempts](PHASE4_DURABLE_ASSESSMENTS.md)
 and [learning settings](PHASE4_LEARNING_SETTINGS.md) into the native workflow.
 Implementation and generated integration checks are complete. The focused
-[Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md) has reached edited-answer
-reassessment, where the owner reports a reconnect refusal despite connected
-settings. The full workflow and actual grading output remain unverified.
-Phase 4 is not yet closed, and no later phase, merge or release is authorized.
+[Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md) is completed by owner report
+after the 0.3.21 resume steps. The screenshot shows a validated, completed, committed
+guided result; Introduced / 0 independent successes is expected. The
+[recorded outcome](PHASE4_WINDOWS_OUTCOME.md) retains a separate incomplete-coverage
+warning for follow-up before Phase 4 closeout. Do not repeat the completed test.
+No later phase, merge or release is authorized.
 
 Follow-up **0.3.20** (November 15, 2026 UTC): distinguish a Mock/legacy lesson
 from an unavailable current answer and show fixed, actionable capture errors
