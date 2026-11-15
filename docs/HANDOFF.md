@@ -1,6 +1,6 @@
 # Phase 4 Windows workflow completed; coverage follow-up remains
 
-Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
+Handoff verified November 15, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [Phase 4 plan](PHASE4_PLAN.md) and [native workflow](PHASE4_NATIVE_WORKFLOW.md).
 Use the [next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md). Inspect actual Git/files.
 
@@ -58,8 +58,10 @@ all previous phase vaults. The reported local Node24.20.0 remains recorded accur
 
 ## Git and runtime baseline
 
-- This outcome-recording task continued clean from **47b6457** (0.3.21) in `/workspace/tutor`
-  on **phase4/assessment-mastery**. Earlier milestones:
+- Handoff preparation started clean at **20e5a48** (0.3.21) in `/workspace/tutor`
+  on **phase4/assessment-mastery**, matching the verified GitHub branch. That
+  commit records the completed owner test; the previous runtime fix is 47b6457.
+  Earlier milestones:
   validation 35d5338, durable attempts f839ccb, mastery 1e73de0, native 4a da0f381,
   settings c95dfff, native workflow 0b123be. Phase 3 closeout remains 12e4ae7;
   runtime baseline 7a5438f/0.3.17.
@@ -150,7 +152,11 @@ remote-stop/refund and pedagogical/retention claims remain outside established s
 
 ## Actual validation
 
-The current task records owner evidence and explains existing rules only. No
+The November 15 handoff updates this file and the continuation prompt only.
+Git whitespace and relative documentation links pass; runtime remains 0.3.21.
+No code, completed acceptance or model tests were repeated for the handoff.
+
+The preceding task records owner evidence and explains existing rules only. No
 runtime/rule/record changes and no code or completed acceptance rerun. Reviewed
 guided-work eligibility/projector paths and the ledger coverage predicate; the
 local warning's actual diagnostic remains unknown. The documentation audit passed

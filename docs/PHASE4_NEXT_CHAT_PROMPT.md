@@ -1,6 +1,6 @@
 # Continue Phase 4 with the coverage follow-up
 
-November 14, 2026 (America/New_York). The complete native workflow is implemented.
+Handoff verified November 15, 2026 (America/New_York). The native workflow is implemented.
 The owner reports finishing the focused Windows assessment workflow. Guided work
 correctly shows no independent successes; a separate coverage warning remains open.
 
@@ -10,6 +10,8 @@ Read AGENTS.md, docs/HANDOFF.md, docs/PRD.md, docs/PHASE4_PLAN.md,
 docs/PHASE4_NATIVE_WORKFLOW.md and docs/PHASE4_WINDOWS_OUTCOME.md, plus relevant
 architecture/data-model/testing guidance. Inspect actual Git/files/tooling.
 Phase 4 assessment/mastery/correction remains authorized; no routine permission needed.
+Handoff preparation started clean at 20e5a48, matching the verified GitHub branch;
+inspect Git history for the final documentation-only handoff commit. Runtime is 0.3.21.
 
 Runtime/package 0.3.21 implements explicit current-answer capture, selected
 competency/context/assistance, separate assessment request, saved rubric results,
