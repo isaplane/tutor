@@ -4,7 +4,13 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
-- Latest request (November 15): prepare a [Phase 5 next-chat prompt](docs/PHASE5_NEXT_CHAT_PROMPT.md)
+- Latest request (November 15): record [future Phase 8](docs/PHASE8_LEARN_BEFORE_INCORPORATING.md):
+  queue existing notes/documents/artifacts, teach and assess their contents, then
+  incorporate only demonstrated knowledge with relevant existing-note links.
+  This is a roadmap/requirements update only; do not implement the importer or
+  expand Phase 5. Former Phase 8 hardening moves to Phase 9. Keep the source queue
+  distinct from learned knowledge; exact formats and thresholds remain future design.
+- Previous request (November 15): prepare a [Phase 5 next-chat prompt](docs/PHASE5_NEXT_CHAT_PROMPT.md)
   and fix copying the existing storage diagnostic. This turn prepares the handoff;
   it does not implement Phase 5 or mark the unknown Windows diagnostic passed.
   **0.3.23** adds **Copy report** and selectable report text, with graceful clipboard

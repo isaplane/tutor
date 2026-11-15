@@ -1,5 +1,18 @@
 # Validation and test boundaries
 
+## Future Phase 8 source-learning requirement — documentation only
+
+November 15, 2026 (America/New_York), from clean `11e8039`: recorded the requested
+[future incorporation workflow](PHASE8_LEARN_BEFORE_INCORPORATING.md) in the PRD,
+roadmap, decisions and handoff. Phases 5–7 are unchanged; hardening moves to Phase 9.
+No runtime changes, model request, existing vault access, build, automated-code
+suite or completed Windows acceptance rerun. Latest code validation remains
+**411 tests/lint/typecheck/build** for 0.3.23. Documentation/byte audit:
+`work/phase8-planning-preservation-and-links.json`.
+The audit preserves all **244 non-Markdown files**, including **41 archived JSON
+reports** and **195 source/test/tooling files**. All **366 local links / 47 anchors**
+across 10 Markdown files and Git whitespace checks pass.
+
 ## Phase 4 storage report copy and Phase 5 handoff — 0.3.23
 
 November 15, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:

@@ -132,11 +132,19 @@ and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferr
 | 5 | Goals, prerequisites, candidate planner and explanations; [next-chat prompt prepared](PHASE5_NEXT_CHAT_PROMPT.md), implementation not started | Trustworthy mastery and graph validation; incomplete evidence must remain explicit |
 | 6 | `ts-fsrs`, cards, due queues and linked review evidence | Separate review-item and competency states |
 | 7 | Dashboard, standard Bases, external Voice import | Complete underlying learning loop |
-| 8 | Performance, recovery/migrations, sync, accessibility, release docs | Representative end-to-end workflows |
+| 8 | [Learn before incorporating source material](PHASE8_LEARN_BEFORE_INCORPORATING.md): artifact queue, lessons/quizzes, demonstrated competency, then reviewed refactoring and links into existing knowledge | Validated assessment/mastery, goal/prerequisite planning, source traceability and safe note changes |
+| 9 | Performance, recovery/migrations, sync, accessibility, release docs | Representative end-to-end workflows, including the incorporation gate |
 
 Each phase has its own review and acceptance boundary. Phase 1 does not authorize
 implementation of later phases. A minimal command/picker can support Phase 2
 without bringing the polished dashboard forward.
+
+Owner request November 15: add the queued-source learning/incorporation workflow
+as a future phase. Phase 8 is reserved for it; the former Phase 8 hardening/release
+work moves to Phase 9. Phases 5–7 keep their existing scope and numbering. Material
+must qualify through demonstrated understanding before it enters the knowledge
+vault; merely importing or reading it does not qualify it. This roadmap update
+does not start the feature or require a new local test.
 
 Owner clarification November 14: Phase 4's native interface includes user-facing
 learning settings for repetitions, minimum elapsed spacing, sessions/contexts and

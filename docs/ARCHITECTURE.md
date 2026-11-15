@@ -276,7 +276,7 @@ Segment rollover, bounded reads, background rebuilds and context selection need
 large synthetic-vault tests. Measure cold/warm startup, targeted retrieval latency,
 memory and changed-file work at growing catalog/history sizes. Select file/budget
 limits and performance targets from Windows measurements; do not promise an
-untested latency or treat later Phase 8 tuning as permission for unbounded Phase 1
+untested latency or treat later Phase 9 tuning as permission for unbounded Phase 1
 storage. See [DATA_MODEL.md](DATA_MODEL.md) and [ROADMAP.md](ROADMAP.md).
 
 ## Proposed repository structure

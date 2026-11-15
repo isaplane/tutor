@@ -112,6 +112,26 @@ permitting paid/provider fallback or rewriting existing attempts.
 - Bound and disclose model context; protect credentials and user-authored notes;
   support recovery, schema versioning, idempotent imports and sync-conflict detection.
 
+## Learn before incorporating source material
+
+Owner requirement, November 15, 2026: accept existing notes, documents and other
+artifacts into a learning queue. The tutor prepares lessons to review/teach that
+material and uses understanding checks within lessons and/or quizzes to establish
+competency. Incorporate material into the knowledge vault **only after the learner
+demonstrates understanding of what is being added**. Refactor qualifying content
+into useful notes and link/integrate it with relevant existing knowledge.
+
+The purpose is a vault that reflects the learner's knowledge, not an accumulation
+of unread imports or generated summaries. Queued source material is not itself
+learned knowledge. This is a prospective incorporation workflow, not authorization
+to delete or rewrite existing notes or retroactively demand quizzes for them.
+
+[Future Phase 8](PHASE8_LEARN_BEFORE_INCORPORATING.md) records this feature and
+recommended concept-level gates, source/evidence traceability and reviewed note
+changes. File formats, numeric thresholds and detailed UI remain future design
+choices. This request adds the phase to the roadmap; implementation is not started,
+and the prepared Phase 5 scope remains unchanged.
+
 ## User-facing learning settings
 
 Owner requirement, November 14, 2026: expose learning rules in plugin settings;

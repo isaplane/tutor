@@ -74,6 +74,12 @@ heading redesign, primary-vault deployment or Linux desktop certification. The
 owner-deferred math rendering and waived performance work stay unverified.
 Do not repeat completed Windows/auth/Phase1/2/3/4/GPT acceptance checks.
 
+The owner separately requested future Phase 8: queue source notes/documents/artifacts,
+teach and assess them, then incorporate only demonstrated knowledge with relevant
+links and reviewed refactoring. See docs/PHASE8_LEARN_BEFORE_INCORPORATING.md.
+Do not fold that importer/incorporation workflow into Phase 5. Hardening moves to
+Phase 9; this does not change the current planner milestone.
+
 Preserve all 41 archived JSON reports and all original lessons, failed/completed/
 cancelled attempts, private drafts and learning settings. When new native Phase 5
 behavior eventually needs a focused check, use a new phase-specific local test

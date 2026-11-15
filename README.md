@@ -68,6 +68,11 @@ or crash behavior. Preserve all four failed lessons and both accepted lessons.
 
 ## Picking up development
 
+Planned [Phase 8: learn before incorporating](docs/PHASE8_LEARN_BEFORE_INCORPORATING.md)
+will queue source notes/documents/artifacts, teach and assess their concepts, then
+integrate demonstrated knowledge with relevant existing notes. This is a future
+feature; adding a source will not automatically add its contents as learned knowledge.
+
 Start with [AGENTS.md](AGENTS.md) and [the current handoff](docs/HANDOFF.md), then
 read the documents relevant to the next task. [Development context guidance](docs/DEVELOPMENT_CONTEXT.md)
 explains when to start a new chat and how to update the handoff. Chat history is

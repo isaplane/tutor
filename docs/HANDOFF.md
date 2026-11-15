@@ -1,4 +1,4 @@
-# Phase 5 handoff prepared; Phase 4 storage report can be copied
+# Phase 5 handoff ready; future source-learning phase recorded
 
 Handoff verified November 15, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [Phase 4 plan](PHASE4_PLAN.md) and [native workflow](PHASE4_NATIVE_WORKFLOW.md).
@@ -6,7 +6,18 @@ Use the requested [Phase 5 next-chat prompt](PHASE5_NEXT_CHAT_PROMPT.md) for the
 next phase, or the [Phase 4 continuation](PHASE4_NEXT_CHAT_PROMPT.md) for the open
 diagnostic. Inspect actual Git/files.
 
-**Latest owner request:** prepare a Phase 5 handoff and clarify whether local steps
+**Latest owner request:** add a future workflow for queuing existing notes/documents/
+artifacts, teaching and assessing their contents, then refactoring/linking material
+into the vault only after understanding is demonstrated. The vault should reflect
+learned knowledge, rather than unread imports. This is recorded in the
+[PRD](PRD.md#learn-before-incorporating-source-material) and
+[future Phase 8 specification](PHASE8_LEARN_BEFORE_INCORPORATING.md). Recommended
+defaults include concept-level qualification, source/evidence traceability and
+reviewed changes. Formats, schemas and educational thresholds remain future design.
+The former hardening/release phase moves to Phase 9; Phase 5 stays unchanged.
+This task changes documentation only and starts no implementation or local test.
+
+**Previous owner request:** prepare a Phase 5 handoff and clarify whether local steps
 are needed. The owner then reported that **Foundation storage status** text cannot
 be selected/copied in Obsidian. **0.3.23** adds **Copy report**, selectable text and
 clipboard-error handling. [Update/copy instructions](PHASE4_STORAGE_STATUS_COPY.md).
@@ -81,6 +92,10 @@ all previous phase vaults. The reported local Node24.20.0 remains recorded accur
 
 ## Git and runtime baseline
 
+- The future-feature documentation task started clean at **11e8039** (0.3.23),
+  matching the verified GitHub branch. Runtime, dependencies, tests, prompts,
+  learning rules and archived reports remain unchanged. Inspect Git for this
+  documentation milestone's final commit.
 - The copy-control/Phase 5 handoff task started clean at **3ebf73a** (0.3.22),
   matching the verified GitHub branch. It preserves the coverage fix; inspect Git
   for the final 0.3.23 commit. The preceding coverage follow-up started from
@@ -179,6 +194,13 @@ certification, broader accounts, real simultaneous grants, full crash/exit,
 remote-stop/refund and pedagogical/retention claims remain outside established scope.
 
 ## Actual validation
+
+The future Phase 8 feature/roadmap update is documentation only. Git whitespace,
+366 local links / 47 anchors and byte preservation passed in
+`work/phase8-planning-preservation-and-links.json`: all 244 non-Markdown files,
+including 41 archived JSON reports, remain unchanged. No runtime test, build,
+completed Windows acceptance, model request or existing vault access was repeated.
+The latest actual code validation remains the 411-test 0.3.23 result below.
 
 The 0.3.23 report-copy follow-up passed **411 tests (1 new), zero failures/skips,
 lint, strict typecheck and build** on Linux Node26.13.1/npm12.2.2. The new command
@@ -284,6 +306,8 @@ FSRS/review scheduling is Phase 6. The prompt starts with a bounded plan and cor
 implementation in a future chat, preserving Phase 4 and treating incomplete or
 unknown evidence conservatively. Preparing this prompt does not close the local
 diagnostic or begin Phase 5 implementation.
+The new artifact learning/incorporation workflow is separately scheduled for
+[Phase 8](PHASE8_LEARN_BEFORE_INCORPORATING.md); do not pull it into Phase 5.
 
 Read the [original local coverage diagnostic](PHASE4_COVERAGE_FOLLOWUP.md#remaining-local-evidence)
 if it becomes available through the [new copy control](PHASE4_STORAGE_STATUS_COPY.md).

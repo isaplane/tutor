@@ -658,3 +658,26 @@ prepared but not run; generated plugin wiring cannot attest real assessment outp
 or actual desktop behavior. Do not close Phase 4 yet, repeat completed acceptance
 or begin Phase 5+/release/merge. The deferred math and nested heading redesign
 remain deferred.
+
+## November 15 future source-learning and incorporation phase
+
+The owner requests a future feature that queues existing notes/documents/artifacts,
+teaches their contents through lessons and/or quizzes, and incorporates material
+into the knowledge vault only after understanding is demonstrated. Qualifying
+content should be refactored and linked to relevant existing knowledge. This
+requirement prevents unread imports or generated summaries from being treated as
+the learner's knowledge. [PRD requirement](PRD.md#learn-before-incorporating-source-material).
+
+Schedule it as [Phase 8](PHASE8_LEARN_BEFORE_INCORPORATING.md), before hardening/
+release, which moves from Phase 8 to Phase 9. This sequencing is a planning choice;
+Phase 5's goals/prerequisite/planner scope and Phases 6–7 remain unchanged. Recording
+the requirement does not authorize or claim an implemented importer.
+
+Recommended future design: keep source staging separate, qualify individual
+knowledge units using exact source/assessment evidence, and show proposed linked
+note changes for review. A document-wide quiz pass cannot qualify untested claims.
+Preserve existing authored notes and original artifacts; no retrospective purge
+or automatic reclassification. Formats, extraction methods, thresholds and schemas
+remain implementation decisions, not already approved educational facts. Current
+runtime0.3.23, completed acceptance, reports and the open coverage diagnostic are
+unchanged; this milestone runs documentation/preservation checks only.
