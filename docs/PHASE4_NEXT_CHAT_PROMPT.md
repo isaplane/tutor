@@ -1,19 +1,21 @@
-# Continue Phase 4 with the coverage follow-up
+# Continue Phase 4 with the remaining local coverage diagnostic
 
 Handoff verified November 15, 2026 (America/New_York). The native workflow is implemented.
 The owner reports finishing the focused Windows assessment workflow. Guided work
-correctly shows no independent successes; a separate coverage warning remains open.
+correctly shows no independent successes. Version0.3.22 fixes a generated reproduction
+of the coverage warning; its original Windows diagnostic remains unknown.
 
 ```text
 Continue isaplane/tutor in the existing checkout on phase4/assessment-mastery.
 Read AGENTS.md, docs/HANDOFF.md, docs/PRD.md, docs/PHASE4_PLAN.md,
-docs/PHASE4_NATIVE_WORKFLOW.md and docs/PHASE4_WINDOWS_OUTCOME.md, plus relevant
+docs/PHASE4_NATIVE_WORKFLOW.md, docs/PHASE4_WINDOWS_OUTCOME.md,
+docs/PHASE4_COVERAGE_FOLLOWUP.md and docs/PHASE4_CLOSEOUT.md, plus relevant
 architecture/data-model/testing guidance. Inspect actual Git/files/tooling.
 Phase 4 assessment/mastery/correction remains authorized; no routine permission needed.
-Handoff preparation started clean at 20e5a48, matching the verified GitHub branch;
-inspect Git history for the final documentation-only handoff commit. Runtime is 0.3.21.
+The coverage follow-up started clean at d3c8553, matching the verified GitHub branch;
+inspect Git history for its final commit. Runtime is 0.3.22.
 
-Runtime/package 0.3.21 implements explicit current-answer capture, selected
+Runtime/package 0.3.22 implements explicit current-answer capture, selected
 competency/context/assistance, separate assessment request, saved rubric results,
 current-settings v2 progress, append-only source invalidation/corrections and
 local no-resend recovery. Settings → tutor → Learning rules has general defaults
@@ -27,13 +29,23 @@ Introduced / 0 of 3 independent successes is correct for this assisted answer.
 Do not relabel it, repeat it or infer independent mastery/general grading quality.
 The installed version was not separately reported; resume instructions were 0.3.21.
 
-Next is the separate pre-correction incomplete-coverage warning: 2 of 2 indexed
-assessments, 0 omitted, but incomplete. Coverage also checks withheld IDs and
-non-cache storage diagnostics. The screenshot does not identify the diagnostic
-or the post-correction warning state. Diagnose from local read-only evidence if
-available, preserving records and completeness rules; no further assessment or
-completed-test rerun is needed. Review Phase 4 closeout after this follow-up is
-understood. Phase 5+, merge and release remain unauthorized.
+The separate pre-correction warning was 2 of 2 indexed assessments, 0 omitted,
+but incomplete. A generated native test now reproduces missing_record_file at
+Records/Events/<writer-id>: Obsidian create notifications include folders, but
+the record adapter's stat is file-only. Version0.3.22 ignores folder create/modify
+notifications and shows withheld counts/diagnostic codes in progress. True
+malformed/deleted record files still withhold completeness; the ledger, prompts,
+schemas and mastery rules are unchanged. No stored records or settings are changed.
+The regression failed before the fix; 410 tests (2 new)/lint/typecheck/build pass.
+
+The owner's actual diagnostic and post-correction warning state remain unknown.
+The read-only command tutor: Inspect storage conflicts and unresolved records
+was requested; no report has been supplied. It needs no new build, auth, model
+request or recovery. A missing_record_file at the writer folder supports the
+reproduced cause; a real file diagnostic needs separate investigation. Do not
+claim the generated reproduction confirms the owner's session. Closeout review
+is prepared with this single item open. No waiver, new assessment or completed
+test rerun is requested. Phase 5+, merge and release remain unauthorized.
 
 The owner creates a new local test vault per phase. Their deployment to
 D:\tutor\test_vaults\phase4 failed before copying files because the legacy
@@ -68,13 +80,14 @@ requests. No automatic catalog refresh, token renewal, sign-in,
 fallback or answer resend. All old evidence and age/revision/lease checks remain.
 The owner has now completed those resume instructions; retain them for reference.
 
-Latest code checks: 408 tests (4 new), zero failures/skips, lint/typecheck/build passed.
-See TESTING.md and ignored work/phase4-model-catalog-check.log. All new provider,
+Latest code checks: 410 tests (2 new), zero failures/skips, lint/typecheck/build passed.
+See TESTING.md and ignored work/phase4-coverage-check.log. All new provider,
 auth/native-condition data is generated; no real credential/model/vault/UI was
 accessed. Preferred ignored work/toolchain/node_modules/.bin has exact
 Node26.13.1/npm12.2.2. No dependency/toolchain downgrade. Documentation/preservation
 audit for the code fix is work/phase4-model-catalog-preservation-and-links.json.
-The outcome-recording task changed documentation only from clean 47b6457 (0.3.21),
+The latest audit is work/phase4-coverage-preservation-and-links.json, against
+d3c8553. The earlier outcome-recording task changed documentation only from clean 47b6457 (0.3.21),
 with no code or completed-acceptance rerun. Its audit is
 work/phase4-windows-outcome-preservation-and-links.json. Native workflow 0b123be,
 settings c95dfff, native 4a da0f381, mastery 1e73de0,

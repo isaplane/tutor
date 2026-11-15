@@ -1,6 +1,6 @@
 # Development context and fresh-chat handoffs
 
-**Current November 14 status:** [Phase 3 is closed with documented deferrals](PHASE3_CLOSEOUT.md).
+**Current November 15 status:** [Phase 3 is closed with documented deferrals](PHASE3_CLOSEOUT.md).
 The owner defers the post-fix math check and authorizes [Phase 4](PHASE4_PLAN.md).
 Use the [Phase 4 next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md) and current handoff.
 Work on `phase4/assessment-mastery` in the existing checkout, preserving the
@@ -12,12 +12,15 @@ correction integration is implemented in **0.3.19**. [Native boundary 4a](PHASE4
 and [learning settings](PHASE4_LEARNING_SETTINGS.md) now compose into the
 [complete workflow](PHASE4_NATIVE_WORKFLOW.md), with current v2 rules, source audits,
 correction recovery and owned cancellation. That milestone passed 403 tests/lint/typecheck/build.
-The owner has attempted the [focused Windows check](PHASE4_WINDOWS_ASSESSMENT.md)
-and encountered a pre-review lesson-state error. Follow-up **0.3.20** explains the
-ChatGPT lesson requirement; the instructions restore required setup before lesson
-creation. The same error is reproduced with a fresh vault's default Mock provider.
-Actual assessment output remains unverified; Phase 4 is not closed.
-The 0.3.20 follow-up passes 404 tests/lint/typecheck/build with generated data.
+The owner has [completed the focused Windows workflow](PHASE4_WINDOWS_OUTCOME.md),
+including reassessment/correction/settings/disconnected recovery. Follow-ups
+0.3.20/0.3.21 resolved prerequisite and model-catalog feedback. Guided work correctly
+contributes zero independent successes. **0.3.22** fixes a reproduced false coverage
+warning from folder-create notifications and displays diagnostic reasons; **410
+tests/lint/typecheck/build** pass. The owner's original local diagnostic remains
+unknown. The [closeout review](PHASE4_CLOSEOUT.md) retains that single item, with
+[read-only follow-up](PHASE4_COVERAGE_FOLLOWUP.md). Do not repeat the completed test
+or infer that the generated reproduction confirms that Windows session's cause.
 
 
 Use repository documents as the durable project wiki. Chat is the working
@@ -44,7 +47,7 @@ choose a new empty folder if preparation refuses. [Current setup steps](PHASE4_W
 | `docs/ARCHITECTURE.md`, `DATA_MODEL.md`, `PROVIDERS.md` | Detailed design and relevant evidence |
 | `docs/ROADMAP.md` | Milestone scope, acceptance criteria and progress |
 | `docs/PHASE2_PLAN.md`, `PHASE3_PLAN.md`, `PHASE4_PLAN.md` | Bounded phase scope and recorded explicit authorization; a plan alone is not authorization |
-| `docs/PHASE3_CLOSEOUT.md`, `PHASE4_NEXT_CHAT_PROMPT.md` | Phase 3 completion/deferrals and the current Phase 4 continuation |
+| `docs/PHASE3_CLOSEOUT.md`, `PHASE4_CLOSEOUT.md`, `PHASE4_NEXT_CHAT_PROMPT.md` | Phase 3 completion/deferrals, Phase 4 closeout review and current continuation |
 | `docs/TESTING.md` | Reproducible checks and limits of what they demonstrate |
 | `docs/END_CHAT_PROMPT.md` | Copyable instruction to update the handoff before switching chats |
 | `docs/GPT_SUBSCRIPTION_FEASIBILITY.md` | Official transport findings, local probe instructions and safe diagnostics |

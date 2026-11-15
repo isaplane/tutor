@@ -49,3 +49,16 @@ No runtime, rules, source records, archived reports or prompts changed while
 recording this outcome. The prior **408 tests/lint/typecheck/build** result remains
 the latest code validation; no completed tests were repeated. Phase 5+, merge and
 release remain unauthorized.
+
+## November 15 coverage investigation
+
+Follow-up **0.3.22** reproduces and fixes an Obsidian folder-create notification
+being treated as `missing_record_file`. Two guided assessments remain readable
+while that spurious diagnostic blocks coverage. The view now exposes withheld
+counts and diagnostic codes; real file errors and completeness rules remain.
+All 410 tests/lint/typecheck/build pass with generated data only.
+
+The owner's local diagnostic and post-correction warning state are still unknown.
+This is a reproduced cause, not confirmation of that Windows session. The completed
+workflow and the observations above remain accepted unchanged. See the
+[read-only follow-up](PHASE4_COVERAGE_FOLLOWUP.md) and [closeout review](PHASE4_CLOSEOUT.md).

@@ -15,7 +15,10 @@ versioned mastery and evidence correction. The [native workflow](PHASE4_NATIVE_W
 is implemented in 0.3.19, composing validated durable assessments and current
 learning rules. Generated checks pass; the focused Windows workflow is
 [completed by owner report](PHASE4_WINDOWS_OUTCOME.md), with a separate coverage
-warning retained for follow-up before Phase 4 closeout.
+warning retained for follow-up before Phase 4 closeout. The
+[0.3.22 investigation](PHASE4_COVERAGE_FOLLOWUP.md) fixes a reproduced folder-create
+notification defect without weakening coverage. The owner's original diagnostic
+remains unknown; [closeout review](PHASE4_CLOSEOUT.md) records that open item.
 See [the implementation contract](PHASE1_FOUNDATION.md).
 
 GPT through supported ChatGPT subscription integration is the primary path.
@@ -83,7 +86,8 @@ evidence and rule revisions before displaying a result. The native composition
 adds bounded immutable source receipts and correction/invalidation intents.
 It audits changed sources before calculating, keeps teaching independent and
 cancels/drains queued or active work on lifecycle changes. See the
-[workflow contract](PHASE4_NATIVE_WORKFLOW.md); actual Windows grading is unverified.
+[workflow contract](PHASE4_NATIVE_WORKFLOW.md). The scoped Windows workflow is
+accepted by owner report; general grading accuracy remains unverified.
 
 ## Boundaries
 

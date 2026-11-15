@@ -126,7 +126,11 @@ The [settings portion of Phase 4b](PHASE4_LEARNING_SETTINGS.md) is implemented i
 on immutable submission times. It preserves v1 interpretation and saved evidence.
 The [0.3.19 native assessment/results/correction workflow](PHASE4_NATIVE_WORKFLOW.md)
 now uses the current saved rules in its progress view, with stale results cleared
-on source, evidence or preference changes. Its focused Windows check is pending. Different session IDs alone do not
+on source, evidence or preference changes. Its focused Windows check is
+[completed by owner report](PHASE4_WINDOWS_OUTCOME.md). The
+[closeout review](PHASE4_CLOSEOUT.md) retains the original coverage diagnostic as
+one open follow-up; 0.3.22 fixes a generated reproduction without changing rules.
+Different session IDs alone do not
 demonstrate elapsed time. Review scheduling/reminders remain separate later work;
 allowing a later phase for settings does not authorize Phase 5+ implementation.
 

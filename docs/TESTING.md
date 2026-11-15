@@ -1,5 +1,42 @@
 # Validation and test boundaries
 
+## Phase 4 coverage notifications and closeout review — 0.3.22
+
+November 15, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed **410 tests (2 new), zero failures/skips, lint, strict
+typecheck and build**. Log: `work/phase4-coverage-check.log`.
+
+The first new native integration case failed before the fix with
+`missing_record_file` at `Learning/Records/Events/<generated-writer-id>`.
+Log: `work/phase4-coverage-before-fix.log`. Two committed guided assessments remain
+readable; an Obsidian folder-create notification was being sent to a file-only
+ledger adapter. The fixed handler ignores folder create/modify notifications.
+The case verifies complete local coverage, zero independent successes, byte
+preservation and no additional model/auth request after the notification/refresh.
+
+The second case sends real file notifications for a malformed commit and a
+deleted event segment. It verifies incomplete coverage with every assessment
+counted, visible diagnostic codes, preservation of malformed bytes and original
+records, then missing-file refusal with no additional request. Coverage predicates,
+ledger storage, prompts, schemas, v1/v2 mastery rules and no-resend recovery are
+unchanged. The view also reports the withheld-assessment count.
+
+All new evidence is generated: actual plugin/adapter/ledger/progress composition,
+in-memory vault records, a folder-stat/notification fixture and fake HTTP/auth
+responses. No real account, existing vault, Windows UI, completed acceptance,
+live model test or waived benchmark was accessed/repeated. The owner's exact
+diagnostic remains unverified; the [investigation](PHASE4_COVERAGE_FOLLOWUP.md)
+and [closeout review](PHASE4_CLOSEOUT.md) retain that single open item.
+
+Tooling was restored locally under ignored `work/toolchain` at the exact preferred
+versions. Dependencies/engines are unchanged; package/manifest/lock root advance
+to 0.3.22. Documentation and preservation checks follow separately without another
+passing-suite rerun. Audit: `work/phase4-coverage-preservation-and-links.json`.
+The audit passes **41 archived JSON files**, **191 unchanged files under
+src/tests/tools** outside the three reviewed source/test changes, and **373 local
+links / 43 anchors** across 14 Markdown files. Dependency/engine preservation,
+package/manifest/lock version agreement and Git whitespace checks pass.
+
 ## Phase 4 Windows workflow outcome — owner report
 
 November 14, 2026 (America/New_York): the owner reports completing the resumed

@@ -695,6 +695,9 @@ export default class FoundationPlugin extends Plugin {
     this.addCommand({ id, name, callback: () => this.enqueue(callback) });
   }
   private changed(file: TAbstractFile, deleted: boolean): void {
+    // Folder creation is not a missing record: RecordIO.stat intentionally
+    // describes files only. Keep deletion handling conservative for lost data.
+    if (!deleted && !(file instanceof TFile)) return;
     if (!file.path.startsWith(`${this.settings.learningRoot}/`)) return;
     this.assessmentModal?.invalidate();
     const prior = this.catalog.entities().find(entity => this.catalog.path(entity.id) === file.path);

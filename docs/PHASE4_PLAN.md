@@ -61,6 +61,15 @@ remains unexplained; it does not account for the guided-work counter. See the
 [owner outcome and limits](PHASE4_WINDOWS_OUTCOME.md). No independent-mastery or
 general grading-quality claim follows; Phase 4 closeout awaits that follow-up.
 
+Follow-up **0.3.22** reproduces the same count/warning condition when a record
+folder's create notification is treated as a missing file. The notification fix
+and visible coverage diagnostics pass **410 tests (2 new), lint/typecheck/build**.
+Real malformed/deleted record files still make coverage incomplete; no rules or
+history change. This establishes a code defect, not the owner's actual diagnostic.
+The [investigation](PHASE4_COVERAGE_FOLLOWUP.md) and [closeout review](PHASE4_CLOSEOUT.md)
+are complete; final phase closure retains that one local evidence item. No new
+assessment or completed acceptance rerun is requested.
+
 Owner clarification November 14: learning rules must be user-adjustable in plugin
 settings, including successful repetitions and elapsed spacing. This is explicitly
 scheduled with milestone 4's interface, with general defaults and subject overrides;

@@ -252,6 +252,10 @@ export class AssessmentModal extends Modal {
     }
     for (const failure of p.contradictions) container.createEl('p', { text: `Contradiction in ${assessmentConditionName(failure.contextKey)} (${failure.criterionId}): ${failure.resolved ? 'resolved' : 'unresolved'}; ${failure.laterSuccessEventIds.length} later counted successes, ${failure.tooSoonAfterFailureEventIds.length} too near the failure to repair it.` });
     container.createEl('p', { text: `Coverage: ${p.coverage.includedEventIds.length} of ${p.coverage.indexedAssessments} currently indexed assessments; ${p.coverage.omittedAssessments} omitted. ${p.coverage.complete ? 'Complete within the current local index.' : 'Incomplete; reliability is withheld.'} This is not lifetime or offline-machine coverage.` });
+    if (!p.coverage.complete) {
+      container.createEl('p', { text: `Withheld assessments: ${p.coverage.withheldEventIds.length}. Storage diagnostics: ${p.coverage.diagnosticCodes.join(', ') || 'none'}. Storage issues can affect coverage even when every assessment is counted.` });
+      if (p.coverage.diagnosticCodes.length) container.createEl('p', { text: 'For local details, run tutor: Inspect storage conflicts and unresolved records. No new assessment is needed.' });
+    }
     container.createEl('p', { text: `Rules: ${policy.version} · ${policy.revision}. Provisional thresholds; assistance is learner-declared and the submission clock is local. No claim about future retention or untested situations.` });
   }
 }

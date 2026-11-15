@@ -4,13 +4,13 @@ import FoundationPlugin from '../src/main';
 import { SubscriptionControls } from '../src/providers/subscription-controls';
 import { VAULT_MARKER, VAULT_MARKER_TEXT } from '../src/obsidian/disposable';
 import { AssessmentModal } from '../src/obsidian/assessment-modal';
-import { AppStub, EditorStub, ElementStub, MarkdownView, Modal, Notice, Plugin as PluginStub } from './support/obsidian';
+import { AppStub, EditorStub, ElementStub, MarkdownView, Modal, Notice, Plugin as PluginStub, TFile } from './support/obsidian';
 import { nativeAssessmentFixture } from './support/native-assessment';
 import { deferred } from './support/assessment-attempt';
 import { responseEvents, responseSse, streamResponse } from './support/subscription-responses';
 import { TEST_AUTH_NOW } from './support/subscription-auth';
 
-const manifest = { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.21', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
+const manifest = { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.22', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
 async function fixture(assessmentEnabled = true, connect = true) {
   const native = await nativeAssessmentFixture(), app = new AppStub();
   app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT); app.io.files.set('Learning/Original.md', 'Preserve this generated note.\n');
@@ -115,6 +115,56 @@ test('native commands compose exact unsaved capture, guarded assessment HTTP, re
     f.button('Saved evidence', 'Recover saved evidence').click(); await f.settle(); assert.equal(f.native.requests.length, 1);
     assert.ok(f.body().children.some(child => child.text.includes('1 of 3 independent successes')));
     assert.equal(await f.app.io.read('Learning/Original.md'), 'Preserve this generated note.\n');
+  } finally { await f.close(); }
+});
+
+test('record folder creation cannot make two committed guided assessments look incomplete', async () => {
+  const f = await fixture();
+  try {
+    await f.command('assess-answer');
+    for (let index = 0; index < 2; index++) {
+      if (index) { f.button('Current answer', 'Review current answer').click(); await f.settle(); }
+      f.choose(); f.row('Assistance').dropdowns[0]!.change('guided');
+      f.button('Assess answer', 'Assess').click(); await f.settle();
+    }
+    assert.ok(f.body().children.some(child => child.text.includes('Coverage: 2 of 2') && child.text.includes('Complete within')));
+    const before = new Map(f.app.io.files), requests = f.native.requests.length, authCalls = f.native.http.calls.length;
+    const folder = `Learning/Records/Events/${f.plugin.settings.writerId}`;
+    const stat = f.app.vault.adapter.stat.bind(f.app.vault.adapter);
+    f.app.vault.adapter.stat = async path => path === folder ? { type: 'folder', size: 0, mtime: 0 } : stat(path);
+    // Obsidian's create event accepts TFolder as well as TFile. The adapter's
+    // file-only stat correctly returns undefined for this existing directory.
+    f.app.vault.emit('create', { path: folder, children: [] }); await f.settle();
+    f.button('Saved evidence', 'Refresh result').click(); await f.settle();
+    assert.deepEqual(f.plugin.ledger.diagnostics(), []);
+    assert.ok(f.body().children.some(child => child.text.includes('Coverage: 2 of 2') && child.text.includes('Complete within')));
+    assert.ok(f.body().children.some(child => child.text.includes('0 of 3 independent successes')));
+    assert.equal(f.native.requests.length, requests); assert.equal(f.native.http.calls.length, authCalls);
+    assert.deepEqual(f.app.io.files, before);
+  } finally { await f.close(); }
+});
+
+test('real malformed and deleted record files still withhold native coverage and expose the reason', async () => {
+  const f = await fixture();
+  try {
+    await f.command('assess-answer'); f.choose(); f.button('Assess answer', 'Assess').click(); await f.settle();
+    const action = (await f.plugin.assessmentWorkflow.store.list(f.session.id))[0]!;
+    const before = new Map(f.app.io.files), requests = f.native.requests.length, authCalls = f.native.http.calls.length;
+    const malformed = 'Learning/Records/Commits/generated-malformed.json';
+    f.app.io.files.set(malformed, '{"incomplete":');
+    f.app.vault.emit('create', new TFile(malformed)); await f.settle();
+    f.button('Saved evidence', 'Refresh result').click(); await f.settle();
+    assert.ok(f.body().children.some(child => child.text.includes('Coverage: 1 of 1') && child.text.includes('Incomplete')));
+    assert.ok(f.body().children.some(child => child.text.includes('Withheld assessments: 0. Storage diagnostics: invalid_record')));
+    assert.ok(f.body().children.some(child => child.text.includes('Inspect storage conflicts and unresolved records')));
+    assert.equal(f.app.io.files.get(malformed), '{"incomplete":');
+    for (const [path, text] of before) assert.equal(f.app.io.files.get(path), text);
+    const segment = [...f.app.io.files.keys()].find(path => path.includes('/Events/') && path.endsWith('.jsonl'))!;
+    f.app.io.files.delete(segment); f.app.vault.emit('delete', new TFile(segment)); await f.settle();
+    const window = await f.plugin.ledger.assessmentWindow(action.competencyId, f.plugin.catalog);
+    assert.equal(window.coverage.complete, false); assert.ok(window.coverage.diagnosticCodes.includes('missing_record_file'));
+    assert.equal(await f.plugin.ledger.getEvent(action.id), undefined);
+    assert.equal(f.native.requests.length, requests); assert.equal(f.native.http.calls.length, authCalls);
   } finally { await f.close(); }
 });
 

@@ -64,8 +64,17 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   relabel it or repeat the test. A separate pre-correction coverage warning remains
   open: 2 of 2 indexed assessments, 0 omitted, but incomplete. The local storage
   diagnostic was not supplied; do not infer its cause or waive completeness.
-  No independent-mastery or general grading-quality claim follows. Phase 4
-  closeout awaits that follow-up. No inference/history edits
+  No independent-mastery or general grading-quality claim follows. Follow-up
+  **0.3.22** reproduces and fixes a folder-create notification being classified as
+  `missing_record_file` despite two committed guided assessments. It ignores
+  folder create/modify notifications; actual file errors and completeness remain
+  unchanged. Progress now shows withheld counts and diagnostic codes. Checks pass
+  **410 tests (2 new), lint/typecheck/build** using generated data only. The owner's
+  actual diagnostic is still unavailable; do not claim that local cause confirmed.
+  [Investigation](docs/PHASE4_COVERAGE_FOLLOWUP.md) and
+  [closeout review](docs/PHASE4_CLOSEOUT.md) retain that single open item. Use only
+  the existing read-only storage status command for further local evidence; no
+  completed test or assessment rerun. No inference/history edits
   on learning-setting changes, and no review scheduler yet.
   Teaching snapshots currently hardcode independent assistance; do not promote
   old tutoring or fixture/manual evidence into mastery from those fields.

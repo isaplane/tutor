@@ -12,6 +12,13 @@ guided result; Introduced / 0 independent successes is expected. The
 warning for follow-up before Phase 4 closeout. Do not repeat the completed test.
 No later phase, merge or release is authorized.
 
+Follow-up **0.3.22** fixes a reproduced folder-create notification being sent to
+the file ledger and incorrectly producing `missing_record_file`. Coverage now
+shows withheld-assessment counts and diagnostic codes; real file errors and the
+strict completeness predicate remain. Checks pass 410 tests/lint/typecheck/build
+with generated data. The original Windows diagnostic remains unverified.
+[Investigation](PHASE4_COVERAGE_FOLLOWUP.md) and [closeout review](PHASE4_CLOSEOUT.md).
+
 Follow-up **0.3.20** (November 15, 2026 UTC): distinguish a Mock/legacy lesson
 from an unavailable current answer and show fixed, actionable capture errors
 before the modal opens. A fresh vault defaults to Mock, and both providers share
@@ -179,6 +186,8 @@ offline result inspection. They do not establish real Windows assessment quality
 filesystem/junction behavior, OneDrive conflict resolution, power-loss durability
 or clinical/pedagogical effectiveness. [Actual check record](TESTING.md).
 
-Next: prepare the owner's separate Phase 4 test vault, run only the new
-[focused Windows workflow check](PHASE4_WINDOWS_ASSESSMENT.md) and record the scoped outcome. Do not
-repeat completed Phase 1/2/3/auth/GPT acceptance or the owner-deferred math check.
+The [focused Windows workflow](PHASE4_WINDOWS_OUTCOME.md) is completed by owner
+report. Next is only the existing read-only diagnostic for the separate coverage
+warning, as recorded in the [closeout review](PHASE4_CLOSEOUT.md). Do not prepare
+another vault or repeat completed Phase 1/2/3/4/auth/GPT acceptance or the
+owner-deferred math check.

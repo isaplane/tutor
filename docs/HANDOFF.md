@@ -1,16 +1,18 @@
-# Phase 4 Windows workflow completed; coverage follow-up remains
+# Phase 4 coverage fix verified; closeout review has one open item
 
 Handoff verified November 15, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [Phase 4 plan](PHASE4_PLAN.md) and [native workflow](PHASE4_NATIVE_WORKFLOW.md).
 Use the [next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md). Inspect actual Git/files.
 
-**tutor 0.3.21** implements Phase 4 foundations, native storage/transport, editable
+**tutor 0.3.22** implements Phase 4 foundations, native storage/transport, editable
 learning rules, explicit assessment capture/results, explained progress and
 append-only corrections. Generated checks pass. The owner reports completing the
 [focused Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md), including the
 resumed reassessment and remaining stages. [Recorded outcome](PHASE4_WINDOWS_OUTCOME.md).
-Do not repeat it. A separate coverage warning remains open before Phase 4 closeout.
-No Phase 5+, merge or release is authorized.
+Do not repeat it. The [coverage investigation](PHASE4_COVERAGE_FOLLOWUP.md) now
+reproduces and fixes a folder-create notification being treated as a missing
+record file. The [closeout review](PHASE4_CLOSEOUT.md) is prepared; final closure
+still needs the original local diagnostic. No Phase 5+, merge or release is authorized.
 
 **Latest owner feedback:** the revised answer now shows validated/completed/committed
 evidence, `reason: supported`, high evaluator confidence and **guided** assistance.
@@ -19,10 +21,17 @@ the test. Guided work correctly shows **Introduced** without independent success
 sessions or context counts. No grading/rule change is required.
 
 The pre-stage-7 screenshot also shows **2 of 2 indexed assessments, 0 omitted,
-incomplete coverage**. Coverage checks storage diagnostics as well as counts;
-the screenshot does not identify the underlying diagnostic or its post-correction
-state. Record this separately from the expected guided-work result. Do not claim
-lost records or complete reliability without evidence. The screenshot and owner
+incomplete coverage**. A new generated native case reproduces this: a folder
+notification under `Records/Events/<writer-id>` reaches the file-only adapter and
+creates `missing_record_file`, even though both assessments are readable. The
+0.3.22 handler ignores folder create/modify notifications. Actual malformed and
+deleted files still block completeness. Progress now shows withheld counts and
+diagnostic codes. No ledger rule, mastery rule or saved record changes.
+
+The screenshot does not identify the owner's actual diagnostic or post-correction
+state. The existing read-only **Inspect storage conflicts and unresolved records**
+command was requested; no result is available yet. Do not equate the generated
+reproduction with a confirmed local cause. The screenshot and owner
 report establish the scoped workflow outcome, not broad grading quality, independent
 mastery or retention. Installed version was not separately reported; instructions
 were for 0.3.21. No new local test or assessment request is needed now.
@@ -58,9 +67,11 @@ all previous phase vaults. The reported local Node24.20.0 remains recorded accur
 
 ## Git and runtime baseline
 
-- Handoff preparation started clean at **20e5a48** (0.3.21) in `/workspace/tutor`
-  on **phase4/assessment-mastery**, matching the verified GitHub branch. That
-  commit records the completed owner test; the previous runtime fix is 47b6457.
+- This follow-up started from clean **d3c8553** (0.3.21) in `/workspace/tutor`
+  on **phase4/assessment-mastery**, matching the verified GitHub branch. The
+  resumed environment initially had `work` at bee802c; the requested branch was
+  fetched and checked out without changing that branch or any prior files.
+  Owner outcome: 20e5a48; previous runtime fix: 47b6457.
   Earlier milestones:
   validation 35d5338, durable attempts f839ccb, mastery 1e73de0, native 4a da0f381,
   settings c95dfff, native workflow 0b123be. Phase 3 closeout remains 12e4ae7;
@@ -69,7 +80,7 @@ all previous phase vaults. The reported local Node24.20.0 remains recorded accur
 - Preserve all branches/work, including `phase3/gpt-subscription` and `work` at
   bee802c. No reset, force push, worktree or merge. Standing milestone
   handoff/checks/commit/push authorization remains active.
-- Package/manifest/lock root version is **0.3.21**. Dependencies/engines unchanged.
+- Package/manifest/lock root version is **0.3.22**. Dependencies/engines unchanged.
   Preferred toolchain: ignored `work/toolchain/node_modules/.bin`, exact
   Node26.13.1/npm12.2.2. Use
   `export PATH="$PWD/work/toolchain/node_modules/.bin:$PATH"` before npm commands.
@@ -152,9 +163,23 @@ remote-stop/refund and pedagogical/retention claims remain outside established s
 
 ## Actual validation
 
-The November 15 handoff updates this file and the continuation prompt only.
-Git whitespace and relative documentation links pass; runtime remains 0.3.21.
-No code, completed acceptance or model tests were repeated for the handoff.
+The 0.3.22 coverage follow-up passed **410 tests (2 new), zero failures/skips,
+lint, strict typecheck and build** on Linux Node26.13.1/npm12.2.2. The first new
+native case failed before the fix with `missing_record_file` at the generated
+writer-folder path. It now preserves two guided assessments, complete coverage,
+zero independent successes and all saved bytes. The second case confirms real
+malformed/deleted file notifications still withhold coverage and expose reasons.
+All auth/provider/vault data is generated. No completed Windows, existing vault,
+real model or acceptance test was accessed/repeated. Logs:
+`work/phase4-coverage-before-fix.log`, `work/phase4-coverage-check.log`.
+Preservation/link audit: `work/phase4-coverage-preservation-and-links.json`.
+It preserves all **41 archived JSON files** and **191 other src/tests/tools files**;
+373 local links / 43 anchors across 14 Markdown files and Git whitespace pass.
+[Details](TESTING.md#phase-4-coverage-notifications-and-closeout-review--0322).
+
+The preceding November 15 handoff updated this file and the continuation prompt only.
+Git whitespace and relative documentation links passed; runtime stayed 0.3.21.
+No code, completed acceptance or model tests were repeated for that handoff.
 
 The preceding task records owner evidence and explains existing rules only. No
 runtime/rule/record changes and no code or completed acceptance rerun. Reviewed
@@ -222,12 +247,15 @@ auth/model/existing vault access, full suite or completed acceptance was repeate
 
 ## Next concrete action
 
-Investigate only the [separate coverage warning](PHASE4_WINDOWS_OUTCOME.md#separate-coverage-follow-up)
-using local read-only diagnostics if further evidence becomes available. All
+Read the [original local coverage diagnostic](PHASE4_COVERAGE_FOLLOWUP.md#remaining-local-evidence)
+if it becomes available. A writer-folder path with `missing_record_file` supports
+the reproduced cause; a real file problem requires its own preservation-first
+investigation. A clean current report does not prove the earlier cause. All
 completed Windows stages remain accepted by owner report. Do not repeat them or
 ask for another assessment to increase the independent counter. Preserve original
-attempts and current learning settings. Review Phase 4 closeout after the coverage
-follow-up is understood; later phases and merge/release require separate direction.
+attempts and current learning settings. The [closeout review](PHASE4_CLOSEOUT.md)
+is prepared with only that original-warning item open. No waiver or local fix
+confirmation has been supplied. Later phases and merge/release require separate direction.
 
 Preserve shared OneDrive source/plugin and separate local settings/writer/auth
 identities. Never add a marker to a primary vault or copy credentials. Keep local
