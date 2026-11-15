@@ -1,32 +1,38 @@
 # Phase 4 native workflow implemented; focused Windows check next
 
-Updated November 15, 2026 (UTC). Read `AGENTS.md`, [PRD](PRD.md),
+Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [Phase 4 plan](PHASE4_PLAN.md) and [native workflow](PHASE4_NATIVE_WORKFLOW.md).
 Use the [next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md). Inspect actual Git/files.
 
-**tutor 0.3.20** implements Phase 4 foundations, native storage/transport, editable
+**tutor 0.3.21** implements Phase 4 foundations, native storage/transport, editable
 learning rules, explicit assessment capture/results, explained progress and
 append-only corrections. Generated checks pass. The new
-[focused Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md) reached a reported
-pre-review error. Actual assessment output remains unverified.
+[focused Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md) reached edited-answer
+reassessment, which reported a reconnect refusal despite connected settings.
+Actual grading and the complete Windows workflow remain unverified.
 Phase 4 is not closed. No Phase 5+, merge, release or completed acceptance rerun.
 
-**Latest owner feedback:** an answer is present under You 1, but the Assess
-command shows `assessment_current_answer_required`; ChatGPT setup steps had been
-removed while shortening the instructions. Fresh vaults default to Mock, and
-Mock/ChatGPT share the displayed starter. This exact path was reproduced with the
-actual plugin fixture under Mock, before any assessment receipt or HTTP. The
-owner's saved lesson state was not inspected, so Mock is the supported explanation,
-not a verified reading of that particular vault.
+**Latest owner feedback:** reassessing an edited answer says to reconnect and
+choose a model even though settings shows Connected and a selected model. A
+controlled-clock native integration case reproduces that exact message when the
+five-minute model catalog expires. The protected sign-in remains connected; the
+old error conflated stale catalog and absent selection. The owner's elapsed time
+and saved session were not inspected, so this is a reproduced cause rather than
+a verified reading of that session.
 
-Version **0.3.20** distinguishes a non-ChatGPT lesson from an unavailable current
-answer and maps pre-modal capture failures to fixed actionable messages. Selecting
-ChatGPT does not convert the earlier lesson. Preserve its answer/history; after
-setup, start a new ChatGPT lesson and enter the learner's own answer there.
-The restored sign-in/provider/model/credit-off steps precede lesson creation.
-Already-installed 0.3.19 can follow those setup steps without redeployment; the
-new version improves feedback. No assessment request was sent by the failed
-pre-review command. No schema, prompt, admission or automatic conversion changed.
+Version **0.3.21** adds a distinct expiry message, memory-only model readiness and
+**Refresh models** in settings. Settings also reflects underlying session
+disconnection instead of retaining an inaccurate Connected label. Explicit refresh
+uses existing Connect/catalog checks, keeps the same model only if still offered
+and clears credit-off review. Reconfirm before a fresh explicit assessment. It
+does not renew tokens, sign in, send/retry an assessment or modify learning records.
+The five-minute limit, protected revision/lease and cancellation ownership remain.
+[Implementation details](PHASE4_NATIVE_WORKFLOW.md#model-list-expiry-follow-up--0321).
+
+The earlier **0.3.20** fix distinguishes non-ChatGPT lessons and unavailable
+answers. Required ChatGPT setup remains before lesson creation in the full test.
+The current owner has reached reassessment: keep that lesson and edited answer;
+do not create another lesson or repeat the first assessment for this follow-up.
 
 The owner requires numbered stage descriptions and numbered substeps with exactly
 one action each. Keep essential ChatGPT setup in the main sequence; move filler
@@ -37,15 +43,16 @@ all previous phase vaults. The reported local Node24.20.0 remains recorded accur
 
 ## Git and runtime baseline
 
-- Continued clean from **c95dfffe76afa7f1115eef7337319b1f12435df6** in
-  `/workspace/tutor` on **phase4/assessment-mastery**. Earlier milestones:
+- This follow-up continued clean from **c793203** (0.3.20) in `/workspace/tutor`
+  on **phase4/assessment-mastery**. Earlier milestones:
   validation 35d5338, durable attempts f839ccb, mastery 1e73de0, native 4a da0f381,
-  settings c95dfff. Phase 3 closeout remains 12e4ae7; runtime baseline 7a5438f/0.3.17.
+  settings c95dfff, native workflow 0b123be. Phase 3 closeout remains 12e4ae7;
+  runtime baseline 7a5438f/0.3.17.
   Actual final milestone commit/upstream are recorded in Git history.
 - Preserve all branches/work, including `phase3/gpt-subscription` and `work` at
   bee802c. No reset, force push, worktree or merge. Standing milestone
   handoff/checks/commit/push authorization remains active.
-- Package/manifest/lock root version is **0.3.20**. Dependencies/engines unchanged.
+- Package/manifest/lock root version is **0.3.21**. Dependencies/engines unchanged.
   Preferred toolchain: ignored `work/toolchain/node_modules/.bin`, exact
   Node26.13.1/npm12.2.2. Use
   `export PATH="$PWD/work/toolchain/node_modules/.bin:$PATH"` before npm commands.
@@ -128,6 +135,21 @@ remote-stop/refund and pedagogical/retention claims remain outside established s
 
 ## Actual validation
 
+For the **0.3.21** follow-up, `npm run check` passed **408 tests (4 new), zero
+failures/skips, lint, strict typecheck and build**, Linux Node26.13.1/npm12.2.2.
+Log: `work/phase4-model-catalog-check.log`. The new native case first reproduced
+the exact reconnect message, then verifies distinct expiry, catalog-only settings
+refresh, credit-off reconfirmation, one edited-answer assessment, original bytes
+and offline no-resend recovery. Three session/control cases cover exact age/clock
+boundaries and memory-only status, vanished models/failed catalog without fallback
+or renewal, and duplicate/cancelled refresh with late-result refusal and cleanup.
+All credentials/HTTP/native conditions are generated. No real account, existing
+vault, Windows UI or completed acceptance check was accessed/repeated.
+The preservation/link audit passes all **41 archived JSON files**, **191** unchanged
+source/test/tooling files outside nine reviewed changes, and **232 links / 31
+anchors** across nine Markdown files. Instruction numbering and Git whitespace
+checks pass. Record: `work/phase4-model-catalog-preservation-and-links.json`.
+
 For the 0.3.20 follow-up, `npm run check` passed **404 tests (1 new), zero failures/
 skips, lint, strict typecheck and build**, Linux Node26.13.1/npm12.2.2. Log:
 `work/phase4-assessment-prerequisite-check.log`. The new integration case first
@@ -171,11 +193,11 @@ auth/model/existing vault access, full suite or completed acceptance was repeate
 
 ## Next concrete action
 
-Use only the [focused new Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md):
-resume at the restored ChatGPT setup stage in the already prepared Phase 4 vault.
-Create a new ChatGPT statistics lesson after setup; preserve the earlier answer.
-Use at most two explicit assessments, check edit exclusion,
-correction, current learning settings and disconnected local recovery. A short
+Use the [blocked-reassessment resume steps](PHASE4_WINDOWS_ASSESSMENT.md#resume-the-blocked-reassessment):
+update/deploy 0.3.21 in the same Phase 4 vault, restore the selected sign-in/model
+and credit-off review, then assess the existing edited answer once. Do not repeat
+the original assessment or create a new lesson. Continue the remaining correction,
+learning-settings and disconnected-recovery stages. A short
 owner outcome is sufficient; no JSON collector or completed Phase 3 rerun. If an
 assessment fails/has uncertain delivery, retain it and stop; diagnose without replay.
 Record actual evidence and limitations before reviewing Phase 4 closeout.

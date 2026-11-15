@@ -48,6 +48,7 @@ const errorMessages: Record<string, string> = {
   assessment_session_history_bounds: 'This session has reached its bounded assessment history limit. Keep it and start another lesson.',
   subscription_native_selection_required: 'Connect a personal ChatGPT sign-in, choose a model and confirm credit use is off in tutor settings.',
   oauth_selected_model_required: 'Reconnect the selected ChatGPT sign-in and choose a model before assessing.',
+  oauth_model_catalog_expired: 'Your model list has expired. In tutor settings, click Refresh models, then confirm credit use is off.',
   assessment_capture_record_refused: 'A saved assessment or its source receipt could not be verified. Existing records are retained.',
   assessment_session_refused: 'The lesson identity is missing or conflicting. Restore a valid lesson before assessing.',
 };

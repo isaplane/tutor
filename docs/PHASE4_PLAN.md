@@ -42,6 +42,16 @@ bound to its original provider. The app now gives an actionable prerequisite
 message. Checks pass 404 tests (1 new), lint/typecheck/build. No actual native
 assessment output is attested by that pre-review refusal or these generated tests.
 
+Follow-up 0.3.21: the owner reached edited-answer reassessment but saw a reconnect
+message while settings still showed Connected and a model. Generated native
+coverage reproduces it when the five-minute catalog expires. Distinct expiry
+feedback, current memory-only readiness and explicit **Refresh models** now permit
+resuming the same edited answer. Refresh keeps only a still-offered selected model
+and clears credit-off review; it sends no assessment or token renewal. Original
+attempts, catalog age limits and no-resend recovery are preserved. The remaining
+focused Windows check resumes at reassessment; do not repeat the first assessment.
+Checks pass **408 tests (4 new), lint/typecheck/build**, with generated data only.
+
 Owner clarification November 14: learning rules must be user-adjustable in plugin
 settings, including successful repetitions and elapsed spacing. This is explicitly
 scheduled with milestone 4's interface, with general defaults and subject overrides;

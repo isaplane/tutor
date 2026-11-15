@@ -5,8 +5,9 @@ Implemented November 14, 2026 (America/New_York), from `c95dfff` on
 [4a boundary](PHASE4_NATIVE_BOUNDARY.md), [durable attempts](PHASE4_DURABLE_ASSESSMENTS.md)
 and [learning settings](PHASE4_LEARNING_SETTINGS.md) into the native workflow.
 Implementation and generated integration checks are complete. The focused
-[Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md) has reached a reported
-pre-review failure; actual assessment output remains unverified.
+[Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md) has reached edited-answer
+reassessment, where the owner reports a reconnect refusal despite connected
+settings. The full workflow and actual grading output remain unverified.
 Phase 4 is not yet closed, and no later phase, merge or release is authorized.
 
 Follow-up **0.3.20** (November 15, 2026 UTC): distinguish a Mock/legacy lesson
@@ -17,6 +18,31 @@ owner's `assessment_current_answer_required` notice in 0.3.19. The owner's saved
 lesson state was not inspected. Provider selection never converts an existing
 lesson; setup must precede creation of a new ChatGPT lesson. The original answer,
 lesson state, admission and no-resend rules remain unchanged.
+
+## Model-list expiry follow-up — 0.3.21
+
+November 14, 2026 (America/New_York): a controlled-clock native integration case
+reproduces the owner's exact reconnect message after the five-minute model catalog
+expires, with the sign-in still connected and the model selected. The owner's
+elapsed time/session records were not inspected, so this is a reproduced cause,
+not a confirmed diagnosis of that particular session.
+
+Catalog age now has its own fixed error and memory-only settings readiness. Opening
+settings reflects expiry separately from connection; session failures/disconnection
+also stop the cached controls from reporting Connected. **Refresh models** uses
+the existing explicit Connect operation to fetch the authenticated catalog. It
+retains the same model only if still offered, clears the credit-off review, and
+requires fresh confirmation before another explicit assessment. Missing models
+remain unselected; failed refresh never renews tokens, signs in or picks a fallback.
+Status reads perform no I/O. Settings recomputes status when rendered, without a
+background refresh or timer.
+
+The five-minute bound, protected revision/lease checks, cancellation/cleanup,
+separate assessment admission and no-resend rules remain unchanged. Refreshing
+sends no assessment and writes no lesson/evidence records. The expiry refusal
+occurs before native action creation or assessment HTTP. After explicit refresh,
+the existing edited answer can be reviewed and assessed once; the original
+assessment stays intact. [Resume instructions](PHASE4_WINDOWS_ASSESSMENT.md#resume-the-blocked-reassessment).
 
 ## Explicit capture and request
 

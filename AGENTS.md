@@ -49,9 +49,17 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   That path is reproduced under Mock; the owner's saved state was not inspected.
   Checks pass **404 tests (1 new)**, lint/typecheck/build with generated data only.
   Restore the sign-in/provider/model/credit-off steps before creating a new lesson.
-  Keep the earlier lesson/answer. Continue only the
-  [focused Windows workflow check](docs/PHASE4_WINDOWS_ASSESSMENT.md); actual grading
-  remains unverified. Phase 4 is not closed. No inference/history edits
+  Keep the earlier lesson/answer. Follow-up **0.3.21** reproduces the owner's
+  edited-answer reassessment refusal after the five-minute model catalog expires
+  despite a connected sign-in. Settings now distinguishes catalog expiry from
+  connection and reflects session invalidation. Explicit **Refresh models** keeps
+  the same model only if still offered, clears credit-off review and sends no
+  assessment or token renewal. Checks pass **408 tests (4 new)**, lint/typecheck/
+  build; generated evidence only, with old attempts and no-resend recovery preserved.
+  The owner's exact elapsed time/session state was not inspected. Resume only the
+  [blocked reassessment](docs/PHASE4_WINDOWS_ASSESSMENT.md#resume-the-blocked-reassessment)
+  in the same lesson; do not repeat the first assessment. Actual grading/full
+  Windows workflow remain unverified. Phase 4 is not closed. No inference/history edits
   on learning-setting changes, and no review scheduler yet.
   Teaching snapshots currently hardcode independent assistance; do not promote
   old tutoring or fixture/manual evidence into mastery from those fields.

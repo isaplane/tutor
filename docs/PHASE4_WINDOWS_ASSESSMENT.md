@@ -1,9 +1,11 @@
 # Check the Phase 4 assessment workflow
 
-**tutor 0.3.20 · Windows · Separate Phase 4 test vault · Acceptance pending**
+**tutor 0.3.21 · Windows · Separate Phase 4 test vault · Acceptance pending**
 
 Maximum: **two assessment requests**. Stop on errors or uncommitted checkout changes.
-If already deployed, resume at stage 3; the setup fix also works in 0.3.19.
+For the reported reconnect error on an edited answer, use
+[Resume the blocked reassessment](#resume-the-blocked-reassessment).
+Otherwise, follow the stages below.
 
 1. **Update the checkout**
 
@@ -18,7 +20,7 @@ If already deployed, resume at stage 3; the setup fix also works in 0.3.19.
    2. Run `node .\tools\phase0\prepare-test-vault.mjs "$tutorVault"`.
    3. Run `npm.cmd run build`.
    4. Run `npm.cmd run deploy:test-vault -- "$tutorVault"`.
-   5. Confirm the installed tutor version is **0.3.20**.
+   5. Confirm the installed tutor version is **0.3.21**.
 
 3. **Set up ChatGPT**
 
@@ -106,6 +108,46 @@ If already deployed, resume at stage 3; the setup fix also works in 0.3.19.
 10. **Report the outcome**
 
    1. Send the version and passing stages, or the first failing substep with its displayed error.
+
+## Resume the blocked reassessment
+
+Keep your current Phase 4 vault, lesson and edited answer. Do not repeat the first
+assessment. The model list can expire while the sign-in remains connected.
+
+1. **Update tutor**
+
+   1. Run `git status --short` (stop if changes are listed).
+   2. Run `git pull --ff-only origin phase4/assessment-mastery`.
+   3. Set `$tutorVault = 'D:\tutor\test_vaults\phase4'` in PowerShell.
+   4. Run `npm.cmd run build`.
+   5. Run `npm.cmd run deploy:test-vault -- "$tutorVault"`.
+   6. Reload Obsidian.
+   7. Confirm the installed tutor version is **0.3.21**.
+
+2. **Restore the model selection**
+
+   1. Open **Settings → tutor**.
+   2. Click **Load saved sign-ins**.
+   3. Select the same personal sign-in.
+   4. Click **Refresh models**.
+   5. Select the same model in **ChatGPT model**.
+   6. Click **Confirm credit use is off**.
+   7. Close Settings.
+
+3. **Assess the edited answer**
+
+   1. Run **Assess current answer (review before sending)** in your existing lesson.
+   2. Verify the captured text is your edited answer.
+   3. Select the competency.
+   4. Select **Variability across repeated samples**.
+   5. Select the assistance used for the revised answer.
+   6. Click **Assess** once — the remaining request **2 of 2**.
+   7. Wait for **Assessment saved**.
+   8. Continue at **stage 7: Record a correction** above.
+
+If the model list expires again while working, repeat stage 2 here. Refreshing
+sends no assessment; it keeps the selected model if still available. It clears
+the plugin's credit-off confirmation, so that confirmation is needed again.
 
 ## Notes
 

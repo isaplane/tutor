@@ -68,14 +68,15 @@ export class SubscriptionControls {
   cancelAssessments(): void { this.#assessments?.provider.invalidate(); }
   async assessmentsSettled(): Promise<void> { await this.#assessments?.provider.settled(); }
   status() {
-    return { busy: this.#active?.action ?? (this.#stopping ? 'disconnect' as const : null), connected: this.#connected,
+    return { busy: this.#active?.action ?? (this.#stopping ? 'disconnect' as const : null), connected: this.#connected && this.#sessions?.connected === true,
       registrations: this.#rows.map(row => ({ ...row })), selected: this.#selected,
       models: this.#models.map(model => ({ ...model })), model: this.#model, error: this.#error,
+      modelReadiness: this.#sessions?.modelReadiness(this.#selected, this.#model) ?? 'selection_required',
       cleanupFailed: this.#cleanupFailed, includedUseReviewed: this.#lessons?.provider.reviewed ?? false, inference: 'blocked' as const };
   }
   diagnostic() {
     const selected = this.#rows.find(row => row.id === this.#selected);
-    return { instanceId: this.#instance, connection: this.#connected ? 'connected' : 'disconnected', busy: this.status().busy,
+    return { instanceId: this.#instance, connection: this.status().connected ? 'connected' : 'disconnected', busy: this.status().busy,
       registrationCount: this.#rows.length, selectedStatus: selected?.status ?? null,
       accessReady: selected?.accessReady ?? null, refreshDue: selected?.refreshDue ?? null,
       remoteRevocation: selected?.remoteRevocation ?? null, visibleModelCount: this.#models.length,
@@ -86,7 +87,7 @@ export class SubscriptionControls {
   }
   /** The unload check reads memory only; the ordinary auth report stays stable. */
   lifecycleSnapshot() {
-    return { instanceId: this.#instance, busy: this.status().busy, connected: this.#connected,
+    return { instanceId: this.#instance, busy: this.status().busy, connected: this.status().connected,
       selected: !!this.#selected, modelSelected: !!this.#model, factoryStarts: this.#factoryStarts,
       cleanupFailed: this.#cleanupFailed, lastFailure: this.#error,
       observations: this.#observations.map(row => ({ ...row })), droppedObservations: this.#dropped,
@@ -97,7 +98,7 @@ export class SubscriptionControls {
     const selected = this.#rows.find(row => row.id === this.#selected), lifecycle = this.lifecycleSnapshot();
     return { instanceId: this.#instance, registrationCount: this.#rows.length, selectedStatus: selected?.status ?? null,
       selectedRevision: selected?.revision ?? null, hasValidatedIdentity: selected?.hasValidatedIdentity ?? false,
-      accessReady: selected?.accessReady ?? false, connected: this.#connected, visibleModelCount: this.#models.length,
+      accessReady: selected?.accessReady ?? false, connected: this.status().connected, visibleModelCount: this.#models.length,
       busy: this.status().busy !== null, pendingTasks, cleanupFailed: this.#cleanupFailed, lastFailure: this.#error,
       includedUseReviewed: this.status().includedUseReviewed, modelRequests: lifecycle.modelRequests,
       signInSequence: this.#sessions?.returningSignInEvidence().sequence ?? 0,
@@ -148,6 +149,13 @@ export class SubscriptionControls {
     this.available();
     if (!this.#connected || !this.#models.some(row => row.slug === model)) authFailure('oauth_selected_model_required');
     this.#lessons?.provider.invalidate(); this.cancelAssessments(); this.#model = model; this.observe({ action: 'model', outcome: 'passed', code: null });
+  }
+  /** Explicit catalog-only reconnect. Keep the same model only if still offered;
+   * retain Connect's cancellation, protected-revision and usage-review lifecycle. */
+  async refreshModels(): Promise<void> {
+    const model = this.#model;
+    await this.act('connect');
+    if (model && this.#models.some(row => row.slug === model)) this.selectModel(model);
   }
   async act(action: SubscriptionControlAction): Promise<void> {
     this.available();

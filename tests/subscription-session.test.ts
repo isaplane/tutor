@@ -71,6 +71,72 @@ async function fixture(options: { fault?: CredentialStoreFault; realListener?: b
     counts: () => ({ tokenCalls, refreshCalls, browserCalls, closed }), remove: () => rm(local, { recursive: true, force: true }) };
 }
 
+test('model readiness distinguishes catalog age from connection without touching protected records or HTTP', async () => {
+  const f = await fixture(), controls = new SubscriptionControls(async () => f.sessions, f.browser);
+  try {
+    assert.equal(controls.status().modelReadiness, 'selection_required'); assert.equal(f.http.calls.length, 0);
+    await controls.act('sign_in'); controls.selectModel('fixture-model');
+    const selected = controls.status().selected, before = f.http.calls.length;
+    const ciphertext = await readFile(join(f.root, `${selected}.record`));
+    f.setNow(TEST_AUTH_NOW + 5 * 60_000);
+    assert.equal(controls.status().modelReadiness, 'ready');
+    f.setNow(TEST_AUTH_NOW + 5 * 60_000 + 1);
+    assert.equal(controls.status().modelReadiness, 'refresh_required'); assert.equal(controls.status().connected, true);
+    assert.equal(controls.status().model, 'fixture-model'); assert.equal(controls.status().error, null);
+    f.setNow(TEST_AUTH_NOW - 1); assert.equal(controls.status().modelReadiness, 'refresh_required');
+    f.setNow(NaN); assert.equal(controls.status().modelReadiness, 'unavailable');
+    f.setNow(TEST_AUTH_NOW); await f.sessions.disconnect();
+    assert.equal(controls.status().connected, false); assert.equal(controls.status().modelReadiness, 'selection_required');
+    assert.equal(controls.diagnostic().connection, 'disconnected'); assert.equal(controls.lifecycleSnapshot().connected, false);
+    assert.equal(f.http.calls.length, before); assert.deepEqual(await readFile(join(f.root, `${selected}.record`)), ciphertext);
+  } finally { await controls.disconnect(); await f.remove(); }
+});
+
+test('explicit model refresh refuses a removed model and failed catalog without fallback or token renewal', async () => {
+  const f = await fixture(), controls = new SubscriptionControls(async () => f.sessions, f.browser);
+  try {
+    await controls.act('sign_in'); controls.selectModel('fixture-model');
+    const selected = controls.status().selected, before = f.http.calls.length, counts = f.counts();
+    const ciphertext = await readFile(join(f.root, `${selected}.record`));
+    f.onModels(async () => jsonResponse({ models: [{ slug: 'different-model', display_name: 'Different model', visibility: 'list' }] }));
+    await controls.refreshModels();
+    assert.equal(controls.status().selected, selected); assert.equal(controls.status().model, '');
+    assert.equal(controls.status().connected, true); assert.equal(controls.status().modelReadiness, 'selection_required');
+    assert.deepEqual(controls.status().models.map(row => row.slug), ['different-model']);
+    controls.selectModel('different-model');
+    f.onModels(async () => jsonResponse({}, 401));
+    await assert.rejects(controls.refreshModels(), /oauth_http_rejected/);
+    assert.equal(controls.status().connected, false); assert.equal(controls.status().model, '');
+    assert.equal(controls.status().modelReadiness, 'selection_required');
+    assert.deepEqual(f.http.calls.slice(before), [{ route: 'models', method: 'GET' }, { route: 'models', method: 'GET' }]);
+    assert.deepEqual(f.counts(), counts); assert.equal(f.sessions.modelRequests, 0);
+    assert.deepEqual(await readFile(join(f.root, `${selected}.record`)), ciphertext);
+  } finally { await controls.disconnect(); await f.remove(); }
+});
+
+test('Disconnect cancels an explicit model refresh and late catalog results cannot restore the selection', async () => {
+  const f = await fixture(), controls = new SubscriptionControls(async () => f.sessions, f.browser);
+  let release!: (value: Response) => void, entered!: () => void;
+  const waiting = new Promise<void>(resolve => { entered = resolve; });
+  const response = new Promise<Response>(resolve => { release = resolve; });
+  try {
+    await controls.act('sign_in'); controls.selectModel('fixture-model');
+    const selected = controls.status().selected, before = f.http.calls.length, counts = f.counts();
+    const ciphertext = await readFile(join(f.root, `${selected}.record`));
+    f.onModels(async () => { entered(); return response; });
+    const pending = controls.refreshModels(), rejected = assert.rejects(pending, /oauth_cancelled/);
+    await waiting; await assert.rejects(controls.refreshModels(), /oauth_operation_in_progress/);
+    const stopping = controls.disconnect(); release(jsonResponse({ models: [{ slug: 'fixture-model', display_name: 'Fixture model', visibility: 'list' }] }));
+    await stopping; await rejected;
+    assert.equal(controls.status().busy, null); assert.equal(controls.status().connected, false);
+    assert.equal(controls.status().model, ''); assert.deepEqual(controls.status().models, []);
+    assert.deepEqual(f.http.calls.slice(before), [{ route: 'models', method: 'GET' }]);
+    assert.deepEqual(f.counts(), counts); assert.equal(f.sessions.modelRequests, 0);
+    assert.deepEqual(await readFile(join(f.root, `${selected}.record`)), ciphertext);
+    assert.equal((await readdir(f.root)).some(name => name.endsWith('.lock')), false);
+  } finally { release(jsonResponse({})); await controls.disconnect(); await f.remove(); }
+});
+
 test('synthetic consent over a real loopback validates and encrypts one registration; restart/disconnect make no requests', async () => {
   const f = await fixture({ realListener: true });
   try {
@@ -358,7 +424,7 @@ test('bound direct requests require the selected protected revision and authenti
     assert.equal(sends, 1);
     await f.sessions.models(registration.id);
     f.setNow(TEST_AUTH_NOW + 5 * 60_000 + 1);
-    await assert.rejects(f.sessions.respond(registration.id, request, new AbortController().signal), /selected_model_required/);
+    await assert.rejects(f.sessions.respond(registration.id, request, new AbortController().signal), /model_catalog_expired/);
     await f.sessions.models(registration.id);
     const other = await f.reopen();
     await other.signOut(registration.id);

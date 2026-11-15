@@ -1,5 +1,39 @@
 # Validation and test boundaries
 
+## Phase 4 model-list expiry and reassessment — 0.3.21
+
+November 14, 2026 (America/New_York), Linux Node26.13.1/npm12.2.2:
+`npm run check` passed **408 tests (4 new), zero failures/skips, lint, strict
+typecheck and build**. Log: `work/phase4-model-catalog-check.log`.
+
+The owner reported a reconnect/choose-model refusal on an edited answer despite
+Connected settings and a selected model. A generated native integration first
+reproduced that exact message after a controlled five-minute catalog expiry.
+The owner's actual elapsed time/session was not inspected. With the fix, it checks
+distinct expiry feedback before any receipt or assessment HTTP, accurate settings,
+one explicit catalog-only refresh, retained same-model selection, cleared credit-off
+review, one completed edited-answer assessment after reconfirmation, unchanged
+original attempt/answer and offline no-resend recovery.
+
+Three new session/control cases cover memory-only readiness at the exact expiry
+boundary, backward/invalid clocks and underlying disconnection; a removed model
+and rejected catalog without fallback or token renewal; and duplicate/cancelled
+refresh with late-result refusal, protected-record preservation and released lease.
+The existing expiry refusal test now expects the specific catalog-expired code.
+No acceptance schema, archived report, token lifecycle, request bytes or age bound
+changed. All credentials, HTTP responses and native conditions are generated.
+No real account, existing vault, Windows UI or completed acceptance test was used.
+
+The owner should [resume only the blocked reassessment](PHASE4_WINDOWS_ASSESSMENT.md#resume-the-blocked-reassessment)
+in the existing Phase 4 lesson, then continue remaining correction/settings/recovery
+stages. Actual grading and full Windows workflow remain unverified.
+Preservation/link audit against `c793203`: **41 archived JSON files** and **191**
+existing source/test/tooling files outside nine reviewed changes remain byte-exact;
+**232 links / 31 anchors** across nine Markdown files pass. Instruction numbering
+and Git whitespace checks pass. Record:
+`work/phase4-model-catalog-preservation-and-links.json`. No passing code checks
+were repeated for documentation-only edits.
+
 ## Phase 4 assessment prerequisite feedback — 0.3.20
 
 November 15, 2026 (UTC), Linux Node26.13.1/npm12.2.2: `npm run check` passed

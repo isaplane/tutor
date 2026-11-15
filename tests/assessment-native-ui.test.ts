@@ -8,8 +8,9 @@ import { AppStub, EditorStub, ElementStub, MarkdownView, Modal, Notice, Plugin a
 import { nativeAssessmentFixture } from './support/native-assessment';
 import { deferred } from './support/assessment-attempt';
 import { responseEvents, responseSse, streamResponse } from './support/subscription-responses';
+import { TEST_AUTH_NOW } from './support/subscription-auth';
 
-const manifest = { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.20', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
+const manifest = { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.21', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
 async function fixture(assessmentEnabled = true, connect = true) {
   const native = await nativeAssessmentFixture(), app = new AppStub();
   app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT); app.io.files.set('Learning/Original.md', 'Preserve this generated note.\n');
@@ -137,6 +138,61 @@ test('editing an assessed native answer excludes its snapshot; a fresh assessmen
     assert.equal(f.native.requests.length, 3); assert.equal((await f.plugin.assessmentWorkflow.store.list(f.session.id)).length, 2);
     assert.equal((await f.plugin.lessons.store.load(f.session.id))?.state.attempt?.status, 'inserted');
     assert.ok(f.editor.text.includes('### Tutor reply 1')); assert.ok(f.editor.text.includes('### You 2'));
+  } finally { await f.close(); }
+});
+
+test('expired model catalog explains refusal and explicit settings refresh resumes only the edited assessment', async () => {
+  const f = await fixture();
+  try {
+    await f.command('assess-answer'); f.choose(); f.button('Assess answer', 'Assess').click(); await f.settle();
+    const first = (await f.plugin.assessmentWorkflow.store.list(f.session.id))[0]!;
+    assert.equal((await f.plugin.assessments.inspect(first.id))?.evidenceCommitted, true);
+    const firstState = (await f.plugin.assessments.inspect(first.id))!.attempt.state;
+    f.modal().close(); await f.settle();
+    f.editor.text = f.editor.text.replace('reduces sampling variability.', 'reduces sampling variability across repeated samples.');
+    f.app.workspace.emit('editor-change', f.editor, f.view); await f.settle();
+    f.native.setNow(TEST_AUTH_NOW + 5 * 60_000 + 1);
+    assert.equal(f.plugin.subscription.status().connected, true); assert.equal(f.plugin.subscription.status().model, 'fixture-model');
+    assert.equal(f.plugin.subscription.status().modelReadiness, 'refresh_required');
+    const authCalls = f.native.http.calls.length;
+    await f.command('assess-answer'); f.choose(); f.button('Assess answer', 'Assess').click(); await f.settle();
+    const status = f.root().children.find(child => child.attributes.role === 'status')!;
+    assert.match(status.text, /model list.*expired/i);
+    assert.equal(f.native.requests.length, 1); assert.equal(f.native.http.calls.length, authCalls);
+    assert.equal((await f.plugin.assessmentWorkflow.store.list(f.session.id)).length, 1);
+    f.modal().close(); await f.settle();
+    const answer = f.editor.text, files = [...f.app.io.files];
+    const tab = f.stub.settingsTabs[0] as { display(): void; hide(): void; containerEl: ElementStub };
+    const setting = (name: string) => tab.containerEl.children.find(el => el.tag === 'div')!.settings.find(row => row.name === name)!;
+    tab.display();
+    assert.match(setting('ChatGPT').description, /Connected.*model list expired/);
+    assert.match(setting('ChatGPT model').description, /Refresh models/);
+    assert.equal(f.native.http.calls.length, authCalls);
+    setting('ChatGPT model').buttons.find(button => button.text === 'Refresh models')!.click();
+    await f.settle();
+    assert.deepEqual(f.native.http.calls.slice(authCalls), [{ route: 'models', method: 'GET' }]);
+    assert.equal(f.plugin.subscription.status().modelReadiness, 'ready');
+    assert.equal(f.plugin.subscription.status().model, 'fixture-model');
+    assert.equal(f.plugin.subscription.status().includedUseReviewed, false);
+    assert.equal(setting('ChatGPT model').dropdowns[0]!.value, 'fixture-model');
+    assert.doesNotMatch(setting('ChatGPT').description, /expired/);
+    assert.equal(f.native.requests.length, 1); assert.deepEqual([...f.app.io.files], files); assert.equal(f.editor.text, answer);
+    setting('Included usage').buttons[0]!.click(); await f.settle(); tab.hide();
+    assert.equal(f.native.requests.length, 1);
+    await f.command('assess-answer'); f.choose(); f.button('Assess answer', 'Assess').click(); await f.settle();
+    assert.equal(f.native.requests.length, 2);
+    const second = (await f.plugin.assessmentWorkflow.store.list(f.session.id))[0]!;
+    assert.notEqual(second.id, first.id);
+    const saved = await f.plugin.assessments.inspect(second.id);
+    assert.equal(saved?.evidenceCommitted, true);
+    assert.match(saved!.attempt.state.snapshot.responseText, /across repeated samples/);
+    assert.deepEqual((await f.plugin.assessments.inspect(first.id))!.attempt.state, firstState);
+    assert.equal(f.editor.text, answer);
+    f.modal().close(); await f.settle();
+    await f.plugin.subscriptionControl('disconnect'); await f.command('assessment-results');
+    f.button('Saved evidence', 'Recover saved evidence').click(); await f.settle();
+    assert.equal(f.native.requests.length, 2); assert.equal(f.native.http.calls.length, authCalls + 1);
+    f.modal().close();
   } finally { await f.close(); }
 });
 

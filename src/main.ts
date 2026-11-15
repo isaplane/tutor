@@ -639,7 +639,7 @@ export default class FoundationPlugin extends Plugin {
     else await this.gpt.signIn(url => { window.open(url); });
     if (!this.running) await this.gpt.disconnect();
   }
-  async subscriptionControl(action: SubscriptionControlAction | 'disconnect' | 'select' | 'model' | 'review_included', value = '', signal?: AbortSignal): Promise<void> {
+  async subscriptionControl(action: SubscriptionControlAction | 'disconnect' | 'select' | 'model' | 'review_included' | 'refresh_models', value = '', signal?: AbortSignal): Promise<void> {
     const task = (async () => {
       if (action !== 'review_included') { this.liveCheck.close(); this.nativeAdmission.close(); }
       if (action !== 'review_included') this.lessons?.cancelSubscription();
@@ -657,6 +657,7 @@ export default class FoundationPlugin extends Plugin {
       if (signal) assertAuthActive(signal);
       if (action === 'select') await this.subscription.select(value);
       else if (action === 'model') this.subscription.selectModel(value);
+      else if (action === 'refresh_models') await this.subscription.refreshModels();
       else if (action === 'review_included') this.subscription.forLessons(hash(resolve(this.vaultPath()))).reviewPersonalCreditsOff();
       else await this.subscription.act(action);
       if (!this.running) await this.subscription.disconnect();
@@ -810,6 +811,7 @@ const SETTINGS_FEEDBACK = {
   select: ['Selecting saved sign-in…', 'Saved sign-in selected.', 'subscription'],
   sign_in: ['Signing in… Complete the browser sign-in, or use Disconnect to cancel.', 'Signed in. Model list loaded.', 'subscription'],
   connect: ['Connecting…', 'Connected. Model list loaded.', 'subscription'],
+  refresh_models: ['Refreshing models…', 'Model list refreshed. Check the selected model, then confirm credit use is off.', 'subscription'],
   sign_out: ['Signing out…', 'Sign-out finished. See Session for the saved status.', 'subscription'],
   model: ['Selecting model…', 'Model selected.', 'subscription'],
   renew: ['Renewing sign-in…', 'Sign-in renewed. Model list loaded.', 'subscription'],
@@ -886,7 +888,8 @@ class FoundationSettings extends PluginSettingTab {
         .onChange(provider => run('provider', () => this.plugin.updateProviderSettings({ provider: provider as Settings['provider'] }))));
     const selected = subscription.registrations.find(row => row.id === subscription.selected);
     container.createEl('p', { text: this.plugin.liveCheckStatus() });
-    new Setting(container).setName('ChatGPT').setDesc(`${subscription.busy ?? (subscription.connected ? 'Connected' : 'Disconnected')}${subscription.error ? ` · ${subscription.error}` : ''}${subscription.connected && selected ? ` · ${selected.label}` : ''}`)
+    const connection = subscription.connected ? `Connected${subscription.modelReadiness === 'refresh_required' ? ' · model list expired' : ''}` : 'Disconnected';
+    new Setting(container).setName('ChatGPT').setDesc(`${subscription.busy ?? connection}${subscription.error ? ` · ${subscription.error}` : ''}${subscription.connected && selected ? ` · ${selected.label}` : ''}`)
       .addButton(button => button.setButtonText('Load saved sign-ins').setDisabled(busy).onClick(() => run('load', signal => this.plugin.subscriptionControl('load', '', signal))))
       .addButton(button => button.setButtonText('Disconnect').setDisabled(!this.canDisconnect('disconnect')).onClick(() => run('disconnect', () => this.plugin.subscriptionControl('disconnect'))));
     new Setting(container).setName('Sign-in').setDesc('Choose a saved sign-in, or New sign-in for another account or workspace. Selection clears on reload; account details stay local.')
@@ -898,13 +901,17 @@ class FoundationSettings extends PluginSettingTab {
       .addButton(button => button.setButtonText('Sign in').setDisabled(busy).onClick(() => run('sign_in', signal => this.plugin.subscriptionControl('sign_in', '', signal))))
       .addButton(button => button.setButtonText('Connect').setDisabled(busy || !subscription.selected).onClick(() => run('connect', signal => this.plugin.subscriptionControl('connect', '', signal))))
       .addButton(button => button.setButtonText('Sign out').setDisabled(busy || !subscription.selected).onClick(() => run('sign_out', signal => this.plugin.subscriptionControl('sign_out', '', signal))));
-    new Setting(container).setName('ChatGPT model').setDesc('Choose from this sign-in’s visible models. Disconnect clears this choice; it never changes automatically.')
+    new Setting(container).setName('ChatGPT model').setDesc(subscription.modelReadiness === 'refresh_required' ?
+      'The model list expired. Refresh models, then confirm credit use is off before sending another answer.' :
+      'Choose from this sign-in’s visible models. Refresh keeps your choice if still available and sends no answer.')
       .addDropdown(dropdown => {
         dropdown.addOption('', 'Choose model');
         for (const model of subscription.models) dropdown.addOption(model.slug, model.displayName);
         dropdown.setValue(subscription.model).setDisabled(busy || !subscription.connected)
           .onChange(value => run('model', signal => this.plugin.subscriptionControl('model', value, signal)));
-      });
+      })
+      .addButton(button => button.setButtonText('Refresh models').setDisabled(busy || !subscription.selected)
+        .onClick(() => run('refresh_models', signal => this.plugin.subscriptionControl('refresh_models', '', signal))));
     const renewal = selected?.refreshDue ? 'Renewal is due.' : selected?.renewAt != null ?
       `Check renewal at or after ${new Date(selected.renewAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'long' })}. Use Load saved sign-ins to recheck.` :
       'Renewal timing is available for a saved ready sign-in.';

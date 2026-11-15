@@ -86,6 +86,16 @@ export class SubscriptionSessions {
   }
   get connected(): boolean { return this.#active !== undefined; }
   get modelRequests(): number { return this.#responses.requestCount; }
+  /** Memory-only readiness for settings. Checking it never refreshes credentials,
+   * fetches models or sends an answer. The request boundary checks again. */
+  modelReadiness(id: string, model: string): 'ready' | 'refresh_required' | 'selection_required' | 'unavailable' {
+    try { this.selectedCatalog(id, model); return 'ready'; }
+    catch (error) {
+      const code = subscriptionFailureCode(error);
+      if (code === 'oauth_model_catalog_expired') return 'refresh_required';
+      return code === 'oauth_selected_model_required' ? 'selection_required' : 'unavailable';
+    }
+  }
   /** Redacted in-memory lifecycle counters. Never opens a record or returns a
    * callback URL, account identity, credential or network payload. */
   consentLifecycle() {
@@ -354,8 +364,8 @@ export class SubscriptionSessions {
   private selectedCatalog(id: string, model: string) {
     const catalog = this.#catalog, now = authTime(this.#clock);
     if (this.#cleanupFailed) authFailure('oauth_cleanup_failed');
-    if (this.#active !== id || !catalog || catalog.id !== id || !catalog.models.includes(model) ||
-      now < catalog.at || now - catalog.at > 5 * 60_000) authFailure('oauth_selected_model_required');
+    if (this.#active !== id || !catalog || catalog.id !== id || !catalog.models.includes(model)) authFailure('oauth_selected_model_required');
+    if (now < catalog.at || now - catalog.at > 5 * 60_000) authFailure('oauth_model_catalog_expired');
     return catalog;
   }
   async signOut(id: string): Promise<SubscriptionRegistration> {

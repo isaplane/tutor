@@ -4,7 +4,7 @@ A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
 **Status: Phase 4 assessment workflow implemented; focused Windows check pending.**
-The runtime is tutor 0.3.20, with editable learning rules and explicit assessment. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
+The runtime is tutor 0.3.21, with editable learning rules and explicit assessment. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
 [Phase 4 plan](docs/PHASE4_PLAN.md) and [current handoff](docs/HANDOFF.md).
 The selected personal subscription route has accepted Windows authentication,
 first-reply insertion and local cancellation/recovery evidence. Normal lesson
@@ -43,12 +43,16 @@ subject overrides; the initial gap is 0 (set 24 for a day or 168 for a week).
 [Native assessment/results/correction controls](docs/PHASE4_NATIVE_WORKFLOW.md)
 now use those current rules. Review the exact current answer before teaching Submit,
 choose competency/context/assistance, then explicitly Assess. Saved results and
-corrections recover without resending. All 404 tests/lint/typecheck/build pass.
+corrections recover without resending. All 408 tests/lint/typecheck/build pass.
 The [focused Windows check](docs/PHASE4_WINDOWS_ASSESSMENT.md) now includes required
 ChatGPT setup before creating a lesson. Fresh vaults default to Mock; an existing
 Mock lesson keeps its provider after settings change. Version0.3.20 explains this
 prerequisite when assessment review is refused. The owner's pre-review error was
-reproduced under Mock; actual assessment output remains unverified.
+reproduced under Mock. Version0.3.21 separately explains model-list expiry while
+connected and adds explicit **Refresh models**, preserving saved assessments.
+The owner has reached edited-answer reassessment; use the
+[short resume steps](docs/PHASE4_WINDOWS_ASSESSMENT.md#resume-the-blocked-reassessment)
+without repeating the first assessment. Actual grading/full workflow remain unverified.
 Phase 1/2 remain complete with documented deferrals; performance limits remain
 provisional. Separate real reply/cancellation checks and generated continued-turn
 coverage do not certify teaching quality, remote stopping/refunds, other accounts

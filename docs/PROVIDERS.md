@@ -169,6 +169,15 @@ subscription is unavailable. Never silently switch accounts, models/providers,
 or billing routes. Credentials remain owned by the official client or supported
 secret storage outside learning notes.
 
+In **0.3.21**, authenticated catalog freshness is distinct from connection status.
+The existing five-minute catalog limit stays enforced. Settings reads readiness
+from memory; **Refresh models** explicitly fetches the catalog using the selected
+protected registration and keeps the chosen model only if still offered. It clears
+the credit-off review, so confirmation is required again. It never renews tokens,
+signs in, chooses a fallback or sends an assessment. The assessment error identifies
+catalog expiry separately from missing selection. See the
+[follow-up contract](PHASE4_NATIVE_WORKFLOW.md#model-list-expiry-follow-up--0321).
+
 ### Optional Claude Code route
 
 Research the official Claude Code embedding/interface options before choosing a
