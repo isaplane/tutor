@@ -42,9 +42,16 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   (23 new)**, lint/typecheck/build. Capture/change receipts use bounded atomic
   creation; queued and active cancellation await owned cleanup. Native activation
   remains scoped to the marked Windows personal-subscription configuration.
-  Next is only the [new focused Windows workflow check](docs/PHASE4_WINDOWS_ASSESSMENT.md),
-  prepared but not run; generated native tests do not attest real grading or
-  actual desktop interaction. Phase 4 is not closed. No inference/history edits
+  Follow-up **0.3.20** replaces the opaque pre-review error with an actionable
+  ChatGPT-lesson requirement. A fresh vault defaults to Mock; provider selection
+  affects new lessons only. The owner reported `assessment_current_answer_required`
+  before assessment review after required ChatGPT setup steps were omitted.
+  That path is reproduced under Mock; the owner's saved state was not inspected.
+  Checks pass **404 tests (1 new)**, lint/typecheck/build with generated data only.
+  Restore the sign-in/provider/model/credit-off steps before creating a new lesson.
+  Keep the earlier lesson/answer. Continue only the
+  [focused Windows workflow check](docs/PHASE4_WINDOWS_ASSESSMENT.md); actual grading
+  remains unverified. Phase 4 is not closed. No inference/history edits
   on learning-setting changes, and no review scheduler yet.
   Teaching snapshots currently hardcode independent assistance; do not promote
   old tutoring or fixture/manual evidence into mastery from those fields.
@@ -257,7 +264,9 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   happens, followed by numbered substeps with **one action per substep**. Keep
   labels and actions short. Move familiar setup, optional background and repeated
   reminders to the bottom or omit them; retain only relevant new constraints
-  beside the affected action. In chat, link instruction pages on GitHub using
+  beside the affected action. Required ChatGPT provider/sign-in/model setup must
+  remain in the main sequence before creating a lesson, even when familiar.
+  In chat, link instruction pages on GitHub using
   the working branch. Follow [the wiki guidance](docs/DEVELOPMENT_CONTEXT.md).
 - Keep proposed architecture choices distinct from approved user requirements.
   Preserve tested/unverified/blocked status accurately and date observations.

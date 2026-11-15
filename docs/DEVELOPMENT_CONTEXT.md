@@ -11,9 +11,13 @@ complete, as is [explained mastery](PHASE4_MASTERY.md). Native assessment and
 correction integration is implemented in **0.3.19**. [Native boundary 4a](PHASE4_NATIVE_BOUNDARY.md)
 and [learning settings](PHASE4_LEARNING_SETTINGS.md) now compose into the
 [complete workflow](PHASE4_NATIVE_WORKFLOW.md), with current v2 rules, source audits,
-correction recovery and owned cancellation. Checks pass 403 tests/lint/typecheck/build.
-Next is the [focused new Windows check](PHASE4_WINDOWS_ASSESSMENT.md), prepared but
-not run. Phase 4 is not closed and generated tests do not attest live grading.
+correction recovery and owned cancellation. That milestone passed 403 tests/lint/typecheck/build.
+The owner has attempted the [focused Windows check](PHASE4_WINDOWS_ASSESSMENT.md)
+and encountered a pre-review lesson-state error. Follow-up **0.3.20** explains the
+ChatGPT lesson requirement; the instructions restore required setup before lesson
+creation. The same error is reproduced with a fresh vault's default Mock provider.
+Actual assessment output remains unverified; Phase 4 is not closed.
+The 0.3.20 follow-up passes 404 tests/lint/typecheck/build with generated data.
 
 
 Use repository documents as the durable project wiki. Chat is the working
@@ -60,7 +64,10 @@ Keep the main sequence concise. Familiar setup, background and repeated reminder
 (such as opening an Obsidian vault or retaining a Node version) belong at the
 bottom or can be omitted unless they differ for this test. Keep relevant new
 constraints beside the affected action. Apply this to future test documents and
-test instructions in chat. When sharing instructions
+test instructions in chat. The owner clarified that required ChatGPT setup must
+stay in the main sequence: provider selection, saved sign-in/connection, model and
+credit-off review precede lesson creation. Removing filler must not remove working
+prerequisites; a new vault defaults to Mock. When sharing instructions
 in chat, use a **GitHub file-page link on the working branch**. For example:
 [settings feedback instructions](https://github.com/isaplane/tutor/blob/phase3/gpt-subscription/docs/PHASE3_SETTINGS_FEEDBACK.md).
 Keep repository-internal navigation relative where appropriate.

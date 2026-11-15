@@ -1,7 +1,8 @@
 # Continue Phase 4 with the focused native workflow check
 
-November 14, 2026 (America/New_York). The complete native workflow is implemented
-and generated checks pass. Real Windows assessment validation remains pending.
+November 15, 2026 (UTC). The complete native workflow is implemented. A reported
+pre-review error is reproduced with default Mock setup; actual Windows assessment
+output remains unverified.
 
 ```text
 Continue isaplane/tutor in the existing checkout on phase4/assessment-mastery.
@@ -10,7 +11,7 @@ docs/PHASE4_NATIVE_WORKFLOW.md and docs/PHASE4_WINDOWS_ASSESSMENT.md, plus relev
 architecture/data-model/testing guidance. Inspect actual Git/files/tooling.
 Phase 4 assessment/mastery/correction remains authorized; no routine permission needed.
 
-Runtime/package 0.3.19 implements explicit current-answer capture, selected
+Runtime/package 0.3.20 implements explicit current-answer capture, selected
 competency/context/assistance, separate assessment request, saved rubric results,
 current-settings v2 progress, append-only source invalidation/corrections and
 local no-resend recovery. Settings → tutor → Learning rules has general defaults
@@ -30,12 +31,22 @@ tools/phase0/prepare-test-vault.mjs on a missing/empty folder before deployment 
 Obsidian opening. Preserve populated unmarked folders and earlier phase vaults;
 use another empty folder if preparation refuses. Fresh settings/writer identity
 are expected; load protected sign-ins from the same PC without copying credentials.
-The reported Node24.20.0 is supported and not the cause. This docs-only correction
-keeps runtime 0.3.19; its narrow temporary-directory setup check passed. Actual
+The reported Node24.20.0 is supported and not the cause. That docs-only correction
+kept runtime 0.3.19; its narrow temporary-directory setup check passed. Actual
 assessment/Windows results remain pending; do not repeat the full suite for docs.
 
-Latest checks: 403 tests (23 new), zero failures/skips, lint/typecheck/build passed.
-See TESTING.md and ignored work/phase4-native-workflow-check.log. All new provider,
+Latest owner feedback: Assess shows assessment_current_answer_required despite a
+visible answer; required ChatGPT setup had been omitted from the shortened guide.
+A fresh vault defaults to Mock and shares the native starter text. The plugin
+fixture reproduces the exact notice under Mock; the owner's actual saved state
+was not inspected. Version 0.3.20 distinguishes the non-ChatGPT lesson and displays
+an actionable message before opening review. ChatGPT selection never converts an
+existing lesson. Restore setup before a new lesson, preserve the earlier answer,
+and continue only the pending focused check. No assessment request was sent by
+that pre-review refusal. Version 0.3.19 can also use the corrected setup steps.
+
+Latest checks: 404 tests (1 new), zero failures/skips, lint/typecheck/build passed.
+See TESTING.md and ignored work/phase4-assessment-prerequisite-check.log. All new provider,
 auth/native-condition data is generated; no real credential/model/vault/UI was
 accessed. Preferred ignored work/toolchain/node_modules/.bin has exact
 Node26.13.1/npm12.2.2. No dependency/toolchain downgrade. Documentation/preservation

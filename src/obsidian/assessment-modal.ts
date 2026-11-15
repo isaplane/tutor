@@ -32,6 +32,7 @@ const reasons: Record<string, string> = {
 const errorMessages: Record<string, string> = {
   assessment_condition_required: 'Choose a competency and context before assessing.',
   assessment_answer_required: 'Write an answer in the lesson first.',
+  assessment_subscription_lesson_required: 'Assessment requires a lesson started with ChatGPT. Select ChatGPT in tutor settings, connect, then start a new lesson.',
   assessment_current_answer_required: 'Use the current answer before submitting it to the tutor. Saved assessment results can still be inspected.',
   assessment_capture_changed: 'The question or answer changed. Review the current answer again before assessing.',
   assessment_cancelled: 'Assessment cancelled. Saved records are retained; reopening sends nothing.',
@@ -50,7 +51,7 @@ const errorMessages: Record<string, string> = {
   assessment_capture_record_refused: 'A saved assessment or its source receipt could not be verified. Existing records are retained.',
   assessment_session_refused: 'The lesson identity is missing or conflicting. Restore a valid lesson before assessing.',
 };
-function message(error: unknown): string {
+export function assessmentErrorMessage(error: unknown): string {
   return errorMessages[error instanceof Error ? error.message : ''] ?? 'The assessment action could not finish. Saved records are retained; no request will be retried automatically.';
 }
 const explanation = (reason: string) => reasons[reason] ?? reason.replaceAll('_', ' ');
@@ -105,7 +106,7 @@ export class AssessmentModal extends Modal {
     void this.port.task(async () => {
       if (!this.opened || operationId !== this.operation) throw new Error('assessment_cancelled');
       await operation();
-    }).catch(error => { if (this.opened) this.status = message(error); })
+    }).catch(error => { if (this.opened) this.status = assessmentErrorMessage(error); })
       .finally(() => { this.busy = false; this.render(); });
   }
   private async load(action: NativeAssessmentAction): Promise<void> {
@@ -113,7 +114,7 @@ export class AssessmentModal extends Modal {
     this.capture = undefined; this.draft = undefined; this.progress = undefined; this.progressError = '';
     this.inspected = await this.port.workflow.inspect(action);
     try { this.progress = await this.port.workflow.progress(action); }
-    catch (error) { this.progressError = message(error); }
+    catch (error) { this.progressError = assessmentErrorMessage(error); }
     if (revision !== this.revision) { this.progress = undefined; this.progressError = errorMessages.assessment_view_changed!; }
   }
   private async fresh(): Promise<void> {
@@ -129,7 +130,7 @@ export class AssessmentModal extends Modal {
     this.statusEl.setText(this.status);
     if (this.busy) new Setting(container).setName('In progress').addButton(button => button.setButtonText('Cancel assessment').onClick(() => {
       this.operation++; this.status = 'Cancelling assessment and waiting for cleanup…'; this.render();
-      void this.port.cancel().catch(error => { if (this.opened) { this.status = message(error); this.render(); } });
+      void this.port.cancel().catch(error => { if (this.opened) { this.status = assessmentErrorMessage(error); this.render(); } });
     }));
     if (this.actions.length) new Setting(container).setName('Saved assessments').setDesc('Opening results sends no model request. Original evidence and private drafts remain saved.')
       .addDropdown(dropdown => {
@@ -154,7 +155,7 @@ export class AssessmentModal extends Modal {
     container.createEl('h3', { text: 'Your exact answer' }); container.createEl('pre', { text: capture.responseText });
     let choices: ReturnType<typeof nativeAssessmentChoices>;
     try { choices = this.port.choices(); if (!choices.length) throw new Error('assessment_policy_target_refused'); }
-    catch (error) { container.createEl('p', { text: message(error) }); return; }
+    catch (error) { container.createEl('p', { text: assessmentErrorMessage(error) }); return; }
     const chosen = choices.find(choice => choice.id === this.selection.competencyId);
     new Setting(container).setName('Competency').addDropdown(dropdown => {
       dropdown.addOption('', 'Choose competency'); for (const choice of choices) dropdown.addOption(choice.id, choice.name);

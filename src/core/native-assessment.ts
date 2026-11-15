@@ -30,7 +30,8 @@ export const assessmentInputHash = (input: { exerciseText: string; responseText:
 /** Only the current not-yet-taught answer may open a fresh native capture.
  * Prior teaching snapshots and their assistance labels are never reused. */
 export function captureAssessmentSource(state: LessonState, text: string) {
-  if (state.schemaVersion !== 3 || state.status !== 'active' || !state.dialog) throw new Error('assessment_current_answer_required');
+  if (state.schemaVersion !== 3) throw new Error('assessment_subscription_lesson_required');
+  if (state.status !== 'active' || !state.dialog) throw new Error('assessment_current_answer_required');
   const next = state.attempt?.status === 'inserted' ? state.dialog.next : undefined;
   if (state.attempt && !next) throw new Error('assessment_current_answer_required');
   const source = assessmentSourceSchema.parse({ sessionId: state.sessionId, domainId: state.domainId,

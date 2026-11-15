@@ -9,8 +9,8 @@ import { nativeAssessmentFixture } from './support/native-assessment';
 import { deferred } from './support/assessment-attempt';
 import { responseEvents, responseSse, streamResponse } from './support/subscription-responses';
 
-const manifest = { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.19', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
-async function fixture(assessmentEnabled = true) {
+const manifest = { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.20', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
+async function fixture(assessmentEnabled = true, connect = true) {
   const native = await nativeAssessmentFixture(), app = new AppStub();
   app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT); app.io.files.set('Learning/Original.md', 'Preserve this generated note.\n');
   const plugin = new FoundationPlugin(app.asApp(), manifest); let opens = 0;
@@ -31,9 +31,11 @@ async function fixture(assessmentEnabled = true) {
   const stub = plugin as unknown as PluginStub;
   const command = async (id: string) => { const command = stub.commands.find(command => command.id === id); assert.ok(command?.callback, id);
     command.callback(); await plugin.settled(); await new Promise(resolve => setImmediate(resolve)); };
-  await plugin.updateProviderSettings({ provider: 'subscription' }); await plugin.subscriptionControl('load');
-  await plugin.subscriptionControl('select', native.registration.id); await plugin.subscriptionControl('connect');
-  await plugin.subscriptionControl('model', 'fixture-model'); await plugin.subscriptionControl('review_included');
+  if (connect) {
+    await plugin.updateProviderSettings({ provider: 'subscription' }); await plugin.subscriptionControl('load');
+    await plugin.subscriptionControl('select', native.registration.id); await plugin.subscriptionControl('connect');
+    await plugin.subscriptionControl('model', 'fixture-model'); await plugin.subscriptionControl('review_included');
+  }
   await command('start-statistics');
   const file = app.workspace.active!, editor = new EditorStub(await app.io.read(file.path));
   editor.text = editor.text.replace('### You 1\n\n', '### You 1\nA larger sample reduces sampling variability.\n\n');
@@ -62,6 +64,36 @@ async function fixture(assessmentEnabled = true) {
   return { native, app, plugin, stub, command, file, editor, view, session, teaching, proposal, modal, root, body, row, button, choose, settle,
     close: async () => { stub.unload(); await plugin.settled(); await native.remove(); } };
 }
+
+test('fresh-vault assessment explains the Mock lesson prerequisite and preserves the answer after ChatGPT setup', async () => {
+  const f = await fixture(true, false);
+  try {
+    assert.equal(f.plugin.settings.provider, 'mock'); assert.equal(f.teaching.state.schemaVersion, 1);
+    assert.ok(f.editor.text.includes('Two random samples of the same size'));
+    const originalAnswer = f.editor.text, files = [...f.app.io.files], modalCount = Modal.shown.length, authCalls = f.native.http.calls.length;
+    await f.command('assess-answer');
+    assert.match(Notice.messages.at(-1)!, /requires a lesson started with ChatGPT/);
+    assert.equal(Modal.shown.length, modalCount); assert.equal(f.native.requests.length, 0);
+    assert.equal(f.native.http.calls.length, authCalls); assert.deepEqual([...f.app.io.files], files);
+    await f.plugin.updateProviderSettings({ provider: 'subscription' }); await f.plugin.subscriptionControl('load');
+    await f.plugin.subscriptionControl('select', f.native.registration.id); await f.plugin.subscriptionControl('connect');
+    await f.plugin.subscriptionControl('model', 'fixture-model'); await f.plugin.subscriptionControl('review_included');
+    await f.command('assess-answer');
+    assert.match(Notice.messages.at(-1)!, /requires a lesson started with ChatGPT/);
+    assert.equal(f.editor.text, originalAnswer); assert.deepEqual(await f.plugin.lessons.store.load(f.session.id), f.teaching);
+    assert.equal((await f.plugin.assessmentWorkflow.store.list(f.session.id)).length, 0);
+    await f.command('start-statistics');
+    const file = f.app.workspace.active!, editor = new EditorStub(await f.app.io.read(file.path));
+    const view = new MarkdownView(file, editor); f.app.workspace.view = view; f.app.workspace.leaves = [{ view }];
+    await f.command('assess-answer'); assert.match(Notice.messages.at(-1)!, /Write an answer in the lesson first/);
+    assert.equal(Modal.shown.length, modalCount);
+    editor.text = editor.text.replace('### You 1\n\n', '### You 1\nGenerated fresh answer.\n\n');
+    await f.command('assess-answer'); assert.equal(Modal.shown.length, modalCount + 1);
+    assert.ok(f.row('Assistance')); assert.equal(f.native.requests.length, 0);
+    assert.equal(f.editor.text, originalAnswer); assert.deepEqual(await f.plugin.lessons.store.load(f.session.id), f.teaching);
+    f.modal().close();
+  } finally { await f.close(); }
+});
 
 test('native commands compose exact unsaved capture, guarded assessment HTTP, results and offline recovery without altering teaching', async () => {
   const f = await fixture();

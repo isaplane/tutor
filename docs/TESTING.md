@@ -1,5 +1,36 @@
 # Validation and test boundaries
 
+## Phase 4 assessment prerequisite feedback — 0.3.20
+
+November 15, 2026 (UTC), Linux Node26.13.1/npm12.2.2: `npm run check` passed
+**404 tests (1 new), zero failures/skips, lint, strict typecheck and build**.
+Log: `work/phase4-assessment-prerequisite-check.log`.
+
+The owner showed an authored answer and the pre-review notice
+`tutor: assessment_current_answer_required`, and reported the missing ChatGPT
+setup steps. The new plugin integration regression first reproduced that exact
+notice with the fresh-vault Mock default and shared starter question. This is a
+reproduced explanation; the owner's actual lesson state was not accessed.
+
+With the fix, the same case checks actionable non-ChatGPT feedback, no auth/model
+request or receipt on refusal, unchanged original note/lesson/answer after ChatGPT
+setup, no implicit conversion, an actionable empty-answer message, and successful
+review of a new ChatGPT lesson without sending. Existing core refusal coverage now
+checks both Mock and legacy lesson versions. All credentials, responses and native
+conditions are generated; no real account, existing vault or desktop was accessed.
+
+The [instructions](PHASE4_WINDOWS_ASSESSMENT.md) restore provider, sign-in,
+connection/model and credit-off review before lesson creation, using one action
+per substep. The owner's failed pre-review command sends no assessment request;
+the pending check can resume after setup even in 0.3.19. Version0.3.20 improves
+the message without changing evidence eligibility, transport, schemas, prompts
+or no-resend recovery. No completed acceptance test is repeated.
+The preservation/link audit against `a5d3829` passes all 41 archived JSON files,
+192 unchanged existing source/test/tooling files outside the eight reviewed
+changes, and 219 links/19 anchors across nine Markdown files. Log:
+`work/phase4-assessment-prerequisite-preservation-and-links.json`. Stage/substep
+numbering and Git whitespace checks also pass.
+
 ## Phase 4 fresh-vault setup instruction correction
 
 Owner feedback: deployment of 0.3.19 to the new

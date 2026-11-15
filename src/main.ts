@@ -47,7 +47,7 @@ import type { AssessmentDraft } from './core/native-assessment';
 import { AssessmentStore } from './storage/assessments';
 import { NativeAssessmentStore } from './storage/native-assessments';
 import { ObsidianAssessmentIO } from './obsidian/assessment-io';
-import { AssessmentModal } from './obsidian/assessment-modal';
+import { AssessmentModal, assessmentErrorMessage } from './obsidian/assessment-modal';
 
 const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema,
   provider: z.enum(['mock', 'codex', 'subscription']).default('mock'), modelId: z.string().max(101).default(''),
@@ -566,7 +566,9 @@ export default class FoundationPlugin extends Plugin {
     if (this.assessmentModal) { new Notice('An assessment window is already open.'); return; }
     const entity = this.activeEntity();
     if (entity.kind !== 'session') throw new Error('Open the lesson whose answer or saved assessments you want to inspect.');
-    const initial = fresh ? await this.captureNativeAnswer(entity.id) : undefined;
+    const initial = fresh ? await this.captureNativeAnswer(entity.id).catch(error => {
+      throw new Error(assessmentErrorMessage(error));
+    }) : undefined;
     if (!this.running) return;
     if (fresh && !nativeAssessmentChoices(this.catalog, entity.id).length)
       throw new Error('This lesson has no configured assessment competency. The current interface supports the statistics and language example rubrics.');

@@ -1,33 +1,39 @@
 # Phase 4 native workflow implemented; focused Windows check next
 
-Updated November 14, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
+Updated November 15, 2026 (UTC). Read `AGENTS.md`, [PRD](PRD.md),
 [Phase 4 plan](PHASE4_PLAN.md) and [native workflow](PHASE4_NATIVE_WORKFLOW.md).
 Use the [next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md). Inspect actual Git/files.
 
-**tutor 0.3.19** implements Phase 4 foundations, native storage/transport, editable
+**tutor 0.3.20** implements Phase 4 foundations, native storage/transport, editable
 learning rules, explicit assessment capture/results, explained progress and
 append-only corrections. Generated checks pass. The new
-[focused Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md) is ready but
-**not run**; real assessment output/desktop interaction remain unverified.
+[focused Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md) reached a reported
+pre-review error. Actual assessment output remains unverified.
 Phase 4 is not closed. No Phase 5+, merge, release or completed acceptance rerun.
 
-**Latest owner feedback:** test instructions became too wordy. Use numbered
-top-level stages with short descriptions, then numbered substeps containing
-exactly one action each. Familiar setup and repeated reminders belong at the
-bottom or are omitted. The Phase 4 check now follows that format. This is a
-documentation-only revision; no runtime change or acceptance rerun.
-Documentation links, substep numbering and whitespace checks pass; all source
-files and archived JSON remain unchanged.
+**Latest owner feedback:** an answer is present under You 1, but the Assess
+command shows `assessment_current_answer_required`; ChatGPT setup steps had been
+removed while shortening the instructions. Fresh vaults default to Mock, and
+Mock/ChatGPT share the displayed starter. This exact path was reproduced with the
+actual plugin fixture under Mock, before any assessment receipt or HTTP. The
+owner's saved lesson state was not inspected, so Mock is the supported explanation,
+not a verified reading of that particular vault.
 
-The owner creates a new test-vault folder for each
-phase. Deployment to `D:\tutor\test_vaults\phase4` stopped with `ENOENT` for
-`.tutor-phase0-test-vault`, before any plugin-file copy. The instructions omitted
-preparation because they assumed an existing marked vault. They now prepare a
-missing/empty folder with the existing helper before deployment, preserve populated
-unmarked folders and earlier phase vaults, and keep setup background in end notes.
-The reported shell used Node24.20.0;
-that is supported and did not cause the missing marker. No runtime/version change.
-The owner has not yet reported an assessment outcome.
+Version **0.3.20** distinguishes a non-ChatGPT lesson from an unavailable current
+answer and maps pre-modal capture failures to fixed actionable messages. Selecting
+ChatGPT does not convert the earlier lesson. Preserve its answer/history; after
+setup, start a new ChatGPT lesson and enter the learner's own answer there.
+The restored sign-in/provider/model/credit-off steps precede lesson creation.
+Already-installed 0.3.19 can follow those setup steps without redeployment; the
+new version improves feedback. No assessment request was sent by the failed
+pre-review command. No schema, prompt, admission or automatic conversion changed.
+
+The owner requires numbered stage descriptions and numbered substeps with exactly
+one action each. Keep essential ChatGPT setup in the main sequence; move filler
+and background to the bottom. Use a new local test-vault folder per phase. The
+prior missing-marker error was corrected with the existing preparation helper;
+no repeat setup check or fresh vault is required for this feedback fix. Preserve
+all previous phase vaults. The reported local Node24.20.0 remains recorded accurately.
 
 ## Git and runtime baseline
 
@@ -39,7 +45,7 @@ The owner has not yet reported an assessment outcome.
 - Preserve all branches/work, including `phase3/gpt-subscription` and `work` at
   bee802c. No reset, force push, worktree or merge. Standing milestone
   handoff/checks/commit/push authorization remains active.
-- Package/manifest/lock root version is **0.3.19**. Dependencies/engines unchanged.
+- Package/manifest/lock root version is **0.3.20**. Dependencies/engines unchanged.
   Preferred toolchain: ignored `work/toolchain/node_modules/.bin`, exact
   Node26.13.1/npm12.2.2. Use
   `export PATH="$PWD/work/toolchain/node_modules/.bin:$PATH"` before npm commands.
@@ -122,7 +128,21 @@ remote-stop/refund and pedagogical/retention claims remain outside established s
 
 ## Actual validation
 
-`npm run check` passed **403 tests (23 new), zero failures/skips, lint, strict
+For the 0.3.20 follow-up, `npm run check` passed **404 tests (1 new), zero failures/
+skips, lint, strict typecheck and build**, Linux Node26.13.1/npm12.2.2. Log:
+`work/phase4-assessment-prerequisite-check.log`. The new integration case first
+reproduced the exact opaque notice, then passed with the fix. It checks zero
+assessment/auth activity on default-Mock refusal, preservation after ChatGPT
+setup, no implicit conversion, actionable empty-answer feedback and successful
+new-lesson review with no request sent. All provider/auth data remains generated.
+Old schemas/prompts, reports and completed acceptance remain untouched.
+The follow-up audit preserves all 41 archived JSON files and 192 existing source/
+test/tooling files outside the eight reviewed changes; 219 links and 19 anchors
+across nine Markdown files pass. Record:
+`work/phase4-assessment-prerequisite-preservation-and-links.json`. Substep numbering
+and Git whitespace checks pass. No passing suite was repeated for documentation.
+
+The previous 0.3.19 milestone check passed **403 tests (23 new), zero failures/skips, lint, strict
 typecheck and build** on Linux x64 Node26.13.1/npm12.2.2. Log:
 `work/phase4-native-workflow-check.log`. The new cases comprise 12 workflow, 5 modal,
 5 native composition and 1 metadata filesystem case. Native composition uses
@@ -133,7 +153,7 @@ No real credentials, model request, existing vault or Windows UI was accessed.
 No completed acceptance/auth/GPT command, waived benchmark or math test was repeated.
 [Detailed record](TESTING.md).
 
-Documentation links, preserved archived bytes and reviewed source scope are audited
+For the 0.3.19 milestone, documentation links, archived bytes and source scope were audited
 separately in `work/phase4-native-workflow-preservation-and-links.json`. Do not
 repeat passing code checks for documentation-only changes. All old v1 policy,
 proposal/attempt/replay contracts, exact prompts and archived reports are retained.
@@ -152,8 +172,9 @@ auth/model/existing vault access, full suite or completed acceptance was repeate
 ## Next concrete action
 
 Use only the [focused new Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md):
-prepare the separate Phase 4 test folder, deploy 0.3.19 on this branch, use one
-fresh statistics lesson and at most two explicit assessments, check edit exclusion,
+resume at the restored ChatGPT setup stage in the already prepared Phase 4 vault.
+Create a new ChatGPT statistics lesson after setup; preserve the earlier answer.
+Use at most two explicit assessments, check edit exclusion,
 correction, current learning settings and disconnected local recovery. A short
 owner outcome is sufficient; no JSON collector or completed Phase 3 rerun. If an
 assessment fails/has uncertain delivery, retain it and stop; diagnose without replay.

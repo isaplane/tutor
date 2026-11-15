@@ -30,8 +30,17 @@ separate v2 submission-time spacing. The [complete native workflow](PHASE4_NATIV
 is now implemented in **0.3.19**: explicit current-answer capture, results under
 current preferences, append-only corrections/invalidation and no-resend recovery.
 Checks pass **403 tests (23 new), lint/typecheck/build**. The new
-[focused Windows check](PHASE4_WINDOWS_ASSESSMENT.md) is prepared but not run;
-Phase 4 closeout awaits its scoped outcome. No completed acceptance is repeated.
+[focused Windows check](PHASE4_WINDOWS_ASSESSMENT.md) was prepared at that milestone;
+its current status is below. Phase 4 closeout awaits a scoped outcome. No completed
+acceptance is repeated.
+
+Follow-up 0.3.20: the owner reached assessment review but received
+`assessment_current_answer_required`. The same notice is reproduced under the
+fresh-vault Mock default after ChatGPT setup was omitted from instructions.
+Required setup is restored before creating a new lesson; the old lesson remains
+bound to its original provider. The app now gives an actionable prerequisite
+message. Checks pass 404 tests (1 new), lint/typecheck/build. No actual native
+assessment output is attested by that pre-review refusal or these generated tests.
 
 Owner clarification November 14: learning rules must be user-adjustable in plugin
 settings, including successful repetitions and elapsed spacing. This is explicitly

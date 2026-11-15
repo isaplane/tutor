@@ -14,7 +14,8 @@ test('native capture requires an unanswered direct lesson, explicit assistance, 
   assert.throws(() => f.prepare('independent', 'invented'), /condition_required/);
   assert.throws(() => prepareNativeAssessment(f.catalog, capture, { competencyId: newId(), contextKey: 'statistics.sample_size', assistance: 'independent' }, f.writer, f.owner), /condition_required/);
   assert.throws(() => captureAssessmentSource({ ...f.state, status: 'completed' }, f.text()), /current_answer_required/);
-  assert.throws(() => captureAssessmentSource({ ...f.state, schemaVersion: 1 } as never, f.text()), /current_answer_required/);
+  for (const schemaVersion of [1, 2])
+    assert.throws(() => captureAssessmentSource({ ...f.state, schemaVersion } as never, f.text()), /subscription_lesson_required/);
   assert.throws(() => captureAssessmentSource({ ...f.state, attempt: { status: 'cancelled' } } as never, f.text()), /current_answer_required/);
   f.edit(f.text().replace('Generated independent answer.', ''));
   assert.throws(() => f.capture(), /answer_required/);
