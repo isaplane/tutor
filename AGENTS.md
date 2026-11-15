@@ -4,6 +4,14 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
+- Latest request (November 15): prepare a [Phase 5 next-chat prompt](docs/PHASE5_NEXT_CHAT_PROMPT.md)
+  and fix copying the existing storage diagnostic. This turn prepares the handoff;
+  it does not implement Phase 5 or mark the unknown Windows diagnostic passed.
+  **0.3.23** adds **Copy report** and selectable report text, with graceful clipboard
+  failure; **411 tests (1 new), lint/typecheck/build** pass with generated data.
+  [Local update/copy steps](docs/PHASE4_STORAGE_STATUS_COPY.md) require no assessment
+  or acceptance rerun. The local report is not needed to prepare the handoff;
+  retain its unknown cause and strict coverage rules in future planning.
 - GPT through supported ChatGPT subscription integration is the required primary
   path. Claude Code subscription integration and Ollama are optional. A mock or
   local-provider success cannot satisfy primary subscription feasibility.

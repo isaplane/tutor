@@ -54,17 +54,17 @@ schemas, corrections and no-resend recovery are unchanged. [Validation](TESTING.
 
 ## Remaining local evidence
 
-The original screenshot alone cannot identify its storage diagnostic. The existing
-command below works without deploying 0.3.22, signing in or sending an assessment.
-It reads current in-memory diagnostics after the normal disposable-marker check;
-it does not rebuild, recover or change records. Retain the original vault and lesson.
+The original screenshot alone cannot identify its storage diagnostic. The owner
+tried the existing **Inspect storage conflicts and unresolved records** command,
+but its **Foundation storage status** text was not selectable in Obsidian. No
+diagnostic has been supplied. Version **0.3.23** adds **Copy report**, selectable
+text and graceful clipboard failure. Use the [update/copy steps](PHASE4_STORAGE_STATUS_COPY.md)
+in the existing Phase 4 vault; no assessment, sign-in or acceptance rerun is needed.
 
-1. **Read the existing storage status**
-   1. Run **tutor: Inspect storage conflicts and unresolved records** in the existing
-      Phase 4 vault.
-   2. Select the JSON text in **Foundation storage status**.
-   3. Copy the selected text.
-   4. Paste it into the continuation chat.
+The command reads current in-memory diagnostics after the normal disposable-marker
+check; it does not rebuild, recover or change records. Reloading the plugin for
+the update does reconstruct its in-memory index, so a new report need not preserve
+the earlier spurious warning. Preserve the original vault, lesson and report history.
 
 `missing_record_file` at `Records/Events/<writer-id>` with no segment filename
 would support the reproduced folder-notification explanation. A diagnostic at a
@@ -75,4 +75,6 @@ or send another assessment to remove the warning.
 
 The [Phase 4 closeout review](PHASE4_CLOSEOUT.md) is prepared. Its remaining item is
 confirmation of this original local warning; completed Windows acceptance stays
-closed, and Phase 5, merge and release remain outside authorization.
+closed. The owner also requested a [Phase 5 handoff](PHASE5_NEXT_CHAT_PROMPT.md),
+which can be prepared without a local report. No Phase 5 implementation, merge
+or release is performed by that handoff task.

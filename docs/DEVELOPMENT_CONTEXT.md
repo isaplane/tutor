@@ -2,7 +2,9 @@
 
 **Current November 15 status:** [Phase 3 is closed with documented deferrals](PHASE3_CLOSEOUT.md).
 The owner defers the post-fix math check and authorizes [Phase 4](PHASE4_PLAN.md).
-Use the [Phase 4 next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md) and current handoff.
+The owner requested a [Phase 5 handoff prompt](PHASE5_NEXT_CHAT_PROMPT.md); it is
+prepared without starting implementation. The [Phase 4 prompt](PHASE4_NEXT_CHAT_PROMPT.md)
+remains for its open local diagnostic. Read the current handoff for the latest scope.
 Work on `phase4/assessment-mastery` in the existing checkout, preserving the
 Phase 3 closeout branch and all prior lessons/reports. No completed acceptance
 rerun, uncertain replay, merge or release. The first [assessment-validation core](PHASE4_ASSESSMENT_VALIDATION.md)
@@ -21,6 +23,10 @@ tests/lint/typecheck/build** pass. The owner's original local diagnostic remains
 unknown. The [closeout review](PHASE4_CLOSEOUT.md) retains that single item, with
 [read-only follow-up](PHASE4_COVERAGE_FOLLOWUP.md). Do not repeat the completed test
 or infer that the generated reproduction confirms that Windows session's cause.
+Version **0.3.23** adds **Copy report** and selectable status text after the owner
+could not copy the diagnostic; **411 tests/lint/typecheck/build** pass. No local
+test is needed to prepare the Phase 5 handoff. [Update/copy instructions](PHASE4_STORAGE_STATUS_COPY.md)
+are available for that existing report, with no new assessment request.
 
 
 Use repository documents as the durable project wiki. Chat is the working

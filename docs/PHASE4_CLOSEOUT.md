@@ -6,6 +6,13 @@ Windows workflow meet the scoped deliverables below. **Final closeout remains
 pending the original local coverage diagnostic.** A generated reproduction and
 fix are available; the owner's particular warning has not been confirmed or waived.
 
+Follow-up **0.3.23** adds **Copy report** and selectable text after the owner could
+not copy **Foundation storage status**. All 411 tests/lint/typecheck/build pass;
+the actual Windows clipboard and original coverage diagnostic remain unverified.
+[Update/copy steps](PHASE4_STORAGE_STATUS_COPY.md). The owner also requested the
+[Phase 5 handoff prompt](PHASE5_NEXT_CHAT_PROMPT.md); preparing that prompt needs
+no local action and does not implement Phase 5 or mark the outstanding item passed.
+
 ## Completion review
 
 | Required deliverable | Evidence and disposition |
@@ -45,11 +52,13 @@ fix are available; the owner's particular warning has not been confirmed or waiv
 
 ## Remaining decision
 
-Read the existing local diagnostic described in the [coverage follow-up](PHASE4_COVERAGE_FOLLOWUP.md#remaining-local-evidence).
+Read the existing local diagnostic, if supplied, using the
+[copy-control follow-up](PHASE4_STORAGE_STATUS_COPY.md).
 If it identifies the reproduced folder notification, record that scoped result;
 if it identifies a real file problem, investigate it while preserving all records.
 Until that evidence is available, retain one explicit closeout item. No completed
 acceptance rerun, new assessment, changed threshold or relabeled answer is needed.
 
-Standing authorization covers this fix, checks, handoff, commit and branch push.
-Closing this item would not authorize a merge, release or starting Phase 5.
+Standing authorization covers these fixes, checks, handoff, commit and branch push.
+The prepared next-chat prompt provides a separate Phase 5 instruction for the
+owner to use; no Phase 5 implementation, merge or release occurs in this task.

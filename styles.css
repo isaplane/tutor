@@ -1,3 +1,10 @@
+.tutor-report-text {
+  -webkit-user-select: text;
+  user-select: text;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* Keep long local account/model labels from squeezing descriptions or pushing
    native controls out of Tutor's settings pane. Other plugins are unaffected. */
 .tutor-settings .setting-item {

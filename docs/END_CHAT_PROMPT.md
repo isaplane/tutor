@@ -26,5 +26,7 @@ Finish with a copyable prompt for the next chat.
 ```
 
 For the next chat's startup prompt, see [DEVELOPMENT_CONTEXT.md](DEVELOPMENT_CONTEXT.md).
-The current authorized Phase 4 continuation is [ready to copy](PHASE4_NEXT_CHAT_PROMPT.md).
+The requested [Phase 5 next-chat prompt](PHASE5_NEXT_CHAT_PROMPT.md) is ready to copy;
+preparing it does not start implementation or resolve the open Phase 4 diagnostic.
+The Phase 4 continuation remains [available](PHASE4_NEXT_CHAT_PROMPT.md).
 Phase 3's [closeout](PHASE3_CLOSEOUT.md) preserves its accepted scope and deferrals.

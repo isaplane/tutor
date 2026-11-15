@@ -1,5 +1,10 @@
 # Continue Phase 4 with the remaining local coverage diagnostic
 
+The owner has also requested a [Phase 5 handoff prompt](PHASE5_NEXT_CHAT_PROMPT.md).
+Use that for the next phase. This prompt remains for the unfinished local diagnosis.
+Runtime **0.3.23** adds **Copy report** and selectable storage-status text after the
+owner could not copy the report. [Update/copy steps](PHASE4_STORAGE_STATUS_COPY.md).
+
 Handoff verified November 15, 2026 (America/New_York). The native workflow is implemented.
 The owner reports finishing the focused Windows assessment workflow. Guided work
 correctly shows no independent successes. Version0.3.22 fixes a generated reproduction
@@ -13,9 +18,10 @@ docs/PHASE4_COVERAGE_FOLLOWUP.md and docs/PHASE4_CLOSEOUT.md, plus relevant
 architecture/data-model/testing guidance. Inspect actual Git/files/tooling.
 Phase 4 assessment/mastery/correction remains authorized; no routine permission needed.
 The coverage follow-up started clean at d3c8553, matching the verified GitHub branch;
-inspect Git history for its final commit. Runtime is 0.3.22.
+inspect Git history for its final commit. The following copy-control/handoff task
+started clean at 3ebf73a; inspect its final commit. Runtime is 0.3.23.
 
-Runtime/package 0.3.22 implements explicit current-answer capture, selected
+Runtime/package 0.3.23 implements explicit current-answer capture, selected
 competency/context/assistance, separate assessment request, saved rubric results,
 current-settings v2 progress, append-only source invalidation/corrections and
 local no-resend recovery. Settings → tutor → Learning rules has general defaults
@@ -40,8 +46,11 @@ The regression failed before the fix; 410 tests (2 new)/lint/typecheck/build pas
 
 The owner's actual diagnostic and post-correction warning state remain unknown.
 The read-only command tutor: Inspect storage conflicts and unresolved records
-was requested; no report has been supplied. It needs no new build, auth, model
-request or recovery. A missing_record_file at the writer folder supports the
+was requested, but the owner could not select/copy its text. Version0.3.23 adds
+Copy report and selectable text; use PHASE4_STORAGE_STATUS_COPY.md. No diagnostic
+has been supplied. Updating/reloading can clear a spurious in-memory folder issue;
+a later clean report does not prove the earlier cause. The command sends no auth
+or model request and performs no recovery. A missing_record_file at the writer folder supports the
 reproduced cause; a real file diagnostic needs separate investigation. Do not
 claim the generated reproduction confirms the owner's session. Closeout review
 is prepared with this single item open. No waiver, new assessment or completed
@@ -80,13 +89,14 @@ requests. No automatic catalog refresh, token renewal, sign-in,
 fallback or answer resend. All old evidence and age/revision/lease checks remain.
 The owner has now completed those resume instructions; retain them for reference.
 
-Latest code checks: 410 tests (2 new), zero failures/skips, lint/typecheck/build passed.
-See TESTING.md and ignored work/phase4-coverage-check.log. All new provider,
+Latest code checks: 411 tests (1 new), zero failures/skips, lint/typecheck/build passed.
+See TESTING.md and ignored work/phase4-copy-check.log. All new provider,
 auth/native-condition data is generated; no real credential/model/vault/UI was
 accessed. Preferred ignored work/toolchain/node_modules/.bin has exact
 Node26.13.1/npm12.2.2. No dependency/toolchain downgrade. Documentation/preservation
 audit for the code fix is work/phase4-model-catalog-preservation-and-links.json.
-The latest audit is work/phase4-coverage-preservation-and-links.json, against
+The latest audit is work/phase4-copy-preservation-and-links.json, against 3ebf73a;
+the coverage-fix audit is work/phase4-coverage-preservation-and-links.json, against
 d3c8553. The earlier outcome-recording task changed documentation only from clean 47b6457 (0.3.21),
 with no code or completed-acceptance rerun. Its audit is
 work/phase4-windows-outcome-preservation-and-links.json. Native workflow 0b123be,

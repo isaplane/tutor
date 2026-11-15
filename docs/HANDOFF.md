@@ -1,20 +1,32 @@
-# Phase 4 coverage fix verified; closeout review has one open item
+# Phase 5 handoff prepared; Phase 4 storage report can be copied
 
 Handoff verified November 15, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [Phase 4 plan](PHASE4_PLAN.md) and [native workflow](PHASE4_NATIVE_WORKFLOW.md).
-Use the [next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md). Inspect actual Git/files.
+Use the requested [Phase 5 next-chat prompt](PHASE5_NEXT_CHAT_PROMPT.md) for the
+next phase, or the [Phase 4 continuation](PHASE4_NEXT_CHAT_PROMPT.md) for the open
+diagnostic. Inspect actual Git/files.
 
-**tutor 0.3.22** implements Phase 4 foundations, native storage/transport, editable
+**Latest owner request:** prepare a Phase 5 handoff and clarify whether local steps
+are needed. The owner then reported that **Foundation storage status** text cannot
+be selected/copied in Obsidian. **0.3.23** adds **Copy report**, selectable text and
+clipboard-error handling. [Update/copy instructions](PHASE4_STORAGE_STATUS_COPY.md).
+Preparing the next-chat handoff needs no local action. The historical warning's
+actual diagnostic remains unavailable; it is neither passed nor silently waived.
+No Phase 5 code, new branch, merge or release was started in this handoff task.
+
+**tutor 0.3.23** implements Phase 4 foundations, native storage/transport, editable
 learning rules, explicit assessment capture/results, explained progress and
 append-only corrections. Generated checks pass. The owner reports completing the
 [focused Windows assessment check](PHASE4_WINDOWS_ASSESSMENT.md), including the
 resumed reassessment and remaining stages. [Recorded outcome](PHASE4_WINDOWS_OUTCOME.md).
 Do not repeat it. The [coverage investigation](PHASE4_COVERAGE_FOLLOWUP.md) now
 reproduces and fixes a folder-create notification being treated as a missing
-record file. The [closeout review](PHASE4_CLOSEOUT.md) is prepared; final closure
-still needs the original local diagnostic. No Phase 5+, merge or release is authorized.
+record file. The [closeout review](PHASE4_CLOSEOUT.md) retains one unverified local
+diagnostic. Phase 5 handoff preparation is now
+requested; implementation begins only when the owner uses that prompt or otherwise
+instructs the next phase. No merge or release is authorized.
 
-**Latest owner feedback:** the revised answer now shows validated/completed/committed
+**Accepted assessment feedback:** the revised answer shows validated/completed/committed
 evidence, `reason: supported`, high evaluator confidence and **guided** assistance.
 The owner asks about **0 of 3 independent successes** and otherwise reports finishing
 the test. Guided work correctly shows **Introduced** without independent successes,
@@ -30,7 +42,9 @@ diagnostic codes. No ledger rule, mastery rule or saved record changes.
 
 The screenshot does not identify the owner's actual diagnostic or post-correction
 state. The existing read-only **Inspect storage conflicts and unresolved records**
-command was requested; no result is available yet. Do not equate the generated
+command was requested; copying its text was blocked by the UI and no result is
+available yet. Version0.3.23 fixes the copy control, not a new evidence issue.
+Do not equate the generated
 reproduction with a confirmed local cause. The screenshot and owner
 report establish the scoped workflow outcome, not broad grading quality, independent
 mastery or retention. Installed version was not separately reported; instructions
@@ -67,7 +81,10 @@ all previous phase vaults. The reported local Node24.20.0 remains recorded accur
 
 ## Git and runtime baseline
 
-- This follow-up started from clean **d3c8553** (0.3.21) in `/workspace/tutor`
+- The copy-control/Phase 5 handoff task started clean at **3ebf73a** (0.3.22),
+  matching the verified GitHub branch. It preserves the coverage fix; inspect Git
+  for the final 0.3.23 commit. The preceding coverage follow-up started from
+  **d3c8553** (0.3.21) in `/workspace/tutor`
   on **phase4/assessment-mastery**, matching the verified GitHub branch. The
   resumed environment initially had `work` at bee802c; the requested branch was
   fetched and checked out without changing that branch or any prior files.
@@ -80,7 +97,7 @@ all previous phase vaults. The reported local Node24.20.0 remains recorded accur
 - Preserve all branches/work, including `phase3/gpt-subscription` and `work` at
   bee802c. No reset, force push, worktree or merge. Standing milestone
   handoff/checks/commit/push authorization remains active.
-- Package/manifest/lock root version is **0.3.22**. Dependencies/engines unchanged.
+- Package/manifest/lock root version is **0.3.23**. Dependencies/engines unchanged.
   Preferred toolchain: ignored `work/toolchain/node_modules/.bin`, exact
   Node26.13.1/npm12.2.2. Use
   `export PATH="$PWD/work/toolchain/node_modules/.bin:$PATH"` before npm commands.
@@ -162,6 +179,20 @@ certification, broader accounts, real simultaneous grants, full crash/exit,
 remote-stop/refund and pedagogical/retention claims remain outside established scope.
 
 ## Actual validation
+
+The 0.3.23 report-copy follow-up passed **411 tests (1 new), zero failures/skips,
+lint, strict typecheck and build** on Linux Node26.13.1/npm12.2.2. The new command
+case first failed because storage status had no Copy report button. It now verifies
+exact clipboard text, unchanged records/settings, zero model requests and fixed
+fallback notices for missing, throwing or rejected clipboard access. Selectable
+report styling is included in the build; actual Windows selection/copy is not
+verified here. Logs: `work/phase4-copy-before-fix.log`, `work/phase4-copy-check.log`.
+No completed Windows acceptance was repeated. The Phase 5 prompt is documentation
+only. [Details](TESTING.md#phase-4-storage-report-copy-and-phase-5-handoff--0323).
+Preservation/link audit: `work/phase4-copy-preservation-and-links.json`.
+All **41 archived JSON reports** and **192 other source/test/tooling files** are
+byte-preserved. All **314 local links / 28 anchors** across 12 Markdown files pass,
+as do Git whitespace, dependency/engine preservation and built stylesheet/version checks.
 
 The 0.3.22 coverage follow-up passed **410 tests (2 new), zero failures/skips,
 lint, strict typecheck and build** on Linux Node26.13.1/npm12.2.2. The first new
@@ -247,8 +278,16 @@ auth/model/existing vault access, full suite or completed acceptance was repeate
 
 ## Next concrete action
 
+The requested [Phase 5 handoff prompt](PHASE5_NEXT_CHAT_PROMPT.md) is ready. Its
+scope is goals, typed prerequisites, bounded candidate activities and explanations;
+FSRS/review scheduling is Phase 6. The prompt starts with a bounded plan and core
+implementation in a future chat, preserving Phase 4 and treating incomplete or
+unknown evidence conservatively. Preparing this prompt does not close the local
+diagnostic or begin Phase 5 implementation.
+
 Read the [original local coverage diagnostic](PHASE4_COVERAGE_FOLLOWUP.md#remaining-local-evidence)
-if it becomes available. A writer-folder path with `missing_record_file` supports
+if it becomes available through the [new copy control](PHASE4_STORAGE_STATUS_COPY.md).
+A writer-folder path with `missing_record_file` supports
 the reproduced cause; a real file problem requires its own preservation-first
 investigation. A clean current report does not prove the earlier cause. All
 completed Windows stages remain accepted by owner report. Do not repeat them or

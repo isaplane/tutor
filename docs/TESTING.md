@@ -1,5 +1,34 @@
 # Validation and test boundaries
 
+## Phase 4 storage report copy and Phase 5 handoff — 0.3.23
+
+November 15, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed **411 tests (1 new), zero failures/skips, lint, strict
+typecheck and build**. Log: `work/phase4-copy-check.log`.
+
+The owner could not select/copy the **Foundation storage status** text. The new
+plugin-command regression first failed because that report lacked **Copy report**;
+log: `work/phase4-copy-before-fix.log`. Storage status now opts into the existing
+copy control. Reports have focusable, selectable preformatted text with scoped
+CSS. Clipboard success copies the exact displayed JSON; missing clipboard support,
+synchronous exceptions and rejected writes produce the fixed fallback notice.
+
+The new generated case checks those outcomes, retained report text, unchanged
+record bytes/settings and zero model requests. Actual Windows text selection or
+clipboard behavior was not exercised. [Local instructions](PHASE4_STORAGE_STATUS_COPY.md)
+update only the plugin and copy status; no assessment or completed acceptance rerun.
+The report shape, ledger, coverage predicate, assessment rules and 0.3.22 fix remain
+unchanged. Package/manifest/lock root advance to 0.3.23; dependencies/engines stay fixed.
+
+The requested [Phase 5 next-chat prompt](PHASE5_NEXT_CHAT_PROMPT.md) is documentation
+only. No Phase 5 code, branch, new model request or completed Windows test was run.
+The original Windows coverage diagnostic remains unknown after the failed copy
+attempt. Preservation/link audit: `work/phase4-copy-preservation-and-links.json`.
+It passes **41 archived JSON reports**, **192 unchanged source/test/tooling files**
+outside the three reviewed changes, and **314 local links / 28 anchors** across
+12 Markdown files. Git whitespace, dependency/engine preservation, version
+agreement and the built stylesheet/manifest checks also pass.
+
 ## Phase 4 coverage notifications and closeout review — 0.3.22
 
 November 15, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:

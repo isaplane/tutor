@@ -5,12 +5,46 @@ import { ObsidianNoteIO } from '../src/obsidian/adapters';
 import { VAULT_MARKER, VAULT_MARKER_TEXT } from '../src/obsidian/disposable';
 import { examples, seedId } from '../src/domain-packs/examples';
 import { createNote, entityFromNote, updateOwned } from '../src/core/catalog';
-import { AppStub, EditorStub, MarkdownView, Notice, Plugin as PluginStub, TFile } from './support/obsidian';
+import { AppStub, EditorStub, ElementStub, MarkdownView, Modal, Notice, Plugin as PluginStub, TFile } from './support/obsidian';
 import { LessonService } from '../src/core/lessons';
 import { MockProvider } from '../src/providers/mock';
 import { readLesson } from '../src/core/lesson-note';
 
 const manifest = { id: 'adaptive-learning-foundation', name: 'Foundation', version: '0.1.0', minAppVersion: '1.11.4', author: 'isaplane', description: 'test', isDesktopOnly: true };
+
+test('storage status copies its exact displayed report without writes and retains selectable text when clipboard access fails', async () => {
+  const app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT);
+  app.io.files.set('Learning/Records/Commits/generated-malformed.json', '{');
+  const plugin = new FoundationPlugin(app.asApp(), { ...manifest, version: '0.3.23' });
+  const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  try {
+    await plugin.onload();
+    const before = new Map(app.io.files), writes = app.io.writes.length, saved = JSON.stringify(app.saved);
+    const stub = plugin as unknown as PluginStub;
+    stub.commands.find(command => command.id === 'storage-status')!.callback!(); await plugin.settled();
+    const root = Modal.shown.at(-1)!.contentEl as unknown as ElementStub;
+    const report = root.children.find(child => child.tag === 'pre')!;
+    const copy = root.settings.flatMap(row => row.buttons).find(button => button.text === 'Copy report');
+    assert.ok(copy, 'Storage status must offer Copy report without requiring text selection');
+    assert.equal(report.attributes.class, 'tutor-report-text'); assert.equal(report.attributes.tabindex, '0');
+    assert.equal(JSON.parse(report.text).totalRecordIssues, 1);
+    let copied = '';
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { clipboard: { writeText: async (text: string) => { copied = text; } } } });
+    await copy.callback(); assert.equal(copied, report.text); assert.equal(Notice.messages.at(-1), 'Report copied.');
+    for (const clipboard of [undefined, { writeText: () => { throw new Error('PRIVATE clipboard failure'); } },
+      { writeText: async () => { throw new Error('PRIVATE clipboard rejection'); } }]) {
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { clipboard } });
+      await copy.callback(); assert.equal(Notice.messages.at(-1), 'Copy unavailable; select the report text.');
+      assert.equal(report.text, copied);
+    }
+    assert.deepEqual(app.io.files, before); assert.equal(app.io.writes.length, writes); assert.equal(JSON.stringify(app.saved), saved);
+    assert.equal(plugin.subscription.diagnostic().modelRequests, 0);
+  } finally {
+    if (originalNavigator) Object.defineProperty(globalThis, 'navigator', originalNavigator);
+    else Reflect.deleteProperty(globalThis, 'navigator');
+    (plugin as unknown as PluginStub).unload(); await plugin.settled();
+  }
+});
 
 test('mock lifecycle registers and cleans owned listeners; real Windows load/unload remains separate', async () => {
   const app = new AppStub(); app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT);

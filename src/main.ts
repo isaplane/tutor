@@ -61,9 +61,10 @@ class TextModal extends Modal {
   constructor(app: App, private title: string, private text: string, private closed: () => void, private copy = false) { super(app); }
   onOpen(): void {
     this.contentEl.createEl('h2', { text: this.title });
-    this.contentEl.createEl('pre', { text: this.text });
-    if (this.copy) new Setting(this.contentEl).addButton(button => button.setButtonText('Copy report').onClick(() => {
-      void navigator.clipboard.writeText(this.text).then(() => new Notice('Report copied.')).catch(() => new Notice('Copy unavailable; select the report text.'));
+    this.contentEl.createEl('pre', { text: this.text, attr: { class: 'tutor-report-text', tabindex: '0', 'aria-label': 'Report text' } });
+    if (this.copy) new Setting(this.contentEl).addButton(button => button.setButtonText('Copy report').onClick(async () => {
+      try { await navigator.clipboard.writeText(this.text); new Notice('Report copied.'); }
+      catch { new Notice('Copy unavailable; select the report text.'); }
     }));
   }
   onClose(): void { this.contentEl.empty(); this.closed(); }
@@ -729,16 +730,16 @@ export default class FoundationPlugin extends Plugin {
       } catch { /* Catalog diagnostics retain malformed source; assessment reads refuse it. */ }
     }
   }
-  private show(title: string, value: unknown): void {
+  private show(title: string, value: unknown, copy = false): void {
     if (!this.running) return;
-    const modal = new TextModal(this.app, title, JSON.stringify(value, null, 2), () => this.modals.delete(modal));
+    const modal = new TextModal(this.app, title, JSON.stringify(value, null, 2), () => this.modals.delete(modal), copy);
     this.modals.add(modal); modal.open();
   }
   private reportDiagnostics(): void {
     const catalog = this.catalog.diagnostics(), records = this.ledger.diagnostics();
     this.show('Foundation storage status', { catalog: catalog.slice(0, 100), records: records.slice(0, 100),
       totalCatalogIssues: catalog.length, totalRecordIssues: records.length,
-      providerTerms: 'unverified', authenticationLifecycle: 'unverified', productionIsolation: 'unverified' });
+      providerTerms: 'unverified', authenticationLifecycle: 'unverified', productionIsolation: 'unverified' }, true);
   }
   private async initializeExamples(): Promise<void> {
     let created = 0;
