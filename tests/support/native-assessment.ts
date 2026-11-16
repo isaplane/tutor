@@ -16,7 +16,7 @@ import { responseEvents, responseSse, streamResponse } from './subscription-resp
 
 /** All auth, identity and model output is generated. The separate protected-store
  * fixture does not access actual credentials, DPAPI, HTTP or an existing vault. */
-export async function nativeAssessmentFixture() {
+export async function nativeAssessmentFixture(planningEnabled = false) {
   const f = await attemptFixture(), local = await mkdtemp(join(tmpdir(), 'tutor-assessment-auth-'));
   const root = join(local, 'Tutor/SubscriptionAuth'); await mkdir(root, { recursive: true });
   const store = await LocalCredentialStore.open({ root, localAppData: local, scope: hash('fixture-auth'), excludedRoots: [] },
@@ -38,7 +38,7 @@ export async function nativeAssessmentFixture() {
   let beforeHttp: (init: RequestInit) => Promise<void> = async () => {};
   const responses = new SubscriptionResponseClient(admission.fetch(async (_url, init) => {
     requests.push(init!); await beforeHttp(init!); return response(init!);
-  }), admission, undefined, undefined, admission);
+  }), admission, undefined, undefined, admission, planningEnabled ? admission : undefined);
   const sessions = new SubscriptionSessions(store, http.client, () => now, async () => ({
     redirectUri: 'http://127.0.0.1:54321/auth/callback', callback: new Promise<string>(resolve => { callback = resolve; }), async close() {},
   }), responses);

@@ -93,7 +93,7 @@ export const streamDiagnosticSchema = z.strictObject({
   metadataEventsSeen: z.number().int().min(0).max(4096).optional(),
   metadataEventsAccepted: z.number().int().min(0).max(4096).optional(),
   rejectedItemType: itemTypeSchema.nullable(),
-  rejectionStage: z.enum(['event_type', 'output_item', 'event_validation', 'tutor_output', 'assessment_output']).nullable(),
+  rejectionStage: z.enum(['event_type', 'output_item', 'event_validation', 'tutor_output', 'assessment_output', 'planning_output']).nullable(),
 }).superRefine((value, context) => {
   if (value.eventsSeen !== value.eventsAccepted + (value.rejectedEvent === null ? 0 : 1) ||
     (value.eventsAccepted === 0) !== (value.lastAcceptedEvent === null) ||

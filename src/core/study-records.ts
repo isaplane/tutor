@@ -33,7 +33,7 @@ export const studyPolicyDraftSchema = z.strictObject({ competencyId: idSchema,
   template: z.literal('generic.explanation.v1'),
   contexts: z.array(contextSchema).min(1).max(16).refine(values => unique(values.map(value => value.key))),
 });
-const outlineSchema = z.strictObject({ primaryDomainId: idSchema,
+export const outlineSchema = z.strictObject({ primaryDomainId: idSchema,
   definitions: z.array(definitionSchema).min(3).max(41)
     .refine(values => unique(values.map(value => value.key)) && unique(values.map(value => value.entity.id))),
   units: z.array(z.strictObject({ id: idSchema, title: short, objective: prose, goalIds: ids(8) }))
@@ -60,22 +60,25 @@ export const studyActivitySchema = z.strictObject({ id: idSchema,
   minutes: z.number().int().min(1).max(240).optional(),
 }).refine(value => value.kind !== 'understanding_check' || value.competencyIds.length === 1,
   'study_check_one_competency');
-const lessonSchema = z.strictObject({ outline: studyApprovalRefSchema, unitIds: ids(16),
+export const lessonSchema = z.strictObject({ outline: studyApprovalRefSchema, unitIds: ids(16),
   primaryGoalId: idSchema, competencyIds: ids(32), objective: prose.refine(value => !!value.trim()),
   activities: z.array(studyActivitySchema).min(1).max(STUDY_LIMITS.activities)
     .refine(values => unique(values.map(value => value.id))), rationale: prose,
 }).refine(value => value.activities.every(activity => activity.competencyIds.every(id => value.competencyIds.includes(id))),
   'study_activity_targets');
 const proposalBase = { ...immutable, ...revision, input: studyInputSchema,
+  schemaVersion: z.union([z.literal(1), z.literal(2)]),
   parent: studyApprovalRefSchema.nullable(), status: z.enum(['draft', 'declined']),
-  // Model provenance and terminal-attempt binding are added with the separate 5B validator.
-  provenance: z.enum(['generated_fixture', 'learner_edit']), citations: z.array(idSchema).max(2).refine(unique),
+  provenance: z.enum(['generated_fixture', 'learner_edit', 'model']), citations: z.array(idSchema).max(2).refine(unique),
+  modelOrigin: z.strictObject({ attemptId: idSchema, requestHash: hashSchema, completionHash: hashSchema }).optional(),
 };
 export const studyProposalSchema = z.discriminatedUnion('kind', [
   z.strictObject({ ...proposalBase, kind: z.literal('study.outline-proposal'), outline: outlineSchema }),
   z.strictObject({ ...proposalBase, kind: z.literal('study.lesson-proposal'), lesson: lessonSchema }),
 ]).refine(value => (value.revision === 0) === (value.previous === null) &&
   value.areaId === value.input.area.id &&
+  (value.schemaVersion === 1 ? !value.modelOrigin && value.provenance !== 'model' :
+    !!value.modelOrigin && value.provenance !== 'generated_fixture' && (value.revision !== 0 || value.provenance === 'model')) &&
   hash(value.parent) === hash((value.kind === 'study.outline-proposal' ? value.input.area.outline : value.input.area.lesson) ?? null) &&
   bytes(canonical(value)) <= STUDY_LIMITS.proposalBytes &&
   value.citations.every(id => value.input.sources.some(source => source.selection.id === id)), 'study_proposal_bounds_or_refs');
@@ -94,6 +97,7 @@ export function studyProposalTransition(next: StudyProposal, previous?: StudyPro
     return;
   }
   if (next.id !== previous.id || next.areaId !== previous.areaId || next.kind !== previous.kind ||
+      next.schemaVersion !== previous.schemaVersion || hash(next.modelOrigin ?? null) !== hash(previous.modelOrigin ?? null) ||
       next.revision !== previous.revision + 1 || next.previous !== hash(previous) ||
       next.createdAt < previous.createdAt || previous.status !== 'draft' || next.provenance !== 'learner_edit')
     throw new Error('study_proposal_transition');

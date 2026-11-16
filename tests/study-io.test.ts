@@ -28,6 +28,7 @@ test('dedicated study adapter exclusively creates each allowed record/definition
   const f = await disk(), id = newId(), digest = hash('fixture');
   try {
     const paths = [
+      `Records/StudyAttempts/${id}/Start.json`, `Records/StudyAttempts/${id}/Intent/${digest}.json`, `Records/StudyAttempts/${id}/State/${digest}.json`,
       `Records/StudyPlanning/${id}/Start.json`, `Records/StudyPlanning/${id}/State/${digest}.json`,
       `Records/StudyApprovals/${id}/${digest}/${id}/Intent.json`, `Records/StudyApprovals/${id}/${digest}/${id}/Commit.json`,
       `Records/StudyLessons/${id}/Start.json`, `Records/StudyLessons/${id}/State/${digest}.json`,

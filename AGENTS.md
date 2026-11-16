@@ -4,6 +4,22 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
+- Current milestone: [5B durable AI planning](docs/PHASE5B_DURABLE_PLANNING.md)
+  is implemented at **0.5.1** from241b499. Full generated run:539 cases,537 passed
+  and two old auth HTTP timeouts; both pass unchanged in isolated follow-up.
+  All23 new planning cases pass; lint/typecheck/build pass. Keep the initial failure
+  log and do not claim a clean single-run pass. Continue5C to a focused new native
+  study-area/outline check under the active owner instruction below. No completed
+  Windows rerun, real cloud inference, migration, merge or release.
+- Active owner instruction (November 16, 2026): continue from 5A through the
+  authorized remaining Phase 5 milestones until a real blocker or a focused new
+  local test is ready. Do not stop merely because 5B's generated core is complete.
+  Preserve prior Windows acceptance and checkpoint/commit/push buildable milestones.
+  The immediate sequence is 5B durable planning, then 5C native area/outline review
+  and its first new scoped Windows planning check. That check is not full Phase 5
+  completion; 5D/5E lesson execution and feedback still follow. A compatibility
+  regression was found: the old assessment feature gate accepts only 0.3.x, so
+  restore its availability for 0.5.x with generated regression coverage.
 - Current continuation (November 16, 2026): the owner authorized implementing 5A.
   [Study-area records and local approval](docs/PHASE5A_LOCAL_WORKFLOW.md) are now
   implemented in **0.5.0**, from clean `936c018` on `phase5/goals-planner`.

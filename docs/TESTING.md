@@ -1897,3 +1897,17 @@ Use synthetic catalogs/history at increasing sizes (proposed starting fixtures:
 retrieval. Choose actual limits/latency targets from measured results. Verify
 ordinary interactions do not scan/send all history, and deleting derived caches
 preserves authoritative evidence. No scale result is claimed yet.
+
+## Phase 5B durable planning — 0.5.1
+
+Lint and strict typecheck pass. The full generated run exercised **539 tests**:
+**537 passed**, with two existing auth fixtures failing at `oauth_http_timeout`.
+Both passed unchanged in the isolated follow-up (**2/2**, no skips); all **23 new
+planning tests passed in the full run**. No timeout, validator or test was relaxed.
+Build passes at0.5.1. Logs: `work/phase5b-check.log`,
+`work/phase5b-timing-recheck.log`, `work/phase5b-build.log`. This is an aggregate
+539-case pass with the initial timing failures retained, not a clean single-run claim.
+
+[Contract and coverage](PHASE5B_DURABLE_PLANNING.md). Preservation audit passes252
+unchanged baseline non-Markdown files,205 source/test/tooling files and41 archived
+reports. No Windows/auth acceptance or real model request was repeated.

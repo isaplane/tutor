@@ -62,7 +62,7 @@ export abstract class SubscriptionTextResponseStream<Output extends object> {
   #output: Output | undefined;
   #diagnostic = emptyStreamDiagnostic();
   protected constructor(model: string, private readonly outputBytes: number,
-    private readonly outputStage: 'tutor_output' | 'assessment_output') { this.#model = model; }
+    private readonly outputStage: 'tutor_output' | 'assessment_output' | 'planning_output') { this.#model = model; }
   protected abstract validateOutput(text: string): Output;
   get draft(): string { return this.#text; }
   get complete(): boolean { return this.#complete; }

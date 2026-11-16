@@ -1,23 +1,23 @@
 # Start Phase 5: goals, prerequisites and explained planning
 
-**Current continuation:** [5A local study-area records and approval](PHASE5A_LOCAL_WORKFLOW.md)
-is implemented at **0.5.0**, with **516 generated tests/lint/typecheck/build passed**.
-Next implement **5B durable AI planning** from the [revised plan](PHASE5_STUDY_AREAS_PLAN.md).
-Read [HANDOFF.md](HANDOFF.md), inspect actual Git and reuse `phase5/goals-planner`.
-Do not recreate the branch, restart completed work or repeat Windows acceptance.
+**Current continuation:** [5B durable AI planning](PHASE5B_DURABLE_PLANNING.md)
+is implemented at **0.5.1**. Continue **5C native study areas and outline approval**
+under the owner's instruction to work until a real blocker or a focused new local
+test is ready. Read [HANDOFF](HANDOFF.md) for actual checks and the initial timing
+failures that passed unchanged on isolated follow-up. Preserve prior Windows work.
 
 ```text
-Continue isaplane/tutor on phase5/goals-planner with milestone 5B.
-Read AGENTS.md, docs/HANDOFF.md, docs/PHASE5_STUDY_AREAS_PLAN.md and
-docs/PHASE5A_LOCAL_WORKFLOW.md. Inspect actual Git and preserve prior work.
-Implement durable AI planning using generated transport: separate planning purpose,
-bounded current context/source reads, exact request/attempt/provenance records,
-strict terminal-output validation and app-assigned canonical identities.
-Local draft/approval APIs from 5A are not raw model-output validators.
-Keep old teaching/assessment formats and admission intact. No real-model request,
-new native UI, automatic resend/fallback, Phase 6+, migration, merge or release.
-Update owning docs/HANDOFF, run appropriate checks, commit and push this branch
-under standing authorization. Do not repeat completed Windows acceptance tests.
+Continue isaplane/tutor on phase5/goals-planner from the actual current checkout.
+Read AGENTS.md, docs/HANDOFF.md and docs/PHASE5_STUDY_AREAS_PLAN.md.
+5A records/approval and5B exact durable AI planning are implemented. Complete5C:
+native Study areas brief/source editing, AI outline review/revision and explicit
+local approval, optional details and no-send recovery. Bound native sources and
+track current inputs/cancellation across notes, settings, account changes and unload.
+Use generated integration checks, then prepare the first focused new Windows
+study-area/outline check in the existing marked Phase5 vault. Stop for that check
+or a real blocker. Detailed lesson execution/feedback remain5D/5E; this is not full
+Phase5 completion. Update docs, check, commit and push each buildable milestone.
+Do not repeat completed Windows acceptance, migrate, merge, release or start Phase6.
 ```
 
 **November 16 continuation:** the owner clarified [study areas and AI-led lesson

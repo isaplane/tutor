@@ -14,6 +14,9 @@ import { validateSubscriptionRequest } from '../core/subscription-request';
 import type { PreparedSubscriptionRequest } from '../core/subscription-request';
 import { validateAssessmentRequest } from '../core/assessment-request';
 import type { PreparedAssessmentRequest } from '../core/assessment-request';
+import { validatePlanningRequest } from '../core/planning-request';
+import type { PreparedPlanningRequest } from '../core/planning-request';
+import type { PlanningContext } from '../core/planning-context';
 import type { AssessmentTarget } from '../core/assessment-proposal';
 import type { Snapshot } from '../core/schemas';
 import type { SubscriptionResponseDiagnostic } from './subscription-responses';
@@ -124,6 +127,15 @@ export class SubscriptionSessions {
     this.selectedCatalog(id, model);
     return createHmac('sha256', this.#store.hostIdentifier).update(JSON.stringify([
       'tutor.subscription-assessment.v1', vaultScope, sessionId, id, model,
+    ])).digest('hex');
+  }
+  planningBinding(id: string, vaultScope: string, areaId: string, model: string): string {
+    this.#responses.assertPlanningReady();
+    if (!idSchema.safeParse(id).success || !idSchema.safeParse(areaId).success || !hashSchema.safeParse(vaultScope).success)
+      authFailure('oauth_planning_binding_refused');
+    this.selectedCatalog(id, model);
+    return createHmac('sha256', this.#store.hostIdentifier).update(JSON.stringify([
+      'tutor.subscription-planning.v1', vaultScope, areaId, id, model,
     ])).digest('hex');
   }
   // Only set after this attempt successfully writes its owned checkpoint. Never
@@ -332,6 +344,13 @@ export class SubscriptionSessions {
     const request = validateAssessmentRequest(supplied, snapshot, target);
     return this.withResponse(id, request.model, signal,
       (token, owned) => this.#responses.assess(operationId, request, snapshot, target, token, owned, onDelta));
+  }
+  async plan(id: string, operationId: string, supplied: PreparedPlanningRequest, context: PlanningContext,
+    signal: AbortSignal, onDelta?: (text: string, signal: AbortSignal) => void | Promise<void>) {
+    this.#responses.assertPlanningReady(); idSchema.parse(operationId);
+    const request = validatePlanningRequest(supplied, context);
+    return this.withResponse(id, request.model, signal,
+      (token, owned) => this.#responses.plan(operationId, request, context, token, owned, onDelta));
   }
   private async withResponse<Result extends { text: string; diagnostic: Readonly<SubscriptionResponseDiagnostic> }>(
     id: string, model: string, signal: AbortSignal, send: (accessToken: string, owned: AbortSignal) => Promise<Result>) {

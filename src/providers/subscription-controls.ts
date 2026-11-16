@@ -5,6 +5,7 @@ import { subscriptionFailureCode } from './subscription-session';
 import type { OpenSubscriptionBrowser, SubscriptionRegistration, SubscriptionSessions } from './subscription-session';
 import { SubscriptionLessons } from './subscription-lessons';
 import { SubscriptionAssessments } from './subscription-assessments';
+import { SubscriptionPlanning } from './subscription-planning';
 import type { SubscriptionInferencePolicy } from './subscription-responses';
 import { BLOCKED_SUBSCRIPTION_INFERENCE } from './subscription-responses';
 import { nativeIdentityContextSchema, nativeIdentityReportSchema } from './subscription-identity';
@@ -40,9 +41,11 @@ export class SubscriptionControls {
     rows: SubscriptionRegistration[]; before: NativeIdentitySnapshot; observationCount: number; dropped: number } | undefined;
   #lessons: { scope: string; provider: SubscriptionLessons } | undefined;
   #assessments: { scope: string; provider: SubscriptionAssessments } | undefined;
+  #planning: { scope: string; provider: SubscriptionPlanning } | undefined;
   constructor(factory: SubscriptionSessionFactory, browser: OpenSubscriptionBrowser,
     private inferencePolicy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE,
-    private assessmentPolicy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE) { this.#factory = factory; this.#browser = browser; }
+    private assessmentPolicy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE,
+    private planningPolicy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE) { this.#factory = factory; this.#browser = browser; }
   forLessons(vaultScope: string): SubscriptionLessons {
     if (this.#lessons && this.#lessons.scope !== vaultScope) authFailure('oauth_lesson_binding_refused');
     if (!this.#lessons) this.#lessons = { scope: vaultScope, provider: new SubscriptionLessons(() => {
@@ -67,6 +70,17 @@ export class SubscriptionControls {
   }
   cancelAssessments(): void { this.#assessments?.provider.invalidate(); }
   async assessmentsSettled(): Promise<void> { await this.#assessments?.provider.settled(); }
+  forPlanning(vaultScope: string): SubscriptionPlanning {
+    if (this.#planning && this.#planning.scope !== vaultScope) authFailure('oauth_planning_binding_refused');
+    if (!this.#planning) this.#planning = { scope: vaultScope, provider: new SubscriptionPlanning(() => {
+      this.available();
+      if (!this.#sessions || !this.#connected || !this.#selected || !this.#model) authFailure('oauth_selected_model_required');
+      return { sessions: this.#sessions, registration: this.#selected, model: this.#model, reviewed: this.#lessons?.provider.reviewed ?? false };
+    }, vaultScope, this.planningPolicy) };
+    return this.#planning.provider;
+  }
+  cancelPlanning(): void { this.#planning?.provider.invalidate(); }
+  async planningSettled(): Promise<void> { await this.#planning?.provider.settled(); }
   status() {
     return { busy: this.#active?.action ?? (this.#stopping ? 'disconnect' as const : null), connected: this.#connected && this.#sessions?.connected === true,
       registrations: this.#rows.map(row => ({ ...row })), selected: this.#selected,
@@ -134,7 +148,7 @@ export class SubscriptionControls {
     if (this.#observations.length === 32) { this.#observations.shift(); this.#dropped++; }
     this.#observations.push(value);
   }
-  private clear(): void { this.#lessons?.provider.invalidate(); this.cancelAssessments(); this.#connected = false; this.#models = []; this.#model = ''; }
+  private clear(): void { this.#lessons?.provider.invalidate(); this.cancelAssessments(); this.cancelPlanning(); this.#connected = false; this.#models = []; this.#model = ''; }
   private available(): void {
     if (this.#cleanupFailed) authFailure('oauth_cleanup_failed');
     if (this.#active || this.#stopping) authFailure('oauth_operation_in_progress');
@@ -148,7 +162,7 @@ export class SubscriptionControls {
   selectModel(model: string): void {
     this.available();
     if (!this.#connected || !this.#models.some(row => row.slug === model)) authFailure('oauth_selected_model_required');
-    this.#lessons?.provider.invalidate(); this.cancelAssessments(); this.#model = model; this.observe({ action: 'model', outcome: 'passed', code: null });
+    this.#lessons?.provider.invalidate(); this.cancelAssessments(); this.cancelPlanning(); this.#model = model; this.observe({ action: 'model', outcome: 'passed', code: null });
   }
   /** Explicit catalog-only reconnect. Keep the same model only if still offered;
    * retain Connect's cancellation, protected-revision and usage-review lifecycle. */
@@ -206,7 +220,7 @@ export class SubscriptionControls {
         await this.#sessions?.disconnect();
         try { await active?.promise; } catch (error) { if (subscriptionFailureCode(error).endsWith('cleanup_failed')) throw error; }
         // A cancelled factory may have arrived after the first disconnect call.
-        await this.#sessions?.disconnect(); await this.assessmentsSettled(); this.clear();
+        await this.#sessions?.disconnect(); await this.assessmentsSettled(); await this.planningSettled(); this.clear();
         if (this.#cleanupFailed) authFailure('oauth_cleanup_failed');
         this.observe({ action: 'disconnect', outcome: 'passed', code: null });
       } catch {

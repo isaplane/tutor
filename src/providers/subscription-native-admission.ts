@@ -7,6 +7,9 @@ import type { SubscriptionInferencePolicy } from './subscription-responses';
 import { validateAssessmentRequest } from '../core/assessment-request';
 import type { AssessmentProvider } from '../core/assessment-provider';
 import type { AssessmentCheckpoint } from '../core/assessment-checkpoint';
+import { validatePlanningRequest } from '../core/planning-request';
+import type { PlanningProvider } from '../core/planning-provider';
+import type { PlanningCheckpoint } from '../core/planning-checkpoint';
 
 export interface NativeSubscriptionSelection { registration: string; model: string; ready: boolean; reviewed: boolean }
 function refuse(code: string): never { throw new SubscriptionLessonFailure(code); }
@@ -112,5 +115,35 @@ export class NativeSubscriptionAdmission implements SubscriptionInferencePolicy 
             } finally { if (this.#pending === pending) this.#pending = undefined; }
           } };
       } };
+  }
+  /** Planning has its own request and durable checkpoint; it shares only the
+   * one-operation owner and exact pending HTTP body with the older purposes. */
+  wrapPlanning(provider: PlanningProvider, checkpoint: PlanningCheckpoint): PlanningProvider {
+    return { identity: id => { this.assertReady(); return provider.identity(id); }, open: (operationId, identity, signal) => {
+      this.assertReady(); if (this.#owner) refuse('subscription_request_in_progress');
+      const controller = new AbortController(), generation = this.#generation, selected = { ...this.selection() };
+      const abort = () => controller.abort(); signal.addEventListener('abort', abort, { once: true }); if (signal.aborted) abort();
+      this.#owner = controller;
+      const release = () => { controller.abort(); signal.removeEventListener('abort', abort); if (this.#owner === controller) this.#owner = undefined; };
+      const active = () => {
+        if (controller.signal.aborted || generation !== this.#generation) refuse('subscription_cancelled');
+        this.assertReady(); const current = this.selection();
+        if (current.registration !== selected.registration || current.model !== selected.model) refuse('subscription_lesson_binding_refused');
+      };
+      let run: ReturnType<PlanningProvider['open']>;
+      try { active(); run = provider.open(operationId, identity, controller.signal); } catch (error) { release(); throw error; }
+      const assertActive = () => { active(); run.assertActive(); }; let responded = false;
+      return { signal: run.signal, assertActive, close: () => { try { run.close(); } finally { release(); } },
+        respond: async (supplied, context, onDelta) => {
+          assertActive(); if (responded || this.#pending) refuse('subscription_native_request_refused'); responded = true;
+          const request = validatePlanningRequest(supplied, context);
+          if (request.model !== selected.model || identity.origin !== 'native') refuse('subscription_lesson_binding_refused');
+          const pending = { body: request.body, used: false, durable: false, active: assertActive }; this.#pending = pending;
+          try {
+            await checkpoint(operationId, identity, request, context); assertActive(); pending.durable = true;
+            const result = await run.respond(request, context, onDelta); assertActive(); return result;
+          } finally { if (this.#pending === pending) this.#pending = undefined; }
+        } };
+    } };
   }
 }

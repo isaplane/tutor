@@ -9,8 +9,9 @@ were unimplemented; the implementation update below supersedes that status.
 The existing [core/native milestones](PHASE5_PLAN.md) remain preserved foundations.
 
 **Implementation update:** [5A local records and approval](PHASE5A_LOCAL_WORKFLOW.md)
-is now implemented at **0.5.0**, from design commit `936c018`. Next is 5B durable
-AI planning; 5B–5F remain unimplemented. The design baseline above is historical.
+is implemented at **0.5.0**. [5B durable planning](PHASE5B_DURABLE_PLANNING.md)
+is implemented at **0.5.1**, from `241b499`. Continue 5C native area/outline review;
+5C–5F remain. The design baseline above is historical.
 
 ## 1. Outcome and completion boundary
 
@@ -375,16 +376,16 @@ No routine reapproval or completed Windows acceptance rerun is required.
 | Milestone | Deliverable | Boundary and verification |
 | --- | --- | --- |
 | **5A — Records and local workflow — implemented** | [0.5.0 local contracts, stores and approval](PHASE5A_LOCAL_WORKFLOW.md); authored area repository and paged index; immutable bounded storage; local draft/approval transitions | Generated proposals only, no model or native planning UI. Generated checks cover renames, authored-text preservation, version/hash/ref errors, stale approvals, forks, interrupted application and no-provider recovery. |
-| **5B — Durable AI planning** | Outline/lesson/follow-up request and response validators, context/source selection, exact attempts, separate planning provider/session/admission seam | Generated transport first. Test wrong purpose/model/refs, malformed/oversized output, injection-as-data, cancellation, duplicates and uncertain outcomes; no accepted draft without terminal validation. |
+| **5B — Durable AI planning — implemented** | Outline/lesson/follow-up request and response validators, context/source selection, exact attempts, separate planning provider/session/admission seam | Generated transport first. Test wrong purpose/model/refs, malformed/oversized output, injection-as-data, cancellation, duplicates and uncertain outcomes; no accepted draft without terminal validation. |
 | **5C — Native study areas and outline approval** | Normal Study areas entry point, brief/source editing, review/revise/approve outline, generic definition/policy materialization and optional details | A new subject works without manual targets or seeded IDs. Opening/reload sends nothing; failed/partial application never activates the outline. Use generated native integration tests before a new scoped live check. |
 | **5D — Lesson/activity planning and execution** | Review/approve a detailed plan; planned lesson/session and activity services; opening/continuation; planned-activity assessment capture/policy/source audit | Teach/apply/check on a new skill; one parent session; preserve old 1–3 lessons/v1 receipts and exact prompts. Test source edits, no automatic grading, stale/unsupported checks, cancellation and resume. |
 | **5E — Feedback and next lesson** | Finish/skip/pause, feedback, follow-up rationale and next-plan review, revised outlines and scope coverage | Test evidence/rule/feedback changes, corrections, incomplete history, active-plan pinning and no mastery from completion. Recurring scheduling remains Phase 6. |
 | **5F — Focused completion** | Combined regression/preservation review and only the needed new Windows study-area workflow | Use a marked Phase 5 local vault, preserve any current one and earlier phases. Record actual new primary-route behavior and remaining limits; do not repeat auth, earlier assessment acceptance, deferred math or waived benchmarks. |
 
-**Next implementation task is 5B**, following the completed 5A record foundation.
-Add exact planning attempts and separately validated purpose/admission with generated
-transport. Do not expose a nonfunctional native AI-planning command. The original
-design-only milestone left runtime 0.3.25 unchanged; 5A now advances to 0.5.0 under
+**Next implementation task is 5C**, following the completed 5A/5B foundations.
+Wire the native area/outline screen with bounded sources and lifecycle handling,
+then prepare its first focused new local check. The original design-only milestone
+left runtime0.3.25 unchanged;5A/5B advance to0.5.0/0.5.1 under
 the [phase-aligned development convention](DEVELOPMENT_CONTEXT.md#development-build-versions).
 
 ## 10. Completion evidence and preserved limits

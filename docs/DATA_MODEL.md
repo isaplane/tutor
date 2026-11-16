@@ -469,3 +469,11 @@ requests, hashes, byte counts and history remain readable unchanged. New direct
 requests use v2, including subsequent explicitly submitted turns in existing
 lessons. Transport `subscription.responses.v1` and lesson schema 3 are unchanged;
 legacy Codex context keeps `tutor.v1`. No automatic conversion or resend occurs.
+
+## Phase 5B planning attempts and model provenance
+
+Runtime0.5.1 adds immutable study planning attempts with exact request/context,
+terminal completion and app identity allocations. New v2 proposals derive from that
+proof; v1 study proposals and all earlier evidence/lesson formats remain unchanged.
+See [the durable planning contract](PHASE5B_DURABLE_PLANNING.md). Planning creates
+no evidence, mastery, session or automatic approval. Native activation follows in5C.

@@ -5,6 +5,10 @@ import type { PreparedAssessmentRequest } from '../core/assessment-request';
 import type { Snapshot } from '../core/schemas';
 import type { AssessmentTarget } from '../core/assessment-proposal';
 import { AssessmentResponseStream } from './assessment-response-stream';
+import { PlanningResponseStream } from './planning-response-stream';
+import { validatePlanningRequest } from '../core/planning-request';
+import type { PreparedPlanningRequest } from '../core/planning-request';
+import type { PlanningContext } from '../core/planning-context';
 import type { SubscriptionTextResponseStream } from './subscription-response-stream';
 import { SubscriptionResponseStream, SubscriptionSseDecoder, SubscriptionStreamFailure,
   SUBSCRIPTION_RESPONSE_LIMITS, responseRemoteCode } from './subscription-response-stream';
@@ -64,7 +68,8 @@ export class SubscriptionResponseClient {
   #cleanupFailed = false;
   constructor(fetcher: typeof fetch = fetch, policy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE,
     timeouts: Timeouts = SUBSCRIPTION_RESPONSE_LIMITS, private observe: (receipt: SubscriptionResponseReceipt) => void = () => {},
-    private assessmentPolicy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE) {
+    private assessmentPolicy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE,
+    private planningPolicy: SubscriptionInferencePolicy = BLOCKED_SUBSCRIPTION_INFERENCE) {
     for (const name of ['headerMs', 'idleMs', 'totalMs'] as const) {
       if (!Number.isInteger(timeouts[name]) || timeouts[name] < 1 || timeouts[name] > SUBSCRIPTION_RESPONSE_LIMITS[name]) throw new Error('subscription_http_options_refused');
     }
@@ -76,6 +81,10 @@ export class SubscriptionResponseClient {
   }
   assertAssessmentReady(): void {
     try { this.assessmentPolicy.assertReady(); }
+    catch { throw new SubscriptionResponseFailure('subscription_inference_blocked', emptyDiagnostic(), ''); }
+  }
+  assertPlanningReady(): void {
+    try { this.planningPolicy.assertReady(); }
     catch { throw new SubscriptionResponseFailure('subscription_inference_blocked', emptyDiagnostic(), ''); }
   }
   get requestCount(): number { return this.#requests; }
@@ -97,6 +106,16 @@ export class SubscriptionResponseClient {
     try { request = validateAssessmentRequest(prepared, snapshot, target); stream = new AssessmentResponseStream(operationId, request, snapshot, target); }
     catch { throw new SubscriptionResponseFailure('subscription_request_refused', emptyDiagnostic(), ''); }
     const result = await this.exchange(request, stream, accessToken, signal, onDelta, () => this.assertAssessmentReady(), true);
+    if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text);
+    return { ...result, completion: stream.completion };
+  }
+  async plan(operationId: string, prepared: PreparedPlanningRequest, context: PlanningContext,
+    accessToken: string, signal: AbortSignal, onDelta: (text: string, signal: AbortSignal) => void | Promise<void> = () => {}) {
+    this.assertPlanningReady();
+    let request: PreparedPlanningRequest, stream: PlanningResponseStream;
+    try { request = validatePlanningRequest(prepared, context); stream = new PlanningResponseStream(operationId, request, context); }
+    catch { throw new SubscriptionResponseFailure('subscription_request_refused', emptyDiagnostic(), ''); }
+    const result = await this.exchange(request, stream, accessToken, signal, onDelta, () => this.assertPlanningReady(), true);
     if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text);
     return { ...result, completion: stream.completion };
   }

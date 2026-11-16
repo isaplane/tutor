@@ -1,4 +1,68 @@
-# Phase 5A implemented; continue with durable AI planning
+# Phase 5B implemented; continue through native outline review
+
+Updated November 16, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
+[the revised plan](PHASE5_STUDY_AREAS_PLAN.md), [5A](PHASE5A_LOCAL_WORKFLOW.md)
+and [5B durable planning](PHASE5B_DURABLE_PLANNING.md).
+
+The owner instructed continuing until a real blocker or a new local test is ready.
+**5B is implemented at0.5.1** from clean `241b499` on `phase5/goals-planner`.
+Continue immediately with **5C native study areas and outline approval**, including
+bounded native sources and current-input/lifecycle notifications, then prepare its
+first focused new Windows planning check. That is a useful stopping point, not
+Phase5 completion: actual detailed-lesson execution and feedback remain5D/5E.
+No further routine approval or completed Windows acceptance rerun is needed.
+
+5B adds exact immutable attempts; separate outline/lesson planning prompts, output
+validation and native purpose seams; app-owned definition/activity identities;
+terminal-only v2 model provenance; local no-resend recovery and bounded sources.
+Opening a provider requires an explicit action and fresh durable dispatch. Planning
+creates no evidence, mastery, approval or session. The plugin has not yet enabled
+new planning commands. Assessment commands now use their numeric0.3.19 introduction
+floor, fixing their accidental disappearance after the0.5.x version change.
+
+## Actual validation and preservation
+
+Lint and strict typecheck pass. The full generated run exercised **539 tests**:
+**537 passed**, with two existing auth fixtures failing at `oauth_http_timeout`.
+Both passed unchanged in the isolated follow-up (**2/2**, no skips); all **23 new
+planning tests passed in the full run**. No timeout, validator or test was relaxed.
+Build passes at0.5.1. Logs: `work/phase5b-check.log`,
+`work/phase5b-timing-recheck.log`, `work/phase5b-build.log`. This is an aggregate
+539-case pass with the initial timing failures retained, not a clean single-run claim.
+
+Preservation audit `work/phase5b-preservation-and-links.json` checks252 unchanged
+non-Markdown baseline files, including205 existing source/test/tooling files and
+all41 archived JSON reports. Original specification and protected branch tips are
+unchanged; package/manifest/lock change version only. No real credentials, model,
+user vault or Windows acceptance was used. Standing authorization covers the
+milestone commit/push; inspect Git for its final revision. Keep Phase4 at58cc6ce,
+Phase3 at12e4ae7 and work atbee802c. No reset, force push, worktree, merge or release.
+
+## Next concrete action
+
+Wire a native area editor and calm outline/revision/approval screen to the5A/5B
+services. Bounded source reads must check the marked vault, native file size and
+symlinks and unsaved buffers, including selected notes outside Learning. Separate
+planning policy must share the selected personal Windows registration/model,
+credit-off review and native owner/lease. Opening/reload/recovery never sends.
+Index metadata incrementally; ordinary pages stay bounded. Exclude own planning
+record notifications from unrelated progress invalidation while authoritative
+history checks continue to detect conflicts. Ensure progress fingerprints used in
+persisted contexts do not depend on an instance-local invalidation counter.
+
+Use generated native integration before the first new scoped Windows check. The
+ignored `work/phase5c` directory contains implementation drafts prepared while5B
+checks ran; inspect them before applying. They are not part of the5B runtime or
+validation. A new local test must reuse the existing marked Phase5 vault and keep
+required provider/sign-in/model/credit-off setup before its first planning request.
+Do not repeat accepted auth/Phase1–4 tests or treat this check as full5F completion.
+
+## Previous 5A handoff (historical)
+
+The following5A status is superseded by the5B continuation above. Its preservation
+and historical validation remain accurate.
+
+### Phase 5A implemented; continue with durable AI planning
 
 Updated November 16, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [study-area workflow](STUDY_AREA_WORKFLOW.md), the [revised plan](PHASE5_STUDY_AREAS_PLAN.md)

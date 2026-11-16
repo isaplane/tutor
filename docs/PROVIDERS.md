@@ -272,3 +272,12 @@ That review predates the owner's November 12 approval of
 [app-specific OAuth](PHASE3_ROUTE_PROPOSAL.md). The architecture revision is now
 accepted; production login/inference remain disabled and the first new
 [protection check](PHASE3_LOCAL_PROTECTION.md) uses generated data only.
+
+## Phase 5B separate planning purpose — 0.5.1
+
+[Durable study planning](PHASE5B_DURABLE_PLANNING.md) has fixed outline/lesson
+validators and a separately blocked provider/session/HTTP purpose. It shares the
+selected personal registration, model, credit-off review, native operation owner
+and lease with existing purposes. Teaching/assessment access does not enable it.
+Generated native transport is tested; plugin UI activation follows in5C. No real
+request, new auth acceptance, retry, renewal or fallback is added by this milestone.

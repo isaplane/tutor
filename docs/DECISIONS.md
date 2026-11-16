@@ -878,3 +878,14 @@ Generated checks pass **516 tests (38 new), lint/typecheck/build**, with no real
 credential/model request, existing user vault or repeated Windows acceptance.
 The dedicated study-file adapter stays unwired and shares only the reviewed
 marked-vault/exclusive-create helper with the old assessment adapter. Next is 5B.
+
+## November 16, 2026 — terminal study planning provenance
+
+Phase5B stores the exact planning request and bounded private output separately
+from proposals. A terminal validated attempt and app-minted allocation establish
+v2 model provenance; learner revisions retain it without claiming model authorship.
+Recovery never resends. Planning admission remains a distinct purpose under the
+existing selected native owner/lease. These are implementation choices supporting
+the approved study-area workflow, not new educational requirements. See
+[the contract](PHASE5B_DURABLE_PLANNING.md). Development0.5.1 also restores assessment
+commands across phase-version bumps using their numeric introduction floor.

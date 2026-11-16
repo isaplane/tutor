@@ -54,6 +54,7 @@ import type { ActivityChoice } from './core/native-planner';
 import type { CandidatePlan } from './core/planner';
 import { GoalModal } from './obsidian/goal-modal';
 import { PlannerModal } from './obsidian/planner-modal';
+import { runtimeAtLeast } from './core/runtime-version';
 
 const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema,
   provider: z.enum(['mock', 'codex', 'subscription']).default('mock'), modelId: z.string().max(101).default(''),
@@ -114,7 +115,7 @@ export default class FoundationPlugin extends Plugin {
     if (!this.nativeAssessmentAvailable() || this.liveCheck.prepared) throw new Error('assessment_native_unavailable');
     this.nativeAdmission.assertReady();
   } };
-  private nativeAssessmentAvailable(): boolean { return /^0\.3\.\d+$/.test(this.manifest.version) && Number(this.manifest.version.split('.')[2]) >= 19; }
+  private nativeAssessmentAvailable(): boolean { return runtimeAtLeast(this.manifest.version, [0, 3, 19]); }
   private inferenceAdmission() { return this.liveCheck.prepared ? this.liveCheck : this.nativeAdmission; }
   private liveContext: ReturnType<typeof liveCheckContextSchema.parse> | undefined;
   readonly subscription: SubscriptionControls = new SubscriptionControls(async signal => {

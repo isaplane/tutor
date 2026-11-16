@@ -13,8 +13,10 @@ const uuid = '[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f
 const digest = '[0-9a-f]{64}';
 const filePattern = new RegExp(`^(?:(?:Domains|Goals|Competencies)/${uuid}\\.md|Records/(?:` +
   `(?:StudyPlanning|StudyLessons)/${uuid}/(?:Start\\.json|State/${digest}\\.json)|` +
+  `StudyAttempts/${uuid}/(?:Start\\.json|(?:Intent|State)/${digest}\\.json)|` +
   `StudyApprovals/${uuid}/${digest}/${uuid}/(?:Intent|Commit)\\.json|StudyPolicies/${uuid}/Binding\\.json))$`);
 const folderPattern = new RegExp(`^Records/(?:(?:StudyPlanning|StudyLessons)/${uuid}(?:/State)?|` +
+  `StudyAttempts/${uuid}(?:/(?:Intent|State))?|` +
   `StudyApprovals/${uuid}/${digest}(?:/${uuid})?|StudyPolicies/${uuid})$`);
 
 /** Dedicated local-record adapter; deliberately has no overwrite/delete methods.

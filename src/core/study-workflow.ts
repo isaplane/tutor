@@ -23,10 +23,14 @@ const definitionFolder = { domain: 'Domains', competency: 'Competencies', goal: 
 export class StudyWorkflow {
   private generation = 0;
   constructor(readonly areas: StudyAreaRepository, readonly store: StudyStore,
-    private readonly preferences: () => unknown, private readonly clock = () => new Date().toISOString()) {
+    private readonly preferences: () => unknown, private readonly clock = () => new Date().toISOString(),
+    private readonly modelProof: (proposal: StudyProposal, current: boolean) => Promise<void> = async () => { throw new Error('study_model_proof_required'); }) {
     if (areas.notes.root !== store.root) throw new Error('study_root_mismatch');
   }
   private settings() { return parseLearningPreferences(this.preferences()); }
+  private async proof(proposal: StudyProposal, current = false): Promise<void> {
+    if (proposal.schemaVersion === 2) await this.modelProof(proposal, current && proposal.provenance === 'model');
+  }
   /** Native source/settings/catalog listeners will invalidate queued work in 5C. */
   invalidate(): void { this.generation++; }
   private async sources(area: StudyArea): Promise<StudyInput['sources']> {
@@ -126,6 +130,27 @@ export class StudyWorkflow {
     if (latest.textHash !== read.textHash || hash(this.settings()) !== settingsHash) throw new Error('study_input_stale');
     return studyInputSchema.parse({ area: read.area, areaHash: hash(read.area), areaTextHash: read.textHash,
       settingsHash, graphHash: graph.hash, sources });
+  }
+  /** Normalized app-owned content only; input must still match the exact AI
+   * request context. This method cannot allocate or attest model provenance. */
+  async planningInput(areaId: string, outline: Outline, approved = false): Promise<StudyInput> {
+    return this.input(await this.areas.read(areaId), outline, approved);
+  }
+  async importModelProposal(value: StudyProposal): Promise<Ref> {
+    const p = studyProposalSchema.parse(value);
+    if (p.schemaVersion !== 2 || p.provenance !== 'model' || p.revision !== 0 || p.status !== 'draft') throw new Error('study_model_proof_required');
+    await this.proof(p, true); await this.current(p, p.kind === 'study.lesson-proposal');
+    if (p.kind === 'study.outline-proposal') {
+      await this.contextMeanings(p); const graph = await this.graph(p.outline, false);
+      for (const binding of this.bindings(p, newId(), p.createdAt)) this.policy(binding, graph.index);
+    }
+    await this.store.proposalIsUnclaimed(p);
+    const existing = await this.store.proposal(p.id);
+    if (existing) {
+      if (hash(await this.store.proposal(p.id, hash(p)) ?? null) !== hash(p)) throw new Error('study_proposal_conflict');
+      return studyRef(p);
+    }
+    return this.store.saveProposal(p);
   }
   private async contextMeanings(proposal: OutlineProposal): Promise<void> {
     if (!proposal.parent) return;
@@ -232,6 +257,7 @@ export class StudyWorkflow {
   async approve(ref: Ref): Promise<ApprovalRef> {
     const generation = this.generation;
     const p = await this.draft(ref);
+    await this.proof(p, true);
     await this.current(p, p.kind === 'study.lesson-proposal');
     const now = this.clock(), id = newId();
     const intent = studyApprovalSchema.parse({ schemaVersion: 1, kind: 'study.approval', id, areaId: p.areaId, createdAt: now,
@@ -298,6 +324,7 @@ export class StudyWorkflow {
   }
   private async verifyApplied(intent: StudyApproval): Promise<CatalogIndex> {
     const p = intent.proposal;
+    await this.proof(p);
     if (p.kind !== 'study.outline-proposal') {
       const approved = await this.selectedOutline(p.areaId);
       this.lessonScope(p.lesson, approved, p.input.sources);
