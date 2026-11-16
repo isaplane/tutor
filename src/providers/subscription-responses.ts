@@ -13,6 +13,7 @@ import type { SubscriptionTextResponseStream } from './subscription-response-str
 import { SubscriptionResponseStream, SubscriptionSseDecoder, SubscriptionStreamFailure,
   SUBSCRIPTION_RESPONSE_LIMITS, responseRemoteCode } from './subscription-response-stream';
 import type { StreamDiagnostic } from './subscription-stream-diagnostic';
+import { PLANNING_RESPONSE_LIMITS } from './planning-response-limits';
 
 export const SUBSCRIPTION_RESPONSES_ENDPOINT = 'https://api.openai.com/v1/responses';
 export const RESPONSE_CONTENT_TYPES = ['event_stream', 'json', 'html', 'other', 'missing'] as const;
@@ -118,13 +119,13 @@ export class SubscriptionResponseClient {
     let request: PreparedPlanningRequest, stream: PlanningResponseStream;
     try { request = validatePlanningRequest(prepared, context); stream = new PlanningResponseStream(operationId, request, context); }
     catch { throw new SubscriptionResponseFailure('subscription_request_refused', emptyDiagnostic(), ''); }
-    const result = await this.exchange(request, stream, accessToken, signal, onDelta, () => this.assertPlanningReady(), true);
+    const result = await this.exchange(request, stream, accessToken, signal, onDelta, () => this.assertPlanningReady(), true, 'planning');
     if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text, null, result.stream);
     return { ...result, completion: stream.completion };
   }
   private async exchange<Output extends object>(request: { body: string; requestHash: string }, stream: SubscriptionTextResponseStream<Output>,
     accessToken: string, signal: AbortSignal, onDelta: (text: string, signal: AbortSignal) => void | Promise<void>,
-    ready: () => void, awaitCleanup = false) {
+    ready: () => void, awaitCleanup = false, purpose: 'standard' | 'planning' = 'standard') {
     const diagnostic = emptyDiagnostic();
     if (this.#cleanupFailed) throw new SubscriptionResponseFailure('subscription_cleanup_failed', diagnostic, '');
     if (this.#busy) throw new SubscriptionResponseFailure('subscription_request_in_progress', diagnostic, '');
@@ -132,7 +133,8 @@ export class SubscriptionResponseClient {
     if (typeof accessToken !== 'string' || !/^[^\s\x00-\x1f\x7f]{1,32768}$/.test(accessToken)) throw new SubscriptionResponseFailure('subscription_credential_refused', diagnostic, '');
     if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', diagnostic, '');
     this.#busy = true;
-    const controller = new AbortController(), decoder = new SubscriptionSseDecoder();
+    const controller = new AbortController(), decoder = new SubscriptionSseDecoder(purpose);
+    const limits = purpose === 'planning' ? PLANNING_RESPONSE_LIMITS : SUBSCRIPTION_RESPONSE_LIMITS;
     let sent = false, completed = false, code: string | null = null, remoteCode: string | null = null;
     let failure = 'subscription_cancelled', reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
     let responseBody: ReadableStream<Uint8Array> | null | undefined;
@@ -177,7 +179,7 @@ export class SubscriptionResponseClient {
       const requestId = response.headers.get('x-request-id');
       diagnostic.requestId = requestId && /^[A-Za-z0-9_-]{1,128}$/.test(requestId) ? requestId : null;
       if (response.redirected || (response.url && response.url !== SUBSCRIPTION_RESPONSES_ENDPOINT)) throw new SubscriptionStreamFailure('subscription_http_redirect_refused');
-      const cap = response.status === 200 ? SUBSCRIPTION_RESPONSE_LIMITS.streamBytes : SUBSCRIPTION_RESPONSE_LIMITS.errorBytes;
+      const cap = response.status === 200 ? limits.streamBytes : SUBSCRIPTION_RESPONSE_LIMITS.errorBytes;
       const declared = response.headers.get('content-length');
       if (declared !== null && (!/^\d+$/.test(declared) || !Number.isSafeInteger(Number(declared)) || Number(declared) > cap))
         throw new SubscriptionStreamFailure('subscription_http_response_bounds');

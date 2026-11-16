@@ -4,8 +4,9 @@ Implemented November 16, 2026 (America/New_York), runtime **0.5.2**, from
 `45d65a9` on `phase5/goals-planner`. Uses [5A local approval](PHASE5A_LOCAL_WORKFLOW.md)
 and [5B durable planning](PHASE5B_DURABLE_PLANNING.md). The first new
 [Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md) reached a failed first
-suggestion. [0.5.3 diagnostics](PHASE5C_PLANNING_DIAGNOSTICS.md) records the supplied
-evidence, unknown original cause and next bounded local action.
+suggestion. [0.5.3 diagnostics](PHASE5C_PLANNING_DIAGNOSTICS.md) retained the next
+failure's cause: the inherited stream-size cap. [0.5.4](PHASE5C_PLANNING_LIMITS.md)
+fixes that capacity mismatch and prepares one new bounded local action.
 This milestone does not complete the whole Phase 5 workflow.
 
 ## Learner flow

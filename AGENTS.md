@@ -4,7 +4,22 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
-- Latest follow-up (November 16): the first Windows Suggest outline failed with
+- Latest repair (November 16): the next owner diagnostic confirms the planning
+  HTTP stream exceeded 512 KiB: 525,093 received bytes, 8,795 text bytes, 1,802
+  accepted events, HTTP200 and `subscription_http_response_bounds`. Missing MIME
+  is supported and was not the cause. **0.5.4** gives planning its own bounded
+  8 MiB stream / 256 KiB frame / 32,768-event profile and planning-only diagnostic
+  counters. Teaching/assessment, 64 KiB planning output, deadlines, accepted events,
+  terminal proof and no-resend behavior stay unchanged. Preserve both failed
+  attempts; the first attempt's discarded cause stays unknown. Follow
+  [the size-limit fix](docs/PHASE5C_PLANNING_LIMITS.md) for one new explicit request
+  in the existing area. Checks: 572 cases, 571 passed in the full run; one old
+  helper interruption and its leftover bundle needed an unchanged isolated recheck,
+  now passed. All 8 new cases and lint/typecheck/build pass. Preserve this mixed-run
+  qualification in [HANDOFF](docs/HANDOFF.md). The audit preserves 283 non-Markdown
+  files and all 41 reports. No completed Windows rerun, migration, 5D start, merge
+  or release.
+- Previous diagnostic update (November 16): the first Windows Suggest outline failed with
   uncertain delivery and `planning_provider_failed`. The owner supplied the saved
   request/draft. Exact hashes, output parsing and normalization pass offline; a
   generated workflow also accepts the same content. The actual stream/native

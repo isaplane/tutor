@@ -1,86 +1,99 @@
-# Phase 5C: planning failure diagnostics and one new local request
+# Phase 5C: planning stream-size fix and one new local request
 
-Updated November 16, 2026 (America/New_York). Current runtime **0.5.3** on
-`phase5/goals-planner`, from **1f17aa0**. Read `AGENTS.md`, [PRD](PRD.md),
+Updated November 16, 2026 (America/New_York). Current runtime **0.5.4** on
+`phase5/goals-planner`, from **5724c5f**. Read `AGENTS.md`, [PRD](PRD.md),
 [the revised plan](PHASE5_STUDY_AREAS_PLAN.md) and
-[the diagnostic follow-up](PHASE5C_PLANNING_DIAGNOSTICS.md).
+[the size-limit repair](PHASE5C_PLANNING_LIMITS.md).
 
-## Confirmed evidence and remaining blocker
+## Confirmed cause of the latest failure
 
-The owner's first Windows Suggest outline failed with **Status: failed**,
-**Delivery: uncertain** and `planning_provider_failed`. They supplied the saved
-request and draft after the initial screenshot. The exact request/context hash,
-output parsing and normalization all pass offline. The same outline content also
-publishes in a generated workflow with a fresh fixture context. No model request
-or access to the owner's vault was used to inspect it; the upload stays uncommitted.
+After the diagnostic update, the owner reported failed / uncertain with
+`subscription_http_response_bounds`: HTTP200, missing Content-Type, **525,093
+stream bytes**, **8,795 text bytes**, **1,802 events seen and accepted**, last event
+`response.output_text.delta`, no rejected event/item/stage and no metadata events.
+This confirms the inherited **512 KiB (524,288-byte) HTTP stream cap** stopped the
+request. The next received chunk exceeded it by 805 bytes and was refused before
+parsing. Missing Content-Type is already supported and was not this refusal.
 
-The original failure remains **unknown**. The old service discarded the specific
-transport/stream/local error. Valid JSON cannot reconstruct a terminal event,
-cleanup, live catalog or storage state, and cannot authorize a proposal from a
-failed attempt. Do not call this an output-format rejection or a provider outage.
-The screenshot does not independently establish the installed runtime version.
-The first outline check is blocked, not passed; revision/approval remain unexercised.
+Planning allowed 64 KiB of output but inherited transport/framing limits designed
+for shorter teaching replies. Small deltas carry JSON/SSE framing and terminal
+events repeat text, so wire size substantially exceeds the outline string.
+The report identifies a capacity defect, not an outline/brief-format rejection.
 
-## Implemented follow-up and stopping point
+The original diagnostic-free attempt's cause remains unknown. Its supplied exact
+request/output validated offline, but that does not reconstruct the missing stream
+or native state. Do not retrospectively assign the new report to that first attempt.
+Keep both attempts and private drafts unchanged. Neither has completion authority.
 
-0.5.3 adds optional bounded failure diagnostics to new failed/cancelled planning
-states: a fixed code, service stage and existing safe HTTP/stream metadata where
-available. Responses and lease-cleanup failures preserve stream diagnostics. The
-UI now distinguishes failure from validated-but-unpublished drafts and explains
-uncertain delivery and missing old diagnostics. **Copy diagnostic** copies a small
-report without the private request, draft or account/request identities; selectable
-text remains available if clipboard access fails.
+## Implemented repair and stopping point
 
-This fixes misleading feedback and lost diagnostics, not the as-yet-unknown
-underlying failure. Old attempts remain byte-exact and readable. No parser,
-accepted event, prompt, timeout, admission, approval or retry behavior was relaxed.
-A diagnostic never grants completion authority. No new inference runs in cloud.
+0.5.4 selects a fixed profile only in planning HTTP: **8 MiB total stream, 256 KiB
+per SSE frame, 32,768 events**. The larger frame budget handles JSON quoting of a
+valid output inside terminal events. Planning diagnostics retain the larger event
+counts without widening the original 4,096-event teaching/assessment receipt schema.
+The UI explains transfer/frame/output bounds without suggesting automatic retries.
 
-The owner asked to continue until a blocker or a new local test was ready. Stop
-here for the [one-request local follow-up](PHASE5C_PLANNING_DIAGNOSTICS.md#one-new-local-planning-request):
-update to 0.5.3, use the existing marked Phase 5 vault and street-tree area, make
-one explicit new request, and report the outline or copy its new diagnostic.
-Preserve the first failed request. Do not restart area creation, repeat completed
-Windows/auth/assessment acceptance, or start 5D before resolving this result.
+Planning text stays at 64 KiB; teaching/assessment retain their existing transport
+and output limits. Error bodies stay at 32 KiB, items at 8, and header/idle/total
+limits at 15/30/120 seconds. Accepted events, exact requests/prompts, context/model
+binding, native admission, cleanup, terminal-only publication and approval remain
+unchanged. No resending, fallback, renewal, old-record migration or promotion.
+
+Stop for the [one-request local follow-up](PHASE5C_PLANNING_LIMITS.md#one-new-local-request):
+update to 0.5.4, use the existing marked Phase 5 vault and street-tree area, make
+one new explicit Suggest outline request, then report the draft or copy its new
+diagnostic. No new area creation or completed Windows/auth/assessment acceptance
+rerun. Do not repeat the superseded 0.5.3 procedure or start 5D before this outcome.
 
 ## Actual validation and preservation
 
-**`npm run check` passes: 564 tests (10 new), zero failures/skips/cancellations,
-lint, strict typecheck and build at 0.5.3**, on Node26.13.1/npm12.2.2. The completed
-full run is `work/phase5c-diagnostic-check.log`. Preservation/link audit
-`work/phase5c-diagnostic-preservation-and-links.json` passes against 1f17aa0:
-278 unchanged non-Markdown files, including 231 source/test/tooling and all 41
-archived reports. Exact offline request/output inspection is logged in
-`work/phase5c-offline-inspection.log` without private text. The first targeted run
-(`work/phase5c-diagnostic-targeted.log`) passed 62/63:
-one new fixture used an invalid SSE event name and hit framing validation before
-its intended unknown-event check. The fixture name was corrected; no parser or
-acceptance check was changed. An initial full run was interrupted by the workspace
-restart and is retained as `work/phase5c-diagnostic-check-interrupted.log`.
+Lint and strict typecheck pass. The full generated run has **572 tests: 571
+passed, one existing Phase 3 helper subprocess returned a null exit status** under
+its existing 20-second timeout. The termination cause was not printed. The first
+isolated recheck completed its functional checks but found the generated bundle
+left by that interrupted child. Its three compiled files were inspected, hashed
+and moved intact to ignored `work/phase5c-stream-interrupted-helper-44WSP1`.
+The unchanged test then passes **1/1** (20.4 seconds); build passes at **0.5.4**.
+This is an aggregate 572-case pass across the full run and recheck, not a clean
+single-run claim. No old test, timeout or validator was relaxed.
 
-The runtime package/manifest/lock roots advance together to 0.5.3; dependencies and
-engines remain unchanged. The original specification, all 41 archived JSON reports,
-protected branches and prior evidence remain preserved. Standing authorization
-covers commit/push of this buildable milestone; inspect Git for its final revision.
-No merge, release, worktree, reset, migration, real credentials or user-vault writes.
+All **8 new cases** pass in the full run and the **55-case focused run**. The
+fragmented-outline regression failed on 0.5.3 as expected. An initial test-only
+TypeScript return annotation was corrected before the full run. Logs:
+`work/phase5c-stream-before.log`, `work/phase5c-stream-targeted.log`,
+`work/phase5c-stream-check.log`, `work/phase5c-stream-recheck.log`,
+`work/phase5c-stream-cleanup-recheck.log`, `work/phase5c-stream-build.log`.
+The preserved bundle inventory is `work/phase5c-stream-helper-preservation.json`.
 
-## Remaining Phase 5 scope
+Audit against 5724c5f: `work/phase5c-stream-preservation-and-links.json` passes
+**283 unchanged non-Markdown files**, including **236 source/test/tooling files
+and all 41 archived reports**, original specification, local branch tips, matching
+version roots, unchanged dependencies/engines, Markdown links/anchors and whitespace.
+Phase 3/4 remote tips were independently checked unchanged.
+Package/manifest/lock roots advance together to 0.5.4; dependencies/engines remain
+unchanged. Preserve the original specification, all 41 archived JSON reports,
+protected branch tips, prior evidence and saved attempts. Standing authorization
+covers commit/push after the checks; inspect Git for the final revision. No real
+credentials, cloud inference, user-vault writes, release, merge, worktree or reset.
+The first local outline/revision/approval workflow remains unaccepted until observed.
+
+## Remaining Phase 5 scope and prior validation
 
 5A local records/approval, 5B durable AI planning and 5C native outline review are
 implemented. Detailed lesson/activity UI and generic execution/capture remain
-**5D**, feedback/follow-up remains **5E**, completion review remains **5F**. Planning
-is not mastery or a completed learning session. Reviews remain Phase 6, broader
-source intake/incorporation Phase 8. Preserve old formats/prompts/evidence,
-no-resend recovery and one parent session across future planned activities.
+**5D**, feedback/follow-up **5E**, completion review **5F**. Planning is not mastery
+or a completed learning session. Reviews remain Phase 6; broader source intake
+Phase 8. Preserve old formats/prompts/evidence and one parent session across future
+planned activities. Phase 4's original coverage diagnostic and deferred math/
+platform/performance limits remain unverified.
 
-Previous 5C commit **1f17aa0** at 0.5.2 had 554 generated tests: 553 passed in the
-full run and one old Phase 3 UTF-8 subprocess timeout passed unchanged in isolated
-recheck. All 15 new cases, lint/typecheck/build passed. Its audit preserved 272
-non-Markdown baseline files, including 226 source/test/tooling and 41 reports.
-Keep that historical mixed-run qualification. 5B is **45d65a9**, 5A **241b499**,
-Phase 4 **58cc6ce**, Phase 3 **12e4ae7**, and work **bee802c**. Phase 4's original
-coverage diagnostic, deferred math rendering and platform/performance limits
-remain unverified.
+Previous 0.5.3 commit **5724c5f** passes 564 generated tests (10 new), lint/typecheck/
+build; its audit preserved 278 non-Markdown files, including 231 source/test/tooling
+and all 41 reports. See [diagnostic history](PHASE5C_PLANNING_DIAGNOSTICS.md).
+Previous 5C **1f17aa0** at 0.5.2 had 554 tests: 553 passed in the full run, one old
+Phase 3 subprocess timeout passed unchanged in isolated recheck. Keep that mixed-run
+qualification. 5B is **45d65a9**, 5A **241b499**, Phase 4 **58cc6ce**, Phase 3
+**12e4ae7**, and work **bee802c**. No earlier accepted Windows test is repeated.
 
 ## Previous 5B handoff (historical)
 

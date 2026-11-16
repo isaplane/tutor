@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { streamDiagnosticSchema } from '../providers/subscription-stream-diagnostic';
+import { planningStreamDiagnosticSchema } from '../providers/subscription-stream-diagnostic';
 import { SUBSCRIPTION_REMOTE_CODES } from '../providers/subscription-response-stream';
 
 /** Fixed diagnostic vocabulary only. Arbitrary error messages, payloads, paths,
@@ -44,7 +44,7 @@ export const planningDiagnosticSchema = z.strictObject({
     receivedBytes: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
     bodyShape: z.enum(['stream', 'error', 'detail', 'other', 'non_json']).nullable(),
     remoteCode: z.string().refine(value => SUBSCRIPTION_REMOTE_CODES.has(value)).nullable(),
-    stream: streamDiagnosticSchema.optional(),
+    stream: planningStreamDiagnosticSchema.optional(),
   }).optional(),
 });
 export type PlanningDiagnostic = z.infer<typeof planningDiagnosticSchema>;

@@ -64,6 +64,11 @@ checkpoints coalesce at 4 KiB and reserve a terminal revision. Serialized escapi
 also has a bound. At most 8 goals, 32 skills, 16 outline units and 6 lesson activities.
 All refusals preserve earlier records. Native filesystem source reads remain 5C.
 
+Later [0.5.4 transport repair](PHASE5C_PLANNING_LIMITS.md): planning's separate
+64 KiB output contract now has 8 MiB total stream, 256 KiB per-frame and 32,768-event
+budgets for framing and repeated terminal text. Earlier teaching/assessment limits,
+planning output limits, deadlines and terminal provenance remain unchanged.
+
 Generated tests cover request/purpose/reference bindings, cycles, source range and
 pre-read bounds, native exact-checkpoint HTTP, one-operation ownership, default
 closure, changed inputs, cancellation/late completion, duplicate requests, uncertain

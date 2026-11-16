@@ -3,15 +3,16 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: Study areas and AI outline planning are implemented; current tutor is 0.5.3.**
+**Status: Study areas and AI outline planning are implemented; current tutor is 0.5.4.**
 Create an area with a broad learning brief, request an outline, ask for changes,
 and approve the displayed draft locally. Goals, skills and saved requests live in
 optional details. The [native implementation](docs/PHASE5C_NATIVE_STUDY_AREAS.md)
 uses exact durable requests and no-resend recovery. The first new
 [Windows outline check](docs/PHASE5C_WINDOWS_OUTLINE_CHECK.md) failed at its first
-suggestion. The saved outline validates offline, but the original failure cause
-was not recorded. [0.5.3](docs/PHASE5C_PLANNING_DIAGNOSTICS.md) improves failure
-diagnostics and wording and prepares one new scoped local request.
+suggestion. A subsequent diagnostic identified an inherited stream-size cap.
+[0.5.4](docs/PHASE5C_PLANNING_LIMITS.md) fixes that capacity mismatch with a bounded
+planning profile and prepares one new scoped local request. Both failed attempts
+remain saved; outline review/approval acceptance is still pending.
 
 The [study-area workflow](docs/STUDY_AREA_WORKFLOW.md) fits the original AI-planning
 direction. Detailed lesson/activity execution and feedback/follow-up remain 5D/5E;

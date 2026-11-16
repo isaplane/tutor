@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { bytes } from '../core/canonical';
 import { parseTutorOutput } from '../core/tutor-output';
 import { emptyStreamDiagnostic, diagnosticEventName, diagnosticEventFingerprint, diagnosticItemType } from './subscription-stream-diagnostic';
+import { PLANNING_RESPONSE_LIMITS } from './planning-response-limits';
 
 export const SUBSCRIPTION_RESPONSE_LIMITS = Object.freeze({ headerMs: 15_000, idleMs: 30_000, totalMs: 120_000,
   eventBytes: 64 * 1024, streamBytes: 512 * 1024, errorBytes: 32 * 1024, events: 4096, outputBytes: 8192, items: 8 });
@@ -259,6 +260,10 @@ export class SubscriptionSseDecoder {
   #name: string | undefined;
   #bytes = 0;
   #count = 0;
+  private readonly limits: { readonly eventBytes: number; readonly events: number };
+  constructor(purpose: 'standard' | 'planning' = 'standard') {
+    this.limits = purpose === 'planning' ? PLANNING_RESPONSE_LIMITS : SUBSCRIPTION_RESPONSE_LIMITS;
+  }
   *push(chunk: Uint8Array, final = false): Generator<unknown> {
     try { this.#buffer += this.#decoder.decode(chunk, { stream: !final }); }
     catch { refuse('subscription_stream_encoding'); }
@@ -268,10 +273,10 @@ export class SubscriptionSseDecoder {
       const line = this.#buffer.slice(0, end), step = this.#buffer[end] === '\r' && this.#buffer[end + 1] === '\n' ? 2 : 1;
       this.#buffer = this.#buffer.slice(end + step);
       this.#bytes += bytes(line) + step;
-      if (this.#bytes > SUBSCRIPTION_RESPONSE_LIMITS.eventBytes) refuse('subscription_event_bounds');
+      if (this.#bytes > this.limits.eventBytes) refuse('subscription_event_bounds');
       if (!line) {
         if (this.#data.length) {
-          if (++this.#count > SUBSCRIPTION_RESPONSE_LIMITS.events) refuse('subscription_event_bounds');
+          if (++this.#count > this.limits.events) refuse('subscription_event_bounds');
           let event: unknown;
           try { event = JSON.parse(this.#data.join('\n')); } catch { refuse(); }
           const tagged = z.object({ type: z.string() }).safeParse(event);
@@ -286,6 +291,6 @@ export class SubscriptionSseDecoder {
         else if (field !== 'id' && field !== 'retry') refuse(); // Never reconnect or use remote retry values.
       }
     }
-    if (this.#bytes + bytes(this.#buffer) > SUBSCRIPTION_RESPONSE_LIMITS.eventBytes) refuse('subscription_event_bounds');
+    if (this.#bytes + bytes(this.#buffer) > this.limits.eventBytes) refuse('subscription_event_bounds');
   }
 }

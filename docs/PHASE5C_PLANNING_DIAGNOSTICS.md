@@ -1,5 +1,10 @@
 # Planning failure follow-up — 0.5.3
 
+**Superseded local action:** the owner supplied the new diagnostic. It identifies
+the 512 KiB HTTP stream cap. Use the [0.5.4 size-limit fix and local steps](PHASE5C_PLANNING_LIMITS.md)
+next; do not repeat the 0.5.3 request below. The first diagnostic-free attempt's
+unknown cause and the historical validation below remain unchanged.
+
 November 16, 2026 (America/New_York), from **1f17aa0** on
 `phase5/goals-planner`. This follows the first
 [Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md).

@@ -1,6 +1,58 @@
 # Validation and test boundaries
 
 
+## Phase 5C planning stream-size repair — 0.5.4
+
+November 16, 2026 (America/New_York), from **5724c5f** on `phase5/goals-planner`.
+The [new diagnostic](PHASE5C_PLANNING_LIMITS.md) confirms the 512 KiB stream cap
+stopped the latest Windows outline request at 525,093 bytes. This repair gives
+planning a separate finite stream/frame/event profile, while preserving old
+teaching/assessment budgets and all completion/admission checks.
+
+Lint and strict typecheck pass. The full generated run has **572 tests: 571 passed,
+one existing Phase 3 helper subprocess returned a null exit status** under its
+existing 20-second timeout. Its exact termination cause was not printed. The first
+isolated recheck completed functional checks, then detected the temporary bundle
+left by the interrupted full-run helper. The three generated `audit.cjs`,
+`baseline.cjs` and `live.cjs` files, with timestamps during that failed run, were
+inspected, hashed and preserved intact under ignored
+`work/phase5c-stream-interrupted-helper-44WSP1`. The unchanged test then passes
+**1/1** (20.4 seconds) with no leftover helper bundle. Build passes at **0.5.4** on
+Node26.13.1/npm12.2.2. This is an aggregate 572-case pass across runs, not a clean
+single-run claim. No old test, timeout, validator or authority rule was relaxed.
+
+All **8 new tests** pass in the full and **55-case focused run**. Coverage includes:
+
+- A generated outline under 12 KiB fragmented into more than 4,096 events and
+  over 512 KiB of wire bytes, with missing Content-Type: terminal completion
+  publishes one draft, leaves approval explicit and sends nothing on recovery.
+- Interrupted/unknown-event endings beyond the old byte/event limits remain
+  failed with preserved diagnostics, no publication and no-resend recovery.
+- A valid quoted outline under 64 KiB whose terminal frame exceeds 64 KiB.
+- Declared and streamed 8 MiB limits, 256 KiB frame and 32,768-event caps,
+  unchanged 64 KiB output and 32 KiB error-body limits, strict diagnostic
+  relationships and unchanged old receipt count bounds.
+- Teaching and assessment retaining their original byte/frame caps despite
+  enabled planning, and readable size-limit UI messages without automatic retry.
+
+The generated fragmented-outline regression failed on 0.5.3 before the repair
+(`work/phase5c-stream-before.log`). Focused runtime checks then passed; an initial
+TypeScript annotation for the generated event list was corrected before the full
+run. Keep the full failure/recheck logs: `work/phase5c-stream-targeted.log`,
+`work/phase5c-stream-check.log`, `work/phase5c-stream-recheck.log`,
+`work/phase5c-stream-cleanup-recheck.log`, `work/phase5c-stream-build.log` and
+`work/phase5c-stream-helper-preservation.json`.
+
+The preservation/link audit `work/phase5c-stream-preservation-and-links.json`
+verifies **283 unchanged non-Markdown baseline files**, including **236 existing
+source/test/tooling files and all 41 archived JSON reports**, original specification,
+protected local branch tips, version-only package/manifest/lock changes, unchanged
+dependencies/engines, links/anchors and whitespace. Phase 3/4 remote tips remain
+unchanged. Old test files are byte-exact. No actual credentials, real model request,
+user vault or completed Windows acceptance test was used. One new local request is
+prepared; outline/revision/approval acceptance and Phase 5 completion remain pending.
+
+
 ## Phase 5C planning failure diagnostics — 0.5.3
 
 November 16, 2026 (America/New_York), from **1f17aa0** on `phase5/goals-planner`.

@@ -2,11 +2,11 @@
 
 **Current November 16 status:** the owner clarified [study areas and AI-led planning](STUDY_AREA_WORKFLOW.md).
 Phase 5A–5C are implemented on `phase5/goals-planner`, including durable AI planning
-and the native Study areas UI. The first new outline request failed; the supplied
-text validates offline, but its specific failure cause was discarded. Current
-**0.5.3** adds [planning diagnostics](PHASE5C_PLANNING_DIAGNOSTICS.md) and prepares
-one new scoped request in the existing area. Preserve the failed attempt; do not
-infer completion or a root cause from valid-looking text. Detailed lesson execution
+and the native Study areas UI. After the first outline failure, the next diagnostic
+confirmed the inherited 512 KiB stream cap. Current **0.5.4** adds a bounded
+[planning transport profile](PHASE5C_PLANNING_LIMITS.md) and prepares one new request
+in the existing area. Preserve both failed attempts; the original attempt's cause
+remains unknown and neither partial text nor diagnostics confer completion. Detailed lesson execution
 and feedback remain 5D/5E in the [revised design](PHASE5_STUDY_AREAS_PLAN.md).
 The simpler goal editor and optional statistics from 0.3.25 remain. Preserve
 Phase 3/4 branches and all prior lessons/reports. The original Phase 4 coverage

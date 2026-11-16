@@ -916,3 +916,21 @@ publication or approval authority. The UI avoids calling this learner rejection
 and separately copies a small report without private prompts/output or identities.
 One new explicit request in the existing area is the next local boundary. No retry,
 parser/admission/timeout relaxation, completed Windows rerun or Phase 5D start.
+
+
+## November 16, 2026 — separate bounded planning transport capacity
+
+The post-diagnostic outline request crossed Tutor's inherited 512 KiB stream cap
+at 525,093 bytes after 1,802 accepted events, with 8,795 bytes of text. This confirms
+a planning capacity defect; missing MIME is supported and no event was rejected.
+The first attempt's missing cause remains unknown. Preserve both saved attempts.
+
+[0.5.4](PHASE5C_PLANNING_LIMITS.md) uses a fixed planning-only profile of 8 MiB total,
+256 KiB per frame and 32,768 events. Planning's 64 KiB output contract needs separate
+headroom for small deltas and JSON-quoted terminal text. These remain provisional
+finite app budgets, not provider limits or new educational policy. The planning
+HTTP method selects the profile; teaching/assessment keep their existing limits.
+Planning diagnostic counters extend without altering legacy receipt validation.
+No timeout, accepted event, output/provenance check, prompt, request, admission,
+cleanup, retry or approval behavior changes. One new scoped local request is the
+next boundary; the full native outline workflow is not yet accepted.

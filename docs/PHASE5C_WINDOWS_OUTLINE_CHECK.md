@@ -5,9 +5,9 @@
 November 16 owner report: the first **Suggest outline** failed with uncertain
 delivery and `planning_provider_failed`. The supplied saved request/output validates
 offline, but 0.5.2 discarded the specific failure reason. The cause remains unknown.
-Keep the saved request. Use the [0.5.3 diagnostic follow-up](PHASE5C_PLANNING_DIAGNOSTICS.md)
-for the next action: one new request in the existing area, with a copyable diagnostic
-if it fails. Do not restart the creation/check sequence below. It is retained as
+The next diagnostic identified a stream-size cap; use the
+[0.5.4 follow-up](PHASE5C_PLANNING_LIMITS.md) for one new request in the existing
+area. Keep both failed requests. Do not restart the creation/check sequence below. It is retained as
 the original test record; revision and approval remain unexercised.
 
 This checks the new brief → AI outline → revision → local approval flow. Detailed

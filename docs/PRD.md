@@ -4,9 +4,10 @@ November 16, 2026 status: the owner clarified the
 [study-area and AI planning workflow](STUDY_AREA_WORKFLOW.md) below and authorized
 the [revised design](PHASE5_STUDY_AREAS_PLAN.md). Milestones 5A–5C implement local
 study-area records, durable AI planning and [native outline review](PHASE5C_NATIVE_STUDY_AREAS.md).
-The first Windows suggestion failed; its saved text validates offline, but the
-specific failure was not retained. [0.5.3 diagnostics](PHASE5C_PLANNING_DIAGNOSTICS.md)
-addresses that gap and misleading feedback. The full workflow is still incomplete:
+The first Windows suggestion failed; improved diagnostics identified an inherited
+stream-size cap on the next attempt. [0.5.4](PHASE5C_PLANNING_LIMITS.md) fixes the
+planning capacity mismatch and prepares one new scoped local request. The full
+workflow is still incomplete:
 lesson execution and feedback remain 5D/5E. Numeric learning rules and old evidence
 interpretation remain unchanged. The simpler goal editor and optional statistics
 introduced in 0.3.25 remain available.

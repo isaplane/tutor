@@ -296,3 +296,10 @@ existing safe stream diagnostics through Responses and lease-cleanup errors into
 new failed planning records. It changes no accepted events, limits, timeouts,
 authentication or retry behavior. Earlier acceptance is retained without a rerun
 or broader claim; one new scoped diagnostic request is prepared.
+
+The subsequent report identifies `subscription_http_response_bounds` at 525,093
+bytes after 1,802 accepted events. [0.5.4](PHASE5C_PLANNING_LIMITS.md) gives only
+planning a bounded 8 MiB stream / 256 KiB frame / 32,768-event profile. Earlier
+teaching/assessment budgets, error bodies, deadlines, event acceptance and
+completion checks remain unchanged. The next local step is one new explicit
+outline request; the two failed attempts remain saved and are never replayed.

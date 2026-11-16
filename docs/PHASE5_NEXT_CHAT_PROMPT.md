@@ -1,31 +1,34 @@
 # Start Phase 5: goals, prerequisites and explained planning
 
-**Current handoff:** [5C native Study areas and outline review](PHASE5C_NATIVE_STUDY_AREAS.md)
-is implemented, with [0.5.3 diagnostics](PHASE5C_PLANNING_DIAGNOSTICS.md) after the
-first Windows suggestion failed. Its saved output validates offline, but the exact
-failure reason was not retained. One new scoped local request is prepared; the
-original cause and Windows outline acceptance remain unresolved. Read
-[HANDOFF](HANDOFF.md) for actual validation and the next boundary.
-Do not repeat completed Windows acceptance or restart 5A–5C.
+**Current handoff:** 5A–5C are implemented, with the
+[0.5.4 planning stream-size repair](PHASE5C_PLANNING_LIMITS.md) after the second
+outline request hit the inherited 512 KiB stream cap. One new scoped local request
+is prepared; outline/revision/approval acceptance remains pending. Read
+[HANDOFF](HANDOFF.md) for actual validation. Do not restart 5A–5C or repeat completed
+Windows acceptance.
 
 ```text
 Continue isaplane/tutor on phase5/goals-planner from its actual current checkout.
-Read AGENTS.md, docs/HANDOFF.md, docs/PHASE5_STUDY_AREAS_PLAN.md and
-docs/PHASE5C_NATIVE_STUDY_AREAS.md and docs/PHASE5C_PLANNING_DIAGNOSTICS.md.
-5A–5C and failure diagnostics are implemented at 0.5.3. The first attempt failed
-with planning_provider_failed and uncertain delivery. Its exact saved request,
-output parsing and normalization pass offline; the actual stream/native failure
-is unknown. Never promote the failed draft or invent its missing diagnostic.
-First incorporate the outcome of the one new 0.5.3 scoped local request. If absent,
-retain the blocked status; do not restart area creation or repeat prior acceptance.
-Fix concrete new-flow issues, or when the owner authorizes continuing, implement 5D:
-detailed lesson/activity review and generic execution, one parent session across
-activities, explicit planned-activity assessment capture and policy/source auditing.
-Then5E supplies feedback and next-lesson planning;5F reviews the complete new loop.
-Preserve old lesson formats/prompts/evidence, no-resend recovery and prior work.
-No automatic migration, old mastery promotion, Phase 6+, merge or release.
-Update owning docs/HANDOFF, run appropriate checks, commit and push each buildable
-milestone under standing authorization. Do not repeat completed Windows tests.
+Read AGENTS.md, docs/HANDOFF.md, docs/PHASE5_STUDY_AREAS_PLAN.md,
+docs/PHASE5C_NATIVE_STUDY_AREAS.md and docs/PHASE5C_PLANNING_LIMITS.md.
+Runtime 0.5.4 fixes a confirmed planning capacity mismatch: the latest report has
+subscription_http_response_bounds at 525,093 bytes (old cap 524,288), 8,795 text
+bytes, 1,802 accepted events and no rejected event. Planning now has finite 8 MiB
+stream / 256 KiB frame / 32,768-event budgets; teaching/assessment, output limits,
+deadlines, accepted events and terminal authority are unchanged. The first
+attempt's discarded failure remains unknown; preserve both attempts and never
+promote partial text or replay uncertain requests.
+First incorporate the outcome of the one new 0.5.4 local request in the existing
+area. If absent, retain the pending status; do not repeat 0.5.3, create another
+area or rerun completed acceptance. Fix concrete issues or resume the remaining
+new outline review/approval steps. Then continue authorized Phase 5D detailed
+lesson/activity planning and generic execution, one parent session per lesson,
+explicit planned-activity assessment capture and policy/source auditing. 5E is
+feedback/next-lesson planning; 5F reviews the complete new loop. Do not claim
+Phase 5 complete from an outline draft. No old format/prompt/evidence rewrite,
+automatic migration, old mastery promotion, Phase 6+, merge or release.
+Update owning docs/HANDOFF, run appropriate checks, commit and push buildable
+milestones under standing authorization. No completed Windows test rerun.
 ```
 
 **November 16 continuation:** the owner clarified [study areas and AI-led lesson

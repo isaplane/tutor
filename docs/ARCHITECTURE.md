@@ -458,3 +458,9 @@ diagnostics into optional terminal-failure data and reports service stages for
 local errors. The optional diagnostic is separate from terminal completion proof.
 The UI explains failure versus pending publication and copies a minimal diagnostic
 without the private context/output. No original attempt is rewritten or retried.
+
+[0.5.4](PHASE5C_PLANNING_LIMITS.md) selects a fixed planning transport/framing
+profile in the planning HTTP method only: 8 MiB total, 256 KiB per frame, 32,768
+events. Teaching/assessment retain their original profiles. Planning diagnostic
+counters extend independently of legacy receipt validation. Output, terminal
+authority, deadlines, admission and no-resend recovery remain unchanged.

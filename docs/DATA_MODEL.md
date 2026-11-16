@@ -498,3 +498,9 @@ validated states cannot carry this field. It cannot confer completion authority.
 The copied `study.planning-report.v1` includes status, delivery, failure, diagnostic
 or null, and received-text byte count; it excludes the request, draft and identities.
 See [the failure follow-up](PHASE5C_PLANNING_DIAGNOSTICS.md).
+
+[0.5.4](PHASE5C_PLANNING_LIMITS.md) admits up to 32,768 events in planning-only
+failure diagnostics, using an extension that retains the same field/relationship
+checks. The original stream receipt schema stays capped at 4,096. Old canonical
+planning records remain unchanged and readable; no migration or request/prompt
+version change is needed for a purpose-specific transport budget.

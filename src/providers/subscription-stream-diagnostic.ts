@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { textHash } from '../core/canonical';
+import { PLANNING_RESPONSE_LIMITS } from './planning-response-limits';
 
 // Diagnostic names only, reviewed against the official Responses SDK event
 // union on 2026-11-14. Membership NEVER admits an event or enables a tool.
@@ -111,6 +112,13 @@ export const streamDiagnosticSchema = z.strictObject({
   }
 });
 export type StreamDiagnostic = z.infer<typeof streamDiagnosticSchema>;
+/** Preserve the original 4096-event receipt schema for teaching/assessment and
+ * archived reports. Only planning failure diagnostics use the larger counters. */
+const planningEventCount = z.number().int().min(0).max(PLANNING_RESPONSE_LIMITS.events);
+export const planningStreamDiagnosticSchema = streamDiagnosticSchema.safeExtend({
+  eventsSeen: planningEventCount, eventsAccepted: planningEventCount,
+  metadataEventsSeen: planningEventCount.optional(), metadataEventsAccepted: planningEventCount.optional(),
+});
 export const emptyStreamDiagnostic = (): StreamDiagnostic => ({ eventsSeen: 0, eventsAccepted: 0,
   lastAcceptedEvent: null, rejectedEvent: null, rejectedEventTypeSha256: null, rejectedItemType: null, rejectionStage: null,
   metadataEventsSeen: 0, metadataEventsAccepted: 0 });
