@@ -1,8 +1,10 @@
 # Development context and fresh-chat handoffs
 
 **Current November 15 status:** the owner invoked the [Phase 5 prompt](PHASE5_NEXT_CHAT_PROMPT.md).
-Its [bounded core milestone](PHASE5_PLAN.md) is implemented on `phase5/goals-planner`
-from verified Phase 4 tip `58cc6ce`; native controls remain separate work. Preserve
+Its [bounded core](PHASE5_PLAN.md) and [native milestone](PHASE5_NATIVE.md) are
+implemented on `phase5/goals-planner` from verified Phase 4 tip `58cc6ce`.
+Runtime0.3.24 passes 477 generated tests/lint/typecheck/build; the focused
+[new Windows check](PHASE5_WINDOWS_CHECK.md) is prepared and unrun. Preserve
 Phase 3/4 branches and all prior lessons/reports. The original Phase 4 coverage
 diagnostic and deferred math check remain unverified. The [Phase 4 prompt](PHASE4_NEXT_CHAT_PROMPT.md)
 remains historical guidance for its diagnostic, not a request to rerun tests.
@@ -40,7 +42,7 @@ using `tools/phase0/prepare-test-vault.mjs`. The marker's Phase 0 name/text are 
 unchanged shared contract. Keep previous phase vaults intact, let a fresh vault
 create its own settings/writer identity, and load existing protected sign-ins on
 the same PC without copying credentials. A populated unmarked folder is preserved;
-choose a new empty folder if preparation refuses. [Current setup steps](PHASE4_WINDOWS_ASSESSMENT.md).
+choose a new empty folder if preparation refuses. [Current setup steps](PHASE5_WINDOWS_CHECK.md).
 
 ## Which document owns what
 
@@ -52,7 +54,7 @@ choose a new empty folder if preparation refuses. [Current setup steps](PHASE4_W
 | `docs/DECISIONS.md` | Accepted/proposed/superseded decisions and rationale |
 | `docs/ARCHITECTURE.md`, `DATA_MODEL.md`, `PROVIDERS.md` | Detailed design and relevant evidence |
 | `docs/ROADMAP.md` | Milestone scope, acceptance criteria and progress |
-| `docs/PHASE2_PLAN.md`, `PHASE3_PLAN.md`, `PHASE4_PLAN.md` | Bounded phase scope and recorded explicit authorization; a plan alone is not authorization |
+| `docs/PHASE2_PLAN.md`, `PHASE3_PLAN.md`, `PHASE4_PLAN.md`, `PHASE5_PLAN.md` | Bounded phase scope and recorded explicit authorization; a plan alone is not authorization |
 | `docs/PHASE3_CLOSEOUT.md`, `PHASE4_CLOSEOUT.md`, `PHASE4_NEXT_CHAT_PROMPT.md` | Phase 3 completion/deferrals, Phase 4 closeout review and current continuation |
 | `docs/TESTING.md` | Reproducible checks and limits of what they demonstrate |
 | `docs/END_CHAT_PROMPT.md` | Copyable instruction to update the handoff before switching chats |

@@ -137,6 +137,21 @@ Choice/override retains readiness blockers without changing graph facts, saved
 goal status or mastery. No new vault format, migration, persistent cache or
 assessment event is introduced. [Contract and limits](PHASE5_PLAN.md).
 
+The [native editor](PHASE5_NATIVE.md) writes only an explicit goal definition:
+name, description, desired performance, targets, priority and status. It retains
+the existing domain/deadline, identity, creation date, body and unrelated YAML.
+The expected hash is the current parsed catalog entity, checked inside the actual
+note update; unrelated authored edits are preserved. Failed/conflicting saves keep
+the draft. Catalog pages and path lookups are rebuildable indexes, not new authority.
+
+Native planning verifies existing assessment action/change receipts and the current
+question/answer plus session definition before using effective evidence. Pending
+intents with no matching committed event withhold readiness without recovery or
+new invalidation records. Previously excluded evidence stays excluded without
+requiring its old source text. Evidence summaries retain session IDs for navigation.
+Explicit planned lessons reuse the existing session/provider formats with the
+selected `goalId` and target competency; the choice itself is never an assessment.
+
 | Entity | Purpose | Authoritative representation |
 | --- | --- | --- |
 | Domain | Subject configuration, enabled dimensions and domain pack | Markdown with versioned YAML properties |

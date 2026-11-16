@@ -77,6 +77,7 @@ export class CatalogIndex {
   private byIdentityProblems = new Map<string, Diagnostic[]>();
   private byIdentityProblemCodes = new Map<string, string[]>();
   private incomingPrerequisites = new Map<string, CatalogPrerequisite[]>();
+  private pages = new Map<string, CatalogEntity[]>();
   revision = hash([]);
   update(path: string, text?: string): void {
     this.notes.delete(path); this.errors.delete(path);
@@ -107,6 +108,16 @@ export class CatalogIndex {
     return paths?.length === 1 ? paths[0] : undefined;
   }
   entities(): CatalogEntity[] { return [...this.notes.values()]; }
+  atPath(path: string): CatalogEntity | undefined {
+    const entity = this.notes.get(path); return entity ? structuredClone(entity) : undefined;
+  }
+  page(kind: CatalogEntity['kind'], offset = 0, limit = 32, domainId?: string) {
+    if (!Number.isInteger(offset) || offset < 0 || !Number.isInteger(limit) || limit < 1 || limit > 64)
+      throw new Error('catalog_page_bounds');
+    const values = this.pages.get(`${kind}:${domainId ?? ''}`) ?? [];
+    return { items: structuredClone(values.slice(offset, offset + limit)), total: values.length, offset,
+      remaining: Math.max(0, values.length - offset - limit) };
+  }
   diagnostics(): Diagnostic[] {
     return [...this.errors.values(), ...this.validation].sort((a, b) =>
       `${a.path}:${a.id}:${a.code}:${a.detail}`.localeCompare(`${b.path}:${b.id}:${b.code}:${b.detail}`));
@@ -190,6 +201,14 @@ export class CatalogIndex {
     this.byIdentityProblemCodes.clear();
     for (const [id, problems] of this.byIdentityProblems)
       this.byIdentityProblemCodes.set(id, [...new Set(problems.map(problem => problem.code))].sort());
+    this.pages.clear();
+    for (const entity of this.notes.values()) {
+      for (const key of [`${entity.kind}:`, ...('domainId' in entity ? [`${entity.kind}:${entity.domainId}`] : [])]) {
+        const values = this.pages.get(key) ?? []; values.push(entity); this.pages.set(key, values);
+      }
+    }
+    for (const values of this.pages.values()) values.sort((a, b) =>
+      ('name' in a ? a.name : a.id).localeCompare('name' in b ? b.name : b.id) || a.id.localeCompare(b.id));
     for (const items of this.incomingPrerequisites.values()) items.sort((a, b) =>
       a.competencyId.localeCompare(b.competencyId) || (a.edgeId ?? '').localeCompare(b.edgeId ?? ''));
     this.revision = hash({ notes: [...this.notes].sort(([a], [b]) => a.localeCompare(b)), errors: this.diagnostics() });
@@ -198,21 +217,24 @@ export class CatalogIndex {
 
 export class CatalogRepository {
   constructor(readonly io: NoteIO, readonly index: CatalogIndex, readonly root: string) {}
-  async create(entity: CatalogEntity, body: string): Promise<string> {
+  async create(entity: CatalogEntity, body: string, beforeWrite: () => void = () => {}): Promise<string> {
     const parsed = catalogSchema.parse(entity);
     if (this.index.path(parsed.id) || this.index.entities().some(e => e.id === parsed.id)) throw new Error('Catalog ID already exists');
     const folders = { domain: 'Domains', concept: 'Concepts', competency: 'Competencies', goal: 'Goals', session: 'Sessions', edge: 'Graph' };
     const path = `${this.root}/${folders[parsed.kind]}/${parsed.id}.md`;
     const text = createNote(parsed, body);
     if (bytes(text) > LIMITS.noteBytes) throw new Error('Catalog note exceeds limit');
-    await this.io.create(path, text); this.index.update(path, text);
+    beforeWrite(); await this.io.create(path, text); this.index.update(path, text);
     return path;
   }
-  async update(entity: CatalogEntity): Promise<void> {
+  async update(entity: CatalogEntity, options: { expectedHash?: string; beforeWrite?: () => void } = {}): Promise<void> {
     const path = this.index.path(entity.id);
     if (!path) throw new Error('Missing or conflicting stable ID');
     let result: string | undefined;
-    await this.io.process(path, text => { result = updateOwned(text, entity); return result; });
+    await this.io.process(path, text => {
+      if (options.expectedHash && hash(entityFromNote(text) ?? null) !== options.expectedHash) throw new Error('catalog_edit_conflict');
+      options.beforeWrite?.(); result = updateOwned(text, entity); return result;
+    });
     if (result !== undefined) this.index.update(path, result);
   }
 }

@@ -102,9 +102,22 @@ satisfy a prerequisite. Invalid or truncated graphs withhold readiness.
 The read-only mastery source must revise its token for changes to evidence,
 attempts, source text and policies. Catalog/settings revisions are checked
 separately before/after reads and before selection; explicit invalidation also
-discards in-flight results. Native source auditing/notification composition is
-still milestone 2, not established by generated core tests. No persistent plan
-cache, native command or automatic lesson/model action exists in milestone 1.
+discards in-flight results. The [0.3.24 native composition](PHASE5_NATIVE.md)
+wraps v2 queries in bounded read-only checks of native receipts, saved change
+intents and current lesson text/definitions, including unsaved editor text.
+Pending changes require matching committed events; planning never invokes the
+assessment workflow's mutating audit/recovery methods. Catalog/evidence/settings
+notifications invalidate immediately, and pending index refreshes block readiness.
+Selection and Start each revalidate a plan to catch unnotified source edits.
+
+`GoalEditor` validates same-domain targets and guards the current goal hash inside
+the existing owned-frontmatter update, retaining authored content and stable IDs.
+Paged native modals expose one goal and bounded candidate/evidence explanations.
+Choice is an in-memory intent. A separate Start action passes its exact goal/target
+to the existing lesson service under provider admission; a guard runs before its
+first durable write. Already accepted local creation may finish after that boundary.
+Submit/assessment remain separate. No persistent plan cache or automatic model action.
+Generated native tests pass; the focused Windows UI check remains unrun.
 
 | Component | Responsibility | Must not own |
 | --- | --- | --- |

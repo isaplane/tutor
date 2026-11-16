@@ -8,12 +8,19 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   **bounded Phase 5** from the [prepared prompt](docs/PHASE5_NEXT_CHAT_PROMPT.md).
   Follow [PHASE5_PLAN.md](docs/PHASE5_PLAN.md). Work on `phase5/goals-planner`
   from verified `58cc6ce`, preserving Phase 3/4 and all prior work. The first
-  planner/graph core milestone is implemented; native selection/source-audit
-  composition is the next milestone. Checks pass 441 generated tests (30 new),
-  lint/typecheck/build. Runtime remains 0.3.23. Reuse catalog
+  planner/graph core and [native milestone](docs/PHASE5_NATIVE.md) are implemented.
+  The owner instructed continuing after the core. Runtime **0.3.24** adds goal
+  editing, audited candidate explanations/choice and separate lesson creation.
+  Checks pass **477 generated tests (36 new)**, lint/typecheck/build. The new
+  [focused Phase 5 Windows check](docs/PHASE5_WINDOWS_CHECK.md) is prepared but
+  unrun; completion review remains. One goal at a time in the native UI, with the
+  existing statistics/language starters and explicit rubric mappings. Reuse catalog
   schemas, typed adjacency and current v2 mastery/settings; incomplete, stale,
   unknown or conflicting evidence cannot satisfy prerequisites. Choices/overrides
-  are in-memory intents with no provider or evidence-write capability. Numeric
+  are in-memory intents with no provider or evidence-write capability. Starting
+  a chosen lesson is separate and preserves existing admission/Submit gates.
+  Planning audits current sources and pending change receipts without recovery
+  or evidence writes; notifications invalidate pending reads/selections. Numeric
   bounds and ranking are provisional. No Phase 6+, merge, release or completed
   Windows acceptance rerun. The original Phase 4 local diagnostic remains
   unverified. This authorization supersedes older Phase 5 exclusions below.

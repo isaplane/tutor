@@ -2,8 +2,8 @@
 
 November 15, 2026 status: the owner authorizes **bounded Phase 5 goals,
 prerequisites and explained planning**. [Plan and completion boundary](PHASE5_PLAN.md).
-The first core milestone is implemented; native controls remain separate work.
-Runtime stays 0.3.23. Phase 3 is complete with documented deferrals; Phase 4's
+The core and [native controls](PHASE5_NATIVE.md) are implemented in **0.3.24**;
+the focused new Windows check and completion review remain. Phase 3 is complete with documented deferrals; Phase 4's
 Windows workflow is accepted, with its original local coverage diagnostic still
 unverified. Existing marked-Windows subscription admission remains binding;
 primary vaults, Phase 6+, optional providers and release/merge are excluded.
@@ -170,7 +170,13 @@ exact-submit/recovery integration and the accepted scoped Windows evidence.
 The legacy Codex factory remains blocked independently of the admitted direct
 route. The implemented [Phase 4](PHASE4_PLAN.md) supplies validated assessment,
 versioned explained mastery and evidence correction. The owner now authorizes
-[Phase 5](PHASE5_PLAN.md); only its first core milestone is implemented so far.
+[Phase 5](PHASE5_PLAN.md); its core and native selection milestones are implemented.
+The native UI currently selects one goal, preserves existing deadlines during
+editing and offers the two existing statistics/language lesson starters. These
+are bounded implementation choices, not new educational requirements. Planning
+and choosing send nothing; starting a chosen lesson and submitting an answer are
+separate explicit actions. [Focused Windows check](PHASE5_WINDOWS_CHECK.md) remains
+unrun, so Phase 5 completion has not been declared.
 
 Work in small, buildable, tested phases. Architecture/checklist A–H is approved and the Windows GPT subscription smoke
 test passed. The bounded Phase 1 foundation is implemented and cloud-checked.

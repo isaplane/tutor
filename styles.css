@@ -47,9 +47,15 @@
 }
 
 .tutor-assessment pre,
-.tutor-assessment blockquote {
+.tutor-assessment blockquote,
+.tutor-planner pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   max-height: 18rem;
   overflow: auto;
+}
+
+.tutor-planner p,
+.tutor-planner h3 {
+  overflow-wrap: anywhere;
 }

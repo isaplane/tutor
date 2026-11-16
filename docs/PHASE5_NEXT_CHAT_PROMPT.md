@@ -1,9 +1,11 @@
 # Start Phase 5: goals, prerequisites and explained planning
 
-**Used November 15, 2026:** the owner instructed beginning this scope. The first
-[planner/graph core milestone](PHASE5_PLAN.md) is implemented on
-`phase5/goals-planner` from verified `58cc6ce`. Read [HANDOFF.md](HANDOFF.md) for
-the current continuation; do not recreate the branch or restart milestone 1.
+**Used November 15, 2026:** the owner instructed beginning this scope, then
+continuing after the core. The [core](PHASE5_PLAN.md) and [native milestone](PHASE5_NATIVE.md)
+are implemented on `phase5/goals-planner` from verified `58cc6ce`, now runtime0.3.24.
+The new [Windows check](PHASE5_WINDOWS_CHECK.md) is prepared and unrun. Read
+[HANDOFF.md](HANDOFF.md) for the current continuation; do not recreate the branch
+or restart completed milestones.
 The original copyable authorization below is retained as the scope record.
 
 Prepared November 15, 2026 (America/New_York) at the owner's request. This handoff

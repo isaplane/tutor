@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { CatalogIndex, CatalogRepository } from './core/catalog';
 import { bytes, canonical, hash, newId, textHash } from './core/canonical';
 import { idSchema, LIMITS } from './core/schemas';
-import { examples, exampleSession } from './domain-packs/examples';
+import { examples, exampleSession, seedId } from './domain-packs/examples';
 import { ObsidianNoteIO, ObsidianRecordIO } from './obsidian/adapters';
 import { requireDisposable } from './obsidian/disposable';
 import { EvidenceLedger } from './storage/ledger';
@@ -48,6 +48,12 @@ import { AssessmentStore } from './storage/assessments';
 import { NativeAssessmentStore } from './storage/native-assessments';
 import { ObsidianAssessmentIO } from './obsidian/assessment-io';
 import { AssessmentModal, assessmentErrorMessage } from './obsidian/assessment-modal';
+import { GoalEditor } from './core/goals';
+import { NativeGoalPlanner, planningLessonPack } from './core/native-planner';
+import type { ActivityChoice } from './core/native-planner';
+import type { CandidatePlan } from './core/planner';
+import { GoalModal } from './obsidian/goal-modal';
+import { PlannerModal } from './obsidian/planner-modal';
 
 const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema,
   provider: z.enum(['mock', 'codex', 'subscription']).default('mock'), modelId: z.string().max(101).default(''),
@@ -88,6 +94,8 @@ export default class FoundationPlugin extends Plugin {
   lessons!: LessonService;
   assessments!: AssessmentService;
   assessmentWorkflow!: AssessmentWorkflow;
+  planning!: NativeGoalPlanner;
+  goalEditor!: GoalEditor;
   readonly gpt = new CodexProvider(productionCodexFactory(() => this.settings?.codexEntry ?? '', () => this.vaultPath()));
   private readonly liveCheck: SubscriptionLiveCheck = new SubscriptionLiveCheck(() => {
     const status = this.subscription.status(), row = status.registrations.find(r => r.id === status.selected);
@@ -134,6 +142,9 @@ export default class FoundationPlugin extends Plugin {
   private assessmentGeneration = 0;
   private assessmentAudits = new Set<string>();
   private assessmentAuditQueued = false;
+  private plannerModal: PlannerModal | undefined;
+  private goalModal: GoalModal | undefined;
+  private planningDirty = false;
   private readonly unloadJournal = new NativeUnloadJournal();
   async onload(): Promise<void> {
     this.running = true;
@@ -196,6 +207,15 @@ export default class FoundationPlugin extends Plugin {
         async action => { const path = this.catalog.path(action.source.sessionId); return path ? this.notes.io.read(path) : undefined; },
         async () => { await requireDisposable(this.ledger.io); if (!this.running || !this.ready) throw new Error('assessment_workflow_stopped'); },
         () => this.subscription.assessmentsSettled());
+      this.planning = new NativeGoalPlanner(this.notes, this.ledger, assessmentStore, this.assessmentWorkflow.store,
+        new MasteryService(this.ledger, assessmentStore, this.catalog), () => this.settings.learning, () => {
+          if (!this.running || !this.ready) throw new Error('planner_closed');
+          if (this.planningDirty || this.refreshQueued || this.changedFiles.size || this.assessmentAuditQueued)
+            throw new Error('planner_refresh_pending');
+        });
+      this.goalEditor = new GoalEditor(this.notes, async () => {
+        await requireDisposable(this.ledger.io); if (!this.running || !this.ready) throw new Error('planner_closed');
+      });
       await this.saveData(this.settings);
       this.persistedSettings = this.settings;
       this.ready = true;
@@ -204,13 +224,16 @@ export default class FoundationPlugin extends Plugin {
       this.registerEvent(this.app.vault.on('delete', file => this.changed(file, true)));
       this.registerEvent(this.app.vault.on('rename', (file, oldPath) => {
         this.assessmentModal?.invalidate();
+        const affectsPlanning = this.planningPath(file.path) || this.planningPath(oldPath);
+        if (affectsPlanning) { this.invalidatePlanning(); this.planningDirty = true; }
         this.enqueue(async () => {
           this.catalog.update(oldPath); await this.ledger.refresh([oldPath, file.path]);
-          await this.refreshNote(file);
+          await this.refreshNote(file); if (affectsPlanning) this.planningDirty = false;
         });
       }));
       this.registerEvent(this.app.workspace.on('editor-change', (_editor, view) => {
         if (this.running && view.editor && view.file?.path.startsWith(`${this.settings.learningRoot}/`)) {
+          this.invalidatePlanning();
           const text = view.editor.getValue(), prior = this.catalog.entities().find(entity => this.catalog.path(entity.id) === view.file!.path);
           this.assessmentWorkflow.sourceChanged(prior?.id ?? '', text); this.assessmentModal?.invalidate();
           this.catalog.update(view.file.path, text);
@@ -230,10 +253,18 @@ export default class FoundationPlugin extends Plugin {
         } });
       }
       this.command('initialize-examples', 'Initialize generic, statistics and language examples', () => this.initializeExamples());
+      this.command('plan-goals', 'Plan learning goals', async () => this.openPlanner());
+      this.command('new-goal', 'Create a learning goal', () => this.openGoal());
+      this.command('edit-goal', 'Edit the active learning goal', async () => {
+        const entity = this.activeEntity(); if (entity.kind !== 'goal') throw new Error('Open a unique goal note first.');
+        await this.openGoal(entity.id);
+      });
       this.command('create-session', 'Create a session record for the active domain or competency', () => this.createSession());
       this.command('inspect-record', 'Inspect active catalog/session record', () => this.inspect());
       this.command('rebuild-index', 'Rebuild catalog and evidence indexes', async () => {
-        await this.catalog.rebuild(this.notes.io); await this.ledger.rebuild(); await this.ledger.recover(); this.reportDiagnostics();
+        this.invalidatePlanning(); this.planningDirty = true;
+        await this.catalog.rebuild(this.notes.io); await this.ledger.rebuild(); await this.ledger.recover();
+        this.planningDirty = false; this.reportDiagnostics();
       });
       this.command('import-fixture', 'Import a validated evidence fixture', async () => {
         const modal = new FixtureModal(this.app, `${this.settings.learningRoot}/Fixtures/statistics.json`,
@@ -392,6 +423,7 @@ export default class FoundationPlugin extends Plugin {
     try { this.unloadJournal.begin(this.unloadSnapshot()); }
     catch { new Notice('Unload report could not be recorded. Provider cleanup will still run.', 10000); }
     this.running = false; this.ready = false;
+    this.planning?.stop();
     this.settingsTab?.dispose();
     this.cancelAssessmentWork(); this.assessmentWorkflow?.stop();
     this.lessons?.stop(); this.draftNotice?.hide(); this.draftNotice = undefined;
@@ -543,11 +575,88 @@ export default class FoundationPlugin extends Plugin {
       throw new Error('assessment_current_answer_required');
     return capture;
   }
+  private invalidatePlanning(): void {
+    this.planning?.invalidate(); this.plannerModal?.invalidate();
+  }
+  private planningPath(path: string): boolean {
+    const cache = `${this.settings.learningRoot}/Records/Cache`;
+    return path.startsWith(`${this.settings.learningRoot}/`) && path !== cache && !path.startsWith(`${cache}/`);
+  }
+  private planningTask<T>(operation: () => Promise<T>): Promise<T> {
+    const task = Promise.resolve().then(async () => {
+      await requireDisposable(this.ledger.io);
+      // Modal actions run outside the serial notification queue. Wait for that
+      // queue, never for lessonTasks (which includes this action itself).
+      let pending: Promise<unknown>;
+      do { pending = this.tasks; await pending; } while (pending !== this.tasks);
+      await this.assessmentWorkflow.settled(); await this.ledger.settled();
+      if (!this.running || !this.ready) throw new Error('planner_closed');
+      return operation();
+    });
+    this.lessonTasks.add(task); void task.finally(() => this.lessonTasks.delete(task)).catch(() => {}); return task;
+  }
+  private openPlanner(): void {
+    if (this.plannerModal) { new Notice('The goal planner is already open.'); return; }
+    const modal = new PlannerModal(this.app, {
+      catalog: this.catalog, plan: ids => this.planning.plan(ids), choose: (plan, id, override) => this.planning.choose(plan, id, override),
+      current: plan => this.planning.isCurrent(plan), start: (plan, choice, active) => this.startPlannedLesson(plan, choice, active),
+      open: async id => { const path = this.catalog.path(id); if (!path) throw new Error('planner_source_unavailable'); await this.openPath(path); },
+      edit: id => this.openGoal(id), task: operation => this.planningTask(operation),
+      closed: () => {
+        this.planning.invalidate(); if (this.plannerModal === modal) this.plannerModal = undefined; this.modals.delete(modal);
+      },
+    });
+    this.plannerModal = modal; this.modals.add(modal); modal.open();
+  }
+  private async openGoal(id?: string): Promise<void> {
+    if (this.goalModal) { new Notice('A goal editor is already open.'); return; }
+    const draft = id ? await this.goalEditor.edit(id) : this.goalEditor.create();
+    if (!this.running || !this.ready) return;
+    const modal = new GoalModal(this.app, draft, {
+      catalog: this.catalog, editor: this.goalEditor, task: operation => this.planningTask(operation),
+      saved: path => {
+        this.invalidatePlanning(); const goal = this.catalog.atPath(path);
+        if (goal?.kind === 'goal') this.plannerModal?.useGoal(goal.id);
+        new Notice('Goal saved.');
+      },
+      closed: () => { if (this.goalModal === modal) this.goalModal = undefined; this.modals.delete(modal); },
+    });
+    this.goalModal = modal; this.modals.add(modal); modal.open();
+  }
+  private async startPlannedLesson(plan: CandidatePlan, supplied: ActivityChoice, active: () => void): Promise<void> {
+    const choice = await this.planning.choose(plan, supplied.candidate.id, supplied.override);
+    if (hash(choice) !== hash(supplied)) throw new Error('planner_selection_stale');
+    active();
+    const pack = planningLessonPack(choice.candidate.competencyId), competency = this.catalog.resolve(choice.candidate.competencyId, 'competency');
+    const goal = this.catalog.resolve(choice.candidate.goalIds[0] ?? '', 'goal');
+    if (!pack || competency?.kind !== 'competency' || goal?.kind !== 'goal' || goal.status !== 'active' ||
+        competency.domainId !== goal.domainId || competency.domainId !== seedId(`${pack}:domain`))
+      throw new Error('planner_lesson_unsupported');
+    const session = { ...exampleSession(pack), name: competency.name, mode: 'guided' as const,
+      goalId: goal.id, targetCompetencyIds: [competency.id] };
+    const provider = this.settings.provider, selection = structuredClone(this.settings.contextSelection);
+    const guard = () => {
+      active();
+      if (!this.running || !this.ready || !this.planning.isCurrent(plan) || this.settings.provider !== provider ||
+          hash(this.settings.contextSelection) !== hash(selection)) throw new Error('planner_selection_stale');
+    };
+    await requireDisposable(this.ledger.io); guard();
+    if (provider === 'codex') throw new Error('planner_provider_unavailable');
+    if (provider === 'subscription') {
+      try {
+        this.nativeAdmission.assertReady(); this.subscription.forLessons(hash(resolve(this.vaultPath()))).identity(session.id);
+      } catch { throw new Error('planner_subscription_selection_required'); }
+    }
+    const path = await this.lessons.start(session, pack, 'dialog', provider === 'subscription' ? { provider: 'subscription', selection } : undefined, guard);
+    await this.openPath(path);
+  }
   private trackAssessment<T>(operation: () => Promise<T>): Promise<T> {
+    this.invalidatePlanning();
     const task = Promise.resolve().then(operation); this.lessonTasks.add(task);
-    void task.finally(() => this.lessonTasks.delete(task)).catch(() => {}); return task;
+    void task.finally(() => { this.invalidatePlanning(); this.lessonTasks.delete(task); }).catch(() => {}); return task;
   }
   private cancelAssessmentWork(): void {
+    this.invalidatePlanning();
     this.assessmentGeneration++; this.assessmentWorkflow?.cancel(); this.subscription.cancelAssessments();
   }
   private async cancelNativeAssessment(): Promise<void> {
@@ -615,6 +724,7 @@ export default class FoundationPlugin extends Plugin {
     const learning = parseLearningPreferences(value);
     await this.writeSettings(current => ({ ...current, learning }));
     this.assessmentModal?.invalidate();
+    this.invalidatePlanning();
   }
   /** Serialize local settings writes so provider/context/folder saves cannot
    * discard learning rules. A pending folder change still needs a reload. */
@@ -700,6 +810,7 @@ export default class FoundationPlugin extends Plugin {
     // describes files only. Keep deletion handling conservative for lost data.
     if (!deleted && !(file instanceof TFile)) return;
     if (!file.path.startsWith(`${this.settings.learningRoot}/`)) return;
+    if (this.planningPath(file.path)) this.invalidatePlanning();
     this.assessmentModal?.invalidate();
     const prior = this.catalog.entities().find(entity => this.catalog.path(entity.id) === file.path);
     if (prior?.kind === 'session') {
@@ -707,6 +818,7 @@ export default class FoundationPlugin extends Plugin {
     }
     const records = `${this.settings.learningRoot}/Records/`;
     if (file.path.startsWith(records) && !['Events/', 'Responses/', 'Commits/', 'Conflicts/'].some(folder => file.path.startsWith(records + folder))) return;
+    this.planningDirty = true;
     this.changedFiles.set(file.path, { file, deleted });
     if (this.refreshQueued) return;
     this.refreshQueued = true;
@@ -718,6 +830,7 @@ export default class FoundationPlugin extends Plugin {
         if (entry.deleted) this.catalog.update(path); else await this.refreshNote(entry.file);
         if (prior?.kind === 'session') this.queueAssessmentAudit(prior.id);
       }
+      this.planningDirty = false;
     });
   }
   private async refreshNote(file: TAbstractFile): Promise<void> {

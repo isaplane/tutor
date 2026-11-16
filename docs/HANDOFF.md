@@ -1,18 +1,33 @@
-# Phase 5 planner core complete; native selection next
+# Phase 5 native goals and planning implemented; focused check pending
 
 Updated November 15, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
-[Phase 5 plan](PHASE5_PLAN.md) and the relevant core/data/test guidance.
+[Phase 5 plan](PHASE5_PLAN.md), [native contract](PHASE5_NATIVE.md) and relevant
+core/data/test guidance.
 
 ## Current scope and implementation
 
-The owner instructed beginning bounded Phase 5 using the prepared prompt.
-The plan was written first, then milestone 1 implemented: explicit goal targets,
-typed prerequisite validation, bounded deterministic candidate planning, explained
-current v2 mastery/settings, freshness checks and explicit choice/override.
-`src/core/catalog.ts` gains rebuildable incoming-prerequisite/diagnostic indexes
-and typed prerequisite domain validation. New `planning-graph.ts` and `planner.ts`
-consume these indexes without a whole-catalog scan per plan. No persisted schema
-or provider/assessment/mastery-policy change.
+The owner instructed beginning bounded Phase 5, then continuing after milestone 1.
+The core was committed/pushed as **8cebff8**. Milestone 2's native design was written
+before implementation and is now implemented in **tutor 0.3.24**:
+
+- **Plan learning goals** selects one goal from a paged list and explicitly reads
+  its bounded prerequisite graph/current v2 evidence. Candidate explanations show
+  requirements, counts, coverage, exclusions, prerequisites and definition/evidence links.
+- **Create a learning goal** / **Edit the active learning goal** edit owned goal
+  fields with same-domain validation and an expected-hash save guard. Stable IDs,
+  renamed paths, existing domain/deadline, unrelated YAML and authored text survive.
+- **Choose activity** / explicit override are in-memory intents. **Start chosen
+  lesson** separately creates a lesson for the chosen goal/competency using one of
+  the two existing starters and the selected provider. Existing admission/Submit/
+  assessment gates remain; no automatic auth, model call or fallback.
+
+`NativeGoalPlanner` audits native action/change receipts and effective lesson text/
+definitions, including unsaved edits, around bounded v2 queries. Pending intents
+need matching committed events. It never calls mutating assessment audit/recovery.
+Notifications invalidate immediately, including attempt/action/change files outside
+the ledger index; unresolved refreshes withhold readiness. Choose and Start re-read
+the bounded inputs. Close/unload/stale work refuses before the first durable write;
+already accepted local lesson creation may finish afterward.
 
 Only current, complete, reliable evidence with satisfied transitive prerequisites
 can satisfy a prerequisite. Unknown, stale, incomplete or conflicting evidence
@@ -22,42 +37,51 @@ numeric requirements, evidence IDs, coverage and blockers. Ranking/bounds remain
 provisional. Choosing/overriding returns an in-memory intent preserving blockers;
 it cannot submit, authenticate, assess, schedule or change graph/mastery facts.
 
-**Milestone 1 is complete; Phase 5 as a whole is not.** Native selection/explanation
-controls, goal editing and audited source/invalidation composition remain
-unimplemented. The installed runtime remains **0.3.23** with unchanged version
-files/dependencies/engines and existing commands. No new Windows action is needed.
+**Milestones 1 and 2 are implemented; Phase 5 as a whole is not complete.** The
+[new focused Windows check](PHASE5_WINDOWS_CHECK.md) is prepared and **unrun**.
+Native UI is one goal at a time; core limits remain unchanged. Only the existing
+statistics/language competency IDs have configured policies/starters; custom
+definitions remain inspectable with explicit limits. No persisted schema, mastery
+rule or provider/admission implementation changed. Package/manifest/lock roots
+advance together to 0.3.24; dependencies/engines stay fixed.
 
 ## Current Git and validation
 
 Startup found clean `work` at `bee802c`. Remote Phase 4 tip **58cc6ce** was fetched
 and verified; `phase4/assessment-mastery` was preserved there and the new
 **phase5/goals-planner** branch created from it in `/workspace/tutor`.
-No reset, force push, merge or worktree. Inspect Git for this milestone's final
-commit/push; Phase 3 and all earlier branches remain unchanged.
+No reset, force push, merge or worktree. Milestone 2 started clean at **8cebff8**,
+matching GitHub. Inspect Git for its final commit/push; Phase 3 and all earlier
+branches remain unchanged.
 
 Linux Node**26.13.1**/npm**12.2.2**, using ignored
-`work/toolchain/node_modules/.bin`: **441 generated tests (30 new), zero failures/
-skips, lint, strict typecheck and build pass**. Log: `work/phase5-core-check.log`.
-[Detailed check record](TESTING.md#phase-5-planner-and-graph-core). Preservation and
-documentation links are audited against `58cc6ce` in
-`work/phase5-preservation-and-links.json`. No completed Windows/acceptance/auth/GPT
-test, model request, existing vault access or waived benchmark was repeated.
-The audit passes **243 preserved existing non-Markdown files**, including all
-**41 archived JSON files** and **193 existing source/test/tooling files** outside
-the reviewed catalog change. All **422 local links / 55 anchors** across the 12
-changed Markdown files and Git whitespace checks pass.
+`work/toolchain/node_modules/.bin`: **477 generated tests (36 new), zero failures/
+skips, lint, strict typecheck and build pass**. Log: `work/phase5-native-check.log`.
+[Detailed check record](TESTING.md#phase-5-native-goals-and-planning--0324).
+`work/phase5-core-check.log` retains its earlier 441-test result. Generated tests
+cover source edits, receipts/recovery, conflicts,
+settings, goal saves, UI choice/override, notifications and plugin lifecycle. A fake
+configured ChatGPT case checks exact lesson binding with zero model/additional-auth
+requests; this does not claim new live subscription acceptance.
+
+Preservation and documentation links are audited against `8cebff8` in
+`work/phase5-native-preservation-and-links.json`: **240 existing non-Markdown
+files** are byte-exact, including all **41 archived JSON reports** and **194
+source/test/tooling files** outside the reviewed changes. All **451 local links /
+57 anchors** across 14 changed Markdown files and whitespace checks pass. No completed
+Windows/acceptance/auth/GPT test, model request, existing vault access, deferred
+math check or waived benchmark was repeated. Only generated fixture data was used.
 
 ## Next concrete action
 
-Continue **milestone 2 of [PHASE5_PLAN.md](PHASE5_PLAN.md)** on this branch: design
-minimal native goal selection/editing and candidate explanations, then compose
-the planner with bounded native source audits and complete revision invalidation.
-The source must invalidate on evidence/attempt/source/policy changes, including
-unresolved notifications; bare MasteryService alone does not audit edited lesson
-text. Keep catalog/settings guards and stale selection refusal. Any path into
-lessons must remain explicit with existing teaching/assessment admission intact.
-No dashboard or automatic request. Prepare a new phase-specific disposable vault
-only when a new native Phase 5 check is ready; no local test is requested now.
+Run only the [focused Phase 5 Windows check](PHASE5_WINDOWS_CHECK.md) in a new
+missing/empty local Phase 5 vault prepared with the exact existing marker. It uses
+Mock to inspect the new goal editor/plan/choice and create one local lesson; no
+Submit, assessment or sign-in. Record the actual owner outcome and resolve any
+new issue, then perform milestone 3's completion review. Do not declare native
+Windows behavior or Phase 5 complete before that evidence. Do not restart the core
+or recreate the branch. Preserve shared OneDrive source/plugin files and local
+settings/writer/auth identities.
 
 Preserve all 41 archived JSON files, original lessons/attempts/private drafts,
 learning settings, exact prompt/request versions, v1/v2 mastery interpretation,

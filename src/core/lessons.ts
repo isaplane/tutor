@@ -94,7 +94,8 @@ export class LessonService {
     return loaded;
   }
   async start(session: Session, pack: 'statistics' | 'language', format: 'dialog' | 'legacy' = 'dialog',
-    gpt?: { modelId: string; selection: ContextSelection } | { provider: 'subscription'; selection: ContextSelection }): Promise<string> {
+    gpt?: { modelId: string; selection: ContextSelection } | { provider: 'subscription'; selection: ContextSelection },
+    beforeWrite: () => void = () => {}): Promise<string> {
     return this.serial(session.id, async () => {
       if (await this.store.load(session.id)) throw new Error('Lesson already exists');
       const direct = gpt && 'provider' in gpt ? this.subscription?.identity(session.id) : undefined;
@@ -109,7 +110,7 @@ export class LessonService {
       // An interrupted note creation fails closed; its lesson record is retained.
       const run = state.schemaVersion === 3 ? this.subscription!.open(session.id, state.provider, new AbortController().signal) : undefined;
       try {
-        await this.store.append(state, undefined, () => { if (this.stopped) throw new Error('Lesson service stopped'); run?.assertActive(); });
+        await this.store.append(state, undefined, () => { if (this.stopped) throw new Error('Lesson service stopped'); beforeWrite(); run?.assertActive(); });
         run?.assertActive();
         const body = lessonBody(state, LESSON_STARTERS[pack]);
         return await this.notes.create(session, gpt ? body.replace('# Mock lesson', '# Lesson')

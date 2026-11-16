@@ -14,9 +14,9 @@ choose another activity or override readiness explicitly; that choice never
 changes graph facts or saved mastery and never sends a request.
 
 Phase 5 requires a tested core followed by minimal native selection/explanation
-controls. This first milestone ends with the buildable core and generated tests;
-it does not expose a new plugin command or claim native acceptance. Runtime stays
-0.3.23 until a native behavior milestone. FSRS/cards/due queues are Phase 6;
+controls. Milestone 1 ended with the buildable core and generated tests at 0.3.23.
+Milestone 2 now implements the [native design](PHASE5_NATIVE.md) at 0.3.24, with the
+focused Windows check still unrun. FSRS/cards/due queues are Phase 6;
 dashboard/Bases/Voice are Phase 7; source learning/incorporation is Phase 8.
 No merge, release, optional provider, primary vault, Linux certification, heading
 redesign, math rerun or waived performance work is included.
@@ -67,16 +67,16 @@ redesign, math rerun or waived performance work is included.
 
 ## Milestones
 
-1. **Core (this task).** Catalog query/validation additions, bounded graph
+1. **Core (implemented).** Catalog query/validation additions, bounded graph
    traversal, current mastery/settings consumption, deterministic explanations,
    freshness guards and explicit choice/override; generated graph, evidence,
    boundary and mutation tests. Update owning docs, check, commit and push.
-2. **Native selection.** Minimal goal picker and candidate explanation/selection
+2. **Native selection (implemented).** Minimal goal picker and candidate explanation/selection
    controls; implement bounded source auditing and notification invalidation,
    explicit goal editing through the existing owned-frontmatter repository, and
    a separate explicit path into lessons. Preserve all admission and submit gates.
    Design these controls before wiring; no dashboard or automatic provider action.
-3. **Focused completion review.** Test new native behavior with generated cases;
+3. **Focused completion review (pending owner evidence).** Test new native behavior with generated cases;
    prepare only the needed Phase 5 Windows check in a new missing/empty disposable
    vault. Keep completed Windows checks accepted. Record actual owner evidence
    and remaining limits before declaring Phase 5 complete.
@@ -126,6 +126,24 @@ No automatic goal completion, scheduling, authentication or model requests.
 **441 generated tests (30 new), lint, strict typecheck and build pass** on Linux
 Node26.13.1/npm12.2.2. [Validation details](TESTING.md#phase-5-planner-and-graph-core).
 Package/manifest/lock remain 0.3.23 with unchanged dependencies and engines.
-Native source auditing, notification wiring, goal editing and selection UI are
-unimplemented; milestone 2 must satisfy that contract before exposing readiness.
-No new owner test is requested. Phase 5 as a whole is not complete.
+At that milestone native source auditing, notification wiring, goal editing and
+selection UI were unimplemented; no owner test was requested.
+
+## Milestone 2 result
+
+Implemented November 15, 2026 after the owner instructed continuing from `8cebff8`.
+The [native design](PHASE5_NATIVE.md) was written before implementation. Runtime
+**0.3.24** adds **Plan learning goals**, **Create a learning goal** and **Edit the
+active learning goal**, with paged lists, guarded owned-frontmatter saves and
+audited current v2 explanations. Choose/override sends nothing; **Start chosen
+lesson** separately binds the exact goal/target under the existing provider gates.
+Notifications invalidate immediately and pending/stale work refuses before writes.
+
+**477 generated tests (36 new), lint, strict typecheck and build pass** on Linux
+Node26.13.1/npm12.2.2. No provider/assessment/mastery schema or learning-rule change;
+no real account, model request or existing vault access. Dependencies/engines stay
+fixed. [Validation](TESTING.md#phase-5-native-goals-and-planning--0324).
+The [focused Phase 5 Windows check](PHASE5_WINDOWS_CHECK.md) is prepared, **unrun**,
+using a new marked local vault and Mock for the new UI/creation behavior only.
+Record actual owner evidence and review remaining limits before declaring Phase 5
+complete. Completed Windows acceptance remains accepted; do not repeat it.

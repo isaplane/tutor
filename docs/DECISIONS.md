@@ -720,3 +720,47 @@ The core passes 441 generated tests (30 new), lint/typecheck/build on Linux
 Node26.13.1/npm12.2.2. Native controls remain unimplemented. The original Phase 4
 Windows diagnostic and report-copy behavior remain unverified; accepted Windows
 assessment, guided result and all earlier acceptance evidence remain unchanged.
+
+## November 15 Phase 5 native goals and selection — 0.3.24
+
+The owner instructed continuing after the core milestone `8cebff8`. The
+[native design](PHASE5_NATIVE.md) was written first and is now implemented in the
+same `phase5/goals-planner` checkout. It exposes one selected goal with paged
+lists, explicit goal editing, bounded explanations and a separate chosen-lesson
+action. The one-goal UI, preserved read-only deadline/domain on edits and two
+existing starter/policy mappings are provisional bounds, not educational policy.
+No new persisted format, planner cache, dashboard or Phase 6 work.
+
+Planning uses a read-only native source rather than `AssessmentWorkflow.progress`,
+whose source audit can append invalidations. Verify existing attempts/action
+receipts, require committed events matching saved change intents, and check current
+effective question/answer plus indexed session definition, including editor text.
+Excluded history stays excluded without restoring its old text. Bounded checks
+surround v2 projection reads and repeat at Choose/Start. No recovery/backfill or
+evidence writes; missing/conflicting/stale inputs withhold readiness.
+
+Invalidate synchronously for catalog/evidence/attempt/action/change/editor events,
+rules, direct local evidence actions and lifecycle changes. Drain pending indexed
+refreshes without waiting on the planner's own task; unresolved refreshes refuse.
+Derived cache and folder-create noise are excluded. These generated checks do not
+certify unseen files, future sync arrivals or actual Windows notification timing.
+
+Goal saves validate current unique same-domain targets and compare the expected
+entity hash inside the actual owned-frontmatter update. Preserve stable IDs,
+renamed paths, dates/deadlines, unrelated YAML and authored text. A failed/conflicting
+save retains the draft and original. Closing a queued action prevents its write.
+
+Choosing or overriding changes no facts and sends nothing. **Start chosen lesson**
+revalidates the plan and binds the exact goal/target with the selected provider
+under existing native admission. Unconfigured ChatGPT refuses without auth or
+fallback. The existing lesson service gains an optional guard before the first
+durable write; accepted local creation may then finish. No teaching Submit or
+assessment is automatic, and all old provider/admission/assessment rules remain.
+
+Checks pass **477 generated tests (36 new), lint/typecheck/build** with unchanged
+dependencies/engines. All 41 archived JSON reports and prior formats/rules are
+preserved. The [new Windows check](PHASE5_WINDOWS_CHECK.md) is prepared and unrun,
+using a new marked local Phase 5 vault and Mock for UI/local creation only. It does
+not replace accepted primary-route evidence. Phase 5 completion awaits that focused
+outcome/review; original Phase 4 coverage/copy behavior, math and performance limits
+stay unverified. No completed Windows acceptance rerun, merge or release.

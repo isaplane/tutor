@@ -1,5 +1,61 @@
 # Validation and test boundaries
 
+## Phase 5 native goals and planning — 0.3.24
+
+November 15, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed **477 tests (36 new), zero failures/skips, lint, strict
+typecheck and build**. Full log: `work/phase5-native-check.log`. Focused runs passed
+23 audit/editor/modal cases and 10 plugin cases before the final two audit cases
+and configured-subscription case were added. Initial test-fixture union typing
+errors were corrected before the full passing run; no Windows app was used.
+
+- **7 goal-editor cases:** create only the selected goal; preserve renamed paths,
+  CRLF, body, unrelated YAML, identity and deadline; reject saved/in-process
+  conflicts, invalid/duplicate/cross-domain targets and changed definitions;
+  preserve drafts on failed/closed saves; bound defensive catalog pages.
+- **12 native-source cases:** complete native receipts versus guided introduction,
+  changed saved/unsaved answers and session definitions, absent sources/receipts,
+  malformed/misbound metadata, pending invalidations/corrections, committed exclusions,
+  unnotified definition edits, changes during queries, stop/invalidation, stricter
+  settings and conflicts. Existing evidence bytes stay exact; no recovery, provider
+  action or whole-session enumeration occurs during planning/choice.
+- **6 modal cases:** separate inspect/choose/start, explicit alternative override,
+  unsupported starter, text-only authored labels, stale/late results, duplicate
+  clicks, close and goal draft/save failures.
+- **11 actual-plugin composition cases with stubs:** no auth/automatic work on open,
+  exact goal/competency binding for Mock and explicitly configured fake ChatGPT,
+  unconfigured-subscription refusal, renamed open goal edits, read-only guided
+  evidence and stale unsaved source, attempt/action/change notifications, ignored
+  folder/cache noise, pending refresh, learning-rule invalidation, queued close
+  before the first lesson write and unload during a read. Configured ChatGPT lesson
+  creation sends no model or additional auth request; its setup uses generated
+  identity/HTTP fixtures and does not attest a live account.
+
+Existing catalog, lesson and planner seams plus plugin wiring/styles change; four
+new implementation files provide editor/audit/modals. Existing tests are unchanged;
+new tests and their generated fixture helper exercise the added behavior.
+Package/manifest/lock versions advance together to 0.3.24. Dependency pins, engines,
+persisted schemas, assessment/mastery policies/projectors, exact prompts, provider
+implementations/admission and no-resend recovery remain unchanged.
+
+Preservation/link audit: `work/phase5-native-preservation-and-links.json`, against
+the clean verified core tip `8cebff8`. It checks every existing non-Markdown file
+outside the eight reviewed implementation/style/version files, all 41 archived JSON
+reports, version-only package changes, branch tips, local Markdown links/anchors
+and whitespace. The audit passes **240 preserved non-Markdown files**, including
+all **41 archived JSON files** and **194 source/test/tooling files** outside the
+reviewed changes, plus **451 local links / 57 anchors** across 14 changed Markdown
+files. No real credential/model request, existing vault, completed Windows
+acceptance/auth check, deferred math check or waived benchmark was used.
+
+The [focused Phase 5 Windows check](PHASE5_WINDOWS_CHECK.md) is prepared and
+**unrun**: a new marked local vault, Mock for only the goal/plan/choice/local-creation
+UI, no Submit or assessment. It cannot certify the primary subscription route,
+grading accuracy, performance, unseen sync history or Windows source-audit races.
+Previous accepted subscription/assessment evidence remains scoped and unchanged.
+Phase 5 completion review awaits actual owner evidence; the original Phase 4
+coverage diagnostic and Windows report-copy behavior remain unverified.
+
 ## Phase 5 planner and graph core
 
 November 15, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
@@ -38,9 +94,9 @@ outside the reviewed catalog change. All **422 local links / 55 anchors** across
 12 changed Markdown files and Git whitespace pass. Phase 4 and `work` tips are
 unchanged. No real account, model request, existing vault,
 standalone acceptance command, completed Windows acceptance, waived benchmark
-or deferred math check was accessed/repeated. All new native controls and their
-source-audit composition remain unimplemented. The original Phase 4 coverage
-diagnostic remains unverified. No owner action is needed for this core milestone.
+or deferred math check was accessed/repeated. At the core milestone, native controls
+and their source-audit composition were still unimplemented. The original Phase 4
+coverage diagnostic remained unverified. No owner action was needed for that milestone.
 
 ## Future Phase 8 source-learning requirement — documentation only
 

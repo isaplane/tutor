@@ -27,7 +27,7 @@ function summarize(projection: SpacedMasteryProjection) {
       contradictionRecoverySuccesses: projection.policy.contradictionRecoverySuccesses,
       conditions: structuredClone(projection.policy.conditions) },
     reliabilityBlockers: [...projection.reliabilityBlockers],
-    evidence: projection.evidence.map(item => ({ eventId: item.eventId, snapshotId: item.snapshotId,
+    evidence: projection.evidence.map(item => ({ eventId: item.eventId, snapshotId: item.snapshotId, sessionId: item.sessionId,
       disposition: item.disposition, reasons: [...item.reasons] })), limitations: [...projection.limitations] };
 }
 export interface PlanningProgress {
@@ -43,6 +43,8 @@ export interface CandidateActivity {
 }
 const unique = (values: string[]) => [...new Set(values)].sort();
 const unsafeEvidence = new Set(['incomplete_evidence_window', 'unresolved_evidence', 'policy_definitions_changed']);
+const sourceFailures = new Set(['planner_source_changed', 'planner_source_unavailable', 'planner_receipt_unavailable',
+  'planner_recovery_required', 'planner_audit_bounds']);
 const rankReadiness = { ready: 0, blocked: 1, unknown: 2 };
 export interface CandidatePlan {
   version: typeof PLANNER_VERSION; revision: string; graph: PlanningGraph;
@@ -101,8 +103,8 @@ export class GoalPlanner {
         if (!row.evidenceKnown) row.issues.push('mastery_evidence_unknown');
         row.satisfied = row.evidenceKnown && projection.stage === 'reliable_under_tested_conditions' &&
           !projection.reliabilityBlockers.length && nodes.get(id)!.prerequisiteIds.every(dependency => progress.get(dependency)?.satisfied === true);
-      } catch {
-        guard(); row.issues.push('mastery_read_refused');
+      } catch (error) {
+        guard(); row.issues.push(error instanceof Error && sourceFailures.has(error.message) ? error.message : 'mastery_read_refused');
       }
     }
     guard();
