@@ -3,7 +3,12 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: Phase 4 workflow completed by owner report; coverage follow-up open.**
+**Status: Phase 5 planner core implemented; native selection is next.**
+The owner authorized the [bounded Phase 5 plan](docs/PHASE5_PLAN.md). The core
+validates goals/prerequisites and explains deterministic candidates using current
+mastery/settings, with explicit overrides and stale-result refusal. **441 generated
+tests (30 new), lint/typecheck/build pass**. No new native command or owner test yet.
+Phase 4's Windows workflow remains accepted and its coverage follow-up stays open.
 The runtime is tutor 0.3.23, with editable learning rules and explicit assessment. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
 [Phase 4 plan](docs/PHASE4_PLAN.md) and [current handoff](docs/HANDOFF.md).
 The selected personal subscription route has accepted Windows authentication,
@@ -29,7 +34,7 @@ No paid API fallback or credential copying is used.
 
 Scope remains the marked Windows test vault and explicitly selected personal
 registration/model with app credit use off. Primary-vault use, Linux desktop
-acceptance, Phase 5+, optional providers, release and merge are excluded.
+acceptance, Phase 6+, optional providers, release and merge are excluded.
 Phase 4 adds validated assessment, explained mastery and evidence correction.
 The [proposal/eligibility core](docs/PHASE4_ASSESSMENT_VALIDATION.md) is tested with
 generated data. [Durable attempts](docs/PHASE4_DURABLE_ASSESSMENTS.md) now save exact
@@ -43,7 +48,7 @@ subject overrides; the initial gap is 0 (set 24 for a day or 168 for a week).
 [Native assessment/results/correction controls](docs/PHASE4_NATIVE_WORKFLOW.md)
 now use those current rules. Review the exact current answer before teaching Submit,
 choose competency/context/assistance, then explicitly Assess. Saved results and
-corrections recover without resending. All 411 tests/lint/typecheck/build pass.
+corrections recover without resending. The 0.3.23 copy follow-up passed 411 tests/lint/typecheck/build.
 The [focused Windows check](docs/PHASE4_WINDOWS_ASSESSMENT.md) now includes required
 ChatGPT setup before creating a lesson. Fresh vaults default to Mock; an existing
 Mock lesson keeps its provider after settings change. Version0.3.20 explains this
@@ -59,8 +64,9 @@ owner's original diagnostic is still needed to confirm that specific cause.
 and [recorded outcome](docs/PHASE4_WINDOWS_OUTCOME.md). Do not repeat the test.
 Version0.3.23 adds **Copy report** and selectable storage-status text after the
 owner could not copy that diagnostic. [Update/copy steps](docs/PHASE4_STORAGE_STATUS_COPY.md).
-The requested [Phase 5 handoff prompt](docs/PHASE5_NEXT_CHAT_PROMPT.md) is ready;
-preparing it needs no local test and does not start Phase 5 implementation.
+The owner has now used the [Phase 5 handoff prompt](docs/PHASE5_NEXT_CHAT_PROMPT.md)
+to authorize its bounded work. [Milestone 1](docs/PHASE5_PLAN.md#milestone-1-result)
+is complete; native selection/source-audit composition remains separate work.
 Phase 1/2 remain complete with documented deferrals; performance limits remain
 provisional. Separate real reply/cancellation checks and generated continued-turn
 coverage do not certify teaching quality, remote stopping/refunds, other accounts

@@ -91,6 +91,21 @@ accepted by owner report; general grading accuracy remains unverified.
 
 ## Boundaries
 
+The [Phase 5 core](PHASE5_PLAN.md) now uses `CatalogIndex` incoming-prerequisite
+and diagnostic indexes, bounded iterative goal closures and a separate
+`GoalPlanner`. It reads current v2 mastery under explicit rubric policies and
+saved preferences; planning has no provider, submission or authority-write API.
+Plans expose provenance, numeric requirements, blockers and truncation. Only
+current, complete reliable evidence plus satisfied transitive prerequisites can
+satisfy a prerequisite. Invalid or truncated graphs withhold readiness.
+
+The read-only mastery source must revise its token for changes to evidence,
+attempts, source text and policies. Catalog/settings revisions are checked
+separately before/after reads and before selection; explicit invalidation also
+discards in-flight results. Native source auditing/notification composition is
+still milestone 2, not established by generated core tests. No persistent plan
+cache, native command or automatic lesson/model action exists in milestone 1.
+
 | Component | Responsibility | Must not own |
 | --- | --- | --- |
 | Obsidian adapter | Commands, editor integration, files, metadata events, settings, secret references | Mastery rules or provider-specific prompts |

@@ -1,4 +1,79 @@
-# Phase 5 handoff ready; future source-learning phase recorded
+# Phase 5 planner core complete; native selection next
+
+Updated November 15, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
+[Phase 5 plan](PHASE5_PLAN.md) and the relevant core/data/test guidance.
+
+## Current scope and implementation
+
+The owner instructed beginning bounded Phase 5 using the prepared prompt.
+The plan was written first, then milestone 1 implemented: explicit goal targets,
+typed prerequisite validation, bounded deterministic candidate planning, explained
+current v2 mastery/settings, freshness checks and explicit choice/override.
+`src/core/catalog.ts` gains rebuildable incoming-prerequisite/diagnostic indexes
+and typed prerequisite domain validation. New `planning-graph.ts` and `planner.ts`
+consume these indexes without a whole-catalog scan per plan. No persisted schema
+or provider/assessment/mastery-policy change.
+
+Only current, complete, reliable evidence with satisfied transitive prerequisites
+can satisfy a prerequisite. Unknown, stale, incomplete or conflicting evidence
+stays explicit; guided work remains introduction. Invalid/truncated selected
+graphs withhold readiness. Results explain goal/definition paths, declarations,
+numeric requirements, evidence IDs, coverage and blockers. Ranking/bounds remain
+provisional. Choosing/overriding returns an in-memory intent preserving blockers;
+it cannot submit, authenticate, assess, schedule or change graph/mastery facts.
+
+**Milestone 1 is complete; Phase 5 as a whole is not.** Native selection/explanation
+controls, goal editing and audited source/invalidation composition remain
+unimplemented. The installed runtime remains **0.3.23** with unchanged version
+files/dependencies/engines and existing commands. No new Windows action is needed.
+
+## Current Git and validation
+
+Startup found clean `work` at `bee802c`. Remote Phase 4 tip **58cc6ce** was fetched
+and verified; `phase4/assessment-mastery` was preserved there and the new
+**phase5/goals-planner** branch created from it in `/workspace/tutor`.
+No reset, force push, merge or worktree. Inspect Git for this milestone's final
+commit/push; Phase 3 and all earlier branches remain unchanged.
+
+Linux Node**26.13.1**/npm**12.2.2**, using ignored
+`work/toolchain/node_modules/.bin`: **441 generated tests (30 new), zero failures/
+skips, lint, strict typecheck and build pass**. Log: `work/phase5-core-check.log`.
+[Detailed check record](TESTING.md#phase-5-planner-and-graph-core). Preservation and
+documentation links are audited against `58cc6ce` in
+`work/phase5-preservation-and-links.json`. No completed Windows/acceptance/auth/GPT
+test, model request, existing vault access or waived benchmark was repeated.
+The audit passes **243 preserved existing non-Markdown files**, including all
+**41 archived JSON files** and **193 existing source/test/tooling files** outside
+the reviewed catalog change. All **422 local links / 55 anchors** across the 12
+changed Markdown files and Git whitespace checks pass.
+
+## Next concrete action
+
+Continue **milestone 2 of [PHASE5_PLAN.md](PHASE5_PLAN.md)** on this branch: design
+minimal native goal selection/editing and candidate explanations, then compose
+the planner with bounded native source audits and complete revision invalidation.
+The source must invalidate on evidence/attempt/source/policy changes, including
+unresolved notifications; bare MasteryService alone does not audit edited lesson
+text. Keep catalog/settings guards and stale selection refusal. Any path into
+lessons must remain explicit with existing teaching/assessment admission intact.
+No dashboard or automatic request. Prepare a new phase-specific disposable vault
+only when a new native Phase 5 check is ready; no local test is requested now.
+
+Preserve all 41 archived JSON files, original lessons/attempts/private drafts,
+learning settings, exact prompt/request versions, v1/v2 mastery interpretation,
+append-only corrections and offline no-resend recovery. Phase 4's completed
+Windows workflow remains accepted; its original coverage diagnostic and actual
+report-copy behavior remain unverified. No new assessment or acceptance rerun.
+Read its existing read-only diagnostic only if supplied. Phase 6+, optional
+providers, primary-vault deployment, Linux certification, deferred math/heading
+work, merge and release remain outside scope. Future source incorporation stays
+Phase 8 and hardening Phase 9.
+
+## Previous Phase 4 handoff (historical)
+
+The record below describes the preserved Phase 4 baseline. Its planning-only
+Phase 5 status and next-action wording are superseded by the authorization above;
+all prior evidence, limitations and completed acceptance remain binding.
 
 Handoff verified November 15, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [Phase 4 plan](PHASE4_PLAN.md) and [native workflow](PHASE4_NATIVE_WORKFLOW.md).
@@ -298,7 +373,7 @@ and a populated unmarked folder is refused unchanged. Record:
 This is a narrow documentation-command check, not Windows acceptance; no real
 auth/model/existing vault access, full suite or completed acceptance was repeated.
 
-## Next concrete action
+## Previous next action before Phase 5 authorization
 
 The requested [Phase 5 handoff prompt](PHASE5_NEXT_CHAT_PROMPT.md) is ready. Its
 scope is goals, typed prerequisites, bounded candidate activities and explanations;

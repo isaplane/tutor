@@ -67,11 +67,16 @@ function references(e: CatalogEntity): { id: string; kind: CatalogEntity['kind']
   return refs;
 }
 
+export interface CatalogPrerequisite { competencyId: string; edgeId: string | null }
+
 export class CatalogIndex {
   private notes = new Map<string, CatalogEntity>();
   private errors = new Map<string, Diagnostic>();
   private identities = new Map<string, string[]>();
   private validation: Diagnostic[] = [];
+  private byIdentityProblems = new Map<string, Diagnostic[]>();
+  private byIdentityProblemCodes = new Map<string, string[]>();
+  private incomingPrerequisites = new Map<string, CatalogPrerequisite[]>();
   revision = hash([]);
   update(path: string, text?: string): void {
     this.notes.delete(path); this.errors.delete(path);
@@ -106,9 +111,24 @@ export class CatalogIndex {
     return [...this.errors.values(), ...this.validation].sort((a, b) =>
       `${a.path}:${a.id}:${a.code}:${a.detail}`.localeCompare(`${b.path}:${b.id}:${b.code}:${b.detail}`));
   }
-  problemsFor(id: string): Diagnostic[] { return this.diagnostics().filter(d => d.id === id); }
+  problemsFor(id: string): Diagnostic[] { return [...(this.byIdentityProblems.get(id) ?? [])]; }
+  /** Rebuildable adjacency, not a second authority. Queries never scan all notes. */
+  prerequisitesFor(id: string, limit: number): { items: CatalogPrerequisite[]; total: number; omitted: number } {
+    if (!Number.isInteger(limit) || limit < 0 || limit > 128) throw new Error('prerequisite_query_bounds');
+    const items = this.incomingPrerequisites.get(id) ?? [];
+    return { items: items.slice(0, limit).map(item => ({ ...item })), total: items.length, omitted: Math.max(0, items.length - limit) };
+  }
+  problemCodesFor(id: string): string[] {
+    return [...(this.byIdentityProblemCodes.get(id) ?? [])];
+  }
+  /** An unparsed note may contain a prerequisite; absence cannot establish readiness. */
+  get invalidNoteCount(): number { return this.errors.size; }
   private reindex(): void {
-    this.identities.clear(); this.validation = [];
+    this.identities.clear(); this.validation = []; this.incomingPrerequisites.clear();
+    const addPrerequisite = (id: string, prerequisite: CatalogPrerequisite) => {
+      const items = this.incomingPrerequisites.get(id) ?? [];
+      items.push(prerequisite); this.incomingPrerequisites.set(id, items);
+    };
     for (const [path, e] of this.notes) {
       const paths = this.identities.get(e.id) ?? [];
       paths.push(path); this.identities.set(e.id, paths);
@@ -127,12 +147,20 @@ export class CatalogIndex {
       }
       if (e.kind === 'competency') {
         prerequisites.set(e.id, [...e.prerequisiteIds]);
+        for (const id of e.prerequisiteIds) addPrerequisite(e.id, { competencyId: id, edgeId: null });
         const domain = this.resolve(e.domainId, 'domain');
         if (domain?.kind === 'domain' && e.rubric.criteria.some(c => !domain.dimensions.some(d => d.id === c.dimensionId)))
           this.validation.push({ code: 'unknown_dimension', id: e.id, detail: 'Rubric dimension is absent from domain' });
       }
+      if (e.kind === 'edge' && e.type === 'prerequisite_of') {
+        const from = this.resolve(e.from.id, e.from.kind), to = this.resolve(e.to.id, e.to.kind);
+        const domain = (entity: CatalogEntity) => entity.kind === 'domain' ? entity.id : 'domainId' in entity ? entity.domainId : undefined;
+        if (from && to && domain(from) !== domain(to))
+          this.validation.push({ code: 'cross_domain_reference', id: e.id, detail: `${e.from.id}:${e.to.id}` });
+      }
     }
     for (const e of this.notes.values()) if (e.kind === 'edge' && e.type === 'prerequisite_of') {
+      addPrerequisite(e.to.id, { competencyId: e.from.id, edgeId: e.id });
       const deps = prerequisites.get(e.to.id) ?? [];
       deps.push(e.from.id); prerequisites.set(e.to.id, deps);
     }
@@ -154,6 +182,16 @@ export class CatalogIndex {
       }
     }
     this.validation.sort((a, b) => `${a.id}:${a.code}:${a.detail}`.localeCompare(`${b.id}:${b.code}:${b.detail}`));
+    this.byIdentityProblems.clear();
+    for (const problem of this.diagnostics()) if (problem.id) {
+      const items = this.byIdentityProblems.get(problem.id) ?? [];
+      items.push(problem); this.byIdentityProblems.set(problem.id, items);
+    }
+    this.byIdentityProblemCodes.clear();
+    for (const [id, problems] of this.byIdentityProblems)
+      this.byIdentityProblemCodes.set(id, [...new Set(problems.map(problem => problem.code))].sort());
+    for (const items of this.incomingPrerequisites.values()) items.sort((a, b) =>
+      a.competencyId.localeCompare(b.competencyId) || (a.edgeId ?? '').localeCompare(b.edgeId ?? ''));
     this.revision = hash({ notes: [...this.notes].sort(([a], [b]) => a.localeCompare(b)), errors: this.diagnostics() });
   }
 }

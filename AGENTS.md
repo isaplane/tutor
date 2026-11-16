@@ -4,7 +4,20 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
-- Latest request (November 15): record [future Phase 8](docs/PHASE8_LEARN_BEFORE_INCORPORATING.md):
+- Current authorization (November 15, 2026): the owner instructed beginning
+  **bounded Phase 5** from the [prepared prompt](docs/PHASE5_NEXT_CHAT_PROMPT.md).
+  Follow [PHASE5_PLAN.md](docs/PHASE5_PLAN.md). Work on `phase5/goals-planner`
+  from verified `58cc6ce`, preserving Phase 3/4 and all prior work. The first
+  planner/graph core milestone is implemented; native selection/source-audit
+  composition is the next milestone. Checks pass 441 generated tests (30 new),
+  lint/typecheck/build. Runtime remains 0.3.23. Reuse catalog
+  schemas, typed adjacency and current v2 mastery/settings; incomplete, stale,
+  unknown or conflicting evidence cannot satisfy prerequisites. Choices/overrides
+  are in-memory intents with no provider or evidence-write capability. Numeric
+  bounds and ranking are provisional. No Phase 6+, merge, release or completed
+  Windows acceptance rerun. The original Phase 4 local diagnostic remains
+  unverified. This authorization supersedes older Phase 5 exclusions below.
+- Previous request (November 15): record [future Phase 8](docs/PHASE8_LEARN_BEFORE_INCORPORATING.md):
   queue existing notes/documents/artifacts, teach and assess their contents, then
   incorporate only demonstrated knowledge with relevant existing-note links.
   This is a roadmap/requirements update only; do not implement the importer or
@@ -21,7 +34,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 - GPT through supported ChatGPT subscription integration is the required primary
   path. Claude Code subscription integration and Ollama are optional. A mock or
   local-provider success cannot satisfy primary subscription feasibility.
-- Current authorization (November 14, 2026): bounded Phase 3 is complete with
+- Previous authorization (November 14, 2026): bounded Phase 3 is complete with
   [documented deferrals](docs/PHASE3_CLOSEOUT.md). The owner explicitly defers the
   post-fix Obsidian math check to a future test and authorizes **Phase 4** in
   [the new plan](docs/PHASE4_PLAN.md): validated assessment, explained versioned

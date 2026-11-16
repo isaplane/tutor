@@ -1,5 +1,11 @@
 # Start Phase 5: goals, prerequisites and explained planning
 
+**Used November 15, 2026:** the owner instructed beginning this scope. The first
+[planner/graph core milestone](PHASE5_PLAN.md) is implemented on
+`phase5/goals-planner` from verified `58cc6ce`. Read [HANDOFF.md](HANDOFF.md) for
+the current continuation; do not recreate the branch or restart milestone 1.
+The original copyable authorization below is retained as the scope record.
+
 Prepared November 15, 2026 (America/New_York) at the owner's request. This handoff
 does not start Phase 5 implementation in the current chat. Paste the block below
 to instruct the next chat to begin that work. The Phase 4 runtime is **0.3.23**;

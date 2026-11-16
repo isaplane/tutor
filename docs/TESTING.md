@@ -1,5 +1,47 @@
 # Validation and test boundaries
 
+## Phase 5 planner and graph core
+
+November 15, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed **441 tests (30 new), zero failures/skips, lint, strict
+typecheck and build**. Log: `work/phase5-core-check.log`. A focused 28-case run
+passed before the final transitive-prerequisite and indexed-query cases were
+added; all 30 new cases are included in the full result. An initial typecheck
+caught a widened version literal, corrected before the passing check.
+
+The 11 graph cases cover inline/typed prerequisites, ordinary-link exclusion,
+missing/wrong-kind references, duplicate competency/edge/goal identities,
+cross-domain prerequisites, cycles, diamonds, stable arrival order, truncation,
+invalid notes, goal status, malformed bounds, renames and removed edges.
+The 19 planner cases exercise actual generated ledger/attempt/v2-mastery fixtures:
+guided introduction, independent support, transitive gates, settings and subject
+overrides, incomplete windows, conflicts/refused attempts, invalidation,
+contradictions, generated-evidence exclusions, missing policies, projection binding,
+read/candidate limits, deterministic ranking, explicit overrides, mutation refusal
+and changes during the second of multiple evidence reads. Unrelated catalog
+definitions are not enumerated by a plan. Selection leaves saved records and
+provider counters unchanged. Revision notifications are generated fixture input;
+they do not certify native source auditing or Obsidian notification coverage.
+
+Only `src/core/catalog.ts` changes among pre-existing source files. New core files
+are `planning-graph.ts` and `planner.ts`; the two new test files are generated-data
+tests. Learning schemas, v1/v2 projectors/policies, exact requests/prompts, provider
+admission and no-resend recovery remain unchanged. Runtime/package/manifest/lock
+stay 0.3.23 with unchanged dependency pins/engines. The preferred toolchain was
+restored only under ignored `work/toolchain`; installation uses a workspace npm
+cache because the initial home-cache path was unavailable.
+
+Preservation/link audit: `work/phase5-preservation-and-links.json`, against
+verified Phase 4 tip `58cc6ce`: **243 existing non-Markdown files** are byte-exact,
+including all **41 archived JSON files** and **193 source/test/tooling files**
+outside the reviewed catalog change. All **422 local links / 55 anchors** across
+12 changed Markdown files and Git whitespace pass. Phase 4 and `work` tips are
+unchanged. No real account, model request, existing vault,
+standalone acceptance command, completed Windows acceptance, waived benchmark
+or deferred math check was accessed/repeated. All new native controls and their
+source-audit composition remain unimplemented. The original Phase 4 coverage
+diagnostic remains unverified. No owner action is needed for this core milestone.
+
 ## Future Phase 8 source-learning requirement — documentation only
 
 November 15, 2026 (America/New_York), from clean `11e8039`: recorded the requested

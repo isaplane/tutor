@@ -1,11 +1,11 @@
 # Development roadmap and bounded phase plans
 
-**Current November 14 status:** [Phase 3 is complete with documented deferrals](PHASE3_CLOSEOUT.md)
-at tutor0.3.17. The owner defers the math-rendering check and authorizes
-[Phase 4: assessment, mastery and evidence correction](PHASE4_PLAN.md).
-Continue on `phase4/assessment-mastery` from the Phase 3 closeout in the same
-checkout. No completed check rerun, uncertain replay, merge or release.
-[Current handoff](HANDOFF.md) and [next-chat prompt](PHASE4_NEXT_CHAT_PROMPT.md).
+**Current November 15 status:** the owner authorizes [bounded Phase 5](PHASE5_PLAN.md).
+Its planner/graph core is implemented on `phase5/goals-planner` from `58cc6ce`;
+native selection/explanations and completion review remain. Runtime stays 0.3.23.
+Phase 3 is complete with documented deferrals, and Phase 4's Windows workflow is
+accepted with its original coverage diagnostic still unverified. No completed
+check rerun, uncertain replay, Phase 6+, merge or release. [Current handoff](HANDOFF.md).
 
 
 Phase 0 research/design artifacts are prepared. Architecture approval, real
@@ -129,7 +129,7 @@ and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferr
 | 2 | Explicit-submit Markdown lesson with deterministic mock, resume and completion | Foundation and provider seam |
 | 3 | Complete with documented deferrals: required GPT subscription controls, bounded context, streaming/cancellation and durable native lessons | [Accepted scope and evidence](PHASE3_CLOSEOUT.md) |
 | 4 | Implemented; [Windows workflow completed by owner report](PHASE4_WINDOWS_OUTCOME.md). The [0.3.22 coverage fix](PHASE4_COVERAGE_FOLLOWUP.md) passes 410 tests/lint/typecheck/build. [Closeout reviewed](PHASE4_CLOSEOUT.md), pending the original local diagnostic only | Completed bounded Phase 3; [implementation plan](PHASE4_PLAN.md), reliable observations and versioned rubrics |
-| 5 | Goals, prerequisites, candidate planner and explanations; [next-chat prompt prepared](PHASE5_NEXT_CHAT_PROMPT.md), implementation not started | Trustworthy mastery and graph validation; incomplete evidence must remain explicit |
+| 5 | Authorized; [bounded graph/planner core implemented](PHASE5_PLAN.md). Native selection/explanations and focused completion review remain | Current explained mastery/settings, validated typed graph and source invalidation; incomplete evidence stays explicit |
 | 6 | `ts-fsrs`, cards, due queues and linked review evidence | Separate review-item and competency states |
 | 7 | Dashboard, standard Bases, external Voice import | Complete underlying learning loop |
 | 8 | [Learn before incorporating source material](PHASE8_LEARN_BEFORE_INCORPORATING.md): artifact queue, lessons/quizzes, demonstrated competency, then reviewed refactoring and links into existing knowledge | Validated assessment/mastery, goal/prerequisite planning, source traceability and safe note changes |

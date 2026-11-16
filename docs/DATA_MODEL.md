@@ -122,6 +122,21 @@ unchanged; there is no implicit Codex conversion or replay path.
 
 ## Entities
 
+Phase 5 reuses the existing goal, competency and typed-edge schemas unchanged.
+Only explicit `targetCompetencyIds` define goal targets. Inline `prerequisiteIds`
+and `prerequisite_of` edges form one derived adjacency index; ordinary links and
+other edge kinds grant no prerequisite or goal-target authority. Duplicate entity
+IDs, missing references, incompatible prerequisite domains and cycles remain
+diagnostics, never an automatic winner. Catalog indexes are rebuildable.
+
+`goal-planner.v1` plans and `activity-choice.v1` choices are ephemeral application
+results, not persisted learning records or input to mastery. A plan binds catalog,
+settings and source revisions, records selected goals and bounded graph/evidence
+coverage, and links evidence by event/snapshot and projection/policy hashes.
+Choice/override retains readiness blockers without changing graph facts, saved
+goal status or mastery. No new vault format, migration, persistent cache or
+assessment event is introduced. [Contract and limits](PHASE5_PLAN.md).
+
 | Entity | Purpose | Authoritative representation |
 | --- | --- | --- |
 | Domain | Subject configuration, enabled dimensions and domain pack | Markdown with versioned YAML properties |

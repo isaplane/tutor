@@ -1,12 +1,12 @@
 # Development context and fresh-chat handoffs
 
-**Current November 15 status:** [Phase 3 is closed with documented deferrals](PHASE3_CLOSEOUT.md).
-The owner defers the post-fix math check and authorizes [Phase 4](PHASE4_PLAN.md).
-The owner requested a [Phase 5 handoff prompt](PHASE5_NEXT_CHAT_PROMPT.md); it is
-prepared without starting implementation. The [Phase 4 prompt](PHASE4_NEXT_CHAT_PROMPT.md)
-remains for its open local diagnostic. Read the current handoff for the latest scope.
-Work on `phase4/assessment-mastery` in the existing checkout, preserving the
-Phase 3 closeout branch and all prior lessons/reports. No completed acceptance
+**Current November 15 status:** the owner invoked the [Phase 5 prompt](PHASE5_NEXT_CHAT_PROMPT.md).
+Its [bounded core milestone](PHASE5_PLAN.md) is implemented on `phase5/goals-planner`
+from verified Phase 4 tip `58cc6ce`; native controls remain separate work. Preserve
+Phase 3/4 branches and all prior lessons/reports. The original Phase 4 coverage
+diagnostic and deferred math check remain unverified. The [Phase 4 prompt](PHASE4_NEXT_CHAT_PROMPT.md)
+remains historical guidance for its diagnostic, not a request to rerun tests.
+Read [HANDOFF.md](HANDOFF.md) for current validation and next steps. No completed acceptance
 rerun, uncertain replay, merge or release. The first [assessment-validation core](PHASE4_ASSESSMENT_VALIDATION.md)
 milestone and [durable assessment attempts](PHASE4_DURABLE_ASSESSMENTS.md) are
 complete, as is [explained mastery](PHASE4_MASTERY.md). Native assessment and

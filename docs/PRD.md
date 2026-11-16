@@ -1,12 +1,14 @@
 # Current product requirements
 
-November 14, 2026 status: **Phase 3 is complete with documented deferrals** at
-tutor0.3.17, and the owner authorizes **Phase 4 assessment/mastery/evidence
-correction**. [Closeout](PHASE3_CLOSEOUT.md) and [Phase 4 plan](PHASE4_PLAN.md).
-The owner explicitly defers checking post-fix Obsidian math rendering to a future
-test. Existing marked-Windows subscription admission remains binding; primary
-vaults, Phase 5+, optional providers and release/merge are excluded. No completed
-acceptance check is repeated and the heading redesign remains separately deferred.
+November 15, 2026 status: the owner authorizes **bounded Phase 5 goals,
+prerequisites and explained planning**. [Plan and completion boundary](PHASE5_PLAN.md).
+The first core milestone is implemented; native controls remain separate work.
+Runtime stays 0.3.23. Phase 3 is complete with documented deferrals; Phase 4's
+Windows workflow is accepted, with its original local coverage diagnostic still
+unverified. Existing marked-Windows subscription admission remains binding;
+primary vaults, Phase 6+, optional providers and release/merge are excluded.
+No completed acceptance check is repeated. Math rendering and the heading redesign
+remain deferred.
 
 Updated following the owner’s Phase 0 review. This is the concise product baseline. The original
 [handoff specification](reference/ORIGINAL_HANDOFF.md) preserves full detail;
@@ -152,7 +154,8 @@ on source, evidence or preference changes. Its focused Windows check is
 one open follow-up; 0.3.22 fixes a generated reproduction without changing rules.
 Different session IDs alone do not
 demonstrate elapsed time. Review scheduling/reminders remain separate later work;
-allowing a later phase for settings does not authorize Phase 5+ implementation.
+the separate November 15 instruction now authorizes Phase 5 under the bounded
+plan above, without changing learning rules or closing the coverage follow-up.
 
 ## Development boundaries
 
@@ -165,9 +168,9 @@ No further Phase 2 acceptance is requested. Bounded [Phase 3](PHASE3_CLOSEOUT.md
 is also complete: native GPT subscription controls, bounded inspectable context,
 exact-submit/recovery integration and the accepted scoped Windows evidence.
 The legacy Codex factory remains blocked independently of the admitted direct
-route. The owner now authorizes [Phase 4](PHASE4_PLAN.md) validated assessment,
-versioned explained mastery and evidence correction. This is development
-authorization, not a claim that those features are already implemented.
+route. The implemented [Phase 4](PHASE4_PLAN.md) supplies validated assessment,
+versioned explained mastery and evidence correction. The owner now authorizes
+[Phase 5](PHASE5_PLAN.md); only its first core milestone is implemented so far.
 
 Work in small, buildable, tested phases. Architecture/checklist A–H is approved and the Windows GPT subscription smoke
 test passed. The bounded Phase 1 foundation is implemented and cloud-checked.

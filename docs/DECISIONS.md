@@ -681,3 +681,42 @@ or automatic reclassification. Formats, extraction methods, thresholds and schem
 remain implementation decisions, not already approved educational facts. Current
 runtime0.3.23, completed acceptance, reports and the open coverage diagnostic are
 unchanged; this milestone runs documentation/preservation checks only.
+
+## November 15 Phase 5 authorization and planner core
+
+The owner invoked the prepared Phase 5 prompt. [Bounded plan](PHASE5_PLAN.md)
+was written before implementation. Work starts from verified `58cc6ce` on a new
+`phase5/goals-planner` branch in the existing checkout, preserving Phase 3/4.
+The first milestone supplies the graph/planner core only; native goal selection,
+source auditing/invalidation and explanations are separately planned. No Phase 6+,
+merge, release or completed acceptance rerun. Runtime remains 0.3.23.
+
+Reuse existing schemas and `CatalogIndex` with incoming prerequisite/diagnostic
+indexes and typed prerequisite domain checks. Derive bounded iterative closures;
+do not invent targets from ordinary links or `supports_goal`. Multiple declarations
+of one relationship coalesce, while duplicate identities refuse. Any invalid or
+truncated selected graph, or unparsed catalog note, withholds readiness.
+
+Provisional limits: 8 selected goals, 32 competencies, 128 declarations, 16 mastery
+queries (maximum 32), 32 seed assessments/query (maximum 64, existing 256-record
+dependency bound), and 16 candidates (maximum 32). Evidence reads visit prerequisites
+first within highest-priority goals. Rank ready candidates by goal priority,
+deadline and stable competency ID. No calibrated educational or performance claim.
+
+Use current v2 mastery with explicit policy mappings and current preferences.
+Incomplete/conflicting/unknown/stale evidence cannot satisfy prerequisites;
+guided work remains introduction and reliable intermediate evidence cannot hide
+an unmet transitive prerequisite. No backfill or reinterpretation of v1/v2 rules.
+Plans retain coverage, evidence links and numeric rules; reliable competencies
+do not acquire invented due/practice activities or mutate saved goal status.
+
+Catalog/settings/source revisions and an invalidation generation guard every
+read and selection. Native integration must supply audited read-only mastery and
+invalidate for all evidence/attempt/source/policy notifications; bare MasteryService
+does not verify current lesson text. Overrides are explicit copied in-memory
+intents retaining blockers, not permission to submit, authenticate or write facts.
+
+The core passes 441 generated tests (30 new), lint/typecheck/build on Linux
+Node26.13.1/npm12.2.2. Native controls remain unimplemented. The original Phase 4
+Windows diagnostic and report-copy behavior remain unverified; accepted Windows
+assessment, guided result and all earlier acceptance evidence remain unchanged.
