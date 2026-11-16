@@ -2,13 +2,13 @@
 
 **Current November 16 status:** the owner clarified [study areas and AI-led planning](STUDY_AREA_WORKFLOW.md).
 Phase 5's core/native foundation is implemented on `phase5/goals-planner`; it does
-not yet supply the original AI-planning requirement. Runtime0.3.25 removes the goal
-Description input and moves statistics into optional details; 478 generated tests/
-lint/typecheck/build pass. The owner then instructed proceeding with the
-[revised Phase 5 design](PHASE5_STUDY_AREAS_PLAN.md), now written; next implement 5A's
-record/local-workflow foundation. This design update runs documentation/preservation
-checks only. The owner's UI review is not a complete [Windows outcome](PHASE5_WINDOWS_CHECK.md).
-No new local action is required for this product clarification. Preserve
+not yet supply the original AI-planning requirement. The simplified goal editor and
+optional statistics introduced in 0.3.25 remain. The owner authorized continuing the
+[revised Phase 5 design](PHASE5_STUDY_AREAS_PLAN.md); [5A records/local approval](PHASE5A_LOCAL_WORKFLOW.md)
+are implemented in **0.5.0**, with **516 tests/lint/typecheck/build passed**. Next is
+5B durable AI planning, followed by native Study areas UI. This adds no AI request or
+new native command. The owner's prior UI review is not a complete [Windows outcome](PHASE5_WINDOWS_CHECK.md).
+No new local action is required for this record milestone. Preserve
 Phase 3/4 branches and all prior lessons/reports. The original Phase 4 coverage
 diagnostic and deferred math check remain unverified. The [Phase 4 prompt](PHASE4_NEXT_CHAT_PROMPT.md)
 remains historical guidance for its diagnostic, not a request to rerun tests.
@@ -34,6 +34,23 @@ could not copy the diagnostic; **411 tests/lint/typecheck/build** pass. No local
 test is needed to prepare the Phase 5 handoff. [Update/copy instructions](PHASE4_STORAGE_STATUS_COPY.md)
 are available for that existing report, with no new assessment request.
 
+
+## Development build versions
+
+From **0.5.0** (November 16, 2026), development builds use **0.<phase>.<update>**:
+the minor digit identifies the active development phase and the patch counts its
+buildable updates/fixes. A phase's first aligned build uses patch zero. Documentation-only
+commits need no version bump. This convention labels work in progress, not phase
+completion or production readiness; completion still needs its recorded evidence.
+
+Phase 4 and the early Phase 5 builds continued incrementing 0.3.x. No decision to
+abandon phase-aligned numbering was recorded; this was versioning drift, corrected
+after the owner's question. Keep those historical versions and reports as observed.
+Update package, manifest and lockfile root together. Stored schema, prompt, provider
+and policy versions are independent compatibility contracts, never renamed or
+migrated just to match the development phase.
+
+## Repository handoffs
 
 Use repository documents as the durable project wiki. Chat is the working
 conversation; decisions that affect future work must also be written to files.

@@ -134,8 +134,8 @@ results, not persisted learning records or input to mastery. A plan binds catalo
 settings and source revisions, records selected goals and bounded graph/evidence
 coverage, and links evidence by event/snapshot and projection/policy hashes.
 Choice/override retains readiness blockers without changing graph facts, saved
-goal status or mastery. No new vault format, migration, persistent cache or
-assessment event is introduced. [Contract and limits](PHASE5_PLAN.md).
+goal status or mastery. That original planner introduces no new vault format,
+migration, persistent cache or assessment event. [Contract and limits](PHASE5_PLAN.md).
 
 The [native editor](PHASE5_NATIVE.md) writes only an explicit goal definition:
 name, desired performance, targets, priority and status. Version0.3.25 removes the
@@ -165,11 +165,19 @@ A planned lesson has one catalog session across its activities, so multiple chec
 do not manufacture independent sessions. A new planned-activity capture version
 pins activity/plan/policy and exact source; old v1 receipts and v1/v2 mastery retain
 their meaning. The initial area has one primary domain and explicitly selected
-Markdown sources. These are specified implementation choices, not implemented
-schemas or automatic conversions. Runtime formats stay unchanged at 0.3.25.
+Markdown sources. [5A](PHASE5A_LOCAL_WORKFLOW.md) now implements `study_area` plus
+strict version-1 local proposal, approval, policy and run-lifecycle contracts in
+0.5.0. The ID map is explicit in each normalized definition's key/UUID; an approval
+embeds that exact proposal and freezes note/policy writes. Its slot pins the expected
+prior selected approval. A matching commit and area reference are both required.
+Ready runs reserve a single session ID but do not create a session or teaching state.
+Planning attempts/model provenance are 5B, activity execution/source receipts are 5D,
+and feedback is 5E. No existing schema is converted or relabeled. Older plugins
+cannot edit the new kinds; retain their bytes on downgrade.
 
 | Entity | Purpose | Authoritative representation |
 | --- | --- | --- |
+| Study area | Learner brief, selected sources and approved outline/lesson/run references | Markdown owned properties, referencing immutable study records |
 | Domain | Subject configuration, enabled dimensions and domain pack | Markdown with versioned YAML properties |
 | Concept | Idea, references, explanations and links | Markdown |
 | Competency | Observable ability, rubric, evidence requirements and prerequisites | Markdown for authored definition; events for derived performance |

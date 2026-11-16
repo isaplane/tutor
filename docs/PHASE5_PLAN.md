@@ -8,15 +8,16 @@ the same checkout on `phase5/goals-planner`; prior branches remain intact.
 **Current remaining work:** [PHASE5_STUDY_AREAS_PLAN.md](PHASE5_STUDY_AREAS_PLAN.md)
 is the revised design, written November 16 after the owner instructed proceeding.
 It defines milestones 5A–5F and the overall study-area/AI-planning completion boundary.
-Next implement 5A's records/local workflow. The milestones below retain the completed
+[5A's records/local workflow](PHASE5A_LOCAL_WORKFLOW.md) is implemented in 0.5.0;
+next implement 5B durable AI planning. The milestones below retain the completed
 deterministic foundation and its historical validation; do not restart them.
-This design update leaves runtime 0.3.25 and all source/data unchanged.
 
 **November 16 clarification:** the owner wants [study areas and AI-led planning](STUDY_AREA_WORKFLOW.md).
 Original Phase 5 already included AI-assisted planning; the bounded slice below
 has not implemented it. The study-area layer, reviewed outline, detailed lesson/
 activity plan and feedback/replanning loop are now specified in the revised design
-above, with implementation still to follow. Milestones 1–2 remain useful completed foundations;
+above, with the local 5A foundation implemented and AI/native work still to follow.
+Milestones 1–2 remain useful completed foundations;
 the interim Windows check is not sufficient to close Phase 5. This supersedes the
 earlier completion boundary, without changing saved rules or authorizing Phase 6+
 implementation, migration, merge or release.
@@ -181,6 +182,7 @@ The owner then instructed proceeding with the
 [revised study-area design](PHASE5_STUDY_AREAS_PLAN.md), now written. It defines
 persisted intent, reviewed outlines, one detailed lesson/activity plan at a time,
 generic subject/assessment support, explicit execution and feedback-driven follow-up.
-Next implement 5A's record/local-workflow contracts. No manual target management is
+5A's record/local-workflow contracts are now implemented; next is 5B durable planning.
+No manual target management is
 required in the planned onboarding. Phase 6 reviews and Phase 8 source handling
 remain separate implementations that will feed this workflow.

@@ -1,5 +1,59 @@
 # Validation and test boundaries
 
+## Phase 5A local study-area records and approval — 0.5.0
+
+November 16, 2026 (America/New_York), from clean **936c018** on
+`phase5/goals-planner`: [5A local workflow](PHASE5A_LOCAL_WORKFLOW.md) implements
+strict area/proposal/approval/policy/run records, authored-note preservation,
+immutable bounded stores and explicit local application/recovery. No model purpose
+or native study-area command is enabled. Only generated proposals are used.
+
+**`npm run check` passed: 516 tests (38 new), zero failures/skips, lint, strict
+typecheck and build** on Linux Node26.13.1/npm12.2.2. Full log:
+`work/phase5a-check.log`; focused new checks: `work/phase5a-targeted.log`.
+
+New coverage includes:
+
+- Renamed area/definition identities, CRLF/body/unrelated YAML preservation, full-text
+  edit conflicts, paged catalogs/record metadata and duplicate/future-version diagnostics.
+- Strict fields/versions/references, canonical hashes, UTF-8/serialization bounds,
+  bounded immutable histories, forks, missing parents, unknown files and terminal states.
+- Stale brief/source/definition/settings/typed-prerequisite checks, local learner-edit
+  provenance, exact reuse, cycle/domain/scope refusal and explicit generic-policy
+  compatibility with current saved rules. Changed context meaning requires a new ID.
+- Every one of seven application write interruption points, uncertain intent creation,
+  exact local recovery, changed authored-body re-review, conflicting/torn definitions,
+  policies and commits, synchronized competing decisions, and pending/missing/forked
+  records withholding plan/policy/run activation. No provider exists in this workflow.
+- Separate outline/lesson approval, ready-run reservation with one parent session ID,
+  bounded per-activity answers, pinned plan/activity identities, no actual session
+  creation and no activation from a forged/missing session.
+- New generated marked directories testing the dedicated native adapter's allowed
+  paths, exclusive concurrent creation, marker/symlink refusal, bounded reads/listings,
+  invalid encoding and exact reopened workflow. Existing assessment adapter regression
+  tests pass after extraction of its marked-vault/exclusive-create helper.
+
+The initial focused run found one diagnostic defect: the unknown version was
+rejected but the nested union error was labeled generically. The diagnostic was
+corrected and all 38 focused tests passed before the complete 516-test check.
+No passing code suite is repeated for the documentation/preservation follow-up.
+
+Audit against 936c018: `work/phase5a-preservation-and-links.json` checks existing
+files outside reviewed changes, all **41 archived JSON reports**, the original
+specification, dependency/engine preservation, matching 0.5.0 package/manifest/lock
+root versions, prior branch tips, local Markdown links/anchors and whitespace.
+It passes **251 preserved non-Markdown files**, including **204 existing source/test/
+tooling files** and all 41 archived reports. Links/anchors are checked across all
+17 changed Markdown files; the final counts are retained in the audit artifact.
+Runtime changes to existing files are limited to catalog/schemas and the assessment
+IO helper extraction; old tests, prompt versions and stored evidence contracts stay
+byte-exact. The new code/tests are additive.
+
+No real model request, credential access, existing user vault or Windows acceptance
+check was run. This does not certify the unimplemented AI/native study-area loop,
+Windows execution, grading quality or Phase 9 performance. Prior acceptance,
+the open Phase 4 diagnostic and other deferred checks retain their actual status.
+
 ## Revised Phase 5 study-area design — documentation only
 
 November 16, 2026 (America/New_York), clean **6812e0a** on `phase5/goals-planner`:

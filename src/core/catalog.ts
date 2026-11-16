@@ -62,8 +62,9 @@ function references(e: CatalogEntity): { id: string; kind: CatalogEntity['kind']
     case 'goal': add(e.targetCompetencyIds, 'competency'); break;
     case 'session': add(e.targetCompetencyIds, 'competency'); if (e.goalId) add([e.goalId], 'goal'); break;
     case 'edge': refs.push(e.from, e.to); break;
+    case 'study_area': if (e.primaryDomainId) add([e.primaryDomainId], 'domain'); break;
   }
-  if ('sources' in e) for (const source of e.sources) if (source.entityId) add([source.entityId], 'concept');
+  if ('sources' in e && e.kind !== 'study_area') for (const source of e.sources) if (source.entityId) add([source.entityId], 'concept');
   return refs;
 }
 
@@ -220,19 +221,20 @@ export class CatalogRepository {
   async create(entity: CatalogEntity, body: string, beforeWrite: () => void = () => {}): Promise<string> {
     const parsed = catalogSchema.parse(entity);
     if (this.index.path(parsed.id) || this.index.entities().some(e => e.id === parsed.id)) throw new Error('Catalog ID already exists');
-    const folders = { domain: 'Domains', concept: 'Concepts', competency: 'Competencies', goal: 'Goals', session: 'Sessions', edge: 'Graph' };
+    const folders = { domain: 'Domains', concept: 'Concepts', competency: 'Competencies', goal: 'Goals', session: 'Sessions', edge: 'Graph', study_area: 'Study Areas' };
     const path = `${this.root}/${folders[parsed.kind]}/${parsed.id}.md`;
     const text = createNote(parsed, body);
     if (bytes(text) > LIMITS.noteBytes) throw new Error('Catalog note exceeds limit');
     beforeWrite(); await this.io.create(path, text); this.index.update(path, text);
     return path;
   }
-  async update(entity: CatalogEntity, options: { expectedHash?: string; beforeWrite?: () => void } = {}): Promise<void> {
+  async update(entity: CatalogEntity, options: { expectedHash?: string; expectedTextHash?: string; beforeWrite?: () => void } = {}): Promise<void> {
     const path = this.index.path(entity.id);
     if (!path) throw new Error('Missing or conflicting stable ID');
     let result: string | undefined;
     await this.io.process(path, text => {
       if (options.expectedHash && hash(entityFromNote(text) ?? null) !== options.expectedHash) throw new Error('catalog_edit_conflict');
+      if (options.expectedTextHash && hash(text) !== options.expectedTextHash) throw new Error('catalog_edit_conflict');
       options.beforeWrite?.(); result = updateOwned(text, entity); return result;
     });
     if (result !== undefined) this.index.update(path, result);

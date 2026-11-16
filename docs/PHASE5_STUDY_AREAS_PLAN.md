@@ -4,8 +4,13 @@ Design milestone, November 16, 2026 (America/New_York). The owner instructed
 proceeding with the revised design after clarifying the
 [study-area workflow](STUDY_AREA_WORKFLOW.md). Baseline: clean **6812e0a** on
 `phase5/goals-planner`, runtime **0.3.25**. This document specifies the remaining
-Phase 5 work; it does not claim the new records, model requests or UI are implemented.
+Phase 5 work. At that design-only baseline, the new records, model requests and UI
+were unimplemented; the implementation update below supersedes that status.
 The existing [core/native milestones](PHASE5_PLAN.md) remain preserved foundations.
+
+**Implementation update:** [5A local records and approval](PHASE5A_LOCAL_WORKFLOW.md)
+is now implemented at **0.5.0**, from design commit `936c018`. Next is 5B durable
+AI planning; 5B–5F remain unimplemented. The design baseline above is historical.
 
 ## 1. Outcome and completion boundary
 
@@ -349,6 +354,7 @@ silently discard required sources, approved activities or evidence limitations.
 | Selected source context | At most 2 Markdown passages, 4 KiB each; selected source-file read at most existing 256 KiB note bound |
 | Planning wire / terminal JSON | 64 KiB / 64 KiB, independently checked; existing tutor/assessment budgets are unchanged |
 | Planning attempt | At most 32 immutable checkpoints, 256 KiB per record including escapes; coalesce streamed partial text within 64 KiB and reserve terminal checkpoint capacity rather than saving every delta |
+| Local proposal / planned-run lifecycle | 5A implements 32 proposal revisions / 128 run checkpoints; 64 KiB normalized proposal and 256 KiB record limits; no pruning |
 | Activity teaching | Retain 8-answer bound per activity in the new family; one parent session across activities; old lesson limits unchanged |
 | Revision history/listing | Page 32 proposals/approvals/runs; load referenced records directly and bounded per-attempt/activity history, never the whole area's lifetime history per action |
 
@@ -368,17 +374,18 @@ No routine reapproval or completed Windows acceptance rerun is required.
 
 | Milestone | Deliverable | Boundary and verification |
 | --- | --- | --- |
-| **5A — Records and local workflow** | Strict area/proposal/approval/run/policy contracts; authored area repository and paged index; immutable bounded storage; local draft/approval transitions | No model or native planning UI yet. Test renames, authored-text preservation, version/hash/ref errors, stale approvals, forks, interrupted application and no-resend recovery. Use generated proposals only. |
+| **5A — Records and local workflow — implemented** | [0.5.0 local contracts, stores and approval](PHASE5A_LOCAL_WORKFLOW.md); authored area repository and paged index; immutable bounded storage; local draft/approval transitions | Generated proposals only, no model or native planning UI. Generated checks cover renames, authored-text preservation, version/hash/ref errors, stale approvals, forks, interrupted application and no-provider recovery. |
 | **5B — Durable AI planning** | Outline/lesson/follow-up request and response validators, context/source selection, exact attempts, separate planning provider/session/admission seam | Generated transport first. Test wrong purpose/model/refs, malformed/oversized output, injection-as-data, cancellation, duplicates and uncertain outcomes; no accepted draft without terminal validation. |
 | **5C — Native study areas and outline approval** | Normal Study areas entry point, brief/source editing, review/revise/approve outline, generic definition/policy materialization and optional details | A new subject works without manual targets or seeded IDs. Opening/reload sends nothing; failed/partial application never activates the outline. Use generated native integration tests before a new scoped live check. |
 | **5D — Lesson/activity planning and execution** | Review/approve a detailed plan; planned lesson/session and activity services; opening/continuation; planned-activity assessment capture/policy/source audit | Teach/apply/check on a new skill; one parent session; preserve old 1–3 lessons/v1 receipts and exact prompts. Test source edits, no automatic grading, stale/unsupported checks, cancellation and resume. |
 | **5E — Feedback and next lesson** | Finish/skip/pause, feedback, follow-up rationale and next-plan review, revised outlines and scope coverage | Test evidence/rule/feedback changes, corrections, incomplete history, active-plan pinning and no mastery from completion. Recurring scheduling remains Phase 6. |
 | **5F — Focused completion** | Combined regression/preservation review and only the needed new Windows study-area workflow | Use a marked Phase 5 local vault, preserve any current one and earlier phases. Record actual new primary-route behavior and remaining limits; do not repeat auth, earlier assessment acceptance, deferred math or waived benchmarks. |
 
-**First next implementation task is 5A**, starting with schemas, state transitions,
-bounded storage and authored-area preservation. Do not expose a nonfunctional
-AI-planning command or enable new inference while only the record foundation exists.
-This design milestone leaves runtime 0.3.25 and its 478-test baseline unchanged.
+**Next implementation task is 5B**, following the completed 5A record foundation.
+Add exact planning attempts and separately validated purpose/admission with generated
+transport. Do not expose a nonfunctional native AI-planning command. The original
+design-only milestone left runtime 0.3.25 unchanged; 5A now advances to 0.5.0 under
+the [phase-aligned development convention](DEVELOPMENT_CONTEXT.md#development-build-versions).
 
 ## 10. Completion evidence and preserved limits
 

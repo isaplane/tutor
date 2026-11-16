@@ -2,11 +2,12 @@
 
 Owner clarification, November 16, 2026 (America/New_York). This records the desired
 product workflow and reconciles it with the implemented Phase 5 foundation. The
-clarification turn implemented only the requested small UI simplifications; study-area
-schemas, AI planning requests and the expanded lesson lifecycle are not implemented.
+clarification turn implemented only the requested small UI simplifications.
 The owner subsequently instructed proceeding with the
 [revised implementation design](PHASE5_STUDY_AREAS_PLAN.md), now written with
-milestones 5A–5F. That design milestone changes documentation only.
+milestones 5A–5F. [5A local records and approval](PHASE5A_LOCAL_WORKFLOW.md) are now
+implemented in 0.5.0. AI planning requests, the Study areas UI and expanded lesson
+execution remain unimplemented; next is 5B durable AI planning.
 
 ## Relationship to the original plan
 
@@ -22,7 +23,7 @@ The recent [bounded Phase 5 plan](PHASE5_PLAN.md) implemented a narrower foundat
 validated prerequisites, rule-based candidate selection, audited mastery and manual
 goal/target controls. It never invokes a model to plan, and only starts the two
 fixed example lessons. It does **not** fulfill the original AI-planning requirement.
-The missing study-area and approval/replanning lifecycle need explicit design;
+The revised design now defines the study-area and approval/replanning lifecycle;
 passing the interim Windows UI check cannot by itself complete Phase 5.
 
 The original exclusion of automatically generated complete curricula for every
@@ -84,8 +85,9 @@ goal and competency definitions, plus versioned outline/lesson plans. A study ar
 is the learner's particular scope; a subject/domain is reusable configuration.
 The revised design specifies initial contracts, one primary subject per area and
 one learning session across a planned lesson's activities; these are implementation
-choices, still unimplemented. Do not rename a current goal or domain and imply that
-the planning lifecycle already exists.
+choices. The local records/approval portion is implemented in 5A; actual teaching
+across those activities follows in 5D. Do not rename a current goal or domain and
+imply that the full planning lifecycle already exists.
 
 AI proposals should be validated, shown for review at the outline/lesson level,
 and applied only to the approved revision. Detailed skill mappings can remain
@@ -122,8 +124,9 @@ study-area/AI-generated lesson-plan interface yet.
 The [bounded revised Phase 5 plan](PHASE5_STUDY_AREAS_PLAN.md) now specifies study-area
 intent, reviewable outline revisions, one detailed lesson at a time, explicit activity
 execution, end-of-lesson feedback and next-lesson proposals, including persistence,
-request boundaries, invalidation and no-resend recovery. Next implement its 5A
-record/local-workflow foundation. Preserve current evidence/admission contracts.
+request boundaries, invalidation and no-resend recovery. Its 5A record/local-workflow
+foundation is implemented; next is 5B durable AI planning. Preserve current
+evidence/admission contracts.
 Keep Phase 6 scheduling and Phase 8 import/incorporation implementations separate;
 link their future outputs into this workflow. No phase renumbering is needed yet.
 

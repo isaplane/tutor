@@ -136,8 +136,13 @@ Planned lesson execution uses a new record family rather than spoofing one of th
 two legacy packs. All activities share one parent learning session, preserving v2
 session-count meaning. Explicit policy bindings configure new generic skills;
 old example mappings and prompt/request/lesson/receipt versions remain readable.
-Next implement 5A's records/local workflow; these planned services/contracts are
-not runtime behavior yet. Phase 6 scheduling and Phase 8 intake remain separate.
+[Milestone 5A](PHASE5A_LOCAL_WORKFLOW.md) now implements the local area repository,
+strict proposal/approval/policy/run contracts, immutable stores and create-only
+application/recovery in 0.5.0. Its dedicated native file adapter is unwired. A ready
+run reserves one session ID without creating a session or starting teaching.
+Next implement 5B's durable planning service and separate purpose boundary; actual
+native study-area navigation/execution follows in 5C/5D. Phase 6 scheduling and
+Phase 8 intake remain separate.
 
 | Component | Responsibility | Must not own |
 | --- | --- | --- |

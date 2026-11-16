@@ -4,7 +4,21 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
-- Current continuation (November 16, 2026): the owner instructed proceeding with
+- Current continuation (November 16, 2026): the owner authorized implementing 5A.
+  [Study-area records and local approval](docs/PHASE5A_LOCAL_WORKFLOW.md) are now
+  implemented in **0.5.0**, from clean `936c018` on `phase5/goals-planner`.
+  This adds strict local records, authored-area preservation, immutable application
+  and no-provider recovery, explicit policies and reserved lesson/run identities.
+  No new model request, native command or actual planned-activity execution is enabled.
+  Next implement **5B durable AI planning** with generated transport, separate purpose
+  validation/admission, bounded context and terminal-attempt provenance; 5C supplies
+  the native Study areas UI. **516 generated tests (38 new), zero failures/skips,
+  lint/typecheck/build pass.** Read the revised plan and HANDOFF for the next boundary.
+  The owner questioned version drift: development builds now explicitly use
+  `0.<phase>.<update>`. Package/manifest/lock advance together; this is not a claim
+  Phase 5 is complete. Keep historical 0.3.x reports and stored schema/prompt versions
+  unchanged. Preserve prior work; no completed Windows rerun, migration, merge or release.
+- Previous design milestone (November 16, 2026): the owner instructed proceeding with
   the revised design. [PHASE5_STUDY_AREAS_PLAN.md](docs/PHASE5_STUDY_AREAS_PLAN.md)
   now defines the remaining Phase 5 milestones **5A–5F**. This milestone changes
   documentation only, from clean `6812e0a`; runtime remains 0.3.25 and the last actual

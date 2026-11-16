@@ -1,12 +1,14 @@
 # Current product requirements
 
 November 16, 2026 status: Phase 5's core and [native controls](PHASE5_NATIVE.md)
-are implemented, with small UI simplifications in **0.3.25**. The owner clarified
+are implemented, with the UI simplifications introduced in **0.3.25**. The owner clarified
 the [study-area and AI planning workflow](STUDY_AREA_WORKFLOW.md) below. The current
 bounded foundation does not fulfill the original AI-assisted planning requirement.
 The owner instructed proceeding with the [revised design](PHASE5_STUDY_AREAS_PLAN.md),
-now written; next implement its 5A record/local-workflow foundation. This design
-milestone changes no runtime code or educational rules.
+now written. [Milestone 5A](PHASE5A_LOCAL_WORKFLOW.md) implements the local study-area,
+proposal/approval and policy/run foundation in **0.5.0**. AI requests and the native
+Study areas interface remain unimplemented; next is 5B durable planning. Numeric
+learning rules and old evidence interpretation remain unchanged.
 Phase 3 is complete with documented deferrals; Phase 4's
 Windows workflow is accepted, with its original local coverage diagnostic still
 unverified. Existing marked-Windows subscription admission remains binding;

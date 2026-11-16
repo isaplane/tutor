@@ -12,8 +12,10 @@ Description from the editor and moves progress/diagnostics into an optional wind
 The design below remains the interim foundation; it is not the desired study-area
 and agreed-lesson workflow. A complete Windows outcome has not been reported.
 The owner subsequently instructed proceeding with the
-[revised study-area design](PHASE5_STUDY_AREAS_PLAN.md), now written. Next implement
-its 5A record/local-workflow foundation; current native behavior stays 0.3.25.
+[revised study-area design](PHASE5_STUDY_AREAS_PLAN.md), now written.
+[5A local records/approval](PHASE5A_LOCAL_WORKFLOW.md) are implemented in 0.5.0;
+these native controls retain their 0.3.25 behavior. Next is 5B durable AI planning,
+then 5C's native Study areas interface.
 
 ## Bounded native design
 
@@ -147,7 +149,8 @@ counts with no extra planning/writes, guided evidence/current rules through the
 plugin, and child closure on invalidation/parent close. Existing lifecycle and
 provider tests still pass. No Windows check or real model request was run.
 
-The study-area/AI outline/lesson/activity/feedback lifecycle remains unimplemented.
+The complete study-area/AI outline/lesson/activity/feedback lifecycle remains
+unimplemented; [5A](PHASE5A_LOCAL_WORKFLOW.md) supplies its local record/approval core.
 The [workflow reconciliation](STUDY_AREA_WORKFLOW.md) explains the original Phase 5
 requirement and revised design work needed; a test of these interim controls alone
 cannot complete that scope. Earlier Phase 4 acceptance and its open diagnostic

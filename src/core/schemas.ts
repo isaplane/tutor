@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { hash } from './canonical';
+import { bytes, hash } from './canonical';
 
 export const LIMITS = Object.freeze({
   eventBytes: 32 * 1024, snapshotBytes: 128 * 1024, segmentBytes: 1024 * 1024,
@@ -53,6 +53,29 @@ export const sessionSchema = z.strictObject({ ...base, kind: z.literal('session'
   startedAt: timestampSchema, endedAt: timestampSchema.optional(),
   status: z.enum(['active', 'paused', 'completed', 'interrupted']), sources: z.array(sourceSchema).max(32),
 });
+// Study planning is authored configuration, never learning evidence. These new
+// references deliberately cannot be graph endpoints or assessment provenance.
+export const studyRecordRefSchema = z.strictObject({ id: idSchema, hash: hashSchema });
+export const studyApprovalRefSchema = studyRecordRefSchema.extend({ slot: hashSchema });
+export const studySourceSchema = z.strictObject({ id: idSchema,
+  path: z.string().min(1).max(500).refine(value => value.endsWith('.md') &&
+    !/[\\:\x00-\x1f<>"|?*]/.test(value) && !value.split('/').some(part =>
+      !part || part.startsWith('.') || /[. ]$/.test(part) || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(part))),
+  // UTF-16 offsets match the editor; excerpts are independently UTF-8 bounded.
+  start: z.number().int().min(0).max(LIMITS.noteBytes), end: z.number().int().min(1).max(LIMITS.noteBytes),
+  noteHash: hashSchema, excerptHash: hashSchema,
+}).refine(value => value.end > value.start, 'study_source_range');
+export const studySourcesSchema = z.array(studySourceSchema).max(2)
+  .refine(values => new Set(values.map(value => value.id)).size === values.length, 'study_source_ids');
+export const studyAreaSchema = z.strictObject({ ...base, kind: z.literal('study_area'),
+  name: label.refine(value => value.trim().length > 0),
+  brief: z.string().min(1).refine(value => value.trim().length > 0 && bytes(value) <= 4096),
+  sources: studySourcesSchema, status: z.enum(['active', 'paused', 'scope_covered', 'archived']),
+  primaryDomainId: idSchema.optional(), outline: studyApprovalRefSchema.optional(),
+  lesson: studyApprovalRefSchema.optional(), currentRun: studyRecordRefSchema.optional(),
+}).refine(value => (!value.outline || !!value.primaryDomainId) && (!value.lesson || !!value.outline) &&
+  (!value.currentRun || !!value.lesson), 'study_area_references');
+export type StudyArea = z.infer<typeof studyAreaSchema>;
 export const entityRefSchema = z.strictObject({ kind: z.enum(['domain', 'concept', 'competency', 'goal', 'session']), id: idSchema });
 export const edgeSchema = z.strictObject({ ...base, kind: z.literal('edge'), from: entityRefSchema, to: entityRefSchema,
   type: z.enum(['prerequisite_of', 'related_to', 'part_of', 'assessed_by', 'supports_goal', 'applied_in']),
@@ -65,7 +88,7 @@ export const edgeSchema = z.strictObject({ ...base, kind: z.literal('edge'), fro
   };
   return v.from.id !== v.to.id && allowed[v.type]?.includes(pair);
 }, 'Invalid graph endpoint kinds');
-export const catalogSchema = z.union([domainSchema, conceptSchema, competencySchema, goalSchema, sessionSchema, edgeSchema])
+export const catalogSchema = z.union([domainSchema, conceptSchema, competencySchema, goalSchema, sessionSchema, edgeSchema, studyAreaSchema])
   .refine(v => v.updatedAt >= v.createdAt, 'Update precedes creation')
   .refine(v => v.kind !== 'session' || (!v.endedAt || v.endedAt >= v.startedAt), 'End precedes start');
 export type CatalogEntity = z.infer<typeof catalogSchema>;
@@ -125,8 +148,12 @@ export const fixtureSchema = z.strictObject({ schemaVersion: z.literal(1), kind:
 export type EvidenceFixture = z.infer<typeof fixtureSchema>;
 
 export interface Diagnostic { code: string; path?: string; id?: string; detail: string }
+function hasVersionIssue(issues: readonly z.core.$ZodIssue[]): boolean {
+  return issues.some(issue => issue.path.includes('schemaVersion') ||
+    (issue.code === 'invalid_union' && issue.errors.some(hasVersionIssue)));
+}
 export function diagnose(error: unknown, path?: string): Diagnostic {
   const message = error instanceof Error ? error.message : String(error);
-  const unknownVersion = error instanceof z.ZodError && error.issues.some(i => i.path.includes('schemaVersion'));
+  const unknownVersion = error instanceof z.ZodError && hasVersionIssue(error.issues);
   return { code: unknownVersion ? 'unknown_schema_version' : 'invalid_record', ...(path ? { path } : {}), detail: message.slice(0, 600) };
 }

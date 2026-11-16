@@ -8,12 +8,13 @@ The owner clarified the desired [study-area workflow](docs/STUDY_AREA_WORKFLOW.m
 AI-proposed outlines, agreed lesson/activity plans, feedback and follow-up planning.
 AI-assisted planning was in the original Phase 5 scope; the current rule-based
 candidate picker and two fixed starters do not yet provide it.
-**tutor 0.3.25** simplifies the interim goal editor and moves progress statistics
-into an optional details window. **478 generated tests (1 new), lint/typecheck/build
-pass**. The [revised Phase 5 design](docs/PHASE5_STUDY_AREAS_PLAN.md) now specifies
-study-area records, durable AI proposals, approval, generic lessons, feedback and
-completion milestones. Implementation starts with 5A's local record/workflow core;
-this design update changes no runtime code. The owner's
+**tutor 0.5.0** implements [5A's study-area records and local approval](docs/PHASE5A_LOCAL_WORKFLOW.md):
+authored areas, immutable proposals/approvals, explicit policies and interruption
+recovery. It adds no AI request or Study areas UI yet. The earlier simplified goal
+editor and optional progress window remain. The [revised Phase 5 plan](docs/PHASE5_STUDY_AREAS_PLAN.md)
+continues with 5B durable AI planning, then native review, lessons and feedback.
+[Validation](docs/TESTING.md) and [development version convention](docs/DEVELOPMENT_CONTEXT.md#development-build-versions).
+The owner's
 UI feedback is not a full [Windows check](docs/PHASE5_WINDOWS_CHECK.md) outcome.
 Phase 4's Windows workflow remains accepted and its coverage follow-up stays open.
 The runtime retains editable learning rules and explicit assessment. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),

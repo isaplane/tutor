@@ -5,8 +5,11 @@ specifies new planning and activity-opening purposes on the existing selected
 primary ChatGPT route. They need their own strict request/output validators,
 durable checkpoints and native admission under the shared one-operation/lease
 controls. Teaching/assessment wrappers cannot accept arbitrary planning bodies.
-No such purpose is implemented or enabled by this documentation milestone;
-runtime 0.3.25, existing prompts/requests and scoped prior acceptance remain unchanged.
+No such purpose is implemented or enabled by [5A's local record core](PHASE5A_LOCAL_WORKFLOW.md)
+in runtime 0.5.0. It accepts only generated-fixture/learner-edit provenance and has
+no provider capability. Next implement 5B's exact planning attempts and generated
+transport; do not pass raw model JSON into the local workflow. Existing prompts,
+requests and scoped prior acceptance remain unchanged.
 No automatic auth, fallback, forced renewal or uncertain replay. Future focused
 Windows checks concern only the new workflow, without repeating accepted auth tests.
 

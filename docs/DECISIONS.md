@@ -844,3 +844,37 @@ Scope covered is not mastery. Recurring scheduling remains Phase 6, broader
 dashboards Phase 7, artifact intake/incorporation Phase 8 and hardening Phase 9.
 No runtime implementation, model request, vault access or repeated Windows check
 occurs in this design task. Prior acceptance and the open Phase 4 diagnostic remain.
+
+## November 16 Phase 5A local workflow and phase-aligned versions — 0.5.0
+
+The owner authorized proceeding after the revised study-area design and questioned
+why the version remained 0.3.x. The development convention is now explicit:
+**0.<phase>.<update>**, starting this milestone at **0.5.0**. Phase 4/early Phase 5
+had continued patching 0.3.x without a recorded convention change. Preserve every
+historical version/report, independent schema/prompt version and dependency pin.
+The minor digit identifies work within a phase; it does not certify completion.
+
+[5A](PHASE5A_LOCAL_WORKFLOW.md) implements the authored area, normalized local
+proposal/approval/policy/run contracts, immutable bounded storage and explicit
+local approval/application/recovery. Drafts accept generated-fixture or learner-edit
+provenance only. Model provenance and validation require the separate 5B attempt
+and request boundary. No native command or new inference is enabled in 5A.
+
+Accepted application intents freeze exact note/policy writes; matching commits and
+the area's selected reference are both necessary. Competing intents for a common
+parent, invalid history, torn files and stale inputs withhold use. An explicit local
+re-review may accommodate changed authored body text while preserving it; changed
+owned meaning, sources, definitions or settings need a newly reviewed draft.
+
+The existing graph and current mastery settings remain authoritative. Generic
+explanation policies pin approved definition/context meaning and application-owned
+passing rules. Context meanings cannot be retargeted under an existing approved
+context key. Run reservations pin one session ID across activities but create no
+session or teaching attempt. Actual execution and active-plan/finished-run handling
+remain 5D/5E. The 128-checkpoint run lifecycle limit is provisional and independent
+of the 32-checkpoint proposal budget. No authoritative history is pruned.
+
+Generated checks pass **516 tests (38 new), lint/typecheck/build**, with no real
+credential/model request, existing user vault or repeated Windows acceptance.
+The dedicated study-file adapter stays unwired and shares only the reviewed
+marked-vault/exclusive-create helper with the old assessment adapter. Next is 5B.

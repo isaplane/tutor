@@ -1,11 +1,24 @@
 # Start Phase 5: goals, prerequisites and explained planning
 
-**Current continuation:** the owner instructed proceeding with the
-[revised Phase 5 design](PHASE5_STUDY_AREAS_PLAN.md), now written at unchanged
-runtime 0.3.25. Start with milestone 5A's strict records, bounded local workflow and
-preservation tests. The AI/provider/native milestones follow that sequence. Read
-[HANDOFF.md](HANDOFF.md), inspect actual Git and reuse `phase5/goals-planner`;
-do not recreate the branch or repeat completed foundation/Windows work.
+**Current continuation:** [5A local study-area records and approval](PHASE5A_LOCAL_WORKFLOW.md)
+is implemented at **0.5.0**, with **516 generated tests/lint/typecheck/build passed**.
+Next implement **5B durable AI planning** from the [revised plan](PHASE5_STUDY_AREAS_PLAN.md).
+Read [HANDOFF.md](HANDOFF.md), inspect actual Git and reuse `phase5/goals-planner`.
+Do not recreate the branch, restart completed work or repeat Windows acceptance.
+
+```text
+Continue isaplane/tutor on phase5/goals-planner with milestone 5B.
+Read AGENTS.md, docs/HANDOFF.md, docs/PHASE5_STUDY_AREAS_PLAN.md and
+docs/PHASE5A_LOCAL_WORKFLOW.md. Inspect actual Git and preserve prior work.
+Implement durable AI planning using generated transport: separate planning purpose,
+bounded current context/source reads, exact request/attempt/provenance records,
+strict terminal-output validation and app-assigned canonical identities.
+Local draft/approval APIs from 5A are not raw model-output validators.
+Keep old teaching/assessment formats and admission intact. No real-model request,
+new native UI, automatic resend/fallback, Phase 6+, migration, merge or release.
+Update owning docs/HANDOFF, run appropriate checks, commit and push this branch
+under standing authorization. Do not repeat completed Windows acceptance tests.
+```
 
 **November 16 continuation:** the owner clarified [study areas and AI-led lesson
 planning](STUDY_AREA_WORKFLOW.md). The core/manual picker does not yet implement

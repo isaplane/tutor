@@ -1,13 +1,14 @@
 # Development roadmap and bounded phase plans
 
 **Current November 16 status:** Phase 5's core/native foundation is implemented
-on `phase5/goals-planner`, now **0.3.25** with simpler controls and optional progress
-details; 478 generated tests/lint/typecheck/build pass. The owner clarified the
+on `phase5/goals-planner`, now **0.5.0** with [5A local study-area records and approval](PHASE5A_LOCAL_WORKFLOW.md).
+The simpler controls and optional progress details remain. The owner clarified the
 [study-area workflow](STUDY_AREA_WORKFLOW.md). Original Phase 5 already included
 AI-assisted planning; the bounded implementation has not supplied it. The
 [revised design](PHASE5_STUDY_AREAS_PLAN.md) now defines milestones 5A–5F for agreed
-outlines, lesson/activity plans and feedback/replanning. Next implement 5A's local
-records/workflow; this design milestone changes documentation only.
+outlines, lesson/activity plans and feedback/replanning. 5A is implemented with
+generated proposals; next implement 5B durable AI planning. The native study-area
+workflow is not enabled yet. [Actual validation](TESTING.md).
 The owner inspected the UI; a complete Windows outcome has not been reported.
 Phase 3 is complete with documented deferrals, and Phase 4's Windows workflow is
 accepted with its original coverage diagnostic still unverified. No completed
@@ -135,7 +136,7 @@ and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferr
 | 2 | Explicit-submit Markdown lesson with deterministic mock, resume and completion | Foundation and provider seam |
 | 3 | Complete with documented deferrals: required GPT subscription controls, bounded context, streaming/cancellation and durable native lessons | [Accepted scope and evidence](PHASE3_CLOSEOUT.md) |
 | 4 | Implemented; [Windows workflow completed by owner report](PHASE4_WINDOWS_OUTCOME.md). The [0.3.22 coverage fix](PHASE4_COVERAGE_FOLLOWUP.md) passes 410 tests/lint/typecheck/build. [Closeout reviewed](PHASE4_CLOSEOUT.md), pending the original local diagnostic only | Completed bounded Phase 3; [implementation plan](PHASE4_PLAN.md), reliable observations and versioned rubrics |
-| 5 | Core/native foundation implemented at 0.3.25. [Revised study-area plan](PHASE5_STUDY_AREAS_PLAN.md) written; milestones 5A–5F remain unimplemented, starting with local records/workflow | Validated goals/prerequisites/evidence, durable AI proposals, explicit outline/lesson approval, generic lessons/checks and feedback/revision handling |
+| 5 | Core/native foundation preserved; [5A local records/approval](PHASE5A_LOCAL_WORKFLOW.md) implemented at 0.5.0. [Revised plan](PHASE5_STUDY_AREAS_PLAN.md) continues with 5B durable AI planning; 5B–5F remain | Validated goals/prerequisites/evidence, durable AI proposals, explicit outline/lesson approval, generic lessons/checks and feedback/revision handling |
 | 6 | `ts-fsrs`, cards, due queues and linked review evidence, integrated into study-area activity plans | Separate review-item and competency states; recall review does not substitute for broader understanding |
 | 7 | Dashboard, standard Bases, external Voice import | Complete underlying learning loop |
 | 8 | [Learn before incorporating source material](PHASE8_LEARN_BEFORE_INCORPORATING.md): artifact queue, lessons/quizzes, demonstrated competency, then reviewed refactoring and links into existing knowledge | Validated assessment/mastery, goal/prerequisite planning, source traceability and safe note changes |
