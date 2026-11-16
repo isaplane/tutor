@@ -43,23 +43,46 @@ export const lessonOutputSchema = z.strictObject({ version: z.literal('study.les
     .min(1).max(6).refine(values => unique(values.map(value => value.key))), citations, rationale: prose,
 });
 export type PlanningOutput = z.infer<typeof outlineOutputSchema> | z.infer<typeof lessonOutputSchema>;
+type OutputIssue = 'input_hash_mismatch' | 'unapproved_domain_reference' | 'unapproved_competency_reference' |
+  'unapproved_goal_reference' | 'unapproved_unit_reference';
+class PlanningOutputFailure extends Error {
+  constructor(readonly code: OutputIssue) { super('planning_output_refused'); }
+}
+/** Recheck saved text locally. Fixed codes only, no raw fields/values or authority
+ * to change a failed attempt into a completed one. */
+export function inspectPlanningOutput(text: string, context: PlanningContext) {
+  let code: OutputIssue | 'output_invalid' | 'no_failure_reproduced';
+  try { parsePlanningOutput(text, context); code = 'no_failure_reproduced'; }
+  catch (error) { code = error instanceof PlanningOutputFailure ? error.code : 'output_invalid'; }
+  return { version: 'study.planning-output-diagnostic.v1' as const, code };
+}
 export function parsePlanningOutput(text: string, supplied: PlanningContext): PlanningOutput {
   try {
     const context = planningContextSchema.parse(supplied);
     if (bytes(text) > PLANNING_OUTPUT_BYTES) throw new Error();
     const value = context.purpose === 'outline' ? outlineOutputSchema.parse(JSON.parse(text)) : lessonOutputSchema.parse(JSON.parse(text));
-    if (value.inputHash !== hash(context) || value.citations.some(id => !context.sources.some(source => source.selection.id === id))) throw new Error();
+    if (value.inputHash !== hash(context)) throw new PlanningOutputFailure('input_hash_mismatch');
+    if (value.citations.some(id => !context.sources.some(source => source.selection.id === id))) throw new Error();
     const known = context.approved?.outline.definitions ?? [];
     const reused = (id: string, kind: 'domain' | 'goal' | 'competency') => known.some(d => d.entity.id === id && d.entity.kind === kind);
     if (value.version === 'study.outline-output.v1') {
-      if (value.domain.kind === 'reuse' && !reused(value.domain.id, 'domain')) throw new Error();
+      if (value.domain.kind === 'reuse' && !reused(value.domain.id, 'domain')) throw new PlanningOutputFailure('unapproved_domain_reference');
       const skills = new Set(value.competencies.map(skill => skill.key)), goals = new Set(value.goals.map(goal => goal.key));
       for (const skill of value.competencies) {
-        if (skill.kind === 'reuse' ? !reused(skill.id, 'competency') : skill.prerequisiteKeys.some(key => !skills.has(key) || key === skill.key)) throw new Error();
+        if (skill.kind === 'reuse') {
+          if (!reused(skill.id, 'competency')) throw new PlanningOutputFailure('unapproved_competency_reference');
+        } else if (skill.prerequisiteKeys.some(key => !skills.has(key) || key === skill.key)) throw new Error();
       }
-      for (const goal of value.goals) if (goal.kind === 'reuse' ? !reused(goal.id, 'goal') : goal.competencyKeys.some(key => !skills.has(key))) throw new Error();
-      for (const unit of value.units) if (unit.goalKeys.some(key => !goals.has(key)) ||
-        (unit.reuseId && !context.approved?.outline.units.some(old => old.id === unit.reuseId))) throw new Error();
+      for (const goal of value.goals) {
+        if (goal.kind === 'reuse') {
+          if (!reused(goal.id, 'goal')) throw new PlanningOutputFailure('unapproved_goal_reference');
+        } else if (goal.competencyKeys.some(key => !skills.has(key))) throw new Error();
+      }
+      for (const unit of value.units) {
+        if (unit.goalKeys.some(key => !goals.has(key))) throw new Error();
+        if (unit.reuseId && !context.approved?.outline.units.some(old => old.id === unit.reuseId))
+          throw new PlanningOutputFailure('unapproved_unit_reference');
+      }
       if (value.goals.some(goal => !value.units.some(unit => unit.goalKeys.includes(goal.key)))) throw new Error();
       const pending = new Map(value.competencies.filter(skill => skill.kind === 'new').map(skill => [skill.key, skill.prerequisiteKeys]));
       while (pending.size) {
@@ -75,7 +98,10 @@ export function parsePlanningOutput(text: string, supplied: PlanningContext): Pl
             activity.sourceIds.some(id => !context.sources.some(source => source.selection.id === id)))) throw new Error();
     }
     return value;
-  } catch { throw new Error('planning_output_refused'); }
+  } catch (error) {
+    if (error instanceof PlanningOutputFailure) throw error;
+    throw new Error('planning_output_refused');
+  }
 }
 
 /** Canonical identities are minted by the app, never parsed from new model

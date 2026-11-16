@@ -1,11 +1,77 @@
-# Phase 5C: outline received; revision and approval checks remain
+# Phase 5C: confirmed draft-reference failure; revision repair 0.5.5
 
-Updated November 16, 2026 (America/New_York). Current runtime **0.5.4** on
-`phase5/goals-planner`, implementation commit **226c1a0**. Read `AGENTS.md`, [PRD](PRD.md),
+Updated November 16, 2026 (America/New_York). Current runtime **0.5.5** on
+`phase5/goals-planner`, from **711a363**. Read `AGENTS.md`, [PRD](PRD.md),
 [the revised plan](PHASE5_STUDY_AREAS_PLAN.md) and
 [the size-limit repair](PHASE5C_PLANNING_LIMITS.md).
 
-## Latest owner outcome and next action
+## Confirmed revision failure and repair
+
+After initial outline generation succeeded, Ask for changes failed with
+`subscription_invalid_output` at `planning_output`: HTTP200/missing MIME, 325,414
+stream bytes, 3,572 text bytes, 1,004 seen / 1,003 accepted events, last
+`response.output_item.done`, rejected `response.completed`, one accepted metadata
+event. The size cap was not involved. The owner then supplied the exact saved
+request and draft. Request regeneration, JSON/schema and input hash pass. Six
+competencies and three goals reuse IDs from the previous draft, while `approved`
+is null. Reuse is restricted to approved definitions; the first competency fails.
+The prompt had not clearly distinguished prior draft IDs from approved identities.
+
+[0.5.5 revision repair](PHASE5C_REVISION_FAILURE.md) adds `study.outline.v2` for new
+outline requests: before approval, return the full new definitions and temporary
+key relationships; never reuse IDs only present in a previous draft. The v1
+instructions and saved requests remain exact/readable; validation checks the
+version/body pair. Lesson prompts, output validity, terminal proof, transport,
+approval and no-resend behavior stay unchanged. Copy diagnostic now optionally
+includes a locally computed, fixed `outputValidation` code with no private text
+or identities. It never rewrites or upgrades a saved failed attempt.
+
+The exact saved output still refuses, now with `unapproved_competency_reference`
+available on inspection. An offline in-memory expansion into new definitions
+passes parsing/normalization; no saved attempt was edited or promoted. Evidence:
+`work/phase5c-revision-exact-validation.json` and
+`work/phase5c-revision-exact-after.json`. Preparing v2 for the same frozen context
+passes at 21,845 request bytes without sending it. The private upload is not committed.
+The initial five-case ambiguity probe is historical evidence; the exact cause is
+now known. Do not claim a guessed size/JSON/hash/network failure for this revision.
+
+## Current local boundary
+
+Follow [one new revision](PHASE5C_REVISION_FAILURE.md#resume-the-revision-once):
+update to 0.5.5, explicitly reconnect/select the model/review credit use off, then
+Ask for changes once in the existing area using the successful initial draft.
+If it succeeds, continue the still-unperformed approval and reopen checks. If it
+fails, copy its new diagnostic and stop. No repeat of initial Suggest outline,
+area creation, old Windows acceptance or the earlier diagnostic procedures.
+Keep the original outline and all three failed attempts. The first diagnostic-free
+failure remains unknown. This is the next local-test boundary; do not start 5D yet.
+
+## Current validation
+
+Six new generated cases pass after correcting a missing explicit reconnect in the
+new sequential native test. The first focused run was 37/38; its one test attempted
+a fresh request after an intentional failure had cleared existing session readiness.
+Only test setup changed; runtime session behavior remains strict. The six-case
+recheck passes. The full run passes **577/578**: one existing Phase 3 subprocess
+signal-fallback test reported `cleanup_failed`. It passes unchanged **1/1** in
+isolated recheck (2.3 seconds). This is an aggregate 578-case pass across runs,
+not a clean single-run claim. All six new cases pass in the full run. Lint, strict
+typecheck and the standalone 0.5.5 build pass on Linux Node26.13.1/npm12.2.2.
+No timeout, old test or runtime
+cleanup rule was changed. Logs: `work/phase5c-revision-targeted.log`,
+`work/phase5c-revision-targeted-recheck.log`, `work/phase5c-revision-check.log`,
+`work/phase5c-revision-subprocess-recheck.log`, `work/phase5c-revision-build.log`.
+No real inference, credentials, user-vault writes or completed Windows rerun.
+
+The audit against 711a363 preserves **287 non-Markdown files**, including **240
+existing source/test/tooling files and all 41 archived reports**, the original
+specification and protected branch tips. All old test files are unchanged. Version
+roots match 0.5.5; dependencies/engines are unchanged. **578 local links / 72
+anchors** and whitespace pass. Record:
+`work/phase5c-revision-preservation-and-links.json`. Phase 3/4 remote tips were
+independently checked unchanged. Private pasted data and local logs stay untracked.
+
+## Previous initial-outline outcome
 
 After the 0.5.4 follow-up, the owner reported: “I received an outline. Do I need
 to do anything else?” Accept initial outline generation by owner report. The
@@ -13,11 +79,11 @@ installed version was not separately restated; no new diagnostic or saved-reques
 artifact was supplied. Do not infer revision, approval, persistence or full Phase 5
 acceptance from this report.
 
-Resume only the [remaining checks](PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks)
-in the existing area: request one small revision, approve the reviewed outline,
-and close/reopen the area to confirm the agreed outline remains. No reinstall,
-new area or repeated Suggest outline is needed. Stop for this remaining local
-result or a concrete failure; then continue the authorized 5D milestone. Detailed
+The previously prepared [remaining checks](PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks)
+requested one small revision, approval and reopening of the existing area. They
+are now paused at the revision failure above. No reinstall, new area or repeated
+Suggest outline is needed. After resolving the concrete failure and remaining
+local checks, continue the authorized 5D milestone. Detailed
 lesson activities are not yet available. Preserve both failed attempts and all
 earlier acceptance.
 
@@ -28,7 +94,7 @@ whitespace, preserving 359 tracked files outside the 11 edited Markdown files,
 including all 293 non-Markdown files, 41 archived reports and the original
 specification. Record: `work/phase5c-outline-outcome-preservation-and-links.json`.
 
-## Confirmed cause of the latest failure
+## Confirmed cause of the earlier size-limit failure
 
 After the diagnostic update, the owner reported failed / uncertain with
 `subscription_http_response_bounds`: HTTP200, missing Content-Type, **525,093
@@ -48,7 +114,7 @@ request/output validated offline, but that does not reconstruct the missing stre
 or native state. Do not retrospectively assign the new report to that first attempt.
 Keep both attempts and private drafts unchanged. Neither has completion authority.
 
-## Implemented repair and stopping point
+## Previous 0.5.4 repair and stopping point
 
 0.5.4 selects a fixed profile only in planning HTTP: **8 MiB total stream, 256 KiB
 per SSE frame, 32,768 events**. The larger frame budget handles JSON quoting of a
@@ -68,7 +134,7 @@ complete; follow only the remaining revision/approval/reopen steps above. No
 completed Windows/auth/assessment acceptance rerun or repeat of the superseded
 0.5.3 procedure is needed.
 
-## Actual validation and preservation
+## Previous 0.5.4 validation and preservation
 
 Lint and strict typecheck pass. The full generated run has **572 tests: 571
 passed, one existing Phase 3 helper subprocess returned a null exit status** under
@@ -98,8 +164,8 @@ unchanged. Preserve the original specification, all 41 archived JSON reports,
 protected branch tips, prior evidence and saved attempts. Standing authorization
 covers commit/push after the checks; inspect Git for the final revision. No real
 credentials, cloud inference, user-vault writes, release, merge, worktree or reset.
-Initial outline generation is accepted by owner report; revision, approval and
-reopening remain unreported.
+Initial outline generation is accepted by owner report; revision now has the
+separate output-validation failure above. Approval and reopening remain unreported.
 
 ## Remaining Phase 5 scope and prior validation
 

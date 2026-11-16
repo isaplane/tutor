@@ -1,5 +1,64 @@
 # Validation and test boundaries
 
+## Phase 5C unapproved-draft revision repair — 0.5.5
+
+November 16, 2026, from **711a363**. The owner supplied both the revision diagnostic
+and saved request/output. Exact request regeneration, JSON/output schema and input
+hash pass. The response reused six competencies and three goals from the previous
+unapproved draft, while `approved` was null. The first competency fails the existing
+approved-reference rule. An in-memory expansion to full new definitions passes
+parsing and normalization; no saved attempt is rewritten, promoted or resent.
+Records: `work/phase5c-revision-exact-validation.json` and the post-change
+`work/phase5c-revision-exact-after.json`. The private upload is not committed.
+
+[0.5.5](PHASE5C_REVISION_FAILURE.md) adds explicit v2 outline revision instructions,
+retains exact v1 saved prompt/request reading, and computes optional fixed output
+failure reasons on local inspection. Output validity, terminal proof, transport,
+lesson prompts, approval and recovery remain unchanged.
+
+Six new generated cases cover:
+
+- New outline v2, unchanged v1 instructions/request regeneration, purpose/version/
+  body mismatch refusal and unchanged lesson v1.
+- A completed generated v1 attempt with exact request/completion proof, read-only
+  offline recovery, unchanged canonical bytes and local approval after the upgrade.
+- Refusal of unapproved domain/skill/goal/unit IDs with fixed diagnostic codes;
+  wrong hash, invalid JSON/schema and absence of private values in diagnostics.
+- Valid approved-definition/policy/unit reuse and explicit local approval.
+- Native initial draft, failed revision, read-only inspection/recovery, explicit
+  reconnect, a separate new v2 revision and approval with all earlier records intact.
+- No invented output diagnosis for interrupted delivery and no completion authority
+  from a valid-looking local parse.
+
+The first focused run was **37/38**: the new sequential native case omitted the
+explicit connection/catalog step after an intentional failure cleared readiness.
+Only its setup was corrected, preserving runtime session behavior. The new-case
+recheck passes **6/6**. The full run passes **577/578**, with zero skipped/cancelled
+cases; the existing `real subprocess fixture: bounded signal fallback waits for
+confirmed child exit` case reported `cleanup_failed`. That unchanged test passes
+**1/1** in isolated recheck (2.3 seconds). This is an aggregate 578-case pass across
+runs, not a clean single-run pass. All six new cases pass in the full run. Lint,
+strict typecheck and the separate 0.5.5 build pass on Linux Node26.13.1/npm12.2.2.
+No old test, timeout or runtime
+cleanup rule was changed. Logs: `work/phase5c-revision-targeted.log`,
+`work/phase5c-revision-targeted-recheck.log`, `work/phase5c-revision-check.log`,
+`work/phase5c-revision-subprocess-recheck.log`, `work/phase5c-revision-build.log`.
+The earlier five-case diagnostic-ambiguity probe is retained separately; the
+supplied saved response subsequently established the exact cause.
+
+The audit against 711a363 preserves 287 non-Markdown baseline files, including
+240 source/test/tooling files, all old test files and all 41 archived reports.
+The original specification, local protected tips, version-only package/manifest/
+lock changes, dependencies/engines, 578 local links / 72 anchors and whitespace
+pass. Phase 3/4 remote tips remain unchanged. Record:
+`work/phase5c-revision-preservation-and-links.json`.
+
+No actual credentials, real inference, user vault or completed Windows acceptance
+was used in cloud. Initial outline generation remains accepted by owner report;
+one new revision on 0.5.5 is prepared. Its real response, approval and reopening
+remain untested. Phase 5D has not started. Older mixed-run qualifications below
+remain historical and unchanged.
+
 
 ## Phase 5C planning stream-size repair — 0.5.4
 
@@ -54,9 +113,10 @@ user vault or completed Windows acceptance test was used in cloud.
 **Subsequent local outcome (November 16):** the owner reports “I received an
 outline” after the 0.5.4 follow-up. Accept initial generation by owner report;
 the installed version was not separately restated and no new transport artifact
-was supplied. Revision, approval and reopening remain unreported. Only those
+was supplied. The subsequently attempted revision failed as recorded above;
+approval/reopening remain unreported and their
 [remaining checks](PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks)
-are requested. This outcome update changes documentation only; no code suite,
+are paused. The initial-outcome update changed documentation only; no code suite,
 initial outline request or completed Windows acceptance was repeated. Runtime
 remains 0.5.4 and the mixed-run generated validation above is unchanged. Full
 Phase 5 completion remains pending.

@@ -7,8 +7,10 @@ and [5B durable planning](PHASE5B_DURABLE_PLANNING.md). The first new
 suggestion. [0.5.3 diagnostics](PHASE5C_PLANNING_DIAGNOSTICS.md) retained the next
 failure's cause: the inherited stream-size cap. [0.5.4](PHASE5C_PLANNING_LIMITS.md)
 fixes that capacity mismatch. The owner now reports receiving an outline; initial
-generation is accepted by owner report. Resume only the
-[remaining revision, approval and reopen checks](PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks).
+generation is accepted by owner report. The subsequent revision failed output
+validation by reusing unapproved draft identities. Follow the
+[0.5.5 revision repair](PHASE5C_REVISION_FAILURE.md) for one new explicit revision;
+approval and reopening remain pending.
 This milestone does not complete the whole Phase 5 workflow.
 
 ## Learner flow

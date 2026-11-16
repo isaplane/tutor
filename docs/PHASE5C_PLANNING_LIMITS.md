@@ -5,10 +5,10 @@ November 16, 2026 (America/New_York), from **5724c5f** on
 [planning diagnostic update](PHASE5C_PLANNING_DIAGNOSTICS.md).
 
 **Latest local outcome:** the owner reports “I received an outline” after this
-follow-up. Initial generation is accepted by owner report. Continue with only the
-[remaining checks](#received-outline-remaining-checks); do not repeat installation,
-area creation or the initial request below. Revision, approval and reopening have
-not yet been reported.
+follow-up. Initial generation is accepted by owner report. The subsequent revision
+failed output validation; follow the [0.5.5 revision repair](PHASE5C_REVISION_FAILURE.md)
+for the new revision check. Do not repeat this installation, area creation or initial
+request below. Approval and reopening remain unreported.
 
 ## Identified failure
 
@@ -85,6 +85,11 @@ revision/approval/persistence acceptance or Phase 5 completion. Recording this
 outcome changes documentation only; runtime and generated checks remain unchanged.
 
 ## Received outline: remaining checks
+
+**Paused at the revision failure.** The owner attempted step 1 and supplied its
+diagnostic and saved text; the cause is confirmed. Follow the
+[0.5.5 revision steps](PHASE5C_REVISION_FAILURE.md#resume-the-revision-once)
+instead of this superseded sequence. These instructions remain as the flow record.
 
 Continue in the existing **Trees for my street** area with the outline you received
 and your current ChatGPT setup. Stop at the first failure and report its step and

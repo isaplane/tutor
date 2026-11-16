@@ -69,6 +69,11 @@ Later [0.5.4 transport repair](PHASE5C_PLANNING_LIMITS.md): planning's separate
 budgets for framing and repeated terminal text. Earlier teaching/assessment limits,
 planning output limits, deadlines and terminal provenance remain unchanged.
 
+Later [0.5.5 revision repair](PHASE5C_REVISION_FAILURE.md) clarifies that IDs only
+in a previous draft are not eligible for reuse. New outline requests use v2
+instructions; exact v1 saved requests and lesson v1 remain valid. No completion,
+approval, output-validity or recovery rule is relaxed.
+
 Generated tests cover request/purpose/reference bindings, cycles, source range and
 pre-read bounds, native exact-checkpoint HTTP, one-operation ownership, default
 closure, changed inputs, cancellation/late completion, duplicate requests, uncertain

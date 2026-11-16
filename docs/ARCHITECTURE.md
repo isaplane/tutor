@@ -464,3 +464,11 @@ profile in the planning HTTP method only: 8 MiB total, 256 KiB per frame, 32,768
 events. Teaching/assessment retain their original profiles. Planning diagnostic
 counters extend independently of legacy receipt validation. Output, terminal
 authority, deadlines, admission and no-resend recovery remain unchanged.
+
+[0.5.5](PHASE5C_REVISION_FAILURE.md) fixes a prompt-contract ambiguity exposed by
+the saved revision: the model reused previous draft IDs without an approved
+outline. New outline requests use v2 instructions requiring full new definitions
+before approval; exact v1 instructions remain for saved-request validation. The
+parser accepts the same outputs and supplies fixed failure codes. The UI optionally
+rechecks a saved output locally for Copy diagnostic, without altering durable
+attempts, granting completion or contacting a provider.

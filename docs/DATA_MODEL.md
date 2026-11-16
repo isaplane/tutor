@@ -504,3 +504,20 @@ failure diagnostics, using an extension that retains the same field/relationship
 checks. The original stream receipt schema stays capped at 4,096. Old canonical
 planning records remain unchanged and readable; no migration or request/prompt
 version change is needed for a purpose-specific transport budget.
+
+### Versioned outline instructions and local output inspection — 0.5.5
+
+`study.planning-request.v1` now accepts `study.outline.v2` in addition to the exact
+saved `study.outline.v1` and unchanged `study.lesson.v1` prompt contracts. Only new
+outline requests default to v2. Validation regenerates bytes using the recorded
+version, rejects mismatched purpose/instructions, and never rewrites old requests.
+Context, output, attempt/proposal/completion schemas and their authority remain
+unchanged. Reuse still requires approved definitions; prior draft IDs confer none.
+
+The copied `study.planning-report.v1` may include `outputValidation` with version
+`study.planning-output-diagnostic.v1` and a fixed code, calculated on inspection of
+a planning-output failure. It is not persisted in the original attempt. Codes
+identify an unapproved domain/competency/goal/unit reference, input-hash mismatch,
+generic invalid output, or no reproduced failure. No raw field/value/ID/error is
+exported. A successful local parse cannot turn failed delivery into completion.
+See [the revision repair](PHASE5C_REVISION_FAILURE.md).

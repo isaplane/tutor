@@ -934,3 +934,21 @@ Planning diagnostic counters extend without altering legacy receipt validation.
 No timeout, accepted event, output/provenance check, prompt, request, admission,
 cleanup, retry or approval behavior changes. One new scoped local request is the
 next boundary; the full native outline workflow is not yet accepted.
+
+## November 16, 2026 — distinguish review drafts from approved reuse in planning
+
+After the initial outline succeeded, the owner supplied a failed revision whose
+JSON/schema and request hash are correct, but six skills and three goals reuse
+identities only present in the prior unapproved draft. The parser correctly refuses
+those references. The v1 prompt was insufficiently explicit about their status.
+
+[0.5.5](PHASE5C_REVISION_FAILURE.md) selects new `study.outline.v2` instructions
+requiring a complete new-definition outline before approval. It retains the v1
+instructions exactly for reading existing requests and provenance, and leaves the
+output rules unchanged. This fixes the contract given to the model without treating
+unapproved identities as catalog definitions or promoting failed text. Exact
+approved reuse continues to work. The app allocates identities and approval stays
+explicit. A local inspection can now add a fixed output-validation reason to the
+copied report without mutating saved state or sending context to a model.
+One new revision in the existing area is prepared; real model compliance and
+approval/reopening remain to be observed. No completed acceptance rerun or 5D start.

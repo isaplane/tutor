@@ -3,8 +3,9 @@
 **Historical tutor 0.5.2 instructions · Windows · Existing marked Phase 5 vault**
 
 **Latest outcome:** after the 0.5.4 follow-up, the owner reports receiving an
-outline. Initial generation is accepted by owner report. Resume only the
-[remaining revision, approval and reopen checks](PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks).
+outline. Initial generation is accepted by owner report. The subsequent revision
+failed output validation; the [0.5.5 revision repair](PHASE5C_REVISION_FAILURE.md)
+now supersedes the remaining revision/approval/reopen instructions.
 Do not repeat setup, area creation or Suggest outline below.
 
 November 16 owner report: the first **Suggest outline** failed with uncertain
@@ -13,7 +14,7 @@ offline, but 0.5.2 discarded the specific failure reason. The cause remains unkn
 The next diagnostic identified a stream-size cap; use the
 [0.5.4 follow-up](PHASE5C_PLANNING_LIMITS.md), whose initial request now succeeded
 by owner report. Keep both failed requests. Do not restart the creation/check sequence below. It is retained as
-the original test record; revision and approval remain unexercised.
+the original test record; revision failed separately and approval remains unexercised.
 
 This checks the new brief → AI outline → revision → local approval flow. Detailed
 lesson activities are the next milestone. Keep the existing Phase 5 vault and all

@@ -6,6 +6,7 @@ import type { StudyAreaFields, StudyAreaRead } from '../core/study-areas';
 import type { ApprovalRef, StudyProposal } from '../core/study-records';
 import type { StudyHistoryEntry } from '../storage/study-history';
 import type { PlanningAttemptView } from '../core/study-planning';
+import { inspectPlanningOutput } from '../core/planning-output';
 
 export interface StudyModalPort {
   native: NativeStudyAreas;
@@ -51,14 +52,24 @@ export function planningResultMessage(view: PlanningAttemptView): string {
   if (state.status === 'validated') return view.published ? 'The outline is ready to review.' :
     'The outline was validated but could not be opened for review. Open Details and saved work to inspect it and recover locally.';
   if (state.status === 'cancelled') return 'Planning cancelled. Saved work is available in Details and saved work.';
-  const reason = planningReasons[state.diagnostic?.code ?? state.failure ?? ''] ?? 'Planning stopped before an outline was ready to review.';
+  const output = planningOutputInspection(view);
+  const reason = output?.code.startsWith('unapproved_') ? 'The AI tried to reuse an item that is not in the agreed outline.' :
+    output?.code === 'input_hash_mismatch' ? 'The AI response did not match this planning request.' :
+      planningReasons[state.diagnostic?.code ?? state.failure ?? ''] ?? 'Planning stopped before an outline was ready to review.';
   return `${reason} Your brief and any received text are saved. Open Details and saved work for the failure details. No automatic retry is running.`;
+}
+function planningOutputInspection(view: PlanningAttemptView) {
+  const state = view.attempt.state;
+  return state.status === 'failed' && (state.diagnostic?.code === 'subscription_invalid_output' &&
+    state.diagnostic.transport?.stream?.rejectionStage === 'planning_output' || state.failure === 'planning_output_refused') ?
+    inspectPlanningOutput(state.draft, state.context) : undefined;
 }
 /** A small copyable report, separate from the private request and draft below it. */
 export function planningDiagnosticReport(view: PlanningAttemptView): string {
-  const state = view.attempt.state;
+  const state = view.attempt.state, outputValidation = planningOutputInspection(view);
   return JSON.stringify({ version: 'study.planning-report.v1', status: state.status, delivery: view.delivery,
-    failure: state.failure ?? null, diagnostic: state.diagnostic ?? null, receivedTextBytes: bytes(state.draft) }, null, 2);
+    failure: state.failure ?? null, diagnostic: state.diagnostic ?? null, receivedTextBytes: bytes(state.draft),
+    ...(outputValidation ? { outputValidation } : {}) }, null, 2);
 }
 
 class StudyDetailsModal extends Modal {

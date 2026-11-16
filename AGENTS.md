@@ -4,6 +4,23 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
+- Latest owner failure (November 16): the next Ask for changes reached
+  `response.completed` but failed `subscription_invalid_output` at `planning_output`:
+  325,414 stream bytes, 3,572 text bytes, 1,004 seen / 1,003 accepted events,
+  HTTP200/missing MIME and one accepted metadata event. Initial outline generation
+  remains accepted. The supplied saved request/output confirms six skills and
+  three goals reuse IDs from the previous unapproved draft; exact request, schema
+  and input hash pass. **0.5.5** adds an explicit `study.outline.v2` draft-revision
+  contract and read-only fixed output-validation diagnostics. V1 prompt/request
+  bytes, accepted output, terminal authority and approval stay unchanged. Follow
+  [one new revision](docs/PHASE5C_REVISION_FAILURE.md#resume-the-revision-once), including
+  explicit reconnect before the request. Preserve the successful outline and all
+  three failed attempts; never promote failed text. All six new cases and lint/
+  typecheck/build pass. The full run passes 577/578; an old subprocess cleanup
+  failure passes unchanged in isolated recheck. Keep this mixed-run qualification
+  and the initial test-setup reconnect correction in HANDOFF. The preservation
+  audit passes 287 non-Markdown files and all 41 reports.
+  Approval/reopening and 5D remain pending; no earlier Windows acceptance rerun.
 - Latest owner outcome (November 16): “I received an outline” after the 0.5.4
   follow-up. Accept initial outline generation by owner report; do not repeat
   setup, area creation or Suggest outline. The installed version was not separately

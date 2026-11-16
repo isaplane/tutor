@@ -303,3 +303,11 @@ planning a bounded 8 MiB stream / 256 KiB frame / 32,768-event profile. Earlier
 teaching/assessment budgets, error bodies, deadlines, event acceptance and
 completion checks remain unchanged. The next local step is one new explicit
 outline request; the two failed attempts remain saved and are never replayed.
+
+That request produced an outline by owner report. The subsequent revision failed
+because it reused unapproved draft identities, confirmed from the saved request
+and output. [0.5.5](PHASE5C_REVISION_FAILURE.md) adds a precise v2 outline revision
+prompt while keeping v1 bytes and current validation/admission/transport unchanged.
+No provider change or automatic resend is involved. The existing session clears
+readiness after a failed provider operation; explicitly reconnect/select a current
+model/review credit use off before the next requested revision.

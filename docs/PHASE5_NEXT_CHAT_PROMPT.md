@@ -3,17 +3,20 @@
 **Current handoff:** 5A–5C are implemented, with the
 [0.5.4 planning stream-size repair](PHASE5C_PLANNING_LIMITS.md) after the second
 outline request hit the inherited 512 KiB stream cap. The owner now reports
-receiving an outline; initial generation is accepted by owner report. Only the
-[remaining revision/approval/reopen checks](PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks)
-are pending. Read
+receiving an outline; initial generation is accepted by owner report. The revision
+then failed by reusing unapproved draft IDs, confirmed from the saved request/output.
+[0.5.5](PHASE5C_REVISION_FAILURE.md) clarifies the revision prompt and adds fixed,
+read-only output diagnostics. One new revision is prepared; approval/reopening
+remain pending. Read
 [HANDOFF](HANDOFF.md) for actual validation. Do not restart 5A–5C or repeat completed
 Windows acceptance.
 
 ```text
 Continue isaplane/tutor on phase5/goals-planner from its actual current checkout.
 Read AGENTS.md, docs/HANDOFF.md, docs/PHASE5_STUDY_AREAS_PLAN.md,
-docs/PHASE5C_NATIVE_STUDY_AREAS.md and docs/PHASE5C_PLANNING_LIMITS.md.
-Runtime 0.5.4 fixes a confirmed planning capacity mismatch: the latest report has
+docs/PHASE5C_NATIVE_STUDY_AREAS.md, docs/PHASE5C_PLANNING_LIMITS.md and
+docs/PHASE5C_REVISION_FAILURE.md.
+Version 0.5.4 fixes a confirmed planning capacity mismatch: the earlier report had
 subscription_http_response_bounds at 525,093 bytes (old cap 524,288), 8,795 text
 bytes, 1,802 accepted events and no rejected event. Planning now has finite 8 MiB
 stream / 256 KiB frame / 32,768-event budgets; teaching/assessment, output limits,
@@ -22,10 +25,19 @@ attempt's discarded failure remains unknown; preserve both attempts and never
 promote partial text or replay uncertain requests.
 The owner reported receiving an outline after the 0.5.4 follow-up. Accept initial
 generation by owner report; the installed version was not separately restated.
-Do not repeat setup, Suggest outline, 0.5.3, area creation or completed acceptance.
-Incorporate the remaining revision/approval/reopen outcome if supplied; otherwise
-leave only those checks pending. Fix concrete issues or resume those remaining
-steps. Then continue authorized Phase 5D detailed
+Do not repeat Suggest outline, the 0.5.3 procedure, area creation or completed acceptance.
+The subsequent Ask for changes failed subscription_invalid_output at planning_output:
+HTTP200, 325414 stream bytes, 3572 text bytes, 1004 events seen/1003 accepted,
+last output_item.done, rejected response.completed, one accepted metadata event.
+The supplied exact request/output confirms six competencies and three goals reuse
+IDs from context.previous while context.approved is null. Request, schema and hash
+pass. Current 0.5.5 uses study.outline.v2 for new requests, explicitly requiring full
+new definitions before approval, while retaining exact v1 prompt/request reading.
+Copy diagnostic adds a read-only fixed outputValidation reason. No output validity,
+approval or terminal proof is relaxed. Preserve the successful outline and all
+three failed attempts. Follow the new one-revision check, including reconnect,
+then approval/reopen if successful; incorporate its outcome without repeating
+initial generation or prior Windows acceptance. Then continue authorized Phase 5D detailed
 lesson/activity planning and generic execution, one parent session per lesson,
 explicit planned-activity assessment capture and policy/source auditing. 5E is
 feedback/next-lesson planning; 5F reviews the complete new loop. Do not claim
