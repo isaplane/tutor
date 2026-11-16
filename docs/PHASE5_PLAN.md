@@ -5,6 +5,15 @@ begin the [Phase 5 prompt](PHASE5_NEXT_CHAT_PROMPT.md). Start: verified clean
 `58cc6ce` on `phase4/assessment-mastery`, runtime **0.3.23**. Work continues in
 the same checkout on `phase5/goals-planner`; prior branches remain intact.
 
+**November 16 clarification:** the owner wants [study areas and AI-led planning](STUDY_AREA_WORKFLOW.md).
+Original Phase 5 already included AI-assisted planning; the bounded slice below
+has not implemented it. The study-area layer, reviewed outline, detailed lesson/
+activity plan and feedback/replanning loop need a revised bounded design before
+expanding implementation. Milestones 1–2 remain useful completed foundations;
+the interim Windows check is not sufficient to close Phase 5. This supersedes the
+earlier completion boundary, without changing saved rules or authorizing Phase 6+
+implementation, migration, merge or release.
+
 ## Scope and completion boundary
 
 Connect explicitly selected, active goals to their target competencies. Validate
@@ -13,10 +22,11 @@ inspectable reasons, evidence references, blockers and limits. A learner may
 choose another activity or override readiness explicitly; that choice never
 changes graph facts or saved mastery and never sends a request.
 
-Phase 5 requires a tested core followed by minimal native selection/explanation
-controls. Milestone 1 ended with the buildable core and generated tests at 0.3.23.
-Milestone 2 now implements the [native design](PHASE5_NATIVE.md) at 0.3.24, with the
-focused Windows check still unrun. FSRS/cards/due queues are Phase 6;
+The initial bounded slice required a tested core followed by minimal native
+selection/explanation controls. Milestone 1 ended with the buildable core and generated tests at 0.3.23.
+Milestone 2 implemented the [native design](PHASE5_NATIVE.md) at 0.3.24, with the
+focused Windows outcome not yet reported in full. The owner inspected the UI and
+requested simpler controls; 0.3.25 supplies that small follow-up. FSRS/cards/due queues are Phase 6;
 dashboard/Bases/Voice are Phase 7; source learning/incorporation is Phase 8.
 No merge, release, optional provider, primary vault, Linux certification, heading
 redesign, math rerun or waived performance work is included.
@@ -79,7 +89,9 @@ redesign, math rerun or waived performance work is included.
 3. **Focused completion review (pending owner evidence).** Test new native behavior with generated cases;
    prepare only the needed Phase 5 Windows check in a new missing/empty disposable
    vault. Keep completed Windows checks accepted. Record actual owner evidence
-   and remaining limits before declaring Phase 5 complete.
+   and remaining limits. After the November 16 clarification, this reviews the
+   bounded foundation only; the missing AI study-area workflow also needs its
+   revised design/implementation/validation before overall Phase 5 completion.
 
 ## Preservation and verification
 
@@ -143,7 +155,26 @@ Notifications invalidate immediately and pending/stale work refuses before write
 Node26.13.1/npm12.2.2. No provider/assessment/mastery schema or learning-rule change;
 no real account, model request or existing vault access. Dependencies/engines stay
 fixed. [Validation](TESTING.md#phase-5-native-goals-and-planning--0324).
-The [focused Phase 5 Windows check](PHASE5_WINDOWS_CHECK.md) is prepared, **unrun**,
+At that milestone the [focused Phase 5 Windows check](PHASE5_WINDOWS_CHECK.md) was
+prepared and **unrun**,
 using a new marked local vault and Mock for the new UI/creation behavior only.
-Record actual owner evidence and review remaining limits before declaring Phase 5
-complete. Completed Windows acceptance remains accepted; do not repeat it.
+The completion boundary was subsequently revised by the November 16 clarification
+above. Completed Windows acceptance remains accepted; do not repeat it.
+
+## November 16 feedback and revised next step
+
+Runtime0.3.25 removes Description from the goal editor and moves quantitative
+progress, target/graph detail and diagnostics into an optional **Progress and
+details** window. Existing descriptions, plan/evidence data and readiness/override
+rules remain unchanged. **478 generated tests (1 new), lint/typecheck/build pass**.
+The owner reviewed the goal/planning UI; this is not a report of a completed
+Windows check, and no rerun is requested for the product clarification.
+
+Next design the [study-area workflow](STUDY_AREA_WORKFLOW.md) with persisted intent,
+reviewed outline revisions, one detailed lesson/activity plan at a time, explicit
+execution and feedback-driven follow-up. Let AI propose the underlying goals/
+competencies while the application validates and preserves them. Do not require
+manual target management as normal onboarding. Specify proposal approval, request
+boundaries, edits, interruption/recovery and the relationship to existing sessions
+before implementing that lifecycle. Phase 6 reviews and Phase 8 source handling
+remain separate implementations that will feed this workflow.

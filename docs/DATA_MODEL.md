@@ -138,7 +138,8 @@ goal status or mastery. No new vault format, migration, persistent cache or
 assessment event is introduced. [Contract and limits](PHASE5_PLAN.md).
 
 The [native editor](PHASE5_NATIVE.md) writes only an explicit goal definition:
-name, description, desired performance, targets, priority and status. It retains
+name, desired performance, targets, priority and status. Version0.3.25 removes the
+Description input while retaining existing saved descriptions. It also retains
 the existing domain/deadline, identity, creation date, body and unrelated YAML.
 The expected hash is the current parsed catalog entity, checked inside the actual
 note update; unrelated authored edits are preserved. Failed/conflicting saves keep
@@ -151,6 +152,13 @@ new invalidation records. Previously excluded evidence stays excluded without
 requiring its old source text. Evidence summaries retain session IDs for navigation.
 Explicit planned lessons reuse the existing session/provider formats with the
 selected `goalId` and target competency; the choice itself is never an assessment.
+
+The November 16 [study-area workflow](STUDY_AREA_WORKFLOW.md) adds a product concept
+above goals: learner scope with an agreed outline and lesson/activity plans.
+Recommend separate versioned planning records referencing reusable definitions;
+the current domain is subject configuration, not that workflow. Schemas, links
+and migration remain to design. No study-area entity or automatic conversion is
+implemented by the UI simplification; current persisted formats stay unchanged.
 
 | Entity | Purpose | Authoritative representation |
 | --- | --- | --- |

@@ -3,13 +3,15 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: Phase 5 native goals and planning implemented in tutor 0.3.24.**
-The [bounded Phase 5 plan](docs/PHASE5_PLAN.md) now includes a goal editor,
-explained candidates using audited current mastery/settings, explicit overrides
-and separate chosen-lesson creation. Source changes clear stale selections.
-**477 generated tests (36 new), lint/typecheck/build pass**. The new
-[focused Windows check](docs/PHASE5_WINDOWS_CHECK.md) is prepared and unrun;
-Phase 5 completion review remains.
+**Status: Phase 5 planning foundation implemented; AI study-area planning remains.**
+The owner clarified the desired [study-area workflow](docs/STUDY_AREA_WORKFLOW.md):
+AI-proposed outlines, agreed lesson/activity plans, feedback and follow-up planning.
+AI-assisted planning was in the original Phase 5 scope; the current rule-based
+candidate picker and two fixed starters do not yet provide it.
+**tutor 0.3.25** simplifies the interim goal editor and moves progress statistics
+into an optional details window. **478 generated tests (1 new), lint/typecheck/build
+pass**. The broader Phase 5 design needs revision before completion; the owner's
+UI feedback is not a full [Windows check](docs/PHASE5_WINDOWS_CHECK.md) outcome.
 Phase 4's Windows workflow remains accepted and its coverage follow-up stays open.
 The runtime retains editable learning rules and explicit assessment. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
 [Phase 4 plan](docs/PHASE4_PLAN.md) and [current handoff](docs/HANDOFF.md).
@@ -70,7 +72,8 @@ The owner has now used the [Phase 5 handoff prompt](docs/PHASE5_NEXT_CHAT_PROMPT
 to authorize its bounded work. [Milestone 1](docs/PHASE5_PLAN.md#milestone-1-result)
 and the [native milestone](docs/PHASE5_NATIVE.md) are implemented. Run **Plan
 learning goals** to select/create/edit one goal, inspect its plan and explicitly
-choose an activity. **Start chosen lesson** is a separate action for the two
+choose an activity. **Progress and details** holds counts, evidence and diagnostic
+explanations. **Start chosen lesson** is a separate action for the two
 configured starters; only a later Submit sends an answer. Planning works offline,
 preserves evidence and requires an explicit override for a blocked/alternative choice.
 Phase 1/2 remain complete with documented deferrals; performance limits remain

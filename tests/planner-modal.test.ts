@@ -4,7 +4,7 @@ import { PlannerModal } from '../src/obsidian/planner-modal';
 import { GoalModal } from '../src/obsidian/goal-modal';
 import { GoalEditor } from '../src/core/goals';
 import { seedId } from '../src/domain-packs/examples';
-import { AppStub, ElementStub } from './support/obsidian';
+import { AppStub, ElementStub, Modal } from './support/obsidian';
 import { planningFixture } from './support/planning';
 import { deferred } from './support/assessment-attempt';
 
@@ -16,7 +16,7 @@ function tasks() {
   };
   return { task, settle: async () => { while (pending.size) await Promise.allSettled([...pending]); await new Promise(resolve => setImmediate(resolve)); } };
 }
-function controls(modal: PlannerModal | GoalModal) {
+function controls(modal: { contentEl: unknown }) {
   const root = () => modal.contentEl as unknown as ElementStub;
   const body = () => root().children.find(child => child.tag === 'div')!;
   const row = (name: string) => body().settings.find(row => row.name === name)!;
@@ -37,15 +37,31 @@ async function plannerFixture() {
   return { ...f, ...queue, ...ui, modal, plan, starts: () => starts, plans: () => plans };
 }
 
-test('planner modal separates inspection, explicit choice and lesson start with understandable counts', async () => {
+test('planner modal keeps progress in an optional read-only window and separates choice from lesson start', async () => {
   const f = await plannerFixture();
   assert.equal(f.plans(), 0); await f.plan(); assert.equal(f.plans(), 1);
-  assert.match(f.text(), /0 of 3 independent successes/); assert.match(f.text(), /Planning sends nothing|Recommendation ready/);
+  const files = new Map(f.io.files);
+  assert.doesNotMatch(f.text(), /independent successes|Coverage:|Minimum gap:|Priority/);
+  assert.match(f.text(), /Planning sends nothing|Recommendation ready/);
+  f.button('Details', 'Progress and details').click(); const details = Modal.shown.at(-1)!;
+  assert.match(controls(details).text(), /0 of 3 independent successes/);
+  assert.equal(controls(details).row('Choice'), undefined);
+  assert.equal(f.plans(), 1); assert.deepEqual(f.io.files, files); details.close();
   assert.equal(f.button('Chosen activity', 'Start chosen lesson').disabled, true);
   f.button('Choice', 'Choose activity').click(); await f.settle(); assert.equal(f.starts(), 0);
   assert.equal(f.button('Chosen activity', 'Start chosen lesson').disabled, false);
   const start = f.button('Chosen activity', 'Start chosen lesson'); start.click(); start.click(); await f.settle();
   assert.equal(f.starts(), 1); assert.equal(f.provider.sent.length, 0);
+});
+
+test('planner details close on invalidation and parent close so stale progress cannot remain visible', async () => {
+  const f = await plannerFixture(); await f.plan();
+  f.button('Details', 'Progress and details').click(); const first = Modal.shown.at(-1)!;
+  f.planner.invalidate(); f.modal.invalidate();
+  assert.equal(first.contentEl.children.length, 0); assert.equal(f.row('Details'), undefined);
+  await f.plan(); f.button('Details', 'Progress and details').click(); const second = Modal.shown.at(-1)!;
+  f.modal.close(); assert.equal(second.contentEl.children.length, 0); assert.equal(f.starts(), 0);
+  assert.equal(f.provider.sent.length, 0);
 });
 
 test('a nonrecommended activity needs an explicit override and unsupported starters stay disabled', async () => {

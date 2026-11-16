@@ -6,6 +6,13 @@ goals/prerequisites/planning; Phase 6 remains recall reviews; Phase 7 remains
 dashboard/Bases/Voice. This feature occupies Phase 8, and the previous hardening/
 release phase moves to Phase 9. Runtime remains 0.3.23.
 
+November 16 clarification: [study areas](STUDY_AREA_WORKFLOW.md) can be organized
+around a document or artifact. The agreed outline/lesson/activity workflow belongs
+in the revised Phase 5 planning design. This future Phase 8 still owns broader
+source intake and incorporation after demonstrated understanding; it does not
+postpone basic study-area planning to Phase 8. The 0.3.23 version above records
+this document's original baseline, not the current runtime.
+
 ## Accepted product requirement
 
 The knowledge vault should reflect what the learner understands. Queuing or

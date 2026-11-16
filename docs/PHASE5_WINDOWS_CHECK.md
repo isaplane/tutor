@@ -1,6 +1,12 @@
 # Check Phase 5 goals and planning
 
-**tutor 0.3.24 · Windows · New Phase 5 vault · Pending owner check**
+**tutor 0.3.25 · Windows · Phase 5 vault · Full outcome not reported**
+
+November 16: the owner inspected the goal/planning windows and gave product
+feedback. This is not a full pass report. No repeat is requested for that feedback;
+the next work is the [study-area planning design](STUDY_AREA_WORKFLOW.md). This
+procedure remains reference for unfinished native checks and cannot establish the
+missing AI-planning workflow. Keep any Phase 5 vault already created.
 
 This check covers the new goal editor, explained plan, explicit choice and local
 lesson creation. Use **Mock** for this check; there is no Submit, assessment or
@@ -21,7 +27,7 @@ sign-in step. Earlier Windows acceptance stays accepted. Stop at the first error
    4. Run `npm.cmd run deploy:test-vault -- "$tutorVault"`.
    5. Open that folder as a vault in Obsidian.
    6. Enable **tutor** in Community plugins.
-   7. Confirm the installed version is **0.3.24**.
+   7. Confirm the installed version is **0.3.25**.
    8. Open **Settings → tutor**.
    9. Select **Mock** in **Tutor**.
    10. Close Settings.
@@ -37,14 +43,17 @@ sign-in step. Earlier Windows acceptance stays accepted. Stop at the first error
    6. Select **Explain sampling variability** in **Add target**.
    7. Click **Add target**.
    8. Click **Save goal**.
-   9. Verify the planner selects **Explain sampling clearly** with the intended target.
+   9. Verify the planner selects **Explain sampling clearly**.
 
 4. **Inspect and choose an activity**
 
    1. Click **Refresh plan**.
-   2. Inspect the study recommendation, explanation and **0 of 3 independent successes**.
-   3. Click **Choose activity**.
-   4. Verify **Activity chosen** appears while the planner stays open.
+   2. Inspect the study recommendation and brief explanation.
+   3. Click **Progress and details**.
+   4. Verify **0 of 3 independent successes** appears in that separate window.
+   5. Click **Back**.
+   6. Click **Choose activity**.
+   7. Verify **Activity chosen** appears while the planner stays open.
 
 5. **Change the goal and choose again**
 
@@ -53,9 +62,11 @@ sign-in step. Earlier Windows acceptance stays accepted. Stop at the first error
    3. Click **Save goal**.
    4. Verify the previous recommendation and choice clear with **Refresh the plan** shown.
    5. Click **Refresh plan**.
-   6. Verify the goal shows priority **75**.
-   7. Select **Override recommendation** in **Choice**.
-   8. Click **Choose activity**.
+   6. Click **Progress and details**.
+   7. Verify the goal shows priority **75**.
+   8. Click **Back**.
+   9. Select **Override recommendation** in **Choice**.
+   10. Click **Choose activity**.
 
 6. **Open the chosen lesson**
 
@@ -64,8 +75,9 @@ sign-in step. Earlier Windows acceptance stays accepted. Stop at the first error
    3. Run **tutor: Plan learning goals**.
    4. Select **Explain sampling clearly** in **Goal**.
    5. Click **Refresh plan**.
-   6. Verify progress still shows **0 of 3 independent successes**.
-   7. Report the installed version and passed stages, or the first failing substep and its message.
+   6. Click **Progress and details**.
+   7. Verify progress still shows **0 of 3 independent successes**.
+   8. Report the installed version and passed stages, or the first failing substep and its message.
 
 Use a new missing/empty local folder if the example path is unavailable. The
 preparation helper writes the existing exact disposable marker and refuses a

@@ -1,5 +1,40 @@
 # Validation and test boundaries
 
+## Phase 5 UI feedback and study-area clarification — 0.3.25
+
+November 16, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:
+`npm run check` passed **478 tests (1 new), zero failures/skips, lint, strict
+typecheck and build** on the first run. Log: `work/phase5-feedback-check.log`.
+The new modal case checks that invalidation/parent close remove optional progress,
+so stale details cannot remain displayed. Existing modal/plugin cases now verify
+counts through the optional window, unchanged guided/current-rule interpretation,
+no extra plan reads or writes from opening it, and separate choose/start actions.
+
+Description is removed from the goal UI only; the saved field and editor/core
+preservation rules remain unchanged. Quantitative progress, targets/priority,
+graph/storage diagnostics, evidence and limitations move to a separate child modal.
+Readiness warnings/explicit overrides remain in the main workflow. Existing core,
+schemas, providers, admission, prompts, evidence and lesson logic are untouched.
+Version roots move 0.3.24→0.3.25; dependency pins/engines stay fixed.
+
+Preservation/link audit against clean 38f8028 is saved in
+`work/phase5-feedback-preservation-and-links.json`. It checks all existing files
+outside reviewed UI/tests/version files and Markdown, archived JSON bytes, version
+changes, branches, documentation links/anchors and whitespace. No real credential,
+model request, existing vault, completed Windows acceptance, deferred math test
+or waived benchmark was accessed/repeated. A passing suite was not rerun for docs.
+The audit passes **250 preserved non-Markdown files**, including all **41 archived
+JSON files** and **203 source/test/tooling files** outside reviewed changes, plus
+**469 local links / 63 anchors** across 16 changed Markdown files and whitespace.
+
+The owner reviewed the goal/planning UI and supplied product feedback; no full
+Windows pass or installed version was reported. New 0.3.25 UI behavior remains
+Windows-unverified. No repeat is requested for this clarification. The
+[study-area reconciliation](STUDY_AREA_WORKFLOW.md) records the original Phase 5
+AI-planning requirement and missing workflow; neither these tests nor the interim
+Windows procedure certify an implemented AI curriculum/lesson planning lifecycle.
+Original Phase 4 coverage/report-copy follow-up stays unverified.
+
 ## Phase 5 native goals and planning — 0.3.24
 
 November 15, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:

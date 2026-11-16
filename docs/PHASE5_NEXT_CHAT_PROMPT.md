@@ -1,9 +1,16 @@
 # Start Phase 5: goals, prerequisites and explained planning
 
+**November 16 continuation:** the owner clarified [study areas and AI-led lesson
+planning](STUDY_AREA_WORKFLOW.md). The core/manual picker does not yet implement
+the original AI-planning requirement. Runtime0.3.25 simplifies the goal editor and
+moves statistics to optional details. Read [HANDOFF.md](HANDOFF.md) and revise the
+bounded Phase 5 design for the agreed outline/lesson/activity/feedback workflow;
+do not treat the old UI check alone as phase completion or repeat completed tests.
+
 **Used November 15, 2026:** the owner instructed beginning this scope, then
 continuing after the core. The [core](PHASE5_PLAN.md) and [native milestone](PHASE5_NATIVE.md)
-are implemented on `phase5/goals-planner` from verified `58cc6ce`, now runtime0.3.24.
-The new [Windows check](PHASE5_WINDOWS_CHECK.md) is prepared and unrun. Read
+were implemented on `phase5/goals-planner` from verified `58cc6ce`, at runtime0.3.24.
+The [Windows check](PHASE5_WINDOWS_CHECK.md) was prepared at that milestone. Read
 [HANDOFF.md](HANDOFF.md) for the current continuation; do not recreate the branch
 or restart completed milestones.
 The original copyable authorization below is retained as the scope record.

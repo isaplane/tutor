@@ -764,3 +764,37 @@ using a new marked local Phase 5 vault and Mock for UI/local creation only. It d
 not replace accepted primary-route evidence. Phase 5 completion awaits that focused
 outcome/review; original Phase 4 coverage/copy behavior, math and performance limits
 stay unverified. No completed Windows acceptance rerun, merge or release.
+
+## November 16 study-area clarification and simpler planning UI — 0.3.25
+
+The owner wants [study areas with mostly AI-led planning](STUDY_AREA_WORKFLOW.md):
+describe interests/outcomes, agree to a rough outline, agree to the next detailed
+lesson/activity plan, work through it, give feedback and plan follow-up, with
+periodic reviews until the agreed scope is covered. This is accepted product
+direction. Exact study-area/plan schemas and provider request contracts need a
+bounded revised Phase 5 design; this feedback turn does not implement that lifecycle.
+
+The original specification explicitly assigned LLM-assisted planning to Phase 5.
+The recent bounded deterministic core/manual picker did not implement that part.
+Do not describe the owner's desired workflow as wholly new, already delivered or
+merely waiting for Phase 7. Existing goals were intended to express broad outcomes;
+targets are reusable competencies supporting them, not a mandatory manual
+onboarding exercise. An explicit study area above goals and approved plan revisions
+are recommended architecture, with schemas/migration still undesigned.
+
+Remove the redundant Description input but preserve saved descriptions. Put the
+current planner's quantitative progress, detailed targets/prerequisites, coverage,
+diagnostics and evidence into an optional **Progress and details** window. Keep
+brief readiness warnings and explicit overrides. The child window uses the issued
+in-memory plan and closes on invalidation/parent close; it sends/writes nothing.
+The main interface still has interim goal/activity controls, not study areas yet.
+No mastery thresholds or existing authoritative bytes are changed by hiding detail.
+
+Runtime0.3.25 passes **478 generated tests (1 new), lint/typecheck/build**. Only the
+two native modal files and two corresponding tests change among existing source/
+tests; dependency pins/engines and all 41 archived JSON reports are preserved.
+The owner inspected the new goal/planning windows, but supplied no full Windows
+outcome/version. No repeated acceptance or real model request. The original Phase 4
+diagnostic remains unverified. Phase 6 reviews will integrate with study-area plans;
+Phase 8 still owns source intake/incorporation. No phase renumbering, migration,
+later-phase implementation, merge or release is performed here.

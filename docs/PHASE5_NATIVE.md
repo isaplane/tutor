@@ -6,18 +6,25 @@ on `phase5/goals-planner` in the existing checkout. The design below was written
 before implementation; the result is recorded below. No Phase 6+, merge, release
 or completed Windows acceptance rerun.
 
+**November 16 follow-up:** the owner inspected the goal/planning UI and clarified
+[study areas with AI-led planning](STUDY_AREA_WORKFLOW.md). Runtime0.3.25 removes
+Description from the editor and moves progress/diagnostics into an optional window.
+The design below remains the interim foundation; it is not the desired study-area
+and agreed-lesson workflow. A complete Windows outcome has not been reported.
+
 ## Bounded native design
 
 1. **Plan learning goals.** Open one small native modal, choose an existing goal
    from a paged catalog list and explicitly refresh its plan. Show the goal's
-   targets and status, candidate activities, prerequisite names, independent
+   candidate activities and brief readiness explanations. A separate **Progress
+   and details** window shows targets/status, prerequisite names, independent
    evidence counts/requirements, coverage, exclusions and limitations. Planning
    works disconnected and sends no model/authentication request. One selected
    goal keeps this first native interface small; the core retains its eight-goal
    bound. No dashboard or automatic recommendation on startup.
-2. **Create/edit a goal.** A separate editor changes name, description, desired
+2. **Create/edit a goal.** A separate editor changes name, desired
    performance, explicit targets, priority and status. New goals choose a domain;
-   existing domains and deadlines are preserved. Lists are paged; selected targets
+   existing descriptions, domains and deadlines are preserved. Lists are paged; selected targets
    are never silently truncated. Save validates stable identities and same-domain
    competency references, and uses the existing owned-frontmatter repository with
    an expected-content check. Conflicts/failed saves retain the draft and original
@@ -114,7 +121,31 @@ All 41 archived JSON reports, persisted schemas, v1/v2 rules, exact prompts and
 provider/admission files are preserved. Version roots advance together; dependency
 pins/engines do not change.
 
-The [focused new Windows check](PHASE5_WINDOWS_CHECK.md) is ready but **unrun**.
+At that milestone the [focused new Windows check](PHASE5_WINDOWS_CHECK.md) was
+ready but **unrun**.
 It exercises only the new goal/plan/choice/local-creation UI with Mock; it cannot
 substitute for primary-route evidence. Prior scoped subscription acceptance stays
-accepted. Phase 5 completion review remains pending actual owner evidence.
+accepted. The November 16 clarification below revises the Phase 5 completion
+boundary beyond this interim UI check.
+
+## UI feedback — 0.3.25
+
+The owner found Description redundant with Desired performance and the default
+planner overwhelming. Remove that input without deleting stored descriptions.
+Keep the selected goal, suggested activity, brief rationale and choice/start
+actions in the main window. Put priority/targets, counts, detailed prerequisites,
+coverage, diagnostics, evidence links and rule limitations into **Progress and
+details**. Opening it reads the existing in-memory plan; it makes no request,
+recomputation or evidence write. Invalidation and parent close close the child
+window, and current readiness/explicit override guards remain unchanged.
+
+**478 generated tests (1 new), lint/typecheck/build pass**. Tests verify optional
+counts with no extra planning/writes, guided evidence/current rules through the
+plugin, and child closure on invalidation/parent close. Existing lifecycle and
+provider tests still pass. No Windows check or real model request was run.
+
+The study-area/AI outline/lesson/activity/feedback lifecycle remains unimplemented.
+The [workflow reconciliation](STUDY_AREA_WORKFLOW.md) explains the original Phase 5
+requirement and revised design work needed; a test of these interim controls alone
+cannot complete that scope. Earlier Phase 4 acceptance and its open diagnostic
+are unchanged.

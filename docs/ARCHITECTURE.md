@@ -117,7 +117,19 @@ Choice is an in-memory intent. A separate Start action passes its exact goal/tar
 to the existing lesson service under provider admission; a guard runs before its
 first durable write. Already accepted local creation may finish after that boundary.
 Submit/assessment remain separate. No persistent plan cache or automatic model action.
-Generated native tests pass; the focused Windows UI check remains unrun.
+Generated native tests pass; the owner inspected the UI but has not supplied a
+full Windows outcome. Version0.3.25 moves quantitative progress/graph diagnostics
+into an optional child modal that closes on invalidation or parent close. It reads
+the existing plan without querying or changing evidence; normal controls retain
+readiness warnings and explicit override requirements.
+
+The [study-area clarification](STUDY_AREA_WORKFLOW.md) restores the original
+AI-assisted planning direction that the recent bounded foundation does not yet
+implement. Design an authored study-area/outline/lesson-plan layer above reusable
+goals/competencies and existing sessions, with model proposals, learner approval,
+revision checks and feedback-driven follow-up. Exact schemas/provider request
+contracts remain unimplemented. Current candidate ranking remains deterministic;
+an AI proposal cannot bypass validated prerequisites or manufacture mastery.
 
 | Component | Responsibility | Must not own |
 | --- | --- | --- |

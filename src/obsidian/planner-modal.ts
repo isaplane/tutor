@@ -48,6 +48,20 @@ const reasons: Record<string, string> = {
 const explain = (reason: string) => reasons[reason] ?? reason.replaceAll('_', ' ');
 const stages: Record<string, string> = { not_introduced: 'Not introduced', introduced: 'Introduced', developing: 'Developing',
   reliable_under_tested_conditions: 'Reliable under tested conditions' };
+const activityReasons = { study: 'Study this topic because it has not been introduced yet.',
+  practice: 'Practice this skill to build independent understanding.',
+  inspect_evidence: 'Review the available evidence before relying on this recommendation.' };
+
+class PlannerDetailsModal extends Modal {
+  constructor(app: App, private readonly renderBody: (body: HTMLElement) => void, private readonly closed: () => void) { super(app); }
+  onOpen(): void {
+    this.contentEl.createEl('h2', { text: 'Progress and details' });
+    const body = this.contentEl.createEl('div', { attr: { class: 'tutor-settings tutor-planner' } });
+    this.renderBody(body);
+    new Setting(body).addButton(button => button.setButtonText('Back').onClick(() => this.close()));
+  }
+  onClose(): void { this.contentEl.empty(); this.closed(); }
+}
 
 export class PlannerModal extends Modal {
   private opened = false;
@@ -62,15 +76,17 @@ export class PlannerModal extends Modal {
   private status = 'Choose a goal, then plan activities. Planning sends nothing.';
   private body: HTMLElement | undefined;
   private statusEl: HTMLElement | undefined;
+  private details: PlannerDetailsModal | undefined;
   constructor(app: App, private readonly port: PlannerModalPort) { super(app); }
   onOpen(): void {
     this.opened = true; this.contentEl.createEl('h2', { text: 'Learning goals' });
     this.statusEl = this.contentEl.createEl('p', { attr: { role: 'status', 'aria-live': 'polite' } });
     this.body = this.contentEl.createEl('div', { attr: { class: 'tutor-settings tutor-planner' } }); this.render();
   }
-  onClose(): void { this.opened = false; this.generation++; this.contentEl.empty(); this.port.closed(); }
+  onClose(): void { this.opened = false; this.generation++; this.closeDetails(); this.contentEl.empty(); this.port.closed(); }
   useGoal(id: string): void { this.goalId = id; this.invalidate(); }
   invalidate(): void {
+    this.closeDetails();
     this.generation++; this.plan = undefined; this.choice = undefined; this.candidateId = ''; this.override = false;
     this.status = 'Learning data changed. Refresh the plan.'; this.render();
   }
@@ -99,13 +115,11 @@ export class PlannerModal extends Modal {
       .addButton(button => button.setButtonText('Next page').setDisabled(this.busy || !page.remaining).onClick(() => { this.offset += 32; this.render(); }));
     if (!page.total) body.createEl('p', { text: 'No goals yet. Initialize example definitions or create a goal for an existing subject.' });
     if (goal?.kind === 'goal') {
-      body.createEl('p', { text: `${goal.performanceStandard || goal.description || goal.name} · Priority ${goal.priority} · ${goal.status}` });
-      body.createEl('p', { text: `Targets: ${goal.targetCompetencyIds.map(id => {
-        const entity = this.port.catalog.resolve(id, 'competency'); return entity?.kind === 'competency' ? entity.name : 'Unavailable competency';
-      }).join('; ') || 'None'}.` });
+      body.createEl('p', { text: goal.performanceStandard || goal.description || goal.name });
     }
-    new Setting(body).setName('Activities').setDesc('Uses current saved learning rules and local evidence. No model request.')
+    new Setting(body).setName('Activities').setDesc('Review the suggested next activity.')
       .addButton(button => button.setButtonText('Refresh plan').setDisabled(this.busy || !this.goalId).onClick(() => this.run('Reading goals and evidence…', async guard => {
+        this.closeDetails();
         const plan = await this.port.plan([this.goalId]); guard(); this.plan = plan; this.choice = undefined; this.override = false;
         this.candidateId = plan.recommendedId ?? plan.candidates[0]?.id ?? '';
         this.status = plan.recommendedId ? 'Recommendation ready. Review it before choosing.' : 'No ready recommendation. Review the blockers and evidence.';
@@ -115,16 +129,56 @@ export class PlannerModal extends Modal {
   }
   private renderPlan(body: HTMLElement, plan: CandidatePlan): void {
     if (!this.port.current(plan)) { body.createEl('p', { text: 'This plan is out of date. Refresh it before choosing.' }); return; }
+    if (!plan.candidates.length) {
+      const issue = [...plan.graph.goals.flatMap(goal => goal.issues), ...plan.graph.issues][0];
+      body.createEl('p', { text: issue ? explain(issue) : plan.goals.every(goal => goal.satisfied) ?
+        'The goal is satisfied under current tested conditions.' : 'No activities can be proposed. Open Progress and details for more information.' });
+    }
+    if (plan.candidates.length) new Setting(body).setName('Candidate').addDropdown(dropdown => {
+      for (const candidate of plan.candidates) dropdown.addOption(candidate.id, `${candidate.name} · ${candidate.activity.replaceAll('_', ' ')} · ${candidate.readiness}${candidate.id === plan.recommendedId ? ' · recommended' : ''}`);
+      dropdown.setValue(this.candidateId).setDisabled(this.busy).onChange(id => { this.closeDetails(); this.candidateId = id; this.override = false; this.choice = undefined; this.render(); });
+    });
+    const candidate = plan.candidates.find(item => item.id === this.candidateId);
+    if (candidate) {
+      body.createEl('h3', { text: candidate.name }); body.createEl('p', { text: activityReasons[candidate.activity] });
+      if (candidate.readiness !== 'ready') body.createEl('p', { text: `${candidate.readiness === 'blocked' ? 'Some prerequisites need attention.' : 'Readiness is uncertain.'} Review Progress and details before overriding.` });
+      new Setting(body).setName('Choice').setDesc('Choose an activity, then start when ready.')
+        .addDropdown(dropdown => dropdown.addOption('', 'Follow recommendation').addOption('override', 'Override recommendation')
+          .setValue(this.override ? 'override' : '').setDisabled(this.busy).onChange(value => { this.override = value === 'override'; this.choice = undefined; this.render(); }))
+        .addButton(button => button.setButtonText('Choose activity').setDisabled(this.busy).onClick(() => this.run('Verifying current evidence…', async guard => {
+          const choice = await this.port.choose(plan, candidate.id, this.override); guard(); this.choice = choice; this.status = 'Activity chosen. Starting a lesson is a separate action.';
+        })));
+      new Setting(body).setName('Chosen activity').addButton(button => button.setButtonText('Open definition').setDisabled(this.busy).onClick(() => this.run('Opening definition…', () => this.port.open(candidate.competencyId))))
+        .addButton(button => button.setButtonText('Start chosen lesson').setDisabled(this.busy || !this.choice || !planningLessonPack(candidate.competencyId)).onClick(() => {
+          const choice = this.choice; if (!choice) return;
+          this.run('Preparing a new lesson…', async guard => { await this.port.start(plan, choice, guard); if (this.opened) this.close(); });
+        }));
+      if (!planningLessonPack(candidate.competencyId)) body.createEl('p', { text: 'This competency has no lesson starter yet. You can open its definition to study it.' });
+    }
+    new Setting(body).setName('Details').addButton(button => button.setButtonText('Progress and details').setDisabled(this.busy).onClick(() => this.openDetails(plan)));
+    body.createEl('p', { text: 'New lessons use the provider selected in tutor settings. Only explicit Submit sends an answer.' });
+  }
+  private closeDetails(): void { const details = this.details; this.details = undefined; details?.close(); }
+  private openDetails(plan: CandidatePlan): void {
+    if (!this.opened || this.busy || !this.port.current(plan)) return;
+    this.closeDetails();
+    const details = new PlannerDetailsModal(this.app, body => this.renderDetails(body, plan), () => {
+      if (this.details === details) this.details = undefined;
+    });
+    this.details = details; details.open();
+  }
+  private renderDetails(body: HTMLElement, plan: CandidatePlan): void {
+    const goal = this.port.catalog.resolve(this.goalId, 'goal');
+    if (goal?.kind === 'goal') {
+      body.createEl('p', { text: `${goal.name} · Priority ${goal.priority} · ${goal.status}` });
+      body.createEl('p', { text: `Targets: ${goal.targetCompetencyIds.map(id => {
+        const entity = this.port.catalog.resolve(id, 'competency'); return entity?.kind === 'competency' ? entity.name : 'Unavailable competency';
+      }).join('; ') || 'None'}.` });
+    }
     body.createEl('p', { text: `Coverage: ${plan.graph.coverage.visitedCompetencies} competencies, ${plan.coverage.masteryReads} evidence queries; ${plan.coverage.unqueriedCompetencies} unqueried, ${plan.coverage.unavailableProjections} unavailable; ${plan.coverage.omittedCandidates} additional activities omitted.` });
     if (!plan.graph.complete) body.createEl('p', { text: `Graph incomplete: ${plan.graph.coverage.knownOmittedCompetencies} known competencies and ${plan.graph.coverage.omittedDeclarations} prerequisite declarations omitted. Deeper unvisited relationships are unknown.` });
     for (const reason of [...new Set([...plan.graph.issues, ...plan.graph.goals.flatMap(goal => goal.issues)])]) body.createEl('p', { text: explain(reason) });
     for (const node of plan.graph.nodes.filter(node => node.issues.length)) body.createEl('p', { text: `${node.name}: ${node.issues.map(explain).join(' ')}` });
-    if (!plan.candidates.length) body.createEl('p', { text: plan.goals.every(goal => goal.satisfied) ?
-      'The targets and prerequisites are satisfied under current tested conditions. The saved goal status is unchanged.' : 'No activities can be proposed from this graph.' });
-    if (plan.candidates.length) new Setting(body).setName('Candidate').addDropdown(dropdown => {
-      for (const candidate of plan.candidates) dropdown.addOption(candidate.id, `${candidate.name} · ${candidate.activity.replaceAll('_', ' ')} · ${candidate.readiness}${candidate.id === plan.recommendedId ? ' · recommended' : ''}`);
-      dropdown.setValue(this.candidateId).setDisabled(this.busy).onChange(id => { this.candidateId = id; this.override = false; this.choice = undefined; this.render(); });
-    });
     const candidate = plan.candidates.find(item => item.id === this.candidateId);
     if (candidate) {
       body.createEl('h3', { text: candidate.name }); body.createEl('p', { text: candidate.explanation });
@@ -138,22 +192,12 @@ export class PlannerModal extends Modal {
         if (mastery.coverage.diagnosticCodes.length) body.createEl('p', { text: `Storage: ${mastery.coverage.diagnosticCodes.map(explain).join('; ')}.` });
         for (const item of mastery.evidence.slice(0, 16)) new Setting(body).setName(`Evidence: ${item.disposition.replaceAll('_', ' ')}`)
           .setDesc(item.reasons.map(explain).join('; ') || 'Eligible independent evidence.')
-          .addButton(button => button.setButtonText('Open evidence lesson').setDisabled(this.busy).onClick(() => this.run('Opening evidence lesson…', () => this.port.open(item.sessionId))));
+          .addButton(button => button.setButtonText('Open evidence lesson').onClick(() => {
+            this.closeDetails(); this.run('Opening evidence lesson…', () => this.port.open(item.sessionId));
+          }));
         if (mastery.evidence.length > 16) body.createEl('p', { text: `${mastery.evidence.length - 16} additional evidence entries are not displayed here. Use the assessment results in the lesson for the saved detail.` });
       }
-      new Setting(body).setName('Choice').setDesc('Choosing does not start a lesson or change evidence. An override retains every blocker.')
-        .addDropdown(dropdown => dropdown.addOption('', 'Follow recommendation').addOption('override', 'Override recommendation')
-          .setValue(this.override ? 'override' : '').setDisabled(this.busy).onChange(value => { this.override = value === 'override'; this.choice = undefined; this.render(); }))
-        .addButton(button => button.setButtonText('Choose activity').setDisabled(this.busy).onClick(() => this.run('Verifying current evidence…', async guard => {
-          const choice = await this.port.choose(plan, candidate.id, this.override); guard(); this.choice = choice; this.status = 'Activity chosen. Starting a lesson is a separate action.';
-        })));
-      new Setting(body).setName('Chosen activity').addButton(button => button.setButtonText('Open definition').setDisabled(this.busy).onClick(() => this.run('Opening definition…', () => this.port.open(candidate.competencyId))))
-        .addButton(button => button.setButtonText('Start chosen lesson').setDisabled(this.busy || !this.choice || !planningLessonPack(candidate.competencyId)).onClick(() => {
-          const choice = this.choice; if (!choice) return;
-          this.run('Preparing a new lesson…', async guard => { await this.port.start(plan, choice, guard); if (this.opened) this.close(); });
-        }));
-      if (!planningLessonPack(candidate.competencyId)) body.createEl('p', { text: 'This competency has no lesson starter yet. You can open its definition to study it.' });
     }
-    body.createEl('p', { text: 'Ranking is provisional. Guided work is introduction, not independent mastery. Coverage describes the current local index; it does not prove retention or unseen history. New lessons use the provider selected in tutor settings; only explicit Submit sends an answer.' });
+    body.createEl('p', { text: 'Ranking is provisional. Guided work is introduction, not independent mastery. Coverage describes the current local index; it does not prove retention or unseen history.' });
   }
 }

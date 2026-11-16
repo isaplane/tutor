@@ -4,6 +4,21 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
+- Latest owner clarification (November 16, 2026): use **study areas** above goals,
+  with AI-proposed rough outlines, approved detailed lesson/activity plans,
+  learner feedback, follow-up planning and periodic review. Read
+  [STUDY_AREA_WORKFLOW.md](docs/STUDY_AREA_WORKFLOW.md). AI-assisted planning was
+  already explicit in the original Phase 5 specification; the recent deterministic
+  core/manual controls are only a foundation. Do not declare Phase 5 complete
+  from the interim UI check or defer the everyday study workflow to dashboards.
+  This feedback turn removes Description from the goal editor and moves counts/
+  diagnostics into a separate optional **Progress and details** window in 0.3.25,
+  preserving saved descriptions and all underlying rules. Checks pass 478 generated
+  tests (1 new), lint/typecheck/build. The study-area/AI planning lifecycle remains
+  unimplemented; next write its bounded revised Phase 5 design. The owner inspected
+  the goal/planning UI, but did not report the whole Windows check passed. No rerun
+  is requested for this clarification. Phase 6 reviews and Phase 8 source intake/
+  incorporation retain their scope; no automatic migration, merge or release.
 - Current authorization (November 15, 2026): the owner instructed beginning
   **bounded Phase 5** from the [prepared prompt](docs/PHASE5_NEXT_CHAT_PROMPT.md).
   Follow [PHASE5_PLAN.md](docs/PHASE5_PLAN.md). Work on `phase5/goals-planner`

@@ -1,9 +1,11 @@
 # Current product requirements
 
-November 15, 2026 status: the owner authorizes **bounded Phase 5 goals,
-prerequisites and explained planning**. [Plan and completion boundary](PHASE5_PLAN.md).
-The core and [native controls](PHASE5_NATIVE.md) are implemented in **0.3.24**;
-the focused new Windows check and completion review remain. Phase 3 is complete with documented deferrals; Phase 4's
+November 16, 2026 status: Phase 5's core and [native controls](PHASE5_NATIVE.md)
+are implemented, with small UI simplifications in **0.3.25**. The owner clarified
+the [study-area and AI planning workflow](STUDY_AREA_WORKFLOW.md) below. The current
+bounded foundation does not fulfill the original AI-assisted planning requirement;
+revise [Phase 5's design and completion boundary](PHASE5_PLAN.md) accordingly.
+Phase 3 is complete with documented deferrals; Phase 4's
 Windows workflow is accepted, with its original local coverage diagnostic still
 unverified. Existing marked-Windows subscription admission remains binding;
 primary vaults, Phase 6+, optional providers and release/merge are excluded.
@@ -114,6 +116,31 @@ permitting paid/provider fallback or rewriting existing attempts.
 - Bound and disclose model context; protect credentials and user-authored notes;
   support recovery, schema versioning, idempotent imports and sync-conflict detection.
 
+## Study areas and AI-led planning
+
+Owner clarification, November 16, 2026: the normal entry point is a **study area**,
+which can be a broad subject, a practical focus within a subject or a document/
+artifact. The learner describes interests and goals; the AI handles most planning
+and proposes an editable rough outline. After agreement, it proposes one detailed
+lesson with teaching, applied activities and quizzes/competency checks. The learner
+approves or revises the plan, works through it, then gives feedback. Use feedback
+and saved progress to suggest follow-up and plan the next lesson, periodically
+reviewing earlier knowledge until the agreed scope is covered.
+
+A study area ties together broader goals. Target competencies support those goals
+and may be shared; the learner should not need to construct them manually before
+starting. Default UI should show the study area, current lesson plan and activity
+plan. Put success counts, mastery criteria, coverage and evidence in a separate
+optional window. Remove the separate goal Description input; retain Desired
+performance. Preserve old saved descriptions.
+
+[Workflow, examples and roadmap reconciliation](STUDY_AREA_WORKFLOW.md). AI-assisted
+planning was already explicit in the original Phase 5; the new study-area/approval/
+feedback lifecycle needs an explicit revised design. The current deterministic
+candidate picker is a foundation, not completion of that workflow. Reviews remain
+Phase 6; broader dashboards Phase 7; source intake/incorporation Phase 8. Planning
+approval and lesson completion alone do not establish mastery.
+
 ## Learn before incorporating source material
 
 Owner requirement, November 15, 2026: accept existing notes, documents and other
@@ -131,8 +158,9 @@ to delete or rewrite existing notes or retroactively demand quizzes for them.
 [Future Phase 8](PHASE8_LEARN_BEFORE_INCORPORATING.md) records this feature and
 recommended concept-level gates, source/evidence traceability and reviewed note
 changes. File formats, numeric thresholds and detailed UI remain future design
-choices. This request adds the phase to the roadmap; implementation is not started,
-and the prepared Phase 5 scope remains unchanged.
+choices. That request added Phase 8 without changing the then-prepared Phase 5
+scope. The later study-area clarification above now requires revising Phase 5's
+planning design, while source intake/incorporation implementation remains later work.
 
 ## User-facing learning settings
 
@@ -175,8 +203,9 @@ The native UI currently selects one goal, preserves existing deadlines during
 editing and offers the two existing statistics/language lesson starters. These
 are bounded implementation choices, not new educational requirements. Planning
 and choosing send nothing; starting a chosen lesson and submitting an answer are
-separate explicit actions. [Focused Windows check](PHASE5_WINDOWS_CHECK.md) remains
-unrun, so Phase 5 completion has not been declared.
+separate explicit actions. The owner has inspected the goal/planning UI but has
+not reported the full [focused Windows check](PHASE5_WINDOWS_CHECK.md) complete.
+That check alone would not establish the missing AI study-area planning workflow.
 
 Work in small, buildable, tested phases. Architecture/checklist A–H is approved and the Windows GPT subscription smoke
 test passed. The bounded Phase 1 foundation is implemented and cloud-checked.

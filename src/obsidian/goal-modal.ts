@@ -59,7 +59,6 @@ export class GoalModal extends Modal {
       body.createEl('p', { text: `Subject: ${domain?.kind === 'domain' ? domain.name : 'Unavailable'}.` });
     }
     new Setting(body).setName('Name').addText(input => input.setValue(fields.name).setDisabled(this.busy).onChange(value => { fields.name = value; }));
-    new Setting(body).setName('Description').addText(input => input.setValue(fields.description).setDisabled(this.busy).onChange(value => { fields.description = value; }));
     new Setting(body).setName('Desired performance').setDesc('Describe what you want to be able to do.')
       .addText(input => input.setValue(fields.performanceStandard).setDisabled(this.busy).onChange(value => { fields.performanceStandard = value; }));
     new Setting(body).setName('Priority').setDesc('0–100; higher values rank first among ready activities.')

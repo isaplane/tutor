@@ -13,7 +13,7 @@ import { planningFixture } from './support/planning';
 import { deferred } from './support/assessment-attempt';
 import { nativeAssessmentFixture } from './support/native-assessment';
 
-const manifest = { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.24', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
+const manifest = { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.3.25', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
 async function fixture(evidence = false, native?: Awaited<ReturnType<typeof nativeAssessmentFixture>>) {
   const app = new AppStub(); let authentication = 0;
   const data = evidence ? await planningFixture() : undefined;
@@ -38,7 +38,7 @@ async function fixture(evidence = false, native?: Awaited<ReturnType<typeof nati
   const command = async (id: string) => { const command = stub.commands.find(command => command.id === id); assert.ok(command?.callback, id); command.callback(); await settle(); };
   if (!data) await command('initialize-examples');
   const goalId = seedId('statistics:goal');
-  const modal = () => Modal.shown.at(-1)! as unknown as PlannerModal | GoalModal;
+  const modal = () => [...Modal.shown].reverse().find(modal => modal instanceof PlannerModal || modal instanceof GoalModal)! as unknown as PlannerModal | GoalModal;
   const root = () => modal().contentEl as unknown as ElementStub;
   const body = () => root().children.find(child => child.tag === 'div')!;
   const row = (name: string) => body().settings.find(row => row.name === name)!;
@@ -46,7 +46,12 @@ async function fixture(evidence = false, native?: Awaited<ReturnType<typeof nati
   const text = () => [...root().children, ...body().children].map(child => child.text).join('\n');
   const plan = async () => { await command('plan-goals'); row('Goal').dropdowns[0]!.change(goalId); button('Activities', 'Refresh plan').click(); await settle(); };
   const choose = async () => { button('Choice', 'Choose activity').click(); await settle(); };
-  return { app, plugin, stub, settle, command, modal, root, body, row, button, text, goalId, plan, choose, data, assessment,
+  const progress = () => {
+    button('Details', 'Progress and details').click(); const details = Modal.shown.at(-1)!;
+    const text = details.contentEl.children.find(child => child.tag === 'div')!.children.map(child => child.text).join('\n');
+    details.close(); return text;
+  };
+  return { app, plugin, stub, settle, command, modal, root, body, row, button, text, goalId, plan, choose, progress, data, assessment,
     authentication: () => authentication, close: async () => { stub.unload(); await settle(); await native?.remove(); } };
 }
 
@@ -54,7 +59,7 @@ test('native planner opens without authentication or automatic work and binds an
   const f = await fixture();
   try {
     const files = new Map(f.app.io.files), settings = hash(f.app.saved);
-    await f.plan(); assert.match(f.text(), /0 of 3 independent successes/);
+    await f.plan(); assert.doesNotMatch(f.text(), /independent successes/); assert.match(f.progress(), /0 of 3 independent successes/);
     await f.choose(); assert.deepEqual(f.app.io.files, files); assert.equal(hash(f.app.saved), settings);
     const start = f.button('Chosen activity', 'Start chosen lesson'); start.click(); start.click(); await f.settle();
     const sessions = f.plugin.catalog.entities().filter(entity => entity.kind === 'session'); assert.equal(sessions.length, 1);
@@ -117,7 +122,7 @@ test('native goal editor creates and safely edits a renamed open goal while pres
 test('actual native composition reads guided receipts offline and refuses an unnotified unsaved answer edit without evidence writes', async () => {
   const f = await fixture(true);
   try {
-    await f.plan(); assert.match(f.text(), /Introduced: 0 of 3/); await f.choose();
+    await f.plan(); assert.match(f.progress(), /Introduced: 0 of 3/); await f.choose();
     const path = f.assessment!.path, original = await f.app.io.read(path), editor = new EditorStub(original.replace('Generated answer 1.', 'Unsaved changed answer.'));
     const file = new TFile(path); f.app.workspace.view = new MarkdownView(file, editor); f.app.workspace.leaves = [{ view: f.app.workspace.view }];
     const files = new Map(f.app.io.files);
@@ -175,7 +180,7 @@ test('current rule changes clear choices without requiring authentication or gra
     await f.plan(); await f.choose(); const files = new Map(f.app.io.files);
     await f.plugin.updateLearningSettings({ ...f.plugin.settings.learning, defaults: { ...f.plugin.settings.learning.defaults, minimumSuccesses: 4 } });
     assert.equal(f.row('Candidate'), undefined);
-    f.button('Activities', 'Refresh plan').click(); await f.settle(); assert.match(f.text(), /0 of 4 independent successes/);
+    f.button('Activities', 'Refresh plan').click(); await f.settle(); assert.match(f.progress(), /0 of 4 independent successes/);
     assert.deepEqual(f.app.io.files, files); assert.equal(f.authentication(), 0);
   } finally { await f.close(); }
 });

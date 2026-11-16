@@ -1,10 +1,12 @@
 # Development context and fresh-chat handoffs
 
-**Current November 15 status:** the owner invoked the [Phase 5 prompt](PHASE5_NEXT_CHAT_PROMPT.md).
-Its [bounded core](PHASE5_PLAN.md) and [native milestone](PHASE5_NATIVE.md) are
-implemented on `phase5/goals-planner` from verified Phase 4 tip `58cc6ce`.
-Runtime0.3.24 passes 477 generated tests/lint/typecheck/build; the focused
-[new Windows check](PHASE5_WINDOWS_CHECK.md) is prepared and unrun. Preserve
+**Current November 16 status:** the owner clarified [study areas and AI-led planning](STUDY_AREA_WORKFLOW.md).
+Phase 5's core/native foundation is implemented on `phase5/goals-planner`; it does
+not yet supply the original AI-planning requirement. Runtime0.3.25 removes the goal
+Description input and moves statistics into optional details; 478 generated tests/
+lint/typecheck/build pass. Next revise Phase 5's study-area/outline/lesson/feedback
+design. The owner's UI review is not a complete [Windows outcome](PHASE5_WINDOWS_CHECK.md).
+No new local action is required for this product clarification. Preserve
 Phase 3/4 branches and all prior lessons/reports. The original Phase 4 coverage
 diagnostic and deferred math check remain unverified. The [Phase 4 prompt](PHASE4_NEXT_CHAT_PROMPT.md)
 remains historical guidance for its diagnostic, not a request to rerun tests.
