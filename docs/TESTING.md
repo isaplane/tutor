@@ -49,8 +49,17 @@ source/test/tooling files and all 41 archived JSON reports**, original specifica
 protected local branch tips, version-only package/manifest/lock changes, unchanged
 dependencies/engines, links/anchors and whitespace. Phase 3/4 remote tips remain
 unchanged. Old test files are byte-exact. No actual credentials, real model request,
-user vault or completed Windows acceptance test was used. One new local request is
-prepared; outline/revision/approval acceptance and Phase 5 completion remain pending.
+user vault or completed Windows acceptance test was used in cloud.
+
+**Subsequent local outcome (November 16):** the owner reports “I received an
+outline” after the 0.5.4 follow-up. Accept initial generation by owner report;
+the installed version was not separately restated and no new transport artifact
+was supplied. Revision, approval and reopening remain unreported. Only those
+[remaining checks](PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks)
+are requested. This outcome update changes documentation only; no code suite,
+initial outline request or completed Windows acceptance was repeated. Runtime
+remains 0.5.4 and the mixed-run generated validation above is unchanged. Full
+Phase 5 completion remains pending.
 
 
 ## Phase 5C planning failure diagnostics — 0.5.3

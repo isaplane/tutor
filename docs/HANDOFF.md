@@ -1,9 +1,32 @@
-# Phase 5C: planning stream-size fix and one new local request
+# Phase 5C: outline received; revision and approval checks remain
 
 Updated November 16, 2026 (America/New_York). Current runtime **0.5.4** on
-`phase5/goals-planner`, from **5724c5f**. Read `AGENTS.md`, [PRD](PRD.md),
+`phase5/goals-planner`, implementation commit **226c1a0**. Read `AGENTS.md`, [PRD](PRD.md),
 [the revised plan](PHASE5_STUDY_AREAS_PLAN.md) and
 [the size-limit repair](PHASE5C_PLANNING_LIMITS.md).
+
+## Latest owner outcome and next action
+
+After the 0.5.4 follow-up, the owner reported: “I received an outline. Do I need
+to do anything else?” Accept initial outline generation by owner report. The
+installed version was not separately restated; no new diagnostic or saved-request
+artifact was supplied. Do not infer revision, approval, persistence or full Phase 5
+acceptance from this report.
+
+Resume only the [remaining checks](PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks)
+in the existing area: request one small revision, approve the reviewed outline,
+and close/reopen the area to confirm the agreed outline remains. No reinstall,
+new area or repeated Suggest outline is needed. Stop for this remaining local
+result or a concrete failure; then continue the authorized 5D milestone. Detailed
+lesson activities are not yet available. Preserve both failed attempts and all
+earlier acceptance.
+
+This outcome update changes documentation only. Runtime, source, tests and prior
+validation below remain unchanged; no code suite or Windows check was rerun.
+The documentation audit against 226c1a0 passes 381 local links / 39 anchors and
+whitespace, preserving 359 tracked files outside the 11 edited Markdown files,
+including all 293 non-Markdown files, 41 archived reports and the original
+specification. Record: `work/phase5c-outline-outcome-preservation-and-links.json`.
 
 ## Confirmed cause of the latest failure
 
@@ -39,11 +62,11 @@ limits at 15/30/120 seconds. Accepted events, exact requests/prompts, context/mo
 binding, native admission, cleanup, terminal-only publication and approval remain
 unchanged. No resending, fallback, renewal, old-record migration or promotion.
 
-Stop for the [one-request local follow-up](PHASE5C_PLANNING_LIMITS.md#one-new-local-request):
-update to 0.5.4, use the existing marked Phase 5 vault and street-tree area, make
-one new explicit Suggest outline request, then report the draft or copy its new
-diagnostic. No new area creation or completed Windows/auth/assessment acceptance
-rerun. Do not repeat the superseded 0.5.3 procedure or start 5D before this outcome.
+The [one-request local follow-up](PHASE5C_PLANNING_LIMITS.md#one-new-local-request)
+has now produced an outline by owner report. Its setup and initial request are
+complete; follow only the remaining revision/approval/reopen steps above. No
+completed Windows/auth/assessment acceptance rerun or repeat of the superseded
+0.5.3 procedure is needed.
 
 ## Actual validation and preservation
 
@@ -75,7 +98,8 @@ unchanged. Preserve the original specification, all 41 archived JSON reports,
 protected branch tips, prior evidence and saved attempts. Standing authorization
 covers commit/push after the checks; inspect Git for the final revision. No real
 credentials, cloud inference, user-vault writes, release, merge, worktree or reset.
-The first local outline/revision/approval workflow remains unaccepted until observed.
+Initial outline generation is accepted by owner report; revision, approval and
+reopening remain unreported.
 
 ## Remaining Phase 5 scope and prior validation
 

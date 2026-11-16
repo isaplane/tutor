@@ -4,6 +4,12 @@ November 16, 2026 (America/New_York), from **5724c5f** on
 `phase5/goals-planner`. This follows the
 [planning diagnostic update](PHASE5C_PLANNING_DIAGNOSTICS.md).
 
+**Latest local outcome:** the owner reports “I received an outline” after this
+follow-up. Initial generation is accepted by owner report. Continue with only the
+[remaining checks](#received-outline-remaining-checks); do not repeat installation,
+area creation or the initial request below. Revision, approval and reopening have
+not yet been reported.
+
 ## Identified failure
 
 The owner supplied a new `study.planning-report.v1` after the one-request follow-up:
@@ -72,10 +78,48 @@ unchanged output/error-body limits, and unchanged teaching/assessment budgets.
 See [TESTING](TESTING.md) and [HANDOFF](HANDOFF.md) for exact final results.
 
 No real model, credentials, user vault or Windows acceptance was exercised in
-cloud. The new local result remains unverified. This fixes the identified capacity
-defect; it does not claim full outline/revision/approval acceptance or complete Phase 5.
+cloud. The owner subsequently reported receiving an outline after the 0.5.4
+follow-up, without separately restating the installed version or supplying a new
+transport report. Accept that initial-generation outcome without inferring full
+revision/approval/persistence acceptance or Phase 5 completion. Recording this
+outcome changes documentation only; runtime and generated checks remain unchanged.
+
+## Received outline: remaining checks
+
+Continue in the existing **Trees for my street** area with the outline you received
+and your current ChatGPT setup. Stop at the first failure and report its step and
+message. If the model catalog has expired, refresh it in **Settings → tutor**, check
+the selected model and confirm credit use is off before requesting the revision.
+
+1. **Request a small revision**
+
+   1. Enter `Make the first unit a comparison of two realistic street sites. Keep the outline short.` in **Changes you would like**.
+   2. Click **Ask for changes** once.
+   3. Read the revised outline to check that it reflects the requested change.
+
+2. **Approve and reopen**
+
+   1. Click **Approve outline** when you are happy with the revised plan.
+   2. Check that **Agreed outline** appears.
+   3. Close Study areas.
+   4. Run **tutor: Study areas** from the command palette.
+   5. Click **Open area** beside **Trees for my street**.
+   6. Check that the agreed outline remains available without another planning request.
+   7. Check that **Learning → Study Areas** contains your area note and your earlier notes remain available.
+
+3. **Report the remaining flow**
+
+   1. Tell me whether revision, approval and reopening worked, or the first failing step and its message.
+   2. Tell me whether the default screen feels clear enough for planning a study area.
+
+Only **Ask for changes** sends a new AI request. Approval and reopening are local
+actions. Keep both earlier failed requests. The message that lesson activities are
+not yet available is expected: detailed lesson/activity planning and execution are
+the next milestone, 5D. No earlier acceptance rerun or JSON report is requested.
 
 ## One new local request
+
+**Completed by owner report; retained as the original procedure. Do not rerun it.**
 
 Use the existing marked Phase 5 vault and **Trees for my street** area. Keep both
 failed requests. Stop after one new request and report its result; do not repeat

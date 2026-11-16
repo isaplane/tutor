@@ -4,6 +4,14 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
+- Latest owner outcome (November 16): “I received an outline” after the 0.5.4
+  follow-up. Accept initial outline generation by owner report; do not repeat
+  setup, area creation or Suggest outline. The installed version was not separately
+  restated and no new transport report was supplied. Resume only the
+  [remaining revision, approval and reopen checks](docs/PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks).
+  Those checks remain pending; this does not complete Phase 5. Runtime and prior
+  generated validation are unchanged. Record concrete issues or the remaining
+  result before continuing 5D; preserve both failed requests and all prior acceptance.
 - Latest repair (November 16): the next owner diagnostic confirms the planning
   HTTP stream exceeded 512 KiB: 525,093 received bytes, 8,795 text bytes, 1,802
   accepted events, HTTP200 and `subscription_http_response_bounds`. Missing MIME

@@ -2,8 +2,10 @@
 
 **Current handoff:** 5A–5C are implemented, with the
 [0.5.4 planning stream-size repair](PHASE5C_PLANNING_LIMITS.md) after the second
-outline request hit the inherited 512 KiB stream cap. One new scoped local request
-is prepared; outline/revision/approval acceptance remains pending. Read
+outline request hit the inherited 512 KiB stream cap. The owner now reports
+receiving an outline; initial generation is accepted by owner report. Only the
+[remaining revision/approval/reopen checks](PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks)
+are pending. Read
 [HANDOFF](HANDOFF.md) for actual validation. Do not restart 5A–5C or repeat completed
 Windows acceptance.
 
@@ -18,10 +20,12 @@ stream / 256 KiB frame / 32,768-event budgets; teaching/assessment, output limit
 deadlines, accepted events and terminal authority are unchanged. The first
 attempt's discarded failure remains unknown; preserve both attempts and never
 promote partial text or replay uncertain requests.
-First incorporate the outcome of the one new 0.5.4 local request in the existing
-area. If absent, retain the pending status; do not repeat 0.5.3, create another
-area or rerun completed acceptance. Fix concrete issues or resume the remaining
-new outline review/approval steps. Then continue authorized Phase 5D detailed
+The owner reported receiving an outline after the 0.5.4 follow-up. Accept initial
+generation by owner report; the installed version was not separately restated.
+Do not repeat setup, Suggest outline, 0.5.3, area creation or completed acceptance.
+Incorporate the remaining revision/approval/reopen outcome if supplied; otherwise
+leave only those checks pending. Fix concrete issues or resume those remaining
+steps. Then continue authorized Phase 5D detailed
 lesson/activity planning and generic execution, one parent session per lesson,
 explicit planned-activity assessment capture and policy/source auditing. 5E is
 feedback/next-lesson planning; 5F reviews the complete new loop. Do not claim

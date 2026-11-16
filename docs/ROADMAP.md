@@ -6,8 +6,9 @@ accepts a broad brief, makes an explicit AI outline/revision request and locally
 applies an approved draft. The [first new Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md)
 failed at its first suggestion. The next diagnostic confirmed the inherited
 512 KiB stream cap; [0.5.4](PHASE5C_PLANNING_LIMITS.md) fixes planning's transport
-budgets and prepares one new scoped request. Local acceptance remains pending. The owner asked to stop
-at a blocker or a new local test, so 5D has not started.
+budgets. The owner now reports receiving an outline; initial generation is accepted
+by owner report. Only the remaining revision, approval and reopen checks are pending.
+The owner asked to stop at a blocker or a new local test, so 5D has not started.
 
 The [revised design](PHASE5_STUDY_AREAS_PLAN.md) still requires 5D lesson/activity
 planning and execution, 5E feedback/follow-up and 5F completion review. The full
@@ -137,7 +138,7 @@ and [short Windows check](PHASE2_WINDOWS_ACCEPTANCE.md). Phase 1 evidence/deferr
 | 2 | Explicit-submit Markdown lesson with deterministic mock, resume and completion | Foundation and provider seam |
 | 3 | Complete with documented deferrals: required GPT subscription controls, bounded context, streaming/cancellation and durable native lessons | [Accepted scope and evidence](PHASE3_CLOSEOUT.md) |
 | 4 | Implemented; [Windows workflow completed by owner report](PHASE4_WINDOWS_OUTCOME.md). The [0.3.22 coverage fix](PHASE4_COVERAGE_FOLLOWUP.md) passes 410 tests/lint/typecheck/build. [Closeout reviewed](PHASE4_CLOSEOUT.md), pending the original local diagnostic only | Completed bounded Phase 3; [implementation plan](PHASE4_PLAN.md), reliable observations and versioned rubrics |
-| 5 | Core/native foundation preserved; [5A local records/approval](PHASE5A_LOCAL_WORKFLOW.md) implemented at 0.5.0. [Revised plan](PHASE5_STUDY_AREAS_PLAN.md) continues with 5B durable AI planning; 5B–5F remain | Validated goals/prerequisites/evidence, durable AI proposals, explicit outline/lesson approval, generic lessons/checks and feedback/revision handling |
+| 5 | Core/native foundation preserved; 5A–5C implemented through 0.5.4. Initial outline generation accepted by owner report; revision/approval/reopen checks pending. [Revised plan](PHASE5_STUDY_AREAS_PLAN.md) continues with 5D–5F | Validated goals/prerequisites/evidence, durable AI proposals, explicit outline/lesson approval, generic lessons/checks and feedback/revision handling |
 | 6 | `ts-fsrs`, cards, due queues and linked review evidence, integrated into study-area activity plans | Separate review-item and competency states; recall review does not substitute for broader understanding |
 | 7 | Dashboard, standard Bases, external Voice import | Complete underlying learning loop |
 | 8 | [Learn before incorporating source material](PHASE8_LEARN_BEFORE_INCORPORATING.md): artifact queue, lessons/quizzes, demonstrated competency, then reviewed refactoring and links into existing knowledge | Validated assessment/mastery, goal/prerequisite planning, source traceability and safe note changes |

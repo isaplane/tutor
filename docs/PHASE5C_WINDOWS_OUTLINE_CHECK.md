@@ -1,13 +1,18 @@
 # Try study areas and AI outline planning
 
-**tutor 0.5.2 instructions · Windows · Existing marked Phase 5 vault · First suggestion blocked**
+**Historical tutor 0.5.2 instructions · Windows · Existing marked Phase 5 vault**
+
+**Latest outcome:** after the 0.5.4 follow-up, the owner reports receiving an
+outline. Initial generation is accepted by owner report. Resume only the
+[remaining revision, approval and reopen checks](PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks).
+Do not repeat setup, area creation or Suggest outline below.
 
 November 16 owner report: the first **Suggest outline** failed with uncertain
 delivery and `planning_provider_failed`. The supplied saved request/output validates
 offline, but 0.5.2 discarded the specific failure reason. The cause remains unknown.
 The next diagnostic identified a stream-size cap; use the
-[0.5.4 follow-up](PHASE5C_PLANNING_LIMITS.md) for one new request in the existing
-area. Keep both failed requests. Do not restart the creation/check sequence below. It is retained as
+[0.5.4 follow-up](PHASE5C_PLANNING_LIMITS.md), whose initial request now succeeded
+by owner report. Keep both failed requests. Do not restart the creation/check sequence below. It is retained as
 the original test record; revision and approval remain unexercised.
 
 This checks the new brief → AI outline → revision → local approval flow. Detailed

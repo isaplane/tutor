@@ -11,8 +11,10 @@ uses exact durable requests and no-resend recovery. The first new
 [Windows outline check](docs/PHASE5C_WINDOWS_OUTLINE_CHECK.md) failed at its first
 suggestion. A subsequent diagnostic identified an inherited stream-size cap.
 [0.5.4](docs/PHASE5C_PLANNING_LIMITS.md) fixes that capacity mismatch with a bounded
-planning profile and prepares one new scoped local request. Both failed attempts
-remain saved; outline review/approval acceptance is still pending.
+planning profile. The owner now reports receiving an outline; initial generation
+is accepted by owner report. Both failed attempts remain saved. Only the
+[remaining revision, approval and reopen checks](docs/PHASE5C_PLANNING_LIMITS.md#received-outline-remaining-checks)
+are pending; no setup or initial-request repeat is needed.
 
 The [study-area workflow](docs/STUDY_AREA_WORKFLOW.md) fits the original AI-planning
 direction. Detailed lesson/activity execution and feedback/follow-up remain 5D/5E;
