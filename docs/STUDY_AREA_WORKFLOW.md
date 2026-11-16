@@ -2,8 +2,11 @@
 
 Owner clarification, November 16, 2026 (America/New_York). This records the desired
 product workflow and reconciles it with the implemented Phase 5 foundation. The
-current turn implements only the requested small UI simplifications; study-area
+clarification turn implemented only the requested small UI simplifications; study-area
 schemas, AI planning requests and the expanded lesson lifecycle are not implemented.
+The owner subsequently instructed proceeding with the
+[revised implementation design](PHASE5_STUDY_AREAS_PLAN.md), now written with
+milestones 5A–5F. That design milestone changes documentation only.
 
 ## Relationship to the original plan
 
@@ -79,8 +82,9 @@ The requested study area sits above those goals. For example:
 Recommended design: add an explicit study-area record referencing reusable subject,
 goal and competency definitions, plus versioned outline/lesson plans. A study area
 is the learner's particular scope; a subject/domain is reusable configuration.
-Exact schemas, subject cardinality and links between plans and existing sessions
-remain design decisions. Do not rename a current goal or domain and imply that
+The revised design specifies initial contracts, one primary subject per area and
+one learning session across a planned lesson's activities; these are implementation
+choices, still unimplemented. Do not rename a current goal or domain and imply that
 the planning lifecycle already exists.
 
 AI proposals should be validated, shown for review at the outline/lesson level,
@@ -115,11 +119,11 @@ study-area/AI-generated lesson-plan interface yet.
 | Optional broader progress/dashboard/Bases/Voice views | Phase 7 remains later work |
 | Document/artifact-based learning | Existing selected-note context is a foundation; Phase 8 adds source intake, teaching and demonstrated-knowledge incorporation, with format support still to design |
 
-Next: write a bounded revised Phase 5 implementation plan for study-area intent,
-reviewable outline revisions, one detailed lesson at a time, explicit activity
-execution, end-of-lesson feedback and next-lesson proposals. Specify what persists,
-when model requests happen, how edits invalidate proposals and how interrupted
-planning resumes without replay. Preserve current evidence/admission contracts.
+The [bounded revised Phase 5 plan](PHASE5_STUDY_AREAS_PLAN.md) now specifies study-area
+intent, reviewable outline revisions, one detailed lesson at a time, explicit activity
+execution, end-of-lesson feedback and next-lesson proposals, including persistence,
+request boundaries, invalidation and no-resend recovery. Next implement its 5A
+record/local-workflow foundation. Preserve current evidence/admission contracts.
 Keep Phase 6 scheduling and Phase 8 import/incorporation implementations separate;
 link their future outputs into this workflow. No phase renumbering is needed yet.
 

@@ -1,86 +1,92 @@
-# Phase 5 UI feedback addressed; AI study-area planning needs design
+# Revised Phase 5 study-area design ready; implement 5A next
 
 Updated November 16, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
-[study-area workflow](STUDY_AREA_WORKFLOW.md), [Phase 5 plan](PHASE5_PLAN.md) and
-[native foundation](PHASE5_NATIVE.md).
+[study-area workflow](STUDY_AREA_WORKFLOW.md) and the
+[revised Phase 5 implementation plan](PHASE5_STUDY_AREAS_PLAN.md).
 
-## Current owner direction
+## Current owner direction and completed design
 
-The owner wants a study area above goals: describe interests/outcomes, review an
-AI-proposed rough outline, request and agree to the next detailed lesson/activity
-plan, work through it, give feedback and plan the follow-up. Periodic reviews recur
-while covering the agreed scope. AI should handle most planning and target
-selection. Default UI should show the study area, current lesson and activities;
-statistics belong in a separate optional window. Description is redundant with
-Desired performance in the goal editor.
+The owner instructed proceeding with the revised design. It now specifies the
+study-area → reviewed AI outline → approved lesson/activity plan → execution →
+feedback/next-lesson cycle, including persistence, request boundaries, revision,
+interruption/recovery, initial bounds and buildable milestones 5A–5F. This milestone
+changes documentation only. The new records/services/UI are not implemented.
 
-This fits the original product direction. The original Phase 5 explicitly included
-LLM-assisted planning; the recent bounded implementation is only a deterministic
-foundation and manual picker with two fixed lesson starters. It does not implement
-that AI loop. Study-area/outline/lesson-plan records and approval/feedback/replanning
-need explicit design. The interim Windows check alone cannot close Phase 5.
+The desired normal entry point is Name plus a learning brief, with optional selected
+sources/constraints; AI proposes the goals, skills and activities. The default view
+shows the area, current lesson and activity plan. Quantitative progress and technical
+detail remain optional. The first design uses one primary domain per area, supports
+new generic subjects and bounded selected local Markdown passages. These are
+provisional implementation bounds, not new learning requirements.
 
-## Implemented feedback — 0.3.25
+Key implementation decisions in the plan:
 
-- Removed Description from the goal editor while retaining saved descriptions,
-  Desired performance and all existing save/preservation behavior.
-- Simplified the main planner to goal, suggested activity, brief rationale and
-  explicit choice/start. **Progress and details** opens a separate optional window
-  for counts, targets/priority, graph issues, evidence, coverage and limitations.
-  It reads the existing plan without requests, recomputation or evidence writes.
-- Invalidation and parent close close the details window. Brief readiness warnings
-  and required overrides remain. No graph, mastery, ranking, schema, provider,
-  admission or lesson-execution rules changed.
+- Keep the existing deterministic planner provider-free; add a separate durable
+  planning-purpose service and native admission. Existing teaching/assessment
+  validators cannot authorize arbitrary planning bodies. Approval is local and
+  never automatically starts a lesson or sends a request.
+- Add authored area notes and immutable proposal/approval/policy/run/activity
+  records. Approved definition application uses accepted intents, exact create-only
+  writes, a commit and guarded reference updates. Partial/synchronized conflicts
+  remain explicit; recovery cannot resend.
+- Replace the new workflow's dependency on seed-only starters with a separate
+  planned-lesson/activity family. All activities share one parent learning session,
+  so multiple checks do not manufacture independent sessions. Preserve old lessons,
+  requests, receipts and v1/v2 mastery interpretation.
+- Explicit generic policy bindings and planned-activity source/capture receipts are
+  required. AI criterion descriptions are not model-selected passing thresholds.
+  Current learning settings and all existing evidence rules remain binding.
 
-Study-area and AI planning requests are **not implemented**. These UI adjustments
-are a limited response to the owner's feedback, not the desired complete workflow.
-The owner inspected the goal/planning windows, but did not report all Windows
-stages passed or the installed version. No completed acceptance rerun is requested.
-The [reference procedure](PHASE5_WINDOWS_CHECK.md) now reflects optional details.
+## Runtime and prior evidence
+
+Runtime remains **0.3.25**, committed/pushed as **6812e0a**. Its goal editor omits
+Description while retaining saved descriptions; the planner puts counts/diagnostics
+in a separate **Progress and details** window. Existing goal/target controls are
+advanced/interim tools, not the planned study-area workflow. Earlier native/core
+milestones 38f8028/8cebff8 remain intact.
+
+The owner inspected the goal/planning windows but did not report all Windows stages
+passed or the installed version. No new local action is needed for this design.
+The old [interim UI procedure](PHASE5_WINDOWS_CHECK.md) alone cannot close Phase 5.
 
 ## Git and actual validation
 
-Started clean on **phase5/goals-planner** at **38f8028**, the pushed 0.3.24 native
-milestone. Earlier core: **8cebff8**; preserved Phase 4: **58cc6ce**; Phase 3:
-**12e4ae7**; `work`: **bee802c**. Same checkout, no reset, merge, worktree or force
-push. Inspect Git for this feedback milestone's final commit/push.
+Started clean on **phase5/goals-planner** at **6812e0a**, matching the preceding
+pushed milestone, in the same checkout. Preserve Phase 4 at 58cc6ce, Phase 3 at 12e4ae7
+and `work` at bee802c. No reset, merge, worktree or force push. Inspect Git for this
+milestone's final commit/push under standing authorization.
 
-Linux Node26.13.1/npm12.2.2 via ignored `work/toolchain/node_modules/.bin`:
-**478 generated tests (1 new), zero failures/skips, lint, strict typecheck and build
-pass**. Log: `work/phase5-feedback-check.log`. Tests cover optional progress with no
-extra planning/writes, guided evidence/current rules via the plugin, child closure
-on invalidation/parent close and all existing lifecycle/provider checks.
-[Validation record](TESTING.md#phase-5-ui-feedback-and-study-area-clarification--0325).
-
-Preservation/link audit against 38f8028: `work/phase5-feedback-preservation-and-links.json`.
-It passes **250 preserved non-Markdown files**, including all **41 archived JSON
-reports** and **203 source/test/tooling files** outside the reviewed changes;
-**469 local links / 63 anchors** across 16 changed Markdown files and whitespace pass.
-Only the two native modal files and two corresponding test files change among
-existing source/tests. Package/manifest/lock roots advance to 0.3.25 with unchanged
-dependencies/engines. All 41 archived JSON files, original specification, core
-planning/evidence/rules/provider files and prior branches remain preserved. No real
-account, model request, existing vault access or completed Windows check occurred.
-Earlier 477/441-test results remain historical in TESTING and milestone documents.
+Documentation/source-consistency and preservation/link checks only. Audit against
+6812e0a: `work/phase5-design-preservation-and-links.json`. Every existing
+non-Markdown file, including all 41 archived JSON reports, remains byte-exact;
+version/dependency/engine files and original specification remain unchanged.
+The audit passes **257 preserved non-Markdown files**, including **207 source/test/
+tooling files** and all **41 archived JSON reports**, plus **514 local links /
+69 anchors** across 17 changed Markdown files and whitespace checks.
+No code suite, real credential/model request, existing vault or Windows check was
+run for this design. The last actual code check is **478 tests, zero failures/skips,
+lint, strict typecheck and build passed** for 0.3.25 on Linux Node26.13.1/npm12.2.2;
+log `work/phase5-feedback-check.log`. [Validation record](TESTING.md#revised-phase-5-study-area-design--documentation-only).
 
 ## Next concrete action
 
-Write the bounded revised Phase 5 design described in
-[STUDY_AREA_WORKFLOW.md](STUDY_AREA_WORKFLOW.md#roadmap-consequences-and-next-design):
-study-area intent, reusable goals/competencies, approved outline revisions, one
-approved detailed lesson/activity plan at a time, execution/resume and feedback/
-next-lesson proposals. Specify model request/approval boundaries and preservation
-before implementing the expanded lifecycle. Keep the normal UI focused on study.
-Do not mistake current manual goal/target controls for that experience.
+Implement **5A — Records and local workflow** from the revised plan: strict schemas
+and state transitions, authored-area repository/paged index, bounded immutable
+storage and local draft/approval/application recovery using generated proposals.
+Verify renamed notes/authored-text preservation, invalid/future versions, hashes,
+references, stale approvals, partial writes and forks. Do not enable new inference
+or expose a nonfunctional AI command while only this foundation exists. Then follow
+5B durable AI planning, 5C native area/outline approval, 5D planned lessons/checks,
+5E feedback/next lesson, and 5F focused completion. Update/check/commit/push each
+buildable milestone without routine reconfirmation.
 
-Phase 6 reviews will feed these plans; the everyday study interface should not
-wait for Phase 7 dashboards. Source intake and demonstrated-knowledge incorporation
-remain Phase 8, hardening Phase 9. Do not implement those later phases, automatically
-migrate old notes, merge or release in this feedback turn. Preserve existing
-marked-Windows primary subscription admission, prompt/request versions, v1/v2 rules,
-append-only corrections and no-resend recovery. The accepted Phase 4 Windows
-workflow remains accepted; its original coverage diagnostic and report-copy
-behavior remain unverified. Math/performance/platform deferrals remain unchanged.
+Phase 6 reviews will feed these plans; Phase 7 keeps optional dashboards/Bases/Voice;
+Phase 8 keeps broader source intake/incorporation and Phase 9 hardening. No automatic
+migration, optional provider, primary vault, later-phase implementation, merge or
+release. Preserve exact requests, failed/completed/cancelled attempts, private drafts,
+settings, append-only corrections and offline recovery. Phase 4's completed Windows
+workflow remains accepted; its original coverage diagnostic and actual report-copy
+behavior stay unverified. Math/performance/platform deferrals remain unchanged.
 
 ## Previous Phase 4 handoff (historical)
 

@@ -3,8 +3,10 @@
 November 16, 2026 status: Phase 5's core and [native controls](PHASE5_NATIVE.md)
 are implemented, with small UI simplifications in **0.3.25**. The owner clarified
 the [study-area and AI planning workflow](STUDY_AREA_WORKFLOW.md) below. The current
-bounded foundation does not fulfill the original AI-assisted planning requirement;
-revise [Phase 5's design and completion boundary](PHASE5_PLAN.md) accordingly.
+bounded foundation does not fulfill the original AI-assisted planning requirement.
+The owner instructed proceeding with the [revised design](PHASE5_STUDY_AREAS_PLAN.md),
+now written; next implement its 5A record/local-workflow foundation. This design
+milestone changes no runtime code or educational rules.
 Phase 3 is complete with documented deferrals; Phase 4's
 Windows workflow is accepted, with its original local coverage diagnostic still
 unverified. Existing marked-Windows subscription admission remains binding;
@@ -135,8 +137,10 @@ optional window. Remove the separate goal Description input; retain Desired
 performance. Preserve old saved descriptions.
 
 [Workflow, examples and roadmap reconciliation](STUDY_AREA_WORKFLOW.md). AI-assisted
-planning was already explicit in the original Phase 5; the new study-area/approval/
-feedback lifecycle needs an explicit revised design. The current deterministic
+planning was already explicit in the original Phase 5; the study-area/approval/
+feedback lifecycle now has a [bounded implementation design](PHASE5_STUDY_AREAS_PLAN.md).
+Its one-primary-domain, selected-Markdown and initial activity limits are provisional
+implementation bounds, not limits on the desired long-term product. The current deterministic
 candidate picker is a foundation, not completion of that workflow. Reviews remain
 Phase 6; broader dashboards Phase 7; source intake/incorporation Phase 8. Planning
 approval and lesson completion alone do not establish mastery.

@@ -798,3 +798,49 @@ outcome/version. No repeated acceptance or real model request. The original Phas
 diagnostic remains unverified. Phase 6 reviews will integrate with study-area plans;
 Phase 8 still owns source intake/incorporation. No phase renumbering, migration,
 later-phase implementation, merge or release is performed here.
+
+## November 16 revised Phase 5 study-area design
+
+The owner instructed proceeding with the revised design. The
+[concrete plan](PHASE5_STUDY_AREAS_PLAN.md) now specifies milestones 5A–5F, starting
+with local records/workflow. This is a documentation milestone from 6812e0a;
+runtime 0.3.25 and the prior 478-test result are unchanged. The architectural bounds
+below are implementation choices, not newly approved educational thresholds.
+
+Add an authored study area above reusable definitions and separately versioned
+planning attempts, proposals, approvals, policy bindings and lesson/activity state.
+Normal onboarding is Name plus a learning brief, with optional sources/constraints;
+AI proposes the goal/skill structure. Initial scope is one primary domain per area,
+including newly proposed generic subjects, with selected local Markdown passages.
+Plain-note context selection needs a new bounded descriptor/read path; current
+indexed-definition-only selection is insufficient. No arbitrary artifact importer.
+
+Outline and lesson approval are local operations on the exact reviewed revision.
+Use immutable accepted intents, exact create-only definition/policy writes, a commit
+and an expected-content area-reference update; do not pretend multi-file writes
+are atomic. Partial application, sync forks and stale inputs cannot activate a
+study plan. Local recovery never dispatches. Native path creation remains narrowly
+scoped under the exact disposable marker.
+
+Keep the deterministic planner provider-free and add a separate AI proposal service
+with fixed purposes, exact saved requests, input/source revisions and distinct native
+admission. Share owned HTTP/session/cancellation mechanisms without accepting new
+payloads through old validators. Terminal validation produces a draft, not approval.
+Explicit activity opening also needs its own request; never fabricate an empty
+learner answer or a seeded pack to reuse the old lesson path. Uncertain attempts
+remain saved without replay or provider fallback.
+
+Use a new planned-lesson/activity record family while preserving legacy lessons 1–3.
+All activities in one planned lesson share one catalog session, so their checks
+cannot inflate v2 independent-session counts. New generic skills receive explicit
+application-owned rubric/policy bindings with reviewed criterion/context meaning
+and unchanged current numeric learning settings. Planned-activity capture/source
+receipts require a new version; old receipts and mastery interpretation stay intact.
+
+The everyday UI shows study area, current lesson and activities, with optional
+progress/context details. Finish/feedback are local facts; Plan next lesson creates
+a reviewed follow-up proposal. Active runs keep their original approved plans.
+Scope covered is not mastery. Recurring scheduling remains Phase 6, broader
+dashboards Phase 7, artifact intake/incorporation Phase 8 and hardening Phase 9.
+No runtime implementation, model request, vault access or repeated Windows check
+occurs in this design task. Prior acceptance and the open Phase 4 diagnostic remain.

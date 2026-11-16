@@ -4,7 +4,8 @@
 
 November 16: the owner inspected the goal/planning windows and gave product
 feedback. This is not a full pass report. No repeat is requested for that feedback;
-the next work is the [study-area planning design](STUDY_AREA_WORKFLOW.md). This
+the [study-area planning design](PHASE5_STUDY_AREAS_PLAN.md) is now written, with
+implementation starting at 5A's local records/workflow. This
 procedure remains reference for unfinished native checks and cannot establish the
 missing AI-planning workflow. Keep any Phase 5 vault already created.
 

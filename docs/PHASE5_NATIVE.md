@@ -11,6 +11,9 @@ or completed Windows acceptance rerun.
 Description from the editor and moves progress/diagnostics into an optional window.
 The design below remains the interim foundation; it is not the desired study-area
 and agreed-lesson workflow. A complete Windows outcome has not been reported.
+The owner subsequently instructed proceeding with the
+[revised study-area design](PHASE5_STUDY_AREAS_PLAN.md), now written. Next implement
+its 5A record/local-workflow foundation; current native behavior stays 0.3.25.
 
 ## Bounded native design
 

@@ -4,6 +4,18 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
+- Current continuation (November 16, 2026): the owner instructed proceeding with
+  the revised design. [PHASE5_STUDY_AREAS_PLAN.md](docs/PHASE5_STUDY_AREAS_PLAN.md)
+  now defines the remaining Phase 5 milestones **5A–5F**. This milestone changes
+  documentation only, from clean `6812e0a`; runtime remains 0.3.25 and the last actual
+  code check remains 478 tests/lint/typecheck/build. Next implement **5A: records and
+  local workflow**, with generated proposals and no new inference/UI activation.
+  The design includes generic subjects, explicit policy bindings, separate planning
+  admission, reviewable approvals and one learning session per planned lesson across
+  its activities. Existing seed-only lessons/capture cannot supply that lifecycle.
+  Preserve all old formats/evidence and phase boundaries; no automatic migration,
+  completed Windows rerun, merge or release. Architectural/numeric choices in the
+  design are provisional implementation choices, not new educational requirements.
 - Latest owner clarification (November 16, 2026): use **study areas** above goals,
   with AI-proposed rough outlines, approved detailed lesson/activity plans,
   learner feedback, follow-up planning and periodic review. Read
@@ -15,7 +27,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   diagnostics into a separate optional **Progress and details** window in 0.3.25,
   preserving saved descriptions and all underlying rules. Checks pass 478 generated
   tests (1 new), lint/typecheck/build. The study-area/AI planning lifecycle remains
-  unimplemented; next write its bounded revised Phase 5 design. The owner inspected
+  unimplemented; the revised design above now supplies the implementation sequence. The owner inspected
   the goal/planning UI, but did not report the whole Windows check passed. No rerun
   is requested for this clarification. Phase 6 reviews and Phase 8 source intake/
   incorporation retain their scope; no automatic migration, merge or release.

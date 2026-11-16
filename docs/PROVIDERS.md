@@ -1,5 +1,15 @@
 # Model-provider strategy and feasibility
 
+**November 16 planning design:** the [revised Phase 5 plan](PHASE5_STUDY_AREAS_PLAN.md#5-planning-purpose-context-and-validation)
+specifies new planning and activity-opening purposes on the existing selected
+primary ChatGPT route. They need their own strict request/output validators,
+durable checkpoints and native admission under the shared one-operation/lease
+controls. Teaching/assessment wrappers cannot accept arbitrary planning bodies.
+No such purpose is implemented or enabled by this documentation milestone;
+runtime 0.3.25, existing prompts/requests and scoped prior acceptance remain unchanged.
+No automatic auth, fallback, forced renewal or uncertain replay. Future focused
+Windows checks concern only the new workflow, without repeating accepted auth tests.
+
 **Current November 14 status:** [Phase 3 is complete with documented deferrals](PHASE3_CLOSEOUT.md)
 at tutor0.3.17; the owner authorizes [Phase 4 assessment/mastery](PHASE4_PLAN.md).
 The same selected personal marked-Windows admission and no-fallback controls

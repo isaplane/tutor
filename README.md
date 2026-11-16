@@ -10,7 +10,10 @@ AI-assisted planning was in the original Phase 5 scope; the current rule-based
 candidate picker and two fixed starters do not yet provide it.
 **tutor 0.3.25** simplifies the interim goal editor and moves progress statistics
 into an optional details window. **478 generated tests (1 new), lint/typecheck/build
-pass**. The broader Phase 5 design needs revision before completion; the owner's
+pass**. The [revised Phase 5 design](docs/PHASE5_STUDY_AREAS_PLAN.md) now specifies
+study-area records, durable AI proposals, approval, generic lessons, feedback and
+completion milestones. Implementation starts with 5A's local record/workflow core;
+this design update changes no runtime code. The owner's
 UI feedback is not a full [Windows check](docs/PHASE5_WINDOWS_CHECK.md) outcome.
 Phase 4's Windows workflow remains accepted and its coverage follow-up stays open.
 The runtime retains editable learning rules and explicit assessment. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),

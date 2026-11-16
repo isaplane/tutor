@@ -153,12 +153,20 @@ requiring its old source text. Evidence summaries retain session IDs for navigat
 Explicit planned lessons reuse the existing session/provider formats with the
 selected `goalId` and target competency; the choice itself is never an assessment.
 
-The November 16 [study-area workflow](STUDY_AREA_WORKFLOW.md) adds a product concept
-above goals: learner scope with an agreed outline and lesson/activity plans.
-Recommend separate versioned planning records referencing reusable definitions;
-the current domain is subject configuration, not that workflow. Schemas, links
-and migration remain to design. No study-area entity or automatic conversion is
-implemented by the UI simplification; current persisted formats stay unchanged.
+The November 16 [revised study-area design](PHASE5_STUDY_AREAS_PLAN.md#4-persisted-records-and-ownership)
+specifies a new authored area kind above reusable goals and competencies, with
+versioned immutable planning attempts, proposals, approvals, policy bindings and
+planned lesson/activity state. The selected area points to exact committed approved
+revisions; staged/draft definitions cannot grant execution. Multi-file application
+uses an accepted intent, exact create-only writes, a commit and an expected-hash
+reference update, preserving conflicts and local recovery without replay.
+
+A planned lesson has one catalog session across its activities, so multiple checks
+do not manufacture independent sessions. A new planned-activity capture version
+pins activity/plan/policy and exact source; old v1 receipts and v1/v2 mastery retain
+their meaning. The initial area has one primary domain and explicitly selected
+Markdown sources. These are specified implementation choices, not implemented
+schemas or automatic conversions. Runtime formats stay unchanged at 0.3.25.
 
 | Entity | Purpose | Authoritative representation |
 | --- | --- | --- |

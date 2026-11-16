@@ -123,13 +123,21 @@ into an optional child modal that closes on invalidation or parent close. It rea
 the existing plan without querying or changing evidence; normal controls retain
 readiness warnings and explicit override requirements.
 
-The [study-area clarification](STUDY_AREA_WORKFLOW.md) restores the original
+The [revised study-area design](PHASE5_STUDY_AREAS_PLAN.md) restores the original
 AI-assisted planning direction that the recent bounded foundation does not yet
-implement. Design an authored study-area/outline/lesson-plan layer above reusable
-goals/competencies and existing sessions, with model proposals, learner approval,
-revision checks and feedback-driven follow-up. Exact schemas/provider request
-contracts remain unimplemented. Current candidate ranking remains deterministic;
-an AI proposal cannot bypass validated prerequisites or manufacture mastery.
+implement. Its authored area and immutable outline/lesson/approval records reference
+reusable catalog definitions. A separate planning service consumes the deterministic
+graph/evidence result and proposes the path; it cannot bypass validated prerequisites
+or manufacture mastery. New planning and teaching-opening requests need separate
+purpose validators, native admission and durable checkpoints. Accepted local
+application intents can recover exact writes without provider access.
+
+Planned lesson execution uses a new record family rather than spoofing one of the
+two legacy packs. All activities share one parent learning session, preserving v2
+session-count meaning. Explicit policy bindings configure new generic skills;
+old example mappings and prompt/request/lesson/receipt versions remain readable.
+Next implement 5A's records/local workflow; these planned services/contracts are
+not runtime behavior yet. Phase 6 scheduling and Phase 8 intake remain separate.
 
 | Component | Responsibility | Must not own |
 | --- | --- | --- |
@@ -142,6 +150,7 @@ an AI proposal cannot bypass validated prerequisites or manufacture mastery.
 | Event repository | Idempotent imports, append-only history, conflicts, recovery | Grading policy |
 | Projection engine | Deterministic event replay and versioned mastery derivation | LLM-dependent replay |
 | Candidate planner | Goal/prerequisite readiness, weak competencies and due activities | Arbitrary LLM-created prerequisites |
+| Planned AI study workflow | Reviewed outline/lesson proposals, activity execution and feedback using validated context; specified, not yet implemented | Automatic approval, invented mastery, provider fallback or uncertain-request replay |
 | Review scheduler | FSRS recall state and separate competency reassessment dates | Treating recall stability as universal mastery |
 | Domain packs | Configurable rubrics, dimensions, seed competencies and mode instructions | Executable arbitrary plugins in the first release |
 

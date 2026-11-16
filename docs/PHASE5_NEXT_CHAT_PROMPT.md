@@ -1,10 +1,17 @@
 # Start Phase 5: goals, prerequisites and explained planning
 
+**Current continuation:** the owner instructed proceeding with the
+[revised Phase 5 design](PHASE5_STUDY_AREAS_PLAN.md), now written at unchanged
+runtime 0.3.25. Start with milestone 5A's strict records, bounded local workflow and
+preservation tests. The AI/provider/native milestones follow that sequence. Read
+[HANDOFF.md](HANDOFF.md), inspect actual Git and reuse `phase5/goals-planner`;
+do not recreate the branch or repeat completed foundation/Windows work.
+
 **November 16 continuation:** the owner clarified [study areas and AI-led lesson
 planning](STUDY_AREA_WORKFLOW.md). The core/manual picker does not yet implement
 the original AI-planning requirement. Runtime0.3.25 simplifies the goal editor and
-moves statistics to optional details. Read [HANDOFF.md](HANDOFF.md) and revise the
-bounded Phase 5 design for the agreed outline/lesson/activity/feedback workflow;
+moves statistics to optional details. The agreed outline/lesson/activity/feedback
+workflow now has the revised design linked above;
 do not treat the old UI check alone as phase completion or repeat completed tests.
 
 **Used November 15, 2026:** the owner instructed beginning this scope, then

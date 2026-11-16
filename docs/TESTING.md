@@ -1,5 +1,34 @@
 # Validation and test boundaries
 
+## Revised Phase 5 study-area design — documentation only
+
+November 16, 2026 (America/New_York), clean **6812e0a** on `phase5/goals-planner`:
+the owner instructed proceeding with the [revised design](PHASE5_STUDY_AREAS_PLAN.md).
+This milestone writes the concrete workflow, ownership/approval/request contracts,
+initial bounds and milestones 5A–5F. It changes no source, test, dependency, schema,
+runtime version or archived report, and makes no live/model request or vault access.
+
+Repository inspection verified the design must address current seed-only lesson
+state/start, example-only native assessment choices/mastery policies, indexed-note
+context restrictions and the assessment file adapter's narrow path allowlist. The
+new execution design uses one session per planned lesson across activities, so the
+existing v2 session-count rule is preserved. Those designs are not implemented or
+certified by this documentation check.
+
+Preservation/link audit against 6812e0a:
+`work/phase5-design-preservation-and-links.json`. It checks every existing
+non-Markdown file byte-for-byte, all 41 archived JSON reports, unchanged version/
+dependency/engine files, original specification, branch tips, local Markdown
+links/anchors and whitespace. The last actual code check remains **478 tests,
+lint, strict typecheck and build passed** for 0.3.25, recorded below; it was not rerun.
+No completed Windows/auth/assessment acceptance, deferred math or waived benchmark
+was repeated. The original Phase 4 diagnostic and new 0.3.25 Windows UI outcome
+remain unverified. 5A implementation starts with new generated record/workflow tests.
+The audit passes **257 preserved non-Markdown files**, including all **41 archived
+JSON files** and **207 source/test/tooling files**, plus **514 local links / 69 anchors**
+across 17 changed Markdown files and whitespace checks. The original specification
+is separately verified byte-for-byte as well.
+
 ## Phase 5 UI feedback and study-area clarification — 0.3.25
 
 November 16, 2026 (America/New_York), Linux x64 Node26.13.1/npm12.2.2:

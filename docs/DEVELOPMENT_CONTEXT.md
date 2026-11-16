@@ -4,8 +4,10 @@
 Phase 5's core/native foundation is implemented on `phase5/goals-planner`; it does
 not yet supply the original AI-planning requirement. Runtime0.3.25 removes the goal
 Description input and moves statistics into optional details; 478 generated tests/
-lint/typecheck/build pass. Next revise Phase 5's study-area/outline/lesson/feedback
-design. The owner's UI review is not a complete [Windows outcome](PHASE5_WINDOWS_CHECK.md).
+lint/typecheck/build pass. The owner then instructed proceeding with the
+[revised Phase 5 design](PHASE5_STUDY_AREAS_PLAN.md), now written; next implement 5A's
+record/local-workflow foundation. This design update runs documentation/preservation
+checks only. The owner's UI review is not a complete [Windows outcome](PHASE5_WINDOWS_CHECK.md).
 No new local action is required for this product clarification. Preserve
 Phase 3/4 branches and all prior lessons/reports. The original Phase 4 coverage
 diagnostic and deferred math check remain unverified. The [Phase 4 prompt](PHASE4_NEXT_CHAT_PROMPT.md)
