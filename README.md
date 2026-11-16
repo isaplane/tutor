@@ -3,22 +3,22 @@
 A TypeScript desktop plugin for explicit-submit Markdown tutoring and
 portable, auditable evidence of learning across subjects.
 
-**Status: Phase 5 planning foundation implemented; AI study-area planning remains.**
-The owner clarified the desired [study-area workflow](docs/STUDY_AREA_WORKFLOW.md):
-AI-proposed outlines, agreed lesson/activity plans, feedback and follow-up planning.
-AI-assisted planning was in the original Phase 5 scope; the current rule-based
-candidate picker and two fixed starters do not yet provide it.
-**tutor 0.5.0** implements [5A's study-area records and local approval](docs/PHASE5A_LOCAL_WORKFLOW.md):
-authored areas, immutable proposals/approvals, explicit policies and interruption
-recovery. It adds no AI request or Study areas UI yet. The earlier simplified goal
-editor and optional progress window remain. The [revised Phase 5 plan](docs/PHASE5_STUDY_AREAS_PLAN.md)
-continues with 5B durable AI planning, then native review, lessons and feedback.
-[Validation](docs/TESTING.md) and [development version convention](docs/DEVELOPMENT_CONTEXT.md#development-build-versions).
-The owner's
-UI feedback is not a full [Windows check](docs/PHASE5_WINDOWS_CHECK.md) outcome.
-Phase 4's Windows workflow remains accepted and its coverage follow-up stays open.
-The runtime retains editable learning rules and explicit assessment. [Phase 3 closeout](docs/PHASE3_CLOSEOUT.md),
-[Phase 4 plan](docs/PHASE4_PLAN.md) and [current handoff](docs/HANDOFF.md).
+**Status: Study areas and AI outline planning are implemented in tutor 0.5.2.**
+Create an area with a broad learning brief, request an outline, ask for changes,
+and approve the displayed draft locally. Goals, skills and saved requests live in
+optional details. The [native implementation](docs/PHASE5C_NATIVE_STUDY_AREAS.md)
+uses exact durable requests and no-resend recovery. The first new
+[Windows outline check](docs/PHASE5C_WINDOWS_OUTLINE_CHECK.md) is ready, not yet run.
+
+The [study-area workflow](docs/STUDY_AREA_WORKFLOW.md) fits the original AI-planning
+direction. Detailed lesson/activity execution and feedback/follow-up remain 5D/5E;
+Phase 5 is not complete. Recurring reviews remain Phase 6. The earlier simplified
+goal editor and optional progress window remain available. See the
+[revised plan](docs/PHASE5_STUDY_AREAS_PLAN.md), [validation](docs/TESTING.md),
+[version convention](docs/DEVELOPMENT_CONTEXT.md#development-build-versions) and
+[current handoff](docs/HANDOFF.md). Prior Windows acceptance remains preserved;
+Phase 4's original coverage follow-up is still unverified.
+
 The selected personal subscription route has accepted Windows authentication,
 first-reply insertion and local cancellation/recovery evidence. Normal lesson
 commands now work in the existing marked local test vault, with explicit Submit,

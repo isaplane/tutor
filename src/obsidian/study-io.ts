@@ -19,8 +19,7 @@ const folderPattern = new RegExp(`^Records/(?:(?:StudyPlanning|StudyLessons)/${u
   `StudyAttempts/${uuid}(?:/(?:Intent|State))?|` +
   `StudyApprovals/${uuid}/${digest}(?:/${uuid})?|StudyPolicies/${uuid})$`);
 
-/** Dedicated local-record adapter; deliberately has no overwrite/delete methods.
- * No plugin command instantiates this until the native study-area milestone. */
+/** Dedicated local-record adapter; deliberately has no overwrite/delete methods. */
 export class ObsidianStudyIO implements StudyIO {
   private readonly base: string;
   private readonly prefix: string;

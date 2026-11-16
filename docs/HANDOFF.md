@@ -1,4 +1,83 @@
-# Phase 5B implemented; continue through native outline review
+# Phase 5C implemented; new Windows outline check ready
+
+Updated November 16, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
+[the revised plan](PHASE5_STUDY_AREAS_PLAN.md) and [5C implementation](PHASE5C_NATIVE_STUDY_AREAS.md).
+
+## Outcome and stopping point
+
+The owner asked to continue until a real blocker or a new local test was ready.
+**5B and 5C are now implemented**, ending at **tutor 0.5.2**. The first new
+[Windows study-area/outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md) is ready and
+**has not been run locally**. Stop here for that requested test. Reuse the existing
+marked Phase 5 vault; no completed Windows/auth/assessment acceptance is repeated.
+
+The native Study areas flow creates a broad brief, explicitly requests/revises an
+AI outline and locally applies the exact reviewed draft. New generic subjects need
+no seeded/manual target setup. Default views show the area and outline; goals,
+skills, contexts and saved requests are optional details. Selected Markdown passages
+are bounded and current, including outside Learning. Cancellation covers context
+capture and HTTP. Opening/reload/approval/recovery send nothing. Offline draft
+approval, interrupted local application, stable identities, authored notes and
+old evidence are preserved. The accidental assessment-version gate is fixed.
+
+Detailed lesson/activity UI and generic execution/capture remain **5D**, feedback
+and follow-up remain **5E**, and full completion review remains **5F**. This outline
+check does not complete Phase 5. Recurring reviews remain Phase 6; broader source
+intake/incorporation remains Phase 8. No migration, primary vault, optional provider,
+Phase 6+ implementation, merge or release.
+
+## Actual validation and Git
+
+Lint and strict typecheck pass. The full generated run exercised **554 tests**:
+**553 passed**, with one existing Phase 3 UTF-8 subprocess fixture failing at its
+one-second `timeout`. It passed unchanged on isolated recheck (**1/1**, 105 ms).
+All **15 new tests passed in the full run** and in the focused run. No timeout,
+validator or old test was relaxed. Build passes at **0.5.2**. This is an aggregate
+554-case pass across the full run and targeted recheck, not a clean single-run claim.
+Logs: `work/phase5c-check.log`, `work/phase5c-targeted.log`,
+`work/phase5c-timing-recheck.log`, `work/phase5c-build.log`.
+
+Preservation/link audit: `work/phase5c-preservation-and-links.json`, against
+**45d65a9**. It verifies **272 unchanged non-Markdown baseline files**, including
+**226 existing source/test/tooling files and all 41 archived JSON reports**.
+The original specification and protected branch tips remain unchanged. Version
+roots advance together, with dependencies/engines unchanged. No real credentials,
+model requests, existing user vault or Windows acceptance were used in cloud checks.
+
+Work stays in the original checkout on `phase5/goals-planner`. 5B is committed and
+pushed as **45d65a9** from **241b499**; 5C is committed/pushed under standing
+authorization after its final docs/audit. Inspect Git for that final revision.
+Keep Phase 4 **58cc6ce**, Phase 3 **12e4ae7** and work **bee802c** intact. No worktree,
+reset or force push. The ignored `work/phase5c` drafts were consumed; do not rerun
+the integration script over the completed source.
+
+## Next concrete action
+
+Use the new linked Windows instructions: install 0.5.2 in the existing Phase 5 vault,
+select ChatGPT/personal sign-in/current model/credit-off review, create a broad
+area, request one outline and one revision, approve locally and reopen. Report the
+first failure or completed stages and clarity feedback. Do not request old reports,
+reassess old answers or rerun accepted authentication/Phase 1–4 checks.
+
+After that outcome, fix any concrete new-flow issue or continue **5D** from the
+revised plan. Build detailed lesson/activity review and execution for newly created
+skills, preserving one parent session across activities and existing lesson 1–3
+formats/prompts. 5A has only a ready-run reservation, not an executing session;
+5B has detailed-lesson planning validators but no native execution. Add explicit
+planned-activity capture and policy/source auditing; the current legacy native
+mastery reader truthfully leaves unsupported generic skills unknown. Do not promote
+old teaching's hardcoded independent-assistance field into new mastery. Then add
+5E feedback/follow-up and only the remaining new workflow checks for 5F.
+
+Phase 4's original coverage diagnostic/report-copy behavior, deferred math rendering
+and performance/platform limits remain unverified. Preserve those qualifications.
+
+## Previous 5B handoff (historical)
+
+The 5B next-action wording below is superseded by the completed 5C milestone above;
+its earlier mixed-run validation and preservation remain accurate.
+
+### Phase 5B implemented; continue through native outline review
 
 Updated November 16, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
 [the revised plan](PHASE5_STUDY_AREAS_PLAN.md), [5A](PHASE5A_LOCAL_WORKFLOW.md)

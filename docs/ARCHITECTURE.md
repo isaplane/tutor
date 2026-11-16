@@ -443,3 +443,12 @@ abort owned work; reconnect cannot revive it. The existing adapter/session retai
 host/vault/registration/model binding, fresh catalog, protected revision, expiry
 and exclusive lease. Diagnostic permits remain only for historical builds/tests.
 No default-client/legacy bypass or learning schema migration. [Admission](PHASE3_READINESS.md#november-14-cancellation-acceptance-and-native-admission--0316).
+
+## Phase 5C native study-area composition — 0.5.2
+
+[Study areas](PHASE5C_NATIVE_STUDY_AREAS.md) now compose exact durable planning
+with local review/approval. A separate planning admission uses the selected personal
+marked-Windows route and shared owner/lease. A bounded native source port reads
+only explicitly selected saved Markdown. Semantic progress fingerprints survive
+reload; metadata pages are rebuildable and never authority. Ordinary navigation
+sends nothing. Detailed lesson execution/capture and feedback remain 5D/5E.

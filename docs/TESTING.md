@@ -1911,3 +1911,20 @@ Build passes at0.5.1. Logs: `work/phase5b-check.log`,
 [Contract and coverage](PHASE5B_DURABLE_PLANNING.md). Preservation audit passes252
 unchanged baseline non-Markdown files,205 source/test/tooling files and41 archived
 reports. No Windows/auth acceptance or real model request was repeated.
+
+## Phase 5C native study areas — 0.5.2
+
+Lint and strict typecheck pass. The full generated run exercised **554 tests**:
+**553 passed**, with one existing Phase 3 UTF-8 subprocess fixture failing at its
+one-second `timeout`. It passed unchanged on isolated recheck (**1/1**, 105 ms).
+All **15 new tests passed in the full run** and in the focused run. No timeout,
+validator or old test was relaxed. Build passes at **0.5.2**. This is an aggregate
+554-case pass across the full run and targeted recheck, not a clean single-run claim.
+Logs: `work/phase5c-check.log`, `work/phase5c-targeted.log`,
+`work/phase5c-timing-recheck.log`, `work/phase5c-build.log`.
+
+[Contract and coverage](PHASE5C_NATIVE_STUDY_AREAS.md). The preservation/link audit
+passes 272 unchanged baseline non-Markdown files, 226 source/test/tooling files and
+all 41 archived reports, plus the original specification and protected branch tips.
+The [new Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md) is prepared and
+unrun; no previous Windows acceptance was repeated or promoted to broader scope.

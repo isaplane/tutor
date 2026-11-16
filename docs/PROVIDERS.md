@@ -281,3 +281,13 @@ selected personal registration, model, credit-off review, native operation owner
 and lease with existing purposes. Teaching/assessment access does not enable it.
 Generated native transport is tested; plugin UI activation follows in5C. No real
 request, new auth acceptance, retry, renewal or fallback is added by this milestone.
+
+## Phase 5C native planning admission — 0.5.2
+
+The [Study areas UI](PHASE5C_NATIVE_STUDY_AREAS.md) now explicitly enables planning
+through the existing marked-Windows personal sign-in/model/credit-off scope. The
+planning purpose remains separate from teaching/assessment and shares their exact
+HTTP owner and protected lease. Close/settings/account/unload cancellation also
+covers pre-request context capture. Opening, approval and recovery send nothing.
+The [first new Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md) is prepared,
+not yet observed. Earlier acceptance is retained without a rerun or broader claim.

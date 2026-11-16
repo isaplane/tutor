@@ -1,23 +1,25 @@
 # Start Phase 5: goals, prerequisites and explained planning
 
-**Current continuation:** [5B durable AI planning](PHASE5B_DURABLE_PLANNING.md)
-is implemented at **0.5.1**. Continue **5C native study areas and outline approval**
-under the owner's instruction to work until a real blocker or a focused new local
-test is ready. Read [HANDOFF](HANDOFF.md) for actual checks and the initial timing
-failures that passed unchanged on isolated follow-up. Preserve prior Windows work.
+**Current handoff:** [5C native Study areas and outline review](PHASE5C_NATIVE_STUDY_AREAS.md)
+is implemented at **0.5.2**, following 5B. The owner asked to stop when a new local
+test was ready. The [first new Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md)
+is ready and unrun. Read [HANDOFF](HANDOFF.md) for the exact mixed-run validation.
+Do not repeat completed Windows acceptance or restart 5A–5C.
 
 ```text
-Continue isaplane/tutor on phase5/goals-planner from the actual current checkout.
-Read AGENTS.md, docs/HANDOFF.md and docs/PHASE5_STUDY_AREAS_PLAN.md.
-5A records/approval and5B exact durable AI planning are implemented. Complete5C:
-native Study areas brief/source editing, AI outline review/revision and explicit
-local approval, optional details and no-send recovery. Bound native sources and
-track current inputs/cancellation across notes, settings, account changes and unload.
-Use generated integration checks, then prepare the first focused new Windows
-study-area/outline check in the existing marked Phase5 vault. Stop for that check
-or a real blocker. Detailed lesson execution/feedback remain5D/5E; this is not full
-Phase5 completion. Update docs, check, commit and push each buildable milestone.
-Do not repeat completed Windows acceptance, migrate, merge, release or start Phase6.
+Continue isaplane/tutor on phase5/goals-planner from its actual current checkout.
+Read AGENTS.md, docs/HANDOFF.md, docs/PHASE5_STUDY_AREAS_PLAN.md and
+docs/PHASE5C_NATIVE_STUDY_AREAS.md. 5A–5C are implemented at 0.5.2.
+First incorporate the owner's new Windows outline-check outcome. If not supplied,
+retain its unverified status; do not invent a pass or repeat previous acceptance.
+Fix concrete new-flow issues, or when the owner authorizes continuing, implement 5D:
+detailed lesson/activity review and generic execution, one parent session across
+activities, explicit planned-activity assessment capture and policy/source auditing.
+Then5E supplies feedback and next-lesson planning;5F reviews the complete new loop.
+Preserve old lesson formats/prompts/evidence, no-resend recovery and prior work.
+No automatic migration, old mastery promotion, Phase 6+, merge or release.
+Update owning docs/HANDOFF, run appropriate checks, commit and push each buildable
+milestone under standing authorization. Do not repeat completed Windows tests.
 ```
 
 **November 16 continuation:** the owner clarified [study areas and AI-led lesson

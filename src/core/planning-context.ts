@@ -23,14 +23,17 @@ export const planningProgressSchema = z.strictObject({ revision: hashSchema,
 export type PlanningProgress = z.infer<typeof planningProgressSchema>;
 /** Only the already audited deterministic planner can supply native evidence. */
 export function planningProgress(plan: CandidatePlan): PlanningProgress {
-  return planningProgressSchema.parse({ revision: plan.revision, graphComplete: plan.graph.complete, graphIssues: plan.graph.issues,
+  const content = { graphComplete: plan.graph.complete, graphIssues: plan.graph.issues,
     skills: plan.progress.map(row => ({ id: row.competencyId,
       prerequisiteIds: plan.graph.nodes.find(node => node.id === row.competencyId)!.prerequisiteIds,
       evidenceKnown: row.evidenceKnown, satisfied: row.satisfied, stage: row.mastery?.stage ?? null,
       projectionRevision: row.mastery?.projectionRevision ?? null, evidenceRevision: row.mastery?.evidenceRevision ?? null,
       policyHash: row.mastery?.policyHash ?? null, issues: [...row.issues, ...(row.mastery?.reliabilityBlockers ?? [])] })),
     candidates: plan.candidates.map(row => ({ competencyId: row.competencyId, activity: row.activity, readiness: row.readiness, reasons: row.reasons })),
-    coverage: plan.coverage, limitations: plan.limitations });
+    coverage: plan.coverage, limitations: plan.limitations };
+  // Persist semantic audited inputs, not the planner's instance-local generation.
+  // Closing/reopening the app must not itself invalidate an unchanged saved draft.
+  return planningProgressSchema.parse({ ...content, revision: hash(content) });
 }
 export const planningContextSchema = z.strictObject({ version: z.literal('study.planning-context.v1'),
   purpose: z.enum(['outline', 'lesson']), operation: z.enum(['initial', 'revision', 'follow_up']),

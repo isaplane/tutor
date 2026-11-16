@@ -55,6 +55,11 @@ import type { CandidatePlan } from './core/planner';
 import { GoalModal } from './obsidian/goal-modal';
 import { PlannerModal } from './obsidian/planner-modal';
 import { runtimeAtLeast } from './core/runtime-version';
+import { NativeStudyAreas } from './core/native-study';
+import { planningProgress } from './core/planning-context';
+import { ObsidianStudyIO } from './obsidian/study-io';
+import { ObsidianStudySourceIO } from './obsidian/study-source-io';
+import { StudyAreasModal } from './obsidian/study-modal';
 
 const settingsSchema = z.strictObject({ schemaVersion: z.literal(1), learningRoot: z.string(), writerId: idSchema,
   provider: z.enum(['mock', 'codex', 'subscription']).default('mock'), modelId: z.string().max(101).default(''),
@@ -97,6 +102,8 @@ export default class FoundationPlugin extends Plugin {
   assessmentWorkflow!: AssessmentWorkflow;
   planning!: NativeGoalPlanner;
   goalEditor!: GoalEditor;
+  study: NativeStudyAreas | undefined;
+  private studyModal: StudyAreasModal | undefined;
   readonly gpt = new CodexProvider(productionCodexFactory(() => this.settings?.codexEntry ?? '', () => this.vaultPath()));
   private readonly liveCheck: SubscriptionLiveCheck = new SubscriptionLiveCheck(() => {
     const status = this.subscription.status(), row = status.registrations.find(r => r.id === status.selected);
@@ -115,6 +122,11 @@ export default class FoundationPlugin extends Plugin {
     if (!this.nativeAssessmentAvailable() || this.liveCheck.prepared) throw new Error('assessment_native_unavailable');
     this.nativeAdmission.assertReady();
   } };
+  private readonly planningPolicy = { assertReady: () => {
+    if (!this.nativeStudyAvailable() || this.liveCheck.prepared) throw new Error('planning_native_unavailable');
+    this.nativeAdmission.assertReady();
+  } };
+  private nativeStudyAvailable(): boolean { return runtimeAtLeast(this.manifest.version, [0, 5, 2]); }
   private nativeAssessmentAvailable(): boolean { return runtimeAtLeast(this.manifest.version, [0, 3, 19]); }
   private inferenceAdmission() { return this.liveCheck.prepared ? this.liveCheck : this.nativeAdmission; }
   private liveContext: ReturnType<typeof liveCheckContextSchema.parse> | undefined;
@@ -124,8 +136,8 @@ export default class FoundationPlugin extends Plugin {
     const fetcher = subscriptionNativeFetch();
     return new SubscriptionSessions(store, new SubscriptionHttpClient(fetcher), undefined, undefined,
       new SubscriptionResponseClient((url, init) => this.inferenceAdmission().fetch(fetcher)(url, init),
-        this.inferencePolicy, undefined, receipt => this.liveCheck.observe(receipt), this.assessmentPolicy));
-  }, openWindowsSubscriptionBrowser, this.inferencePolicy, this.assessmentPolicy);
+        this.inferencePolicy, undefined, receipt => this.liveCheck.observe(receipt), this.assessmentPolicy, this.planningPolicy));
+  }, openWindowsSubscriptionBrowser, this.inferencePolicy, this.assessmentPolicy, this.planningPolicy);
   private draftNotice: Notice | undefined;
   private lessonSubmissions = new Set<string>();
   private lessonTasks = new Set<Promise<unknown>>();
@@ -217,6 +229,19 @@ export default class FoundationPlugin extends Plugin {
       this.goalEditor = new GoalEditor(this.notes, async () => {
         await requireDisposable(this.ledger.io); if (!this.running || !this.ready) throw new Error('planner_closed');
       });
+      if (this.nativeStudyAvailable()) {
+        const studyProvider = this.nativeAdmission.wrapPlanning({
+          identity: id => this.subscription.forPlanning(assessmentScope).identity(id),
+          open: (...args) => this.subscription.forPlanning(assessmentScope).open(...args),
+        }, async (...args) => { await requireDisposable(this.ledger.io); await this.study!.checkpoint(...args); });
+        this.study = new NativeStudyAreas(this.notes, this.studyRecordIO(), this.studySourceIO(), this.settings.writerId, ownerKey,
+          () => this.settings.learning, studyProvider, async goals => planningProgress(await this.planning.plan(goals)), () => {
+            if (!this.running || !this.ready) throw new Error('study_closed');
+            if (this.planningDirty || this.refreshQueued || this.changedFiles.size || this.assessmentAuditQueued)
+              throw new Error('planner_refresh_pending');
+          }, () => this.subscription.planningSettled());
+        await this.study.initialize(this.app.vault.getFiles().map(file => file.path));
+      }
       await this.saveData(this.settings);
       this.persistedSettings = this.settings;
       this.ready = true;
@@ -224,6 +249,10 @@ export default class FoundationPlugin extends Plugin {
       this.registerEvent(this.app.vault.on('modify', file => this.changed(file, false)));
       this.registerEvent(this.app.vault.on('delete', file => this.changed(file, true)));
       this.registerEvent(this.app.vault.on('rename', (file, oldPath) => {
+        if (this.study?.selectedSource(file.path) || this.study?.selectedSource(oldPath)) { this.study?.invalidate(); this.studyModal?.invalidate(); }
+        if (this.studyRecordPath(file.path) || this.studyRecordPath(oldPath)) {
+          this.enqueue(async () => { await this.study?.refresh(oldPath, true); await this.study?.refresh(file.path); }); return;
+        }
         this.assessmentModal?.invalidate();
         const affectsPlanning = this.planningPath(file.path) || this.planningPath(oldPath);
         if (affectsPlanning) { this.invalidatePlanning(); this.planningDirty = true; }
@@ -233,6 +262,7 @@ export default class FoundationPlugin extends Plugin {
         });
       }));
       this.registerEvent(this.app.workspace.on('editor-change', (_editor, view) => {
+        if (view.file && this.study?.selectedSource(view.file.path)) { this.study.invalidate(); this.studyModal?.invalidate(); }
         if (this.running && view.editor && view.file?.path.startsWith(`${this.settings.learningRoot}/`)) {
           this.invalidatePlanning();
           const text = view.editor.getValue(), prior = this.catalog.entities().find(entity => this.catalog.path(entity.id) === view.file!.path);
@@ -252,6 +282,10 @@ export default class FoundationPlugin extends Plugin {
         this.addCommand({ id: 'cancel-assessment', name: 'Cancel assessment', callback: () => {
           void this.trackAssessment(() => this.cancelNativeAssessment()).catch(() => { if (this.running) new Notice('Assessment cleanup could not be confirmed. Saved records are retained.'); });
         } });
+      }
+      if (this.nativeStudyAvailable()) {
+        this.command('study-areas', 'Study areas', async () => this.openStudyAreas());
+        this.command('new-study-area', 'New study area', async () => this.openStudyAreas(true));
       }
       this.command('initialize-examples', 'Initialize generic, statistics and language examples', () => this.initializeExamples());
       this.command('plan-goals', 'Plan learning goals', async () => this.openPlanner());
@@ -424,7 +458,7 @@ export default class FoundationPlugin extends Plugin {
     try { this.unloadJournal.begin(this.unloadSnapshot()); }
     catch { new Notice('Unload report could not be recorded. Provider cleanup will still run.', 10000); }
     this.running = false; this.ready = false;
-    this.planning?.stop();
+    this.planning?.stop(); this.study?.stop();
     this.settingsTab?.dispose();
     this.cancelAssessmentWork(); this.assessmentWorkflow?.stop();
     this.lessons?.stop(); this.draftNotice?.hide(); this.draftNotice = undefined;
@@ -448,6 +482,7 @@ export default class FoundationPlugin extends Plugin {
     await Promise.allSettled([...this.lessonTasks]);
     if (this.lessons) await this.lessons.settled();
     if (this.assessmentWorkflow) await this.assessmentWorkflow.settled();
+    await this.study?.settled();
     await this.settingsWrites;
   }
   private lessonTask(operation: () => Promise<void>): void {
@@ -511,7 +546,7 @@ export default class FoundationPlugin extends Plugin {
   }
   liveCheckStatus(): string {
     if (!liveCheckContextSchema.shape.toolVersion.safeParse(this.manifest.version).success)
-      return 'ChatGPT lessons are available in this marked Windows test vault. Connect a personal sign-in, choose a model and confirm credit use is off, then start a statistics or language lesson. Only explicit Submit sends an answer.';
+      return 'ChatGPT is available in this marked Windows test vault. Connect a personal sign-in, choose a model and confirm credit use is off. Use Study areas to plan a new subject, or start a statistics or language lesson. Requests run only from explicit action buttons.';
     if (!this.liveCheck.prepared) return 'General tutoring is gated. Prepare live cancellation check opens a fresh lesson for one request, cancelled automatically on first text, with no selected notes.';
     const count = `${this.liveCheck.requests}/${this.liveCheck.requestLimit}`;
     return this.liveCheck.active && this.liveCheck.requests < this.liveCheck.requestLimit ? `Live check ready: ${count} requests sent. Only its prepared lesson can send.` :
@@ -563,8 +598,8 @@ export default class FoundationPlugin extends Plugin {
   }
   private async stopProviderTasks(): Promise<void> {
     this.liveCheck.close(); this.nativeAdmission.close();
-    this.lessons?.cancelSubscription(); this.cancelAssessmentWork();
-    const results = await Promise.allSettled([this.installationCheck.cancel(), this.gpt.disconnect(), this.subscription.disconnect(), this.lessons?.settled(), this.assessmentWorkflow?.settled()]);
+    this.lessons?.cancelSubscription(); this.cancelAssessmentWork(); this.study?.cancel();
+    const results = await Promise.allSettled([this.installationCheck.cancel(), this.gpt.disconnect(), this.subscription.disconnect(), this.lessons?.settled(), this.assessmentWorkflow?.settled(), this.study?.settled()]);
     for (const result of results) if (result.status === 'rejected') throw result.reason;
   }
   private async captureNativeAnswer(sessionId: string) {
@@ -577,9 +612,25 @@ export default class FoundationPlugin extends Plugin {
     return capture;
   }
   private invalidatePlanning(): void {
-    this.planning?.invalidate(); this.plannerModal?.invalidate();
+    this.planning?.invalidate(); this.plannerModal?.invalidate(); this.study?.invalidate(); this.studyModal?.invalidate();
+  }
+  private studyRecordIO() { return new ObsidianStudyIO(this.app.vault.adapter as FileSystemAdapter, this.settings.learningRoot); }
+  private studySourceIO() { return new ObsidianStudySourceIO(this.app); }
+  private studyRecordPath(path: string): boolean {
+    return path.startsWith(`${this.settings.learningRoot}/Records/`) && /^Study(?:Attempts|Planning|Approvals|Policies|Lessons)(?:\/|$)/.test(path.slice(`${this.settings.learningRoot}/Records/`.length));
+  }
+  private openStudyAreas(create = false): void {
+    if (!this.study) throw new Error('study_closed');
+    if (this.studyModal) { new Notice('Study areas is already open.'); return; }
+    const modal = new StudyAreasModal(this.app, { native: this.study, task: operation => this.planningTask(operation), closed: () => {
+      this.modals.delete(modal); if (this.studyModal === modal) this.studyModal = undefined;
+      const cleanup = this.study!.settled(); this.lessonTasks.add(cleanup);
+      void cleanup.finally(() => this.lessonTasks.delete(cleanup)).catch(() => {});
+    } }, undefined, create);
+    this.studyModal = modal; this.modals.add(modal); modal.open();
   }
   private planningPath(path: string): boolean {
+    if (this.studyRecordPath(path)) return false;
     const cache = `${this.settings.learningRoot}/Records/Cache`;
     return path.startsWith(`${this.settings.learningRoot}/`) && path !== cache && !path.startsWith(`${cache}/`);
   }
@@ -712,8 +763,8 @@ export default class FoundationPlugin extends Plugin {
   }
   async updateProviderSettings(changes: Partial<Pick<Settings, 'provider' | 'modelId' | 'codexEntry' | 'contextSelection'>>): Promise<void> {
     await this.writeSettings(async current => {
-      this.liveCheck.close(); this.nativeAdmission.close(); this.lessons?.cancelSubscription(); this.cancelAssessmentWork();
-      await this.assessmentWorkflow?.settled();
+      this.liveCheck.close(); this.nativeAdmission.close(); this.lessons?.cancelSubscription(); this.cancelAssessmentWork(); this.study?.cancel();
+      await this.assessmentWorkflow?.settled(); await this.study?.settled();
       const next = settingsSchema.parse({ ...current, ...changes });
       if (changes.provider !== undefined && changes.provider !== current.provider || changes.codexEntry !== undefined && changes.codexEntry !== current.codexEntry)
         await this.stopProviderTasks();
@@ -755,16 +806,16 @@ export default class FoundationPlugin extends Plugin {
     const task = (async () => {
       if (action !== 'review_included') { this.liveCheck.close(); this.nativeAdmission.close(); }
       if (action !== 'review_included') this.lessons?.cancelSubscription();
-      if (action !== 'review_included') this.cancelAssessmentWork();
+      if (action !== 'review_included') { this.cancelAssessmentWork(); this.study?.cancel(); }
       if (action === 'disconnect') {
-        const results = await Promise.allSettled([this.subscription.disconnect(), this.lessons?.settled(), this.assessmentWorkflow?.settled()]);
+        const results = await Promise.allSettled([this.subscription.disconnect(), this.lessons?.settled(), this.assessmentWorkflow?.settled(), this.study?.settled()]);
         for (const result of results) if (result.status === 'rejected') throw result.reason;
         return;
       }
       await requireDisposable(this.ledger.io); if (!this.running) return;
       if (signal) assertAuthActive(signal);
       if (action !== 'review_included') await this.lessons?.settled();
-      if (action !== 'review_included') await this.assessmentWorkflow?.settled();
+      if (action !== 'review_included') { await this.assessmentWorkflow?.settled(); await this.study?.settled(); }
       if (!this.running) return;
       if (signal) assertAuthActive(signal);
       if (action === 'select') await this.subscription.select(value);
@@ -810,6 +861,8 @@ export default class FoundationPlugin extends Plugin {
     // Folder creation is not a missing record: RecordIO.stat intentionally
     // describes files only. Keep deletion handling conservative for lost data.
     if (!deleted && !(file instanceof TFile)) return;
+    if (this.studyRecordPath(file.path)) { this.enqueue(async () => this.study?.refresh(file.path, deleted)); return; }
+    if (this.study?.selectedSource(file.path)) { this.study.invalidate(); this.studyModal?.invalidate(); }
     if (!file.path.startsWith(`${this.settings.learningRoot}/`)) return;
     if (this.planningPath(file.path)) this.invalidatePlanning();
     this.assessmentModal?.invalidate();
@@ -1000,7 +1053,7 @@ class FoundationSettings extends PluginSettingTab {
       .addText(text => text.setValue(value).setDisabled(busy).onChange(next => { value = next; }))
       .addButton(button => button.setButtonText('Save').setDisabled(busy).onClick(() => run('root', () => this.plugin.changeRoot(value))));
     this.learning.render(container, busy);
-    new Setting(container).setName('Tutor').setDesc('New lessons use this choice. Saved lessons keep their original provider.')
+    new Setting(container).setName('Tutor').setDesc('New lessons and study-area planning use this choice. Saved lessons keep their original provider.')
       .addDropdown(dropdown => dropdown.addOption('mock', 'Mock').addOption('subscription', 'ChatGPT')
         .addOption('codex', 'Legacy Codex (blocked)').setValue(this.plugin.settings.provider).setDisabled(busy)
         .onChange(provider => run('provider', () => this.plugin.updateProviderSettings({ provider: provider as Settings['provider'] }))));
@@ -1037,7 +1090,7 @@ class FoundationSettings extends PluginSettingTab {
       .addButton(button => button.setButtonText('Renew if due').setDisabled(busy || !selected?.refreshDue).onClick(() => run('renew', signal => this.plugin.subscriptionControl('renew', '', signal))));
     container.createEl('p', { text: 'Remaining allowance is unavailable here. Personal included-only use depends on app credit use staying off in ChatGPT Settings → Usage. No credit setting is changed by this plugin.' });
     new Setting(container).setName('Included usage').setDesc(subscription.includedUseReviewed ?
-      'Personal credit-use-off configuration confirmed for this selected sign-in. This review clears on Disconnect, authentication or model changes. Each request still requires explicit Submit and its own validation.' :
+      'Personal credit-use-off configuration confirmed for this selected sign-in. This review clears on Disconnect, authentication or model changes. Each request still requires its explicit action and validation.' :
       'For the selected personal ChatGPT sign-in, confirm that apps cannot use credits after included usage runs out. This does not change the ChatGPT setting or send an answer.')
       .addButton(button => button.setButtonText('Confirm credit use is off').setDisabled(busy || !subscription.connected || !subscription.model)
         .onClick(() => run('review_included', signal => this.plugin.subscriptionControl('review_included', '', signal))));

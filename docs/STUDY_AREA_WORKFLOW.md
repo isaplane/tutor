@@ -5,9 +5,10 @@ product workflow and reconciles it with the implemented Phase 5 foundation. The
 clarification turn implemented only the requested small UI simplifications.
 The owner subsequently instructed proceeding with the
 [revised implementation design](PHASE5_STUDY_AREAS_PLAN.md), now written with
-milestones 5A–5F. [5A local records and approval](PHASE5A_LOCAL_WORKFLOW.md) are now
-implemented in 0.5.0. AI planning requests, the Study areas UI and expanded lesson
-execution remain unimplemented; next is 5B durable AI planning.
+milestones 5A–5F. [5A local approval](PHASE5A_LOCAL_WORKFLOW.md),
+[5B durable planning](PHASE5B_DURABLE_PLANNING.md) and [5C native area/outline review](PHASE5C_NATIVE_STUDY_AREAS.md)
+are now implemented, at runtime **0.5.2**. The first new Windows outline check is
+ready; detailed lesson execution and feedback remain 5D/5E.
 
 ## Relationship to the original plan
 

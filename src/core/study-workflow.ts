@@ -24,7 +24,8 @@ export class StudyWorkflow {
   private generation = 0;
   constructor(readonly areas: StudyAreaRepository, readonly store: StudyStore,
     private readonly preferences: () => unknown, private readonly clock = () => new Date().toISOString(),
-    private readonly modelProof: (proposal: StudyProposal, current: boolean) => Promise<void> = async () => { throw new Error('study_model_proof_required'); }) {
+    private readonly modelProof: (proposal: StudyProposal, current: boolean) => Promise<void> = async () => { throw new Error('study_model_proof_required'); },
+    private readonly sourceRead: (path: string) => Promise<string> = path => areas.notes.io.read(path)) {
     if (areas.notes.root !== store.root) throw new Error('study_root_mismatch');
   }
   private settings() { return parseLearningPreferences(this.preferences()); }
@@ -36,7 +37,7 @@ export class StudyWorkflow {
   private async sources(area: StudyArea): Promise<StudyInput['sources']> {
     const sources: StudyInput['sources'] = [];
     for (const selection of area.sources) {
-      const note = await this.areas.notes.io.read(selection.path);
+      const note = await this.sourceRead(selection.path);
       if (bytes(note) > LIMITS.noteBytes || hash(note) !== selection.noteHash || selection.end > note.length)
         throw new Error('study_source_stale');
       const excerpt = note.slice(selection.start, selection.end);

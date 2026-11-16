@@ -889,3 +889,14 @@ existing selected native owner/lease. These are implementation choices supportin
 the approved study-area workflow, not new educational requirements. See
 [the contract](PHASE5B_DURABLE_PLANNING.md). Development0.5.1 also restores assessment
 commands across phase-version bumps using their numeric introduction floor.
+
+## November 16, 2026 — native area/outline review and local-test boundary
+
+Runtime 0.5.2 makes Study areas the new broad-brief planning entry point. Default
+views show the area and outline; skill details and saved requests are optional.
+The separate planning route is enabled only under existing selected personal
+marked-Windows admission. Bounded selected-source reads and semantic progress
+fingerprints permit exact review and offline resume. Generated tests precede the
+[first new Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md). The owner asked
+to continue until a new local test or blocker; this is that stopping point, while
+5D/5E and full Phase 5 completion remain. No earlier acceptance is repeated.

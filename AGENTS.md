@@ -4,6 +4,18 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
+- Current handoff: [5C native Study areas](docs/PHASE5C_NATIVE_STUDY_AREAS.md)
+  is implemented at **0.5.2** from 45d65a9, following 5B in this continuation.
+  The owner asked to work until a blocker or a new local test was ready. The
+  [first new Windows outline check](docs/PHASE5C_WINDOWS_OUTLINE_CHECK.md) is now
+  prepared and unrun: stop for that test in the existing marked Phase 5 vault.
+  No completed Windows/auth/assessment acceptance rerun. Full generated run:
+  554 cases, 553 passed and one old subprocess timeout; the unchanged test passes
+  in isolated recheck. All 15 new cases and lint/typecheck/build pass. Retain the
+  mixed-run qualification. Preservation passes 272 unchanged non-Markdown files,
+  including 226 source/test/tooling and all 41 archived reports. After the outcome,
+  resolve concrete issues or continue 5D generic lesson/activity execution, then 5E
+  feedback and 5F completion. Outline approval is not Phase 5 completion or mastery.
 - Current milestone: [5B durable AI planning](docs/PHASE5B_DURABLE_PLANNING.md)
   is implemented at **0.5.1** from241b499. Full generated run:539 cases,537 passed
   and two old auth HTTP timeouts; both pass unchanged in isolated follow-up.

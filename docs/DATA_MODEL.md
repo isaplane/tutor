@@ -477,3 +477,13 @@ terminal completion and app identity allocations. New v2 proposals derive from t
 proof; v1 study proposals and all earlier evidence/lesson formats remain unchanged.
 See [the durable planning contract](PHASE5B_DURABLE_PLANNING.md). Planning creates
 no evidence, mastery, session or automatic approval. Native activation follows in5C.
+
+## Phase 5C native area/outline activation — 0.5.2
+
+[Native study areas](PHASE5C_NATIVE_STUDY_AREAS.md) activate the existing 5A/5B
+contracts without migrating earlier notes or evidence. A paged, rebuildable
+in-memory index caches start/approval-intent metadata; selected history is always
+revalidated. Source reads preserve exact BOM/CRLF/Unicode and reject changed or
+unsaved selections. Persisted progress fingerprints use semantic audited fields,
+not an instance-local generation. No new lesson execution or assessment format is
+introduced at this milestone.

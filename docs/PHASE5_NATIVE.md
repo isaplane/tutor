@@ -13,9 +13,10 @@ The design below remains the interim foundation; it is not the desired study-are
 and agreed-lesson workflow. A complete Windows outcome has not been reported.
 The owner subsequently instructed proceeding with the
 [revised study-area design](PHASE5_STUDY_AREAS_PLAN.md), now written.
-[5A local records/approval](PHASE5A_LOCAL_WORKFLOW.md) are implemented in 0.5.0;
-these native controls retain their 0.3.25 behavior. Next is 5B durable AI planning,
-then 5C's native Study areas interface.
+[5A](PHASE5A_LOCAL_WORKFLOW.md), [5B](PHASE5B_DURABLE_PLANNING.md) and
+[5C native study areas](PHASE5C_NATIVE_STUDY_AREAS.md) are now implemented through
+0.5.2. These older controls retain their 0.3.25 behavior. The first new study-area
+outline check is ready; lesson execution/feedback remain 5D/5E.
 
 ## Bounded native design
 

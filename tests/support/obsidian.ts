@@ -62,6 +62,7 @@ export class MarkdownView {
 export class VaultStub extends EventsStub {
   readonly adapter: FileSystemAdapter;
   constructor(readonly io: MemoryIO) { super(); this.adapter = new FileSystemAdapter(io); }
+  getFiles(): TFile[] { return [...this.io.files.keys()].map(p => new TFile(p)); }
   getMarkdownFiles(): TFile[] { return [...this.io.files.keys()].filter(p => p.endsWith('.md')).map(p => new TFile(p)); }
   getAbstractFileByPath(path: string): TFile | null { return this.io.files.has(path) ? new TFile(path) : null; }
   read(file: TFile): Promise<string> { return this.io.read(file.path); }
@@ -141,6 +142,7 @@ export class Setting {
   setName(value: string): this { this.name = value; return this; }
   setDesc(value: string): this { this.description = value; return this; }
   addText(callback: (control: ControlStub) => unknown): this { const control = new ControlStub(); this.inputs.push(control); callback(control); return this; }
+  addTextArea(callback: (control: ControlStub) => unknown): this { return this.addText(callback); }
   addDropdown(callback: (control: ControlStub) => unknown): this { const control = new ControlStub(); this.dropdowns.push(control); callback(control); return this; }
   addButton(callback: (button: ButtonStub) => unknown): this { const button = new ButtonStub(); this.buttons.push(button); callback(button); return this; }
 }

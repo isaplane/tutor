@@ -59,3 +59,17 @@
 .tutor-planner h3 {
   overflow-wrap: anywhere;
 }
+
+.tutor-study textarea {
+  flex: 1 1 100%;
+  width: 100%;
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.tutor-study p,
+.tutor-study h3,
+.tutor-study h4 {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

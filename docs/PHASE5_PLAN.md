@@ -8,15 +8,16 @@ the same checkout on `phase5/goals-planner`; prior branches remain intact.
 **Current remaining work:** [PHASE5_STUDY_AREAS_PLAN.md](PHASE5_STUDY_AREAS_PLAN.md)
 is the revised design, written November 16 after the owner instructed proceeding.
 It defines milestones 5A–5F and the overall study-area/AI-planning completion boundary.
-[5A's records/local workflow](PHASE5A_LOCAL_WORKFLOW.md) is implemented in 0.5.0;
-next implement 5B durable AI planning. The milestones below retain the completed
+[5A local approval](PHASE5A_LOCAL_WORKFLOW.md), [5B durable planning](PHASE5B_DURABLE_PLANNING.md)
+and [5C native area/outline review](PHASE5C_NATIVE_STUDY_AREAS.md) are implemented
+at **0.5.2**. The first new Windows outline check is ready; 5D/5E remain. The milestones below retain the completed
 deterministic foundation and its historical validation; do not restart them.
 
 **November 16 clarification:** the owner wants [study areas and AI-led planning](STUDY_AREA_WORKFLOW.md).
 Original Phase 5 already included AI-assisted planning; the bounded slice below
 has not implemented it. The study-area layer, reviewed outline, detailed lesson/
 activity plan and feedback/replanning loop are now specified in the revised design
-above, with the local 5A foundation implemented and AI/native work still to follow.
+above; 5A–5C now implement area/outline planning, while lesson execution and feedback remain.
 Milestones 1–2 remain useful completed foundations;
 the interim Windows check is not sufficient to close Phase 5. This supersedes the
 earlier completion boundary, without changing saved rules or authorizing Phase 6+

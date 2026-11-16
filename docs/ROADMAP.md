@@ -1,19 +1,17 @@
 # Development roadmap and bounded phase plans
 
-**Current November 16 status:** Phase 5's core/native foundation is implemented
-on `phase5/goals-planner`, now **0.5.0** with [5A local study-area records and approval](PHASE5A_LOCAL_WORKFLOW.md).
-The simpler controls and optional progress details remain. The owner clarified the
-[study-area workflow](STUDY_AREA_WORKFLOW.md). Original Phase 5 already included
-AI-assisted planning; the bounded implementation has not supplied it. The
-[revised design](PHASE5_STUDY_AREAS_PLAN.md) now defines milestones 5A–5F for agreed
-outlines, lesson/activity plans and feedback/replanning. 5A is implemented with
-generated proposals; next implement 5B durable AI planning. The native study-area
-workflow is not enabled yet. [Actual validation](TESTING.md).
-The owner inspected the UI; a complete Windows outcome has not been reported.
-Phase 3 is complete with documented deferrals, and Phase 4's Windows workflow is
-accepted with its original coverage diagnostic still unverified. No completed
-check rerun, uncertain replay, Phase 6+, merge or release. [Current handoff](HANDOFF.md).
+**Current November 16 status:** Phase 5A–5C are implemented on
+`phase5/goals-planner`, now **0.5.2**. The new [Study areas interface](PHASE5C_NATIVE_STUDY_AREAS.md)
+accepts a broad brief, makes an explicit AI outline/revision request and locally
+applies an approved draft. The [first new Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md)
+is ready and unrun. The owner asked to stop when a new local test was ready.
 
+The [revised design](PHASE5_STUDY_AREAS_PLAN.md) still requires 5D lesson/activity
+planning and execution, 5E feedback/follow-up and 5F completion review. The full
+workflow is not complete. Recurring reviews remain Phase 6. Preserve the earlier
+core/native foundation and completed Windows/auth/assessment acceptance. Phase 4's
+original coverage diagnostic remains unknown. [Actual validation](TESTING.md) and
+[current handoff](HANDOFF.md). No migration, Phase 6+ implementation, merge or release.
 
 Phase 0 research/design artifacts are prepared. Architecture approval, real
 inference and desktop runtime validation remain distinct milestones.
