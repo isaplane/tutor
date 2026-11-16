@@ -900,3 +900,19 @@ fingerprints permit exact review and offline resume. Generated tests precede the
 [first new Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md). The owner asked
 to continue until a new local test or blocker; this is that stopping point, while
 5D/5E and full Phase 5 completion remain. No earlier acceptance is repeated.
+
+
+## November 16, 2026 — retain planning failure details without changing completion authority
+
+The first Windows outline attempt failed with a generic provider code and uncertain
+delivery. The supplied exact request and saved output validate offline; the actual
+stream/native failure was not retained and remains unknown. Valid-looking text
+cannot replace a terminal completion proof. Preserve the original attempt.
+
+[0.5.3](PHASE5C_PLANNING_DIAGNOSTICS.md) adds optional bounded diagnostic data only
+to failed/cancelled v1 planning states, without defaults or old-record rewriting.
+Fixed codes/stages and safe transport metadata explain failures; they confer no
+publication or approval authority. The UI avoids calling this learner rejection
+and separately copies a small report without private prompts/output or identities.
+One new explicit request in the existing area is the next local boundary. No retry,
+parser/admission/timeout relaxation, completed Windows rerun or Phase 5D start.

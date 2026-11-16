@@ -1,5 +1,47 @@
 # Validation and test boundaries
 
+
+## Phase 5C planning failure diagnostics — 0.5.3
+
+November 16, 2026 (America/New_York), from **1f17aa0** on `phase5/goals-planner`.
+The [follow-up](PHASE5C_PLANNING_DIAGNOSTICS.md) retains bounded failure details
+and clarifies failure versus learner approval. It does not identify the original
+Windows failure or relax completion checks.
+
+**`npm run check` passes: 564 generated tests (10 new), zero failures/skips/
+cancellations, lint, strict typecheck and build**, on Node26.13.1/npm12.2.2.
+Final full log: `work/phase5c-diagnostic-check.log`.
+
+New coverage checks actual generated native HTTP rejection, complete JSON without
+terminal completion, unknown events, invalid planning output and cleanup failure;
+correct local normalization/graph stages; safe diagnostic fields; immutable legacy
+attempts; diagnostic inability to authorize completion; and native Copy diagnostic
+with clipboard failure, no private request/draft in the report, and no resend.
+The pre-existing transport, assessment, native auth and local recovery regressions
+also pass. All new attempts remain subject to exact request/terminal provenance.
+
+The initial focused run passed 62/63 (`work/phase5c-diagnostic-targeted.log`). Its
+one new unknown-event fixture used a name invalid under SSE framing, so the parser
+correctly refused it earlier than the test expected. The fixture name was corrected;
+no validator or accepted event changed. The first full run was interrupted by the
+workspace restart; retain `work/phase5c-diagnostic-check-interrupted.log` without
+claiming it completed. The fresh full run above covers the final code and passes.
+
+The supplied request was inspected offline: exact request regeneration and context
+hash match, saved output parsing and normalization pass, and the same content passes
+in a generated workflow with a fresh fixture context. Log:
+`work/phase5c-offline-inspection.log`. This cannot attest the actual stream/native
+state, terminal event or original cause. Uploaded private text is not committed.
+
+Preservation/link audit: `work/phase5c-diagnostic-preservation-and-links.json`.
+Against 1f17aa0 it verifies **278 unchanged non-Markdown files**, including **231
+source/test/tooling files and all 41 archived JSON reports**, original specification,
+protected local branch tips, version-only package/manifest/lock root changes,
+dependencies/engines, Markdown links/anchors and whitespace. Phase 3/4 remote tips
+were independently checked unchanged. No real credentials, model request, user
+vault or completed Windows acceptance test was used. One new scoped Windows
+request is prepared in the existing area; the original outline check remains blocked.
+
 ## Phase 5A local study-area records and approval — 0.5.0
 
 November 16, 2026 (America/New_York), from clean **936c018** on

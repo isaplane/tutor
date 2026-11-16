@@ -1,14 +1,14 @@
 # Development context and fresh-chat handoffs
 
 **Current November 16 status:** the owner clarified [study areas and AI-led planning](STUDY_AREA_WORKFLOW.md).
-Phase 5's core/native foundation is implemented on `phase5/goals-planner`; it does
-not yet supply the original AI-planning requirement. The simplified goal editor and
-optional statistics introduced in 0.3.25 remain. The owner authorized continuing the
-[revised Phase 5 design](PHASE5_STUDY_AREAS_PLAN.md); [5A records/local approval](PHASE5A_LOCAL_WORKFLOW.md)
-are implemented in **0.5.0**, with **516 tests/lint/typecheck/build passed**. Next is
-5B durable AI planning, followed by native Study areas UI. This adds no AI request or
-new native command. The owner's prior UI review is not a complete [Windows outcome](PHASE5_WINDOWS_CHECK.md).
-No new local action is required for this record milestone. Preserve
+Phase 5A–5C are implemented on `phase5/goals-planner`, including durable AI planning
+and the native Study areas UI. The first new outline request failed; the supplied
+text validates offline, but its specific failure cause was discarded. Current
+**0.5.3** adds [planning diagnostics](PHASE5C_PLANNING_DIAGNOSTICS.md) and prepares
+one new scoped request in the existing area. Preserve the failed attempt; do not
+infer completion or a root cause from valid-looking text. Detailed lesson execution
+and feedback remain 5D/5E in the [revised design](PHASE5_STUDY_AREAS_PLAN.md).
+The simpler goal editor and optional statistics from 0.3.25 remain. Preserve
 Phase 3/4 branches and all prior lessons/reports. The original Phase 4 coverage
 diagnostic and deferred math check remain unverified. The [Phase 4 prompt](PHASE4_NEXT_CHAT_PROMPT.md)
 remains historical guidance for its diagnostic, not a request to rerun tests.

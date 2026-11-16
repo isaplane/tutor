@@ -4,11 +4,24 @@ Read `docs/HANDOFF.md` first, then `docs/PRD.md`. Load the architecture, data mo
 provider strategy, decision log and test guidance relevant to the current task.
 Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
 
-- Current handoff: [5C native Study areas](docs/PHASE5C_NATIVE_STUDY_AREAS.md)
+- Latest follow-up (November 16): the first Windows Suggest outline failed with
+  uncertain delivery and `planning_provider_failed`. The owner supplied the saved
+  request/draft. Exact hashes, output parsing and normalization pass offline; a
+  generated workflow also accepts the same content. The actual stream/native
+  failure remains **unknown** because 0.5.2 discarded the specific cause. Do not
+  call it an output-format rejection or provider outage. **0.5.3** adds optional
+  bounded failure diagnostics, clear status wording and Copy diagnostic. It does
+  not establish a repair for the underlying issue or promote the old text.
+  [Follow-up](docs/PHASE5C_PLANNING_DIAGNOSTICS.md) prepares one new explicit request
+  in the existing area, preserving the first attempt. Read [HANDOFF](docs/HANDOFF.md)
+  for final checks: 564 generated tests (10 new), lint/typecheck/build pass; the
+  audit preserves 278 non-Markdown files including all 41 reports. No completed
+  Windows rerun or 5D start; await the scoped result.
+- Previous 5C milestone: [native Study areas](docs/PHASE5C_NATIVE_STUDY_AREAS.md)
   is implemented at **0.5.2** from 45d65a9, following 5B in this continuation.
   The owner asked to work until a blocker or a new local test was ready. The
   [first new Windows outline check](docs/PHASE5C_WINDOWS_OUTLINE_CHECK.md) is now
-  prepared and unrun: stop for that test in the existing marked Phase 5 vault.
+  prepared; the latest blocked report above supersedes its previously unrun status.
   No completed Windows/auth/assessment acceptance rerun. Full generated run:
   554 cases, 553 passed and one old subprocess timeout; the unchanged test passes
   in isolated recheck. All 15 new cases and lint/typecheck/build pass. Retain the
@@ -16,7 +29,7 @@ Use `docs/DEVELOPMENT_CONTEXT.md` for chat/handoff conventions.
   including 226 source/test/tooling and all 41 archived reports. After the outcome,
   resolve concrete issues or continue 5D generic lesson/activity execution, then 5E
   feedback and 5F completion. Outline approval is not Phase 5 completion or mastery.
-- Current milestone: [5B durable AI planning](docs/PHASE5B_DURABLE_PLANNING.md)
+- Previous 5B milestone: [durable AI planning](docs/PHASE5B_DURABLE_PLANNING.md)
   is implemented at **0.5.1** from241b499. Full generated run:539 cases,537 passed
   and two old auth HTTP timeouts; both pass unchanged in isolated follow-up.
   All23 new planning cases pass; lint/typecheck/build pass. Keep the initial failure

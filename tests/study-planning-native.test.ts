@@ -14,6 +14,45 @@ import { nativeAssessmentFixture } from './support/native-assessment';
 import { outlineOutput, studyPlanningFixture } from './support/study-planning';
 import { responseEvents, responseSse, streamResponse, FIXTURE_SUBSCRIPTION_POLICY } from './support/subscription-responses';
 
+for (const mode of ['http', 'interrupted', 'event', 'output', 'cleanup'] as const) {
+  test(`native planning retains bounded ${mode} failure details without publication or recovery resend`, async () => {
+    const f = await fixture();
+    try {
+      f.native.response(init => {
+        if (mode === 'http') return new Response(JSON.stringify({ error: { code: 'PRIVATE', message: 'PRIVATE' } }), { status: 429 });
+        const context = JSON.parse(JSON.parse(String(init.body)).input[0].content).context as PlanningContext;
+        const output = outlineOutput(context), text = JSON.stringify(mode === 'output' ? { ...output, inputHash: hash('wrong') } : output);
+        const events = responseEvents(text);
+        if (mode === 'interrupted') events.pop();
+        if (mode === 'event') events[events.length - 1] = { type: 'response.private_unknown_event', sequence_number: events.length - 1, secret: 'PRIVATE' };
+        if (mode === 'cleanup') return new Response(new ReadableStream<Uint8Array>({
+          start(controller) { controller.enqueue(new TextEncoder().encode(responseSse(events))); },
+          cancel() { throw new Error('PRIVATE cleanup failure'); },
+        }));
+        return streamResponse(responseSse(events), 113);
+      });
+      const id = newId(), result = await f.service.start(id, f.context), diagnostic = result.attempt.state.diagnostic!;
+      assert.equal(result.attempt.state.status, 'failed'); assert.equal(result.proposal, null); assert.equal(result.published, false);
+      assert.equal(diagnostic.stage, 'provider');
+      assert.equal(diagnostic.code, { http: 'subscription_http_rejected', interrupted: 'subscription_stream_interrupted',
+        event: 'subscription_unexpected_capability', output: 'subscription_invalid_output', cleanup: 'subscription_cleanup_failed' }[mode]);
+      assert.equal(diagnostic.transport?.httpStatus, mode === 'http' ? 429 : 200);
+      assert.ok(diagnostic.transport!.receivedBytes > 0); assert.ok(!JSON.stringify(diagnostic).includes('PRIVATE'));
+      assert.ok(!JSON.stringify(diagnostic).includes('req_fixture')); assert.ok(!JSON.stringify(diagnostic).includes('resp_fixture'));
+      if (mode !== 'http') assert.ok(result.attempt.state.draft.length);
+      if (mode === 'event') {
+        assert.equal(diagnostic.transport?.stream?.rejectedEvent, 'unknown');
+        assert.match(diagnostic.transport!.stream!.rejectedEventTypeSha256!, /^[a-f0-9]{64}$/);
+        assert.ok(!JSON.stringify(diagnostic).includes('private_unknown_event'));
+      }
+      if (mode === 'output') assert.equal(diagnostic.transport?.stream?.rejectionStage, 'planning_output');
+      const before = new Map(f.io.files), recovered = await f.create(f.admitted).recover(id);
+      assert.deepEqual(recovered.attempt.state.diagnostic, diagnostic); assert.equal(recovered.proposal, null);
+      assert.equal(f.native.requests.length, 1); assert.deepEqual(f.io.files, before);
+    } finally { await f.remove(); }
+  });
+}
+
 async function fixture() {
   const native = await nativeAssessmentFixture(true), f = await studyPlanningFixture();
   native.response(init => {

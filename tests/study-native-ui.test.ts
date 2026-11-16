@@ -7,7 +7,7 @@ import { planningProgress } from '../src/core/planning-context';
 import { SubscriptionControls } from '../src/providers/subscription-controls';
 import { StudyAreasModal } from '../src/obsidian/study-modal';
 import { VAULT_MARKER, VAULT_MARKER_TEXT } from '../src/obsidian/disposable';
-import { AppStub, ElementStub, Modal, Plugin as PluginStub, TFile } from './support/obsidian';
+import { AppStub, ElementStub, Modal, Notice, Plugin as PluginStub, TFile } from './support/obsidian';
 import { nativeAssessmentFixture } from './support/native-assessment';
 import { outlineOutput } from './support/study-planning';
 import { responseEvents, responseSse, streamResponse } from './support/subscription-responses';
@@ -15,6 +15,37 @@ import { deferred } from './support/assessment-attempt';
 import { planningFixture } from './support/planning';
 
 const manifest = { id: 'adaptive-learning-foundation', name: 'tutor', version: '0.5.2', minAppVersion: '1.11.4', author: 'test', description: 'fixture', isDesktopOnly: true };
+
+test('failed outline review explains incomplete delivery and copies a private-text-free diagnostic without another request', async () => {
+  const f = await fixture(), navigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator'); let copied = '';
+  try {
+    await f.connect(); await f.create();
+    f.native.response(init => {
+      const context = JSON.parse(JSON.parse(String(init.body)).input[0].content).context as PlanningContext;
+      return streamResponse(responseSse(responseEvents(JSON.stringify(outlineOutput(context))).slice(0, -1)), 131);
+    });
+    await f.suggest(); assert.match(f.text(), /response ended before Tutor could verify completion/);
+    assert.doesNotMatch(f.text(), /No outline was accepted/);
+    f.button('More', 'Details and saved work').click();
+    Modal.shown.at(-1)!.contentEl.settings.find(s => s.name.startsWith('Planning request'))!.buttons[0]!.click(); await f.settle();
+    const body = Modal.shown.at(-1)!.contentEl, report = body.children.find(c => c.attributes['aria-label'] === 'Planning diagnostic')!;
+    assert.ok(report); assert.equal(report.attributes.tabindex, '0');
+    assert.ok(body.children.some(c => c.text.includes('Received text alone cannot establish completion')));
+    const copy = body.settings.flatMap(s => s.buttons).find(b => b.text === 'Copy diagnostic')!;
+    assert.ok(copy); const before = new Map(f.app.io.files);
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { clipboard: { writeText: async (text: string) => { copied = text; } } } });
+    await copy.callback(); assert.equal(copied, report.text); assert.equal(Notice.messages.at(-1), 'Diagnostic copied.');
+    const parsed = JSON.parse(copied); assert.equal(parsed.diagnostic.code, 'subscription_stream_interrupted');
+    assert.ok(!copied.includes('Trees for my street')); assert.ok(!copied.includes('generated-access-token'));
+    assert.equal(parsed.request, undefined); assert.equal(parsed.draft, undefined);
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {} });
+    await copy.callback(); assert.equal(Notice.messages.at(-1), 'Copy unavailable; select the planning diagnostic text.');
+    assert.deepEqual(f.app.io.files, before); assert.equal(f.native.requests.length, 1);
+  } finally {
+    if (navigator) Object.defineProperty(globalThis, 'navigator', navigator); else Reflect.deleteProperty(globalThis, 'navigator');
+    await f.close();
+  }
+});
 async function fixture(existing?: AppStub) {
   const app = existing ?? new AppStub(), native = await nativeAssessmentFixture(true); let authentication = 0;
   app.io.files.set(VAULT_MARKER, VAULT_MARKER_TEXT); app.io.files.set('Learning/Original.md', 'Authored original.\n');

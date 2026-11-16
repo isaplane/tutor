@@ -487,3 +487,14 @@ revalidated. Source reads preserve exact BOM/CRLF/Unicode and reject changed or
 unsaved selections. Persisted progress fingerprints use semantic audited fields,
 not an instance-local generation. No new lesson execution or assessment format is
 introduced at this milestone.
+
+### Optional planning failure diagnostics — 0.5.3
+
+New failed/cancelled v1 planning attempts may include `diagnostic` with version
+`study.planning-diagnostic.v1`: a fixed service stage/code and optional bounded
+HTTP categories/counts and stream diagnostic. There are no defaults or mutations
+of older records; their canonical bytes/hashes stay unchanged. Prepared/dispatching/
+validated states cannot carry this field. It cannot confer completion authority.
+The copied `study.planning-report.v1` includes status, delivery, failure, diagnostic
+or null, and received-text byte count; it excludes the request, draft and identities.
+See [the failure follow-up](PHASE5C_PLANNING_DIAGNOSTICS.md).

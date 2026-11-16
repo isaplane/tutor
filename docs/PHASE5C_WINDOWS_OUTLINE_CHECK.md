@@ -1,6 +1,14 @@
 # Try study areas and AI outline planning
 
-**tutor 0.5.2 · Windows · Existing marked Phase 5 vault · Not yet run locally**
+**tutor 0.5.2 instructions · Windows · Existing marked Phase 5 vault · First suggestion blocked**
+
+November 16 owner report: the first **Suggest outline** failed with uncertain
+delivery and `planning_provider_failed`. The supplied saved request/output validates
+offline, but 0.5.2 discarded the specific failure reason. The cause remains unknown.
+Keep the saved request. Use the [0.5.3 diagnostic follow-up](PHASE5C_PLANNING_DIAGNOSTICS.md)
+for the next action: one new request in the existing area, with a copyable diagnostic
+if it fails. Do not restart the creation/check sequence below. It is retained as
+the original test record; revision and approval remain unexercised.
 
 This checks the new brief → AI outline → revision → local approval flow. Detailed
 lesson activities are the next milestone. Keep the existing Phase 5 vault and all

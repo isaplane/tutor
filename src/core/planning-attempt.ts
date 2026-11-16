@@ -7,6 +7,7 @@ import { normalizePlanningOutput, parsePlanningOutput, PLANNING_OUTPUT_BYTES } f
 import { studyProposalSchema } from './study-records';
 import type { StudyProposal } from './study-records';
 import { subscriptionModelSchema } from './subscription-request';
+import { planningDiagnosticSchema } from './planning-diagnostic';
 
 export const PLANNING_ATTEMPT_LIMITS = Object.freeze({ revisions: 32, recordBytes: 256 * 1024,
   initialBytes: 96 * 1024, serializedDraftBytes: 128 * 1024, checkpointBytes: 4096 });
@@ -25,6 +26,7 @@ const attemptObject = z.strictObject({ schemaVersion: z.literal(1), kind: z.lite
   draft: z.string().max(PLANNING_OUTPUT_BYTES),
   failure: z.enum(['planning_cancelled', 'planning_provider_failed', 'planning_output_refused', 'planning_storage_failed',
     'planning_context_stale', 'planning_completion_refused', 'planning_output_bounds']).optional(),
+  diagnostic: planningDiagnosticSchema.optional(),
   completion: planningCompletionSchema.optional(), allocation: z.array(idSchema).max(576).optional(), graphHash: hashSchema.optional(),
 });
 type Fields = z.infer<typeof attemptObject>;
@@ -59,7 +61,8 @@ export const planningAttemptSchema = attemptObject.superRefine((state, ctx) => {
         state.provider.modelId !== state.request.model || state.id !== state.operationId || state.proposalId === state.id ||
         state.proposalId === state.operationId || bytes(state.draft) > PLANNING_OUTPUT_BYTES ||
         bytes(canonical(state.draft)) > PLANNING_ATTEMPT_LIMITS.serializedDraftBytes ||
-        !!state.failure !== failed || !!state.completion !== validated || !!state.allocation !== validated || !!state.graphHash !== validated ||
+        !!state.failure !== failed || (state.diagnostic !== undefined && !failed) ||
+        !!state.completion !== validated || !!state.allocation !== validated || !!state.graphHash !== validated ||
         (state.status === 'prepared' && (state.revision !== 0 || state.draft || bytes(canonical(state)) > PLANNING_ATTEMPT_LIMITS.initialBytes)) ||
         bytes(canonical(state)) > PLANNING_ATTEMPT_LIMITS.recordBytes) throw new Error();
     if (state.completion) {
@@ -78,8 +81,8 @@ export function planningAttemptTransition(next: PlanningAttempt, previous?: Plan
     return;
   }
   const fixed = (state: PlanningAttempt) => {
-    const { revision, previous, status, recordedAt, draft, failure, completion, allocation, graphHash, ...identity } = state;
-    void revision; void previous; void status; void recordedAt; void draft; void failure; void completion; void allocation; void graphHash;
+    const { revision, previous, status, recordedAt, draft, failure, diagnostic, completion, allocation, graphHash, ...identity } = state;
+    void revision; void previous; void status; void recordedAt; void draft; void failure; void diagnostic; void completion; void allocation; void graphHash;
     return identity;
   };
   const allowed = previous.status === 'prepared' ? ['dispatching', 'failed', 'cancelled'] :

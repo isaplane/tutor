@@ -20,6 +20,7 @@ import type { PlanningContext } from '../core/planning-context';
 import type { AssessmentTarget } from '../core/assessment-proposal';
 import type { Snapshot } from '../core/schemas';
 import type { SubscriptionResponseDiagnostic } from './subscription-responses';
+import type { StreamDiagnostic } from './subscription-stream-diagnostic';
 import { SubscriptionResponseClient, SubscriptionResponseFailure } from './subscription-responses';
 import { hashSchema, idSchema } from '../core/schemas';
 
@@ -352,7 +353,7 @@ export class SubscriptionSessions {
     return this.withResponse(id, request.model, signal,
       (token, owned) => this.#responses.plan(operationId, request, context, token, owned, onDelta));
   }
-  private async withResponse<Result extends { text: string; diagnostic: Readonly<SubscriptionResponseDiagnostic> }>(
+  private async withResponse<Result extends { text: string; diagnostic: Readonly<SubscriptionResponseDiagnostic>; stream?: Readonly<StreamDiagnostic> }>(
     id: string, model: string, signal: AbortSignal, send: (accessToken: string, owned: AbortSignal) => Promise<Result>) {
     return this.run(async owned => {
       const catalog = this.selectedCatalog(id, model);
@@ -372,11 +373,11 @@ export class SubscriptionSessions {
         // A lease-cleanup failure overrides success, but still retains the draft
         // privately. Never replay the provider operation to repair local state.
         if (result || failure) throw new SubscriptionResponseFailure(subscriptionFailureCode(error),
-          result?.diagnostic ?? failure!.diagnostic, result?.text ?? failure!.draft);
+          result?.diagnostic ?? failure!.diagnostic, result?.text ?? failure!.draft, null, result?.stream ?? failure?.stream);
         throw error;
       }
       if (failure) throw failure;
-      if (owned.aborted && result) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text);
+      if (owned.aborted && result) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text, null, result.stream);
       assertAuthActive(owned); return result!;
     }, signal);
   }

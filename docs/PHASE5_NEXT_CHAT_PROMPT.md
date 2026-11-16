@@ -1,17 +1,23 @@
 # Start Phase 5: goals, prerequisites and explained planning
 
 **Current handoff:** [5C native Study areas and outline review](PHASE5C_NATIVE_STUDY_AREAS.md)
-is implemented at **0.5.2**, following 5B. The owner asked to stop when a new local
-test was ready. The [first new Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md)
-is ready and unrun. Read [HANDOFF](HANDOFF.md) for the exact mixed-run validation.
+is implemented, with [0.5.3 diagnostics](PHASE5C_PLANNING_DIAGNOSTICS.md) after the
+first Windows suggestion failed. Its saved output validates offline, but the exact
+failure reason was not retained. One new scoped local request is prepared; the
+original cause and Windows outline acceptance remain unresolved. Read
+[HANDOFF](HANDOFF.md) for actual validation and the next boundary.
 Do not repeat completed Windows acceptance or restart 5A–5C.
 
 ```text
 Continue isaplane/tutor on phase5/goals-planner from its actual current checkout.
 Read AGENTS.md, docs/HANDOFF.md, docs/PHASE5_STUDY_AREAS_PLAN.md and
-docs/PHASE5C_NATIVE_STUDY_AREAS.md. 5A–5C are implemented at 0.5.2.
-First incorporate the owner's new Windows outline-check outcome. If not supplied,
-retain its unverified status; do not invent a pass or repeat previous acceptance.
+docs/PHASE5C_NATIVE_STUDY_AREAS.md and docs/PHASE5C_PLANNING_DIAGNOSTICS.md.
+5A–5C and failure diagnostics are implemented at 0.5.3. The first attempt failed
+with planning_provider_failed and uncertain delivery. Its exact saved request,
+output parsing and normalization pass offline; the actual stream/native failure
+is unknown. Never promote the failed draft or invent its missing diagnostic.
+First incorporate the outcome of the one new 0.5.3 scoped local request. If absent,
+retain the blocked status; do not restart area creation or repeat prior acceptance.
 Fix concrete new-flow issues, or when the owner authorizes continuing, implement 5D:
 detailed lesson/activity review and generic execution, one parent session across
 activities, explicit planned-activity assessment capture and policy/source auditing.

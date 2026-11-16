@@ -1,76 +1,86 @@
-# Phase 5C implemented; new Windows outline check ready
+# Phase 5C: planning failure diagnostics and one new local request
 
-Updated November 16, 2026 (America/New_York). Read `AGENTS.md`, [PRD](PRD.md),
-[the revised plan](PHASE5_STUDY_AREAS_PLAN.md) and [5C implementation](PHASE5C_NATIVE_STUDY_AREAS.md).
+Updated November 16, 2026 (America/New_York). Current runtime **0.5.3** on
+`phase5/goals-planner`, from **1f17aa0**. Read `AGENTS.md`, [PRD](PRD.md),
+[the revised plan](PHASE5_STUDY_AREAS_PLAN.md) and
+[the diagnostic follow-up](PHASE5C_PLANNING_DIAGNOSTICS.md).
 
-## Outcome and stopping point
+## Confirmed evidence and remaining blocker
 
-The owner asked to continue until a real blocker or a new local test was ready.
-**5B and 5C are now implemented**, ending at **tutor 0.5.2**. The first new
-[Windows study-area/outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md) is ready and
-**has not been run locally**. Stop here for that requested test. Reuse the existing
-marked Phase 5 vault; no completed Windows/auth/assessment acceptance is repeated.
+The owner's first Windows Suggest outline failed with **Status: failed**,
+**Delivery: uncertain** and `planning_provider_failed`. They supplied the saved
+request and draft after the initial screenshot. The exact request/context hash,
+output parsing and normalization all pass offline. The same outline content also
+publishes in a generated workflow with a fresh fixture context. No model request
+or access to the owner's vault was used to inspect it; the upload stays uncommitted.
 
-The native Study areas flow creates a broad brief, explicitly requests/revises an
-AI outline and locally applies the exact reviewed draft. New generic subjects need
-no seeded/manual target setup. Default views show the area and outline; goals,
-skills, contexts and saved requests are optional details. Selected Markdown passages
-are bounded and current, including outside Learning. Cancellation covers context
-capture and HTTP. Opening/reload/approval/recovery send nothing. Offline draft
-approval, interrupted local application, stable identities, authored notes and
-old evidence are preserved. The accidental assessment-version gate is fixed.
+The original failure remains **unknown**. The old service discarded the specific
+transport/stream/local error. Valid JSON cannot reconstruct a terminal event,
+cleanup, live catalog or storage state, and cannot authorize a proposal from a
+failed attempt. Do not call this an output-format rejection or a provider outage.
+The screenshot does not independently establish the installed runtime version.
+The first outline check is blocked, not passed; revision/approval remain unexercised.
 
-Detailed lesson/activity UI and generic execution/capture remain **5D**, feedback
-and follow-up remain **5E**, and full completion review remains **5F**. This outline
-check does not complete Phase 5. Recurring reviews remain Phase 6; broader source
-intake/incorporation remains Phase 8. No migration, primary vault, optional provider,
-Phase 6+ implementation, merge or release.
+## Implemented follow-up and stopping point
 
-## Actual validation and Git
+0.5.3 adds optional bounded failure diagnostics to new failed/cancelled planning
+states: a fixed code, service stage and existing safe HTTP/stream metadata where
+available. Responses and lease-cleanup failures preserve stream diagnostics. The
+UI now distinguishes failure from validated-but-unpublished drafts and explains
+uncertain delivery and missing old diagnostics. **Copy diagnostic** copies a small
+report without the private request, draft or account/request identities; selectable
+text remains available if clipboard access fails.
 
-Lint and strict typecheck pass. The full generated run exercised **554 tests**:
-**553 passed**, with one existing Phase 3 UTF-8 subprocess fixture failing at its
-one-second `timeout`. It passed unchanged on isolated recheck (**1/1**, 105 ms).
-All **15 new tests passed in the full run** and in the focused run. No timeout,
-validator or old test was relaxed. Build passes at **0.5.2**. This is an aggregate
-554-case pass across the full run and targeted recheck, not a clean single-run claim.
-Logs: `work/phase5c-check.log`, `work/phase5c-targeted.log`,
-`work/phase5c-timing-recheck.log`, `work/phase5c-build.log`.
+This fixes misleading feedback and lost diagnostics, not the as-yet-unknown
+underlying failure. Old attempts remain byte-exact and readable. No parser,
+accepted event, prompt, timeout, admission, approval or retry behavior was relaxed.
+A diagnostic never grants completion authority. No new inference runs in cloud.
 
-Preservation/link audit: `work/phase5c-preservation-and-links.json`, against
-**45d65a9**. It verifies **272 unchanged non-Markdown baseline files**, including
-**226 existing source/test/tooling files and all 41 archived JSON reports**.
-The original specification and protected branch tips remain unchanged. Version
-roots advance together, with dependencies/engines unchanged. No real credentials,
-model requests, existing user vault or Windows acceptance were used in cloud checks.
+The owner asked to continue until a blocker or a new local test was ready. Stop
+here for the [one-request local follow-up](PHASE5C_PLANNING_DIAGNOSTICS.md#one-new-local-planning-request):
+update to 0.5.3, use the existing marked Phase 5 vault and street-tree area, make
+one explicit new request, and report the outline or copy its new diagnostic.
+Preserve the first failed request. Do not restart area creation, repeat completed
+Windows/auth/assessment acceptance, or start 5D before resolving this result.
 
-Work stays in the original checkout on `phase5/goals-planner`. 5B is committed and
-pushed as **45d65a9** from **241b499**; 5C is committed/pushed under standing
-authorization after its final docs/audit. Inspect Git for that final revision.
-Keep Phase 4 **58cc6ce**, Phase 3 **12e4ae7** and work **bee802c** intact. No worktree,
-reset or force push. The ignored `work/phase5c` drafts were consumed; do not rerun
-the integration script over the completed source.
+## Actual validation and preservation
 
-## Next concrete action
+**`npm run check` passes: 564 tests (10 new), zero failures/skips/cancellations,
+lint, strict typecheck and build at 0.5.3**, on Node26.13.1/npm12.2.2. The completed
+full run is `work/phase5c-diagnostic-check.log`. Preservation/link audit
+`work/phase5c-diagnostic-preservation-and-links.json` passes against 1f17aa0:
+278 unchanged non-Markdown files, including 231 source/test/tooling and all 41
+archived reports. Exact offline request/output inspection is logged in
+`work/phase5c-offline-inspection.log` without private text. The first targeted run
+(`work/phase5c-diagnostic-targeted.log`) passed 62/63:
+one new fixture used an invalid SSE event name and hit framing validation before
+its intended unknown-event check. The fixture name was corrected; no parser or
+acceptance check was changed. An initial full run was interrupted by the workspace
+restart and is retained as `work/phase5c-diagnostic-check-interrupted.log`.
 
-Use the new linked Windows instructions: install 0.5.2 in the existing Phase 5 vault,
-select ChatGPT/personal sign-in/current model/credit-off review, create a broad
-area, request one outline and one revision, approve locally and reopen. Report the
-first failure or completed stages and clarity feedback. Do not request old reports,
-reassess old answers or rerun accepted authentication/Phase 1–4 checks.
+The runtime package/manifest/lock roots advance together to 0.5.3; dependencies and
+engines remain unchanged. The original specification, all 41 archived JSON reports,
+protected branches and prior evidence remain preserved. Standing authorization
+covers commit/push of this buildable milestone; inspect Git for its final revision.
+No merge, release, worktree, reset, migration, real credentials or user-vault writes.
 
-After that outcome, fix any concrete new-flow issue or continue **5D** from the
-revised plan. Build detailed lesson/activity review and execution for newly created
-skills, preserving one parent session across activities and existing lesson 1–3
-formats/prompts. 5A has only a ready-run reservation, not an executing session;
-5B has detailed-lesson planning validators but no native execution. Add explicit
-planned-activity capture and policy/source auditing; the current legacy native
-mastery reader truthfully leaves unsupported generic skills unknown. Do not promote
-old teaching's hardcoded independent-assistance field into new mastery. Then add
-5E feedback/follow-up and only the remaining new workflow checks for 5F.
+## Remaining Phase 5 scope
 
-Phase 4's original coverage diagnostic/report-copy behavior, deferred math rendering
-and performance/platform limits remain unverified. Preserve those qualifications.
+5A local records/approval, 5B durable AI planning and 5C native outline review are
+implemented. Detailed lesson/activity UI and generic execution/capture remain
+**5D**, feedback/follow-up remains **5E**, completion review remains **5F**. Planning
+is not mastery or a completed learning session. Reviews remain Phase 6, broader
+source intake/incorporation Phase 8. Preserve old formats/prompts/evidence,
+no-resend recovery and one parent session across future planned activities.
+
+Previous 5C commit **1f17aa0** at 0.5.2 had 554 generated tests: 553 passed in the
+full run and one old Phase 3 UTF-8 subprocess timeout passed unchanged in isolated
+recheck. All 15 new cases, lint/typecheck/build passed. Its audit preserved 272
+non-Markdown baseline files, including 226 source/test/tooling and 41 reports.
+Keep that historical mixed-run qualification. 5B is **45d65a9**, 5A **241b499**,
+Phase 4 **58cc6ce**, Phase 3 **12e4ae7**, and work **bee802c**. Phase 4's original
+coverage diagnostic, deferred math rendering and platform/performance limits
+remain unverified.
 
 ## Previous 5B handoff (historical)
 

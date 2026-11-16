@@ -289,5 +289,10 @@ through the existing marked-Windows personal sign-in/model/credit-off scope. The
 planning purpose remains separate from teaching/assessment and shares their exact
 HTTP owner and protected lease. Close/settings/account/unload cancellation also
 covers pre-request context capture. Opening, approval and recovery send nothing.
-The [first new Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md) is prepared,
-not yet observed. Earlier acceptance is retained without a rerun or broader claim.
+The [first new Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md) failed at its
+first suggestion. The saved text validates offline; its original transport/native
+failure cause was not recorded. [0.5.3](PHASE5C_PLANNING_DIAGNOSTICS.md) propagates
+existing safe stream diagnostics through Responses and lease-cleanup errors into
+new failed planning records. It changes no accepted events, limits, timeouts,
+authentication or retry behavior. Earlier acceptance is retained without a rerun
+or broader claim; one new scoped diagnostic request is prepared.

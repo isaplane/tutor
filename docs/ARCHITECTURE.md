@@ -452,3 +452,9 @@ marked-Windows route and shared owner/lease. A bounded native source port reads
 only explicitly selected saved Markdown. Semantic progress fingerprints survive
 reload; metadata pages are rebuildable and never authority. Ordinary navigation
 sends nothing. Detailed lesson execution/capture and feedback remain 5D/5E.
+
+The [0.5.3 follow-up](PHASE5C_PLANNING_DIAGNOSTICS.md) carries existing safe transport
+diagnostics into optional terminal-failure data and reports service stages for
+local errors. The optional diagnostic is separate from terminal completion proof.
+The UI explains failure versus pending publication and copies a minimal diagnostic
+without the private context/output. No original attempt is rewritten or retried.

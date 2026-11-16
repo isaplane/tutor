@@ -48,8 +48,11 @@ export interface SubscriptionResponseReceipt {
 export class SubscriptionResponseFailure extends Error {
   #draft: string;
   readonly diagnostic: Readonly<SubscriptionResponseDiagnostic>;
-  constructor(readonly code: string, diagnostic: SubscriptionResponseDiagnostic, draft: string, readonly remoteCode: string | null = null) {
+  readonly stream: Readonly<StreamDiagnostic> | undefined;
+  constructor(readonly code: string, diagnostic: SubscriptionResponseDiagnostic, draft: string, readonly remoteCode: string | null = null,
+    stream?: StreamDiagnostic) {
     super(code); this.#draft = draft; this.diagnostic = Object.freeze({ ...diagnostic });
+    this.stream = stream && Object.freeze({ ...stream });
   }
   /** Explicit local draft recovery only; JSON/error logging never includes it. */
   get draft(): string { return this.#draft; }
@@ -106,7 +109,7 @@ export class SubscriptionResponseClient {
     try { request = validateAssessmentRequest(prepared, snapshot, target); stream = new AssessmentResponseStream(operationId, request, snapshot, target); }
     catch { throw new SubscriptionResponseFailure('subscription_request_refused', emptyDiagnostic(), ''); }
     const result = await this.exchange(request, stream, accessToken, signal, onDelta, () => this.assertAssessmentReady(), true);
-    if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text);
+    if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text, null, result.stream);
     return { ...result, completion: stream.completion };
   }
   async plan(operationId: string, prepared: PreparedPlanningRequest, context: PlanningContext,
@@ -116,7 +119,7 @@ export class SubscriptionResponseClient {
     try { request = validatePlanningRequest(prepared, context); stream = new PlanningResponseStream(operationId, request, context); }
     catch { throw new SubscriptionResponseFailure('subscription_request_refused', emptyDiagnostic(), ''); }
     const result = await this.exchange(request, stream, accessToken, signal, onDelta, () => this.assertPlanningReady(), true);
-    if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text);
+    if (signal.aborted) throw new SubscriptionResponseFailure('subscription_cancelled', result.diagnostic, result.text, null, result.stream);
     return { ...result, completion: stream.completion };
   }
   private async exchange<Output extends object>(request: { body: string; requestHash: string }, stream: SubscriptionTextResponseStream<Output>,
@@ -217,12 +220,13 @@ export class SubscriptionResponseClient {
       }
       active();
       completed = true;
-      return { requestHash: request.requestHash, text: stream.draft, output: stream.output!, diagnostic: Object.freeze({ ...diagnostic }) };
+      return { requestHash: request.requestHash, text: stream.draft, output: stream.output!, diagnostic: Object.freeze({ ...diagnostic }),
+        stream: Object.freeze(stream.diagnostic) };
     } catch (error) {
       code = controller.signal.aborted ? failure : error instanceof SubscriptionStreamFailure || error instanceof SubscriptionResponseFailure ? error.code : 'subscription_http_failed';
       remoteCode = error instanceof SubscriptionStreamFailure ? error.remoteCode : null;
       diagnostic.responseId = stream.responseId ?? null;
-      throw new SubscriptionResponseFailure(code, diagnostic, stream.draft, remoteCode);
+      throw new SubscriptionResponseFailure(code, diagnostic, stream.draft, remoteCode, stream.diagnostic);
     } finally {
       clearTimeout(overall); clearTimeout(idle); signal.removeEventListener('abort', cancel);
       if (!awaitCleanup) controller.abort();
@@ -242,7 +246,7 @@ export class SubscriptionResponseClient {
           completed, code, remoteCode, stream: stream.diagnostic }); }
         catch { /* Diagnostic failure cannot replace cleanup or expose a private draft. */ }
       }
-      if (this.#cleanupFailed) throw new SubscriptionResponseFailure('subscription_cleanup_failed', diagnostic, stream.draft);
+      if (this.#cleanupFailed) throw new SubscriptionResponseFailure('subscription_cleanup_failed', diagnostic, stream.draft, null, stream.diagnostic);
     }
   }
 }

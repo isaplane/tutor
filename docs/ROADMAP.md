@@ -1,10 +1,13 @@
 # Development roadmap and bounded phase plans
 
 **Current November 16 status:** Phase 5A–5C are implemented on
-`phase5/goals-planner`, now **0.5.2**. The new [Study areas interface](PHASE5C_NATIVE_STUDY_AREAS.md)
+`phase5/goals-planner`, now **0.5.3**. The new [Study areas interface](PHASE5C_NATIVE_STUDY_AREAS.md)
 accepts a broad brief, makes an explicit AI outline/revision request and locally
 applies an approved draft. The [first new Windows outline check](PHASE5C_WINDOWS_OUTLINE_CHECK.md)
-is ready and unrun. The owner asked to stop when a new local test was ready.
+failed at its first suggestion. The saved output validates offline; the underlying
+failure remains unknown. [0.5.3 diagnostics](PHASE5C_PLANNING_DIAGNOSTICS.md) fixes
+lost failure details and prepares one new scoped request. The owner asked to stop
+at a blocker or a new local test, so 5D has not started.
 
 The [revised design](PHASE5_STUDY_AREAS_PLAN.md) still requires 5D lesson/activity
 planning and execution, 5E feedback/follow-up and 5F completion review. The full

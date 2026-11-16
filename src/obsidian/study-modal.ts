@@ -1,10 +1,11 @@
-import { Modal, Setting } from 'obsidian';
+import { Modal, Notice, Setting } from 'obsidian';
 import type { App } from 'obsidian';
 import { bytes, hash } from '../core/canonical';
 import type { NativeStudyAreas } from '../core/native-study';
 import type { StudyAreaFields, StudyAreaRead } from '../core/study-areas';
 import type { ApprovalRef, StudyProposal } from '../core/study-records';
 import type { StudyHistoryEntry } from '../storage/study-history';
+import type { PlanningAttemptView } from '../core/study-planning';
 
 export interface StudyModalPort {
   native: NativeStudyAreas;
@@ -28,6 +29,34 @@ const errors: Record<string, string> = {
 };
 export const studyErrorMessage = (error: unknown) => errors[error instanceof Error ? error.message : ''] ??
   'This action could not finish. Saved work is retained. Details and saved work has the local status.';
+
+const planningReasons: Record<string, string> = {
+  subscription_http_timeout: 'The planning request timed out.',
+  subscription_http_failed: 'The connection failed during planning.',
+  subscription_http_rejected: 'The planning service refused the request.',
+  subscription_stream_interrupted: 'The response ended before Tutor could verify completion.',
+  subscription_unexpected_capability: 'Tutor could not validate an event in the AI response.',
+  subscription_stream_protocol: 'Tutor could not validate the AI response stream.',
+  subscription_invalid_output: 'The AI response did not match the required planning format.',
+  planning_output_refused: 'The AI response did not match the required planning format.',
+  planning_context_count: 'The outline did not include enough distinct practice contexts.',
+  planning_context_stale: 'The planning inputs changed during the request.',
+  oauth_model_catalog_expired: 'The selected model list expired during planning.',
+};
+export function planningResultMessage(view: PlanningAttemptView): string {
+  const state = view.attempt.state;
+  if (state.status === 'validated') return view.published ? 'The outline is ready to review.' :
+    'The outline was validated but could not be opened for review. Open Details and saved work to inspect it and recover locally.';
+  if (state.status === 'cancelled') return 'Planning cancelled. Saved work is available in Details and saved work.';
+  const reason = planningReasons[state.diagnostic?.code ?? state.failure ?? ''] ?? 'Planning stopped before an outline was ready to review.';
+  return `${reason} Your brief and any received text are saved. Open Details and saved work for the failure details. No automatic retry is running.`;
+}
+/** A small copyable report, separate from the private request and draft below it. */
+export function planningDiagnosticReport(view: PlanningAttemptView): string {
+  const state = view.attempt.state;
+  return JSON.stringify({ version: 'study.planning-report.v1', status: state.status, delivery: view.delivery,
+    failure: state.failure ?? null, diagnostic: state.diagnostic ?? null, receivedTextBytes: bytes(state.draft) }, null, 2);
+}
 
 class StudyDetailsModal extends Modal {
   constructor(app: App, private title: string, private draw: (body: HTMLElement) => void, private closed: () => void) { super(app); }
@@ -164,9 +193,8 @@ export class StudyAreasModal extends Modal {
       if (result.published && result.proposal) {
         this.proposal = result.proposal; this.approved = false; this.stale = false; this.changes = ''; this.status = 'Review the outline, ask for changes, or approve it.';
       } else {
-        this.diagnostic = result.attempt.state.failure ?? 'planning_publication_pending';
-        this.status = result.attempt.state.status === 'cancelled' ? 'Planning cancelled. Saved work is available in Details and saved work.' :
-          'No outline was accepted. Inspect the saved request before deciding whether to make a new request.';
+        this.diagnostic = result.attempt.state.diagnostic?.code ?? result.attempt.state.failure ?? 'planning_publication_pending';
+        this.status = planningResultMessage(result);
       }
     });
   }
@@ -207,6 +235,17 @@ export class StudyAreasModal extends Modal {
       const view = await native.planning.inspect(row.id); if (!view) throw new Error('planning_attempt_missing');
       this.detailsModal('Saved planning request', body => {
         body.createEl('p', { text: `Status: ${view.attempt.state.status}. Delivery: ${view.delivery}. Recovery sends nothing.` });
+        body.createEl('p', { text: planningResultMessage(view) });
+        if (view.delivery === 'uncertain') body.createEl('p', { text: 'A request may have been sent, but no validated completion was saved. Received text alone cannot establish completion.' });
+        if (view.attempt.state.failure && !view.attempt.state.diagnostic) body.createEl('p', {
+          text: 'This older attempt did not record a detailed failure reason. Updating Tutor cannot reconstruct it.' });
+        const report = planningDiagnosticReport(view);
+        body.createEl('pre', { text: report, attr: { class: 'tutor-report-text', tabindex: '0', 'aria-label': 'Planning diagnostic' } });
+        new Setting(body).addButton(button => button.setButtonText('Copy diagnostic').onClick(async () => {
+          try { await navigator.clipboard.writeText(report); new Notice('Diagnostic copied.'); }
+          catch { new Notice('Copy unavailable; select the planning diagnostic text.'); }
+        }));
+        body.createEl('h3', { text: 'Saved request and received text' });
         body.createEl('pre', { text: JSON.stringify({ request: view.attempt.state.request, draft: view.attempt.state.draft, failure: view.attempt.state.failure }, null, 2),
           attr: { class: 'tutor-report-text', tabindex: '0' } });
         if (view.proposal && !view.published) new Setting(body).addButton(button => button.setButtonText('Recover saved draft').onClick(() => {

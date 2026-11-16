@@ -13,6 +13,8 @@ import type { PlanningAttemptStore } from '../storage/planning-attempts';
 import type { StudyStore } from '../storage/study';
 import type { StudyWorkflow } from './study-workflow';
 import type { StudyProposal } from './study-records';
+import type { PlanningDiagnostic } from './planning-diagnostic';
+import { planningFailureDiagnostic } from '../providers/planning-diagnostic';
 
 export interface PlanningAttemptView { attempt: LoadedPlanningAttempt; proposal: StudyProposal | null;
   published: boolean; delivery: 'not_started' | 'uncertain' | 'completed' }
@@ -90,6 +92,7 @@ export class StudyPlanningService {
     }
     let loaded: LoadedPlanningAttempt | undefined, run: PlanningRun | undefined, draft = '', chain = Promise.resolve();
     let accepting = true, detach = () => {}, phase: 'preparation' | 'storage' | 'provider' = 'preparation';
+    let stage: PlanningDiagnostic['stage'] = 'checkpoint';
     const active = () => {
       if (this.stopped || controller.signal.aborted || run?.signal.aborted) throw new Error('planning_cancelled');
       run?.assertActive();
@@ -112,7 +115,7 @@ export class StudyPlanningService {
         detach = () => { controller.signal.removeEventListener('abort', cancel); run!.signal.removeEventListener('abort', cancel); };
         if (controller.signal.aborted || run!.signal.aborted) cancel();
       });
-      void stopped.catch(() => {}); let persistedBytes = 0; phase = 'provider';
+      void stopped.catch(() => {}); let persistedBytes = 0; phase = 'provider'; stage = 'provider';
       const token = await Promise.race([run.respond(request, context, (delta, owned) => {
         chain = chain.then(async () => {
           const guard = () => { active(); if (!accepting || owned.aborted) throw new Error('planning_cancelled'); };
@@ -127,21 +130,22 @@ export class StudyPlanningService {
         });
         void chain.catch(() => {}); return chain;
       }), stopped]);
-      await chain; active(); accepting = false;
+      await chain; active(); accepting = false; stage = 'completion';
       const completed = takePlanningCompletion(token, operationId, request);
       if (completed.text !== draft) throw new Error('planning_completion_refused');
       const completion = { version: 'study.planning-completion.v1' as const, operationId, requestHash: request.requestHash,
         outputHash: textHash(draft), modelId: request.model, responseId: completed.responseId, completedAt: this.now() };
       const allocation: string[] = [];
+      stage = 'normalization';
       const normalized = normalizePlanningOutput(parsePlanningOutput(draft, context), context, completion.completedAt, () => {
         const id = newId(); allocation.push(id); return id;
       });
-      await this.contexts.assertCurrent(context); active();
+      stage = 'context'; await this.contexts.assertCurrent(context); active(); stage = 'graph';
       const input = await this.workflow.planningInput(context.area.id,
         normalized.kind === 'outline' ? normalized.content : context.approved!.outline, normalized.kind === 'lesson');
       if (hash(input.area) !== hash(context.area) || input.areaTextHash !== context.areaTextHash ||
           hash(input.sources) !== hash(context.sources) || input.settingsHash !== hash(context.preferences)) throw new Error('planning_context_stale');
-      active(); phase = 'storage'; let committed = false;
+      active(); phase = 'storage'; stage = 'validation_storage'; let committed = false;
       loaded = await this.save(loaded, { status: 'validated', draft, completion, allocation, graphHash: input.graphHash }, () => {
         if (!committed) { active(); committed = true; }
       });
@@ -159,7 +163,8 @@ export class StudyPlanningService {
         const message = error instanceof Error ? error.message : '';
         const failure = cancelled ? 'planning_cancelled' : known.find(code => code === message) ??
           (phase === 'storage' ? 'planning_storage_failed' : 'planning_provider_failed');
-        await this.save(current, { status: cancelled ? 'cancelled' : 'failed', draft, failure });
+        await this.save(current, { status: cancelled ? 'cancelled' : 'failed', draft, failure,
+          diagnostic: planningFailureDiagnostic(error, stage) });
       }
       return (await this.inspect(id))!;
     } finally { accepting = false; detach(); run?.close(); }
